@@ -1,0 +1,86 @@
+"""Narration for the Holmes one-take, synthesised on this machine.
+
+Kokoro (open model, Apache-2.0) runs locally through kokoro-onnx: no text or audio
+leaves the container. Each chunk of narration.json is spoken separately so the
+pauses are exact, then laid end to end. Writes:
+
+  film/audio/narration.wav   mono, 24 kHz
+  film/timeline.json         every chunk's start/end and every caption word's start
+
+Usage: python tts.py <kokoro-v1.0.onnx> <voices-v1.0.bin>
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from kokoro_onnx import Kokoro
+
+HERE = Path(__file__).resolve().parent
+SR = 24000
+
+
+def trim(x, thr=0.012, pad=0.02):
+    env = np.convolve(np.abs(x), np.ones(240) / 240, mode="same")
+    idx = np.where(env > thr)[0]
+    if not len(idx):
+        return x
+    a = max(idx[0] - int(pad * SR), 0)
+    b = min(idx[-1] + int(pad * SR), len(x))
+    return x[a:b]
+
+
+def syllables(word):
+    w = re.sub(r"[^a-z]", "", word.lower())
+    n = len(re.findall(r"[aeiouy]+", w))
+    if w.endswith("e") and n > 1 and not w.endswith("le"):
+        n -= 1
+    return max(n, 1)
+
+
+def word_times(words, start, dur):
+    # Weight each word by syllables plus a little for length; commas get a breath.
+    wts = [syllables(w) + 0.15 * len(w) + (0.6 if w.endswith(",") else 0) for w in words]
+    tot = sum(wts)
+    out, acc = [], 0.0
+    for w, k in zip(words, wts):
+        out.append(round(start + dur * acc / tot, 3))
+        acc += k
+    return out
+
+
+def main(model, voices):
+    cfg = json.loads((HERE / "narration.json").read_text())
+    tts = Kokoro(model, voices)
+    pieces = [np.zeros(int(cfg["lead_in"] * SR), np.float32)]
+    t = cfg["lead_in"]
+    chunks = []
+    for row in cfg["chunks"]:
+        key, say, pause = row[0], row[1], row[2]
+        show = row[3] if len(row) > 3 else say
+        audio, sr = tts.create(say, voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
+        assert sr == SR, sr
+        audio = trim(audio.astype(np.float32))
+        dur = len(audio) / SR
+        words = show.split()
+        chunks.append({
+            "key": key, "text": show, "start": round(t, 3), "end": round(t + dur, 3),
+            "words": [{"w": w, "t": s} for w, s in zip(words, word_times(words, t, dur))],
+        })
+        pieces += [audio, np.zeros(int(pause * SR), np.float32)]
+        t += dur + pause
+        print(f"{key:11s} {chunks[-1]['start']:7.2f} {dur:5.2f}s  {show}")
+    pieces.append(np.zeros(int(cfg["tail"] * SR), np.float32))
+    voice = np.concatenate(pieces)
+    voice *= 0.89 / max(np.abs(voice).max(), 1e-6)
+    (HERE / "audio").mkdir(exist_ok=True)
+    sf.write(HERE / "audio" / "narration.wav", voice, SR)
+    total = len(voice) / SR
+    (HERE / "timeline.json").write_text(json.dumps({"duration": round(total, 3), "chunks": chunks}, indent=1))
+    print(f"total {total:.2f}s")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

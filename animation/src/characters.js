@@ -10,7 +10,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const UP = V(0, 1, 0);
 
 // ---------------------------------------------------------------- shared parts
-function buildLeg(parent, side, o) {
+export function buildLeg(parent, side, o) {
   const hip = joint(parent, `hip${side}`, side * o.hipX, 0, 0);
   limb(hip, o.thighR[0], o.thighR[1], o.thigh, o.legMat);
   const knee = joint(hip, `knee${side}`, 0, -o.thigh, 0);
@@ -20,7 +20,7 @@ function buildLeg(parent, side, o) {
   return { hip, knee, ankle };
 }
 
-function buildArm(parent, side, o) {
+export function buildArm(parent, side, o) {
   const shoulder = joint(parent, `shoulder${side}`, side * o.shoulderX, o.shoulderY, 0);
   limb(shoulder, o.upperR[0], o.upperR[1], o.upper, o.sleeveMat);
   const elbow = joint(shoulder, `elbow${side}`, 0, -o.upper, 0);
@@ -49,23 +49,23 @@ export function sculpt(g, { taper = 0.25, chin = 1.06, back = 1.06 } = {}) {
   g.computeVertexNormals();
   return g;
 }
-function headGeo(shape) {
+export function headGeo(shape) {
   let g = new THREE.SphereGeometry(1, 72, 54);
   g.deleteAttribute('uv'); g.deleteAttribute('normal');
   g = mergeVertices(g);
   return sculpt(g, shape);
 }
 
-function placeOnHead(head, R, az, el, out = 1) {
+export function placeOnHead(head, R, az, el, out = 1) {
   const a = deg(az), e = deg(el);
   return V(Math.sin(a) * Math.cos(e) * R[0] * out, Math.sin(e) * R[1] * out, Math.cos(a) * Math.cos(e) * R[2] * out);
 }
 
 // Generic character object with pose helpers.
-function finish(root, parts, drawFace, exprs) {
+export function finish(root, parts, drawFace, exprs) {
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _rq = new THREE.Quaternion();
   const api = {
-    root, parts,
+    root, parts, exprs,
     aimHand(side, finger, palm) {
       const a = side < 0 ? parts.armR : parts.armL;
       const Y = finger.clone().normalize().negate();
@@ -178,12 +178,16 @@ export function buildYou() {
     shocked: { eye: [5.2, 7.2], brow: [23, -2, 23, -2], mouth: 'open', sclera: true },
     nervous: { eye: [4.0, 5.4], brow: [19, -7, 19, -7], mouth: 'grin', sweat: true },
     exhausted: { eye: [4.2, 5.6], lid: 0.55, brow: [13, -5, 13, -5], mouth: 'flat', circles: true, messy: true },
+    cough: { closed: true, brow: [14, -8, 14, -8], mouth: 'open' },
+    happy: { eye: [4.2, 5.6], brow: [20, 2, 20, 2], mouth: 'grin' },
+    worried: { eye: [4.2, 5.6], brow: [20, -9, 20, -9], mouth: 'flat' },
   };
   const draw = (ctx, P, x) => {
     const brown = '#3a2518';
     for (const s of [-1, 1]) {
       const az = s * 19, el = 4;
       if (x.circles) curve(ctx, P, [az - 5, el - 6.5], [az, el - 10], [az + 5, el - 6.5], 2.2, 'rgba(110,70,95,0.55)');
+      if (x.closed) { curve(ctx, P, [az - 5, el], [az, el - 3.5], [az + 5, el], 1.8); const bEl0 = x.brow[0], bT0 = x.brow[1]; brow(ctx, P, s, 19, bEl0, 8, bT0, 2.3, 1.4, brown); continue; }
       if (x.sclera) ellipse(ctx, P, az, el, x.eye[0] + 2.2, x.eye[1] + 2.2, '#ffffff');
       ellipse(ctx, P, az, el, x.eye[0], x.eye[1], INK_CSS);
       ellipse(ctx, P, az - 1.3, el + 2, 1.1, 1.3, '#ffffff');
@@ -325,6 +329,10 @@ export function buildHolmes() {
     surprised: { eye: [4.0, 5.0], brow: [[24, -1], [24, -1]], mouth: 'o', lidUp: true },
     bored: { eye: [4.0, 3.4], lid: 0.5, brow: [[16, 0], [16, 0]], mouth: 'flat' },
     thinking: { closed: true, brow: [[17, 5], [17, 5]], mouth: 'line' },
+    cough: { closed: true, brow: [[13, -7], [13, -7]], mouth: 'o' },
+    wild: { eye: [4.6, 5.2], brow: [[25, -3], [25, -3]], mouth: 'smirk', lidUp: true },
+    smug: { eye: [4.0, 2.4], brow: [[19, 5], [23, 0]], mouth: 'smirk', tilt: 5 },
+    gnome: { eye: [4.0, 4.4], brow: [[21, 2], [21, 2]], mouth: 'smirk' },
   };
   const draw = (ctx, P, x) => {
     const ink = INK_CSS;
