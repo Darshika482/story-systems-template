@@ -25,6 +25,7 @@ const on = (t, a, b) => t >= a && t < b;
 const tl = makeTimeline(await (await fetch('./timeline.json')).json());
 const { T, TE } = tl;
 const DUR = tl.duration;
+const CUE = await (await fetch('./cues.json')).json();   // cough / key-press times shared with audio/score.py
 await Promise.all(['700 100px Poppins', '600 100px Poppins'].map((f) => document.fonts.load(f)));
 
 // ------------------------------------------------------------------ world
@@ -159,6 +160,7 @@ const _v = new THREE.Vector3();
 const wpos = (obj, off = [0, 0, 0]) => { obj.updateMatrixWorld(true); return obj.localToWorld(_v.set(...off)).toArray(); };
 const headOf = (c, up = 0.1) => wpos(c.parts.headJ, [0, up, 0]);
 const rel = (c, p) => wpos(c.root, p);
+const add3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 // world point -> character root space (given its pose pos/yaw)
 const toLocal = (pos, yaw, w) => { const a = -deg(yaw), dx = w[0] - pos[0], dz = w[2] - pos[2]; return [dx * Math.cos(a) + dz * Math.sin(a), w[1] - pos[1], -dx * Math.sin(a) + dz * Math.cos(a)]; };
 
@@ -189,7 +191,29 @@ function walk(path, t0, t1, kind = 'walk', extra = {}, y = 0) {
   };
 }
 const still = (P) => () => P;
-const coughs = (t, times) => times.reduce((a, c) => a + (t >= c ? Math.exp(-(t - c) * 9) * Math.min((t - c) * 30, 1) : 0), 0);
+// a cough: a quick inhale, then a sharp hunch peaking ~70 ms after the cue, a small aftershock, a settle
+const alphaK = (x, tau) => (x > 0 ? (x / tau) * Math.exp(1 - x / tau) : 0);
+function coughState(t, evs) {
+  let k = 0, inh = 0, roll = 0;
+  for (const [c, a] of evs) {
+    const x = t - c;
+    if (x < -0.25 || x > 1.0) continue;
+    const b = a * (alphaK(x, 0.07) + 0.3 * alphaK(x - 0.14, 0.06));
+    k += b; roll += b * (hash(c * 7.3) - 0.5) * 2;
+    inh += a * Math.sin(Math.PI * clamp((x + 0.2) / 0.2, 0, 1));
+  }
+  return { k: Math.min(k, 1.25), inh: Math.min(inh, 1), roll };
+}
+// the body of a cough (legs give a little, the fist presses to the mouth, the other hand on the chest)
+function coughBody(t, evs, kk = 1) {
+  const c = coughState(t, evs), k = c.k * kk, inh = c.inh * kk, k1 = Math.min(k, 1);
+  return {
+    k, pelvis: [4 * k, 0, 0], chest: [6 + 24 * k - 7 * inh, 3 * c.roll, 4 * c.roll], neck: [5 * k - 4 * inh, 0, 0], head: [9 * k - 9 * inh, 0, 0],
+    hipL: [-15 * k, 0, 0], hipR: [-15 * k, 0, 0], kneeL: 30 * k, kneeR: 30 * k, ankleL: -15 * k, ankleR: -15 * k, lift: -0.029 * k + 0.01 * inh,
+    armR: { ik: [-0.085, 0.0, 0.215 - 0.03 * k1], space: 'headJ', pole: [-0.5, 0.9, 0.3] }, aimR: { finger: [1, 0.2, -0.3], palm: [0, -0.2, -1], space: 'headJ' },   // the hand laid across the mouth
+    armL: { ik: [0.085, 0.37, 0.215], space: 'chest', pole: [0.9, 0.7, -0.3] }, aimL: { finger: [-1, 0.3, 0], palm: [0, 0, -1], space: 'chest' },
+  };
+}
 
 // ------------------------------------------------------------------ key places
 const POND = [-2.7, 0, -0.5], TENT = [0.2, 0, -2.7], GRILL = [2.7, 0, -1.4], MUD = [-1.15, 0, 0.9];
@@ -198,13 +222,25 @@ const Y1 = [0.35, 0.45];            // YOU first mark
 const HS = [0.45, -1.05];           // Holmes outside the tent
 const YS = [-0.35, 0.45];           // YOU facing Holmes
 const TENT_SIT = [0.22, 0, -2.15];
+const TENT_DOOR = [0.22, 0, -1.9];     // sitting on the threshold, feet outside
+const TENT_SQUAT = [0.22, 0, -1.33];   // rocked forward onto the same feet
 const BELL = [5.08, 1.32, -4.76];
-const LOCK = [0.48, 0.72, -1.71];
+// the keypad on the tent wall: key centres, its outward normal, the zip seam beside it
+const KEYPAD = (() => {
+  const L = nb.tent.lock; L.updateWorldMatrix(true, false);
+  const w = (x, y, z) => L.localToWorld(new THREE.Vector3(x, y, z));
+  const n = w(0, 0, 1).sub(w(0, 0, 0)).normalize();
+  const key = {};
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].forEach((k, i) => { key[k] = w(-0.04 + (i % 3) * 0.04, 0.055 - Math.floor(i / 3) * 0.04, 0.03).toArray(); });
+  return { c: w(0, 0, 0).toArray(), n: n.toArray(), key };
+})();
+const LOCK = KEYPAD.c;
+const keyAt = (k, out = 0) => add3(KEYPAD.key[k], KEYPAD.n, out);
 const STN = [30, 0, -22.5];
 const stn = (x, y, z) => [STN[0] + x, STN[1] + y, STN[2] + z];
 const GNOME_H = [-3.05, -3.7];
 const DET_BEND = [-2.05, -3.75];
-const FRI_HIDE = T('friday') + 0.55;   // the time jump to Friday hides inside the whip's blur
+const FRI_HIDE = (CUE.fridayWhip[0] + CUE.fridayWhip[1]) / 2;   // the time jump to Friday hides inside the whip's blur
 const YF = yawTo([-1.42, 0.38], [POND[0], POND[2]]);
 const WAX_AT = [-1.356, 0, -0.243];
 const HREAL = [-0.907, 1.4];
@@ -214,10 +250,49 @@ const YAW_YS = yawTo(YS, HS);
 
 // standard arm sets
 const H_ARMS = { armR: { ik: [-0.09, 1.28, 0.2], pole: [-0.8, 0.9, -0.5] }, wristR: [-10, -20, -10], armL: { ik: [0.25, 0.9, 0.07], pole: [0.5, 1.4, -0.8] }, wristL: [0, -70, 0] };
-const H_SIT = (pos, yaw, x = {}) => ({ pos, yaw, lift: -0.86, hipL: [-82, 0, 22], hipR: [-82, 0, -22], kneeL: 68, kneeR: 68, ankleL: -10, ankleR: -10, chest: [6, 0, 0], ...x });
-const CHAIR_SIT = (pos, yaw, x = {}) => ({ pos, yaw, lift: -0.5, hipL: [-84, 0, 6], hipR: [-84, 0, -6], kneeL: 84, kneeR: 84, chest: [-6, 0, 0], armL: { sh: [-35, 0, 18], el: -45 }, armR: { sh: [-35, 0, -18], el: -45 }, ...x });
+// on the floor: knees up, feet flat 0.68 m ahead of the seat, hands resting on the knees
+const SIT_LEGS = { lift: -0.86, hipL: [-128, 0, 18], hipR: [-128, 0, -18], kneeL: 76, kneeR: 76, ankleL: 0, ankleR: 0 };
+const KNEE_HANDS = { armL: { ik: [0.17, 0.47, 0.33], pole: [0.9, 0.5, -0.3] }, armR: { ik: [-0.17, 0.47, 0.33], pole: [-0.9, 0.5, -0.3] } };
+const H_SIT = (pos, yaw, x = {}) => ({ pos, yaw, ...SIT_LEGS, chest: [6, 0, 0], ...KNEE_HANDS, ...x });
+// on a lawn chair: the seat of the trousers on the 0.45 m seat, feet flat
+const CHAIR_SIT = (pos, yaw, x = {}) => ({ pos, yaw, seat: 0.45, hipL: [-84, 0, 6], hipR: [-84, 0, -6], kneeL: 76, kneeR: 76, ankleL: 0, ankleR: 0, chest: [-6, 0, 0], armL: { sh: [-35, 0, 18], el: -45 }, armR: { sh: [-35, 0, -18], el: -45 }, ...x });
 const SQUAT = (pos, yaw, x = {}) => ({ pos, yaw, lift: -0.46, hipL: [-75, 0, 22], hipR: [-75, 0, -22], kneeL: 120, kneeR: 120, ankleL: -42, ankleR: -42, chest: [18, 0, 0], neck: [-12, 0, 0], armL: { ik: [0.2, 0.58, 0.34], pole: [1, 0.6, 0.2] }, armR: { ik: [-0.2, 0.58, 0.34], pole: [-1, 0.6, 0.2] }, ...x });
-const KNEEL = (pos, yaw, x = {}) => ({ pos, yaw, lift: -0.5, hipL: [-12, 0, 8], hipR: [-12, 0, -8], kneeL: 105, kneeR: 105, ankleL: 40, ankleR: 40, chest: [24, 0, 0], ...x });
+const KNEEL = (pos, yaw, x = {}) => ({ pos, yaw, lift: -0.4, hipL: [-12, 0, 8], hipR: [-12, 0, -8], kneeL: 105, kneeR: 105, ankleL: 40, ankleR: 40, chest: [24, 0, 0], ...x });
+// shuffling along the floor on the seat: the hands plant beside the hips, then the seat swings between them (nothing slides)
+function scoot(from, to, t0, t1, yaw0, yaw1 = yaw0, x = {}, hops = 2) {
+  const at = (s) => [lerp(from[0], to[0], s / hops), 0, lerp(from[2], to[2], s / hops)];
+  const yawAt = (s) => lerp(yaw0, yaw1, s / hops);
+  const plant = (k, side) => { const m = at(k + 0.5); return wrel([m[0], m[2]], yawAt(k + 0.5), [side * 0.25, 0.07, -0.06]); };
+  return (t) => {
+    const u = clamp((t - t0) / (t1 - t0), 0, 1) * hops;
+    const k = Math.min(Math.floor(u), hops - 1), f = u - k;
+    const g = ease.sineInOut(clamp((f - 0.35) / 0.65, 0, 1)), h = ease.sineInOut(clamp(f / 0.35, 0, 1));
+    const pos = at(k + g), yaw = yawAt(k + g), up = Math.sin(Math.PI * g);
+    const hand = (side) => { const a = plant(Math.max(k - 1, 0), side), b = plant(k, side); return [lerp(a[0], b[0], h), a[1] + (k > 0 ? Math.sin(Math.PI * h) * 0.07 : 0), lerp(a[2], b[2], h)]; };
+    return { ...H_SIT(pos, yaw), lift: SIT_LEGS.lift + 0.05 * up, chest: [-2 + 8 * up, 0, 0], head: [6, 0, 0],
+      armL: { ik: toLocal(pos, yaw, hand(1)), pole: [0.7, 0.4, -0.6] }, aimL: { finger: [0.2, 0, 1], palm: [0, -1, 0] },
+      armR: { ik: toLocal(pos, yaw, hand(-1)), pole: [-0.7, 0.4, -0.6] }, aimR: { finger: [-0.2, 0, 1], palm: [0, -1, 0] }, expr: 'neutral', ...x };
+  };
+}
+// on hands and knees (diagonal gait: left hand with right knee)
+const CRAWL = (pos, yaw, ph = 0, amt = 0) => {
+  const s = Math.sin(ph) * amt, c = Math.cos(ph) * amt;
+  return { pos, yaw, lift: -0.47, pelvis: [0, -4 * s, 0], chest: [78, 3 * s, 0], neck: [-32, 0, 0], head: [-26, 0, 0],
+    hipL: [-14 * s, 0, 6], hipR: [14 * s, 0, -6], kneeL: 92, kneeR: 92, ankleL: 70, ankleR: 70,
+    armL: { ik: [0.17, 0.06 + 0.06 * Math.max(0, -c), 0.46 - 0.09 * s], pole: [0.5, 0.7, 0.1] }, aimL: { finger: [0, 0, 1], palm: [0, -1, 0] },
+    armR: { ik: [-0.17, 0.06 + 0.06 * Math.max(0, c), 0.46 + 0.09 * s], pole: [-0.5, 0.7, 0.1] }, aimR: { finger: [0, 0, 1], palm: [0, -1, 0] } };
+};
+function crawl(path, t0, t1, x = {}) {
+  const L = pathLen(path);
+  return (t) => {
+    const u = ramp(t, t0, t1), d = (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI)) * L;
+    const [px, pz, yaw] = along(path, d);
+    const amt = Math.min(1, Math.sin(Math.PI * u) * 2.2) * (t > t0 && t < t1 ? 1 : 0);
+    return { ...CRAWL([px, 0, pz], yaw, (d / 0.36) * Math.PI * 2, amt), expr: 'neutral', ...x };
+  };
+}
+// upright on both knees (the crawl's legs, the body straight)
+const KNEEL_UP = (pos, yaw, x = {}) => ({ ...CRAWL(pos, yaw), chest: [8, 0, 0], neck: [0, 0, 0], head: [4, 0, 0], armL: { ik: [0.22, 0.42, 0.12], pole: [0.9, 0.5, -0.4] }, armR: { ik: [-0.22, 0.42, 0.12], pole: [-0.9, 0.5, -0.4] }, aimL: null, aimR: null, ...x });
 const CUFFED = { armL: { ik: [0.07, 0.93, -0.2], pole: [0.6, 1.1, -0.2] }, armR: { ik: [-0.07, 0.93, -0.2], pole: [-0.6, 1.1, -0.2] } };
 
 // ------------------------------------------------------------------ HOLMES
@@ -235,16 +310,40 @@ function holmesFall(t) {
 }
 const POND_SIT = (t) => ({ ...H_SIT([POND[0] + 0.1, -0.28, POND[2] + 0.2], 35), chest: [-8, 0, 0], armL: { sh: [25, 0, 30], el: -8 }, armR: { sh: [25, 0, -30], el: -8 }, head: [0, Math.sin(t * 2.2) * 35, 0], expr: 'surprised' });
 function holmesCough(t) {
-  const c = Math.min(coughs(t, [4.25, 4.55, 4.9, 5.35, 5.9, 6.5, 7.0, 7.5, 8.1, 8.7, 9.4, 10.3, 11.1]), 1.3);
-  return { pos: [HC[0], 0, HC[1]], yaw: yawTo(HC, Y1) - 15, chest: [8 + 22 * c, 0, 0], neck: [10 * c, 0, 0], head: [8 * c, 0, 0], pelvis: [4 * c, 0, 0],
-    armR: { ik: [-0.04, 1.58 - 0.08 * c, 0.2], pole: [-0.9, 0.9, -0.3] }, wristR: [0, 0, 0], armL: { ik: [0.12, 1.25 - 0.06 * c, 0.16], pole: [0.8, 0.8, -0.5] },
-    expr: c > 0.35 ? 'cough' : 'surprised' };
+  const C = coughBody(t, CUE.holmesCough);
+  return { pos: [HC[0], 0, HC[1]], yaw: yawTo(HC, Y1) - 15, ...C, expr: C.k > 0.3 ? 'cough' : t > T('air') ? 'worried' : 'surprised' };
 }
+// steepled fingers under the chin (they ride on the chest, so a small cough carries them along)
+const STEEPLE = { armL: { ik: [0.042, 0.48, 0.19], space: 'chest', pole: [0.9, 1.0, -0.1] }, armR: { ik: [-0.042, 0.48, 0.19], space: 'chest', pole: [-0.9, 1.0, -0.1] }, aimL: { finger: [-0.25, 1, 0.12], palm: [-1, 0, 0], space: 'chest' }, aimR: { finger: [0.25, 1, 0.12], palm: [1, 0, 0], space: 'chest' } };
 function holmesLondon(t) {
-  const P = holmesCough(t);
-  return { ...P, armL: { ik: [0.042, 1.47, 0.19], pole: [0.9, 1.0, -0.1] }, armR: { ik: [-0.042, 1.47, 0.19], pole: [-0.9, 1.0, -0.1] }, aimL: { finger: [-0.25, 1, 0.12], palm: [-1, 0, 0] }, aimR: { finger: [0.25, 1, 0.12], palm: [1, 0, 0] }, chest: [P.chest[0] * 0.4 + 4, 0, 0], head: [-6, 0, 0], expr: 'thinking' };
+  const { k, inh } = coughState(t, CUE.holmesCough);
+  return { pos: [HC[0], 0, HC[1]], yaw: yawTo(HC, Y1) - 15, ...STEEPLE, chest: [4 + 16 * k - 4 * inh, 0, 0], neck: [5 * k, 0, 0], head: [-6 + 8 * k, 0, 0], expr: k > 0.3 ? 'cough' : 'thinking' };
 }
 const MAG_EYE = { armL: { ik: [0.06, 1.53, 0.3], pole: [0.9, 1.0, -0.3] }, aimL: { finger: [0, 1, 0.3], palm: [0, 0, 1] } };
+// at the lock: sitting sideways inside, the wall at his left; the magnifier comes out through the zip seam,
+// looks over the smudged keys, then taps 1-8-9 with its rim
+const LOCK_SIT = [0.62, 0, -2.3];
+const v3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nrm: (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); }, lerp: (a, b, u) => a.map((x, i) => x + (b[i] - x) * u) };
+const SEAM = (() => { const y = KEYPAD.c[1], r = 1.15 * Math.sqrt(1 - (y / 1.3) ** 2), a = deg(122); return [TENT[0] - Math.cos(a) * r, y, TENT[2] + Math.sin(a) * r]; })();
+const SEAM_IN = [lerp(SEAM[0], TENT[0], 0.3), 0.55, lerp(SEAM[2], TENT[2], 0.3)];
+const HT = CUE.holmesTaps;
+const LENS_KEYS = [[59.25, '1', 0.07], [59.45, '1', 0.055], [59.6, '8', 0.055], [59.7, '8', 0.05], [59.82, '9', 0.055], [HT[0] - 0.06, '1', 0.035],
+  [HT[0], '1', 0.012], [(HT[0] + HT[1]) / 2, '8', 0.035], [HT[1], '8', 0.012], [(HT[1] + HT[2]) / 2, '9', 0.035], [HT[2], '9', 0.012], [HT[2] + 0.08, '9', 0.05]];
+function lensAt(t) {
+  let i = 0;
+  while (i < LENS_KEYS.length - 2 && t >= LENS_KEYS[i + 1][0]) i++;
+  const [ta, ka, oa] = LENS_KEYS[i], [tb, kb, ob] = LENS_KEYS[i + 1];
+  return v3.lerp(keyAt(ka, oa), keyAt(kb, ob), ease.sineInOut(clamp((t - ta) / (tb - ta), 0, 1)));
+}
+function holmesAtLock(t) {
+  const P = { ...H_SIT(LOCK_SIT, -90), head: [10, 55, 0], expr: 'deducing' };
+  const out = ez(t, 58.85, 59.25) * (1 - ez(t, CUE.unlock + 0.02, CUE.unlock + 0.2));
+  if (out <= 0) return P;
+  const L = lensAt(t), n = KEYPAD.n;
+  const d = v3.sub(L, SEAM), f = v3.nrm(add3(d, n, -v3.dot(d, n)));   // from the seam towards the lens, in the keypad's plane
+  const W = v3.lerp(SEAM_IN, add3(add3(L, f, -0.2), v3.cross(f, n), -0.02), out);
+  return { ...P, armL: { ik: toLocal(LOCK_SIT, -90, W), pole: [0.9, 0.1, -0.6] }, aimL: { finger: toLocal([0, 0, 0], -90, f), palm: toLocal([0, 0, 0], -90, n) } };
+}
 const holmesSegs = [
   [-1, holmesFall],
   [2.4, POND_SIT, 0.08],
@@ -252,11 +351,18 @@ const holmesSegs = [
   [4.25, holmesCough, 0.2],
   [T('london') - 0.1, holmesLondon, 0.4],
   [T('grill') + 0.1, (t) => ({ pos: [HC[0], 0, HC[1]], yaw: yawTo(HC, [GRILL[0], GRILL[2]]) - 20, ...H_ARMS, expr: 'neutral', head: [0, 0, 0] }), 0.4],
-  [T('grill', 0.55), walk([HC, [-0.2, -1.2], [TENT_SIT[0], -1.45]], T('grill', 0.55), T('grill', 0.85), 'walk', { ...H_ARMS, expr: 'neutral' })],
-  [T('grill', 0.85), (t) => ({ ...H_SIT(TENT_SIT, 0), ...H_ARMS, armR: { ik: [-0.05, 0.73, 0.21], pole: [-0.9, 0.5, -0.4] }, expr: 'neutral' }), 0.5],
-  [T('fog'), (t) => ({ ...H_SIT(TENT_SIT, 0), armL: { ik: [0.2, 0.25, 0.2], pole: [0.8, 0.6, -0.3] }, armR: { ik: [-0.05, 0.73, 0.21], pole: [-0.9, 0.5, -0.4] }, head: [-6, 0, 0], expr: 'smug' }), 0.3],
-  [T('read') - 0.1, walk([[TENT_SIT[0], -1.95], HS], T('read') - 0.1, T('read') + 0.8, 'walk', { ...H_ARMS, expr: 'neutral' }, (t) => lerp(-0.6, 0, ez(t, T('read') - 0.1, T('read') + 0.45))), 0.4],
-  [T('read') + 0.8, (t) => ({ pos: [HS[0], 0, HS[1]], yaw: yawTo(HS, YS), ...H_ARMS, ...MAG_EYE, chest: [6, 0, 0], head: [6 + Math.sin(t * 1.3) * 4, Math.sin(t * 0.9) * 8, 0], expr: 'deducing' }), 0.4],
+  // into the tent: turn round at the door, squat, sit back onto the threshold, shuffle in (the dome is too low to walk under)
+  [12.95, walk([HC, [-0.5, -0.9], [0.22, -1.2]], 12.95, 14.35, 'walk', { ...H_ARMS, expr: 'neutral' }), 0.3],
+  [14.35, still({ pos: [0.22, 0, -1.22], yaw: 0, ...H_ARMS, chest: [4, 0, 0], expr: 'neutral' }), 0.3],
+  [14.65, still(SQUAT(TENT_SQUAT, 0, { expr: 'neutral' })), 0.3],
+  [14.95, scoot(TENT_DOOR, TENT_SIT, 15.25, 15.75, 0), 0.3],
+  [T('fog'), (t) => ({ ...H_SIT(TENT_SIT, 0), armR: { ik: [-0.05, 0.71, 0.2], pole: [-0.9, 0.2, -0.4] }, aimR: { finger: [0.3, 1, 0.2], palm: [0, 0, -1] }, head: [-6, 0, 0], expr: 'smug' }), 0.35],
+  // and out again the same way, forwards (once YOU has crossed the frame)
+  [17.3, scoot(TENT_SIT, TENT_DOOR, 17.3, 17.75, 0, 0, { expr: 'neutral' }), 0.3],
+  [17.75, still(SQUAT(TENT_SQUAT, 0, { expr: 'neutral' })), 0.3],
+  [18.05, still({ pos: [0.24, 0, -1.24], yaw: 20, ...H_ARMS, expr: 'neutral' }), 0.3],
+  [18.3, walk([[0.24, -1.24], HS], 18.3, 18.7, 'walk', { ...H_ARMS, expr: 'neutral' }), 0.15],
+  [18.7, (t) => ({ pos: [HS[0], 0, HS[1]], yaw: yawTo(HS, YS), ...H_ARMS, ...MAG_EYE, chest: [6, 0, 0], head: [6 + Math.sin(t * 1.3) * 4, Math.sin(t * 0.9) * 8, 0], expr: 'deducing' }), 0.4],
   [T('mud'), (t) => ({ pos: [HS[0], 0, HS[1]], yaw: yawTo(HS, YS), ...H_ARMS, ...MAG_EYE, chest: [14, 0, 0], head: [22, 0, 0], expr: 'deducing' }), 0.5],
   [T('rub'), (t) => ({ pos: [HS[0], 0, HS[1]], yaw: yawTo(HS, [MUD[0], MUD[2]]), ...H_ARMS, ...MAG_EYE, chest: [8, 0, 0], head: [10, 0, 0], expr: 'deducing' }), 0.5],
   [T('twitch'), (t) => ({ pos: [HS[0], 0, HS[1]], yaw: yawTo(HS, YS), ...H_ARMS, armR: { sh: [-8 + noise1(t * 14, 1) * 6, 0, -12], el: -20 + noise1(t * 17, 2) * 10 }, wristR: [noise1(t * 22, 3) * 30, noise1(t * 19, 4) * 25, noise1(t * 25, 5) * 25], head: [noise1(t * 9, 6) * 3, noise1(t * 7, 7) * 6, 0], expr: t > T('hungry') ? 'wild' : 'neutral' }), 0.3],
@@ -264,10 +370,17 @@ const holmesSegs = [
   [T('podcast') + 0.2, (t) => ({ pos: [HS[0], 0, HS[1]], yaw: yawTo(HS, YS) + 8, chest: [16, 0, 0], head: [10, -12, 8], armL: { ik: [0.08, 0.95, -0.18], pole: [0.6, 1.1, -0.2] }, armR: { ik: [-0.08, 0.95, -0.18], pole: [-0.6, 1.1, -0.2] }, expr: 'deducing' }), 0.45],
   [T('solves'), (t) => ({ pos: [HS[0], 0, HS[1]], yaw: yawTo(HS, YS) + 8, chest: [4, 0, 0], head: [-4, 0, 0], armL: { ik: [0.08, 0.95, -0.18], pole: [0.6, 1.1, -0.2] }, armR: { ik: [-0.16, 1.8, 0.2], pole: [-0.9, 1.2, -0.2] }, aimR: { finger: [0, 1, 0.1], palm: [-1, 0, 0] }, expr: 'smug' }), 0.2],
   [T('host'), (t) => ({ pos: [HS[0], 0, HS[1]], yaw: yawTo(HS, YS) + 8, chest: [10, 0, 0], head: [6, 0, 0], armL: { ik: [0.08, 0.95, -0.18], pole: [0.6, 1.1, -0.2] }, armR: { ik: [-0.1, 1.35, 0.55], pole: [-0.9, 1.0, -0.2] }, aimR: { finger: [0, 0.2, 1], palm: [-1, 0, 0] }, expr: 'smug' }), 0.2],
-  [TE('host') + 0.05, walk([HS, [TENT_SIT[0], -1.5], [TENT_SIT[0], -2.45]], TE('host') + 0.05, TE('host') + 0.85, 'walk', H_ARMS), 0.2],
-  [TE('host') + 0.85, (t) => ({ ...H_SIT([TENT_SIT[0], 0, -2.45], 180), armR: { ik: [-0.2, 0.85, 0.42], pole: [-0.9, 0.2, -0.3] }, aimR: { finger: [0, 1, 0.05], palm: [0, 0, -1] }, armL: { ik: [0.15, 0.4, 0.3], pole: [0.9, 0.4, -0.2] }, head: [14, 0, 0], expr: 'wild' }), 0.4],
-  [T('morning') + 0.2, (t) => ({ ...H_SIT(TENT_SIT, 0), chest: [18, 0, 0], armR: { ik: [-0.02, 0.7, 0.28], pole: [-0.9, 0.2, 0.2] }, armL: { ik: [0.16, 0.38, 0.32], pole: [0.9, 0.4, -0.2] }, head: [12, 0, -8], expr: 'bored' }), 0],
-  [T('night1') - 0.2, walk([[TENT_SIT[0], -1.95], [0.35, -1.25]], T('night1') - 0.2, T('night1') + 0.9, 'walk', { armL: { ik: [0.13, 1.25, 0.14] }, armR: { ik: [-0.13, 1.28, 0.15] }, expr: 'smug' }, (t) => lerp(-0.6, 0, ez(t, T('night1') - 0.2, T('night1') + 0.4))), 0.3],
+  // 3 a.m.: down on his knees at the door and in on all fours
+  [TE('host') + 0.05, walk([HS, [0.22, -1.12]], TE('host') + 0.05, TE('host') + 0.45, 'walk', H_ARMS), 0.2],
+  [TE('host') + 0.45, still(KNEEL_UP([0.22, 0, -1.22], 180, { expr: 'wild' })), 0.35],
+  [TE('host') + 0.8, still({ ...CRAWL([0.22, 0, -1.25], 180), expr: 'wild' }), 0.3],
+  [TE('host') + 1.1, crawl([[0.22, -1.25], [0.22, -2.3]], TE('host') + 1.1, TE('host') + 2.15, { expr: 'wild' }), 0.05],
+  [TE('host') + 2.15, (t) => ({ ...H_SIT([0.22, 0, -2.15], 180), armR: { ik: [-0.2, 0.85, 0.42], pole: [-0.9, 0.2, -0.3] }, aimR: { finger: [0, 1, 0.05], palm: [0, 0, -1] }, head: [14, 0, 0], expr: 'wild' }), 0.4],
+  [T('morning') + 0.2, (t) => ({ ...H_SIT(TENT_SIT, 0), chest: [18, 0, 0], armR: { ik: [-0.02, 0.7, 0.28], pole: [-0.9, 0.2, 0.2] }, head: [12, 0, -8], expr: 'bored' }), 0],
+  // out of the tent in the cardigan
+  [T('night1') - 0.75, scoot(TENT_SIT, TENT_DOOR, T('night1') - 0.75, T('night1') - 0.25, 0, 0, { expr: 'smug' }), 0.3],
+  [T('night1') - 0.25, still(SQUAT(TENT_SQUAT, 0, { expr: 'smug' })), 0.3],
+  [T('night1') + 0.05, (t) => ({ pos: [0.35, 0, -1.25], yaw: 25, armL: { ik: [0.1, 1.2, 0.15] }, armR: { ik: [-0.1, 1.22, 0.15] }, chest: [-4, 0, 0], head: [-6, 15, 0], expr: 'smug' }), 0.4],
   [T('night1') + 0.9, (t) => ({ pos: [0.35, 0, -1.25], yaw: 25, armL: { ik: [0.1, 1.2 + Math.sin(t * 6) * 0.04, 0.15] }, armR: { ik: [-0.1, 1.22 + Math.cos(t * 6) * 0.04, 0.15] }, chest: [-4, 0, 0], head: [-6, 15, 0], expr: 'smug' }), 0.3],
   [T('hat') - 0.3, walk([[0.35, -1.25], [2.55, -0.72]], T('hat') - 0.3, T('hat') + 0.4, 'walk', { expr: 'smug' }), 0.25],
   [T('hat') + 0.4, (t) => ({ pos: [2.55, 0, -0.72], yaw: yawTo([2.55, -0.72], [GRILL[0], GRILL[2]]), chest: [lerp(0, 52, ez(t, T('hat') + 0.4, T('hat') + 0.8)) * (1 - ez(t, T('station') - 0.4, T('station') - 0.05)), 0, 0], head: [20, 0, 0], armL: { sh: [-30, 0, 30], el: -40 }, armR: { sh: [-30, 0, -30], el: -40 }, expr: 'smug' }), 0.3],
@@ -278,8 +391,12 @@ const holmesSegs = [
   [T('cold') + 0.95, (t) => { const k = Math.floor((t - T('cold')) / 0.45); const pin = [[-0.35, 1.8, 0.62], [0.35, 1.55, 0.6], [-0.2, 1.3, 0.62], [0.3, 1.95, 0.58]][k % 4]; return { pos: stn(-0.6, 0, -3.65), yaw: 180, armR: { ik: pin, pole: [-0.9, 1.0, -0.2] }, aimR: { finger: [0, 0.3, 1], palm: [-1, 0, 0] }, ...MAG_EYE, chest: [6, 0, 0], head: [-6, Math.sin(t * 5) * 10, 0], expr: 'wild' }; }, 0.25],
   [T('chief') - 0.1, (t) => ({ pos: stn(-0.6, 0, -3.65), yaw: yawTo([STN[0] - 0.6, STN[2] - 3.65], [STN[0] + 1.5, STN[2] - 0.15]), armR: { ik: [-0.1, 1.45, 0.62], pole: [-0.9, 1.0, -0.2] }, aimR: { finger: [0, 0.15, 1], palm: [-1, 0, 0] }, armL: { ik: [0.1, 1.15, 0.15] }, chest: [4, 0, 0], expr: 'smug' }), 0.3],
   // inside the locked tent; the magnifier comes out through the zip
-  [T('lock') + 0.1, (t) => ({ ...H_SIT([0.3, 0, -2.25], 0), armL: { ik: toLocal([0.3, 0, -2.25], 0, [0.36 + 0.03 * Math.sin(t * 4), 0.78, -1.62]), pole: [0.9, 0.4, 0.2] }, aimL: { finger: [0.2, 0.3, 1], palm: [0, 1, 0] }, expr: 'deducing' }), 0],
-  [T('smudge', 0.95), walk([[0.3, -1.9], [0.35, -0.85]], T('smudge', 0.95), TE('smudge') + 0.5, 'walk', { ...H_ARMS, ...MAG_EYE, expr: 'smug' }, (t) => lerp(-0.55, 0, ez(t, T('smudge', 0.95), TE('smudge') + 0.1))), 0.3],
+  [T('lock') + 0.1, holmesAtLock, 0],
+  // the door rolls up; he shuffles round to face out, rocks onto his feet and strolls out, magnifier up
+  [60.42, scoot(LOCK_SIT, [0.26, 0, -1.9], 60.42, 60.95, -90, 0, { armL: { ik: [0.12, 0.62, 0.3], pole: [0.9, 0.4, -0.3] }, aimL: { finger: [0, 1, 0.3], palm: [0, 0, 1] }, expr: 'smug' }), 0.15],
+  [60.95, still(SQUAT([0.26, 0, -1.33], 0, { armL: { ik: [0.15, 0.85, 0.35], pole: [0.9, 0.6, -0.2] }, aimL: { finger: [0, 1, 0.3], palm: [0, 0, 1] }, expr: 'smug' })), 0.28],
+  [61.23, still({ pos: [0.3, 0, -1.25], yaw: 0, ...H_ARMS, ...MAG_EYE, expr: 'smug' }), 0.27],
+  [61.5, walk([[0.3, -1.25], [0.4, -0.95]], 61.5, 61.9, 'walk', { ...H_ARMS, ...MAG_EYE, expr: 'smug' }), 0.15],
   [T('real') - 0.2, (t) => ({ pos: [HREAL[0], 0, HREAL[1]], yaw: YF + 15, armR: { ik: [-0.05, 1.6, 0.22], pole: [-0.9, 0.8, -0.3] }, wristR: [0, 0, 0], armL: { ik: [0.22, 0.92, 0.0] }, chest: [-3, 0, 0], head: [-4, 0, 0], expr: 'smug' }), 0],
   [T('needfog') + 0.2, walk([HREAL, [2.0, -0.55], [3.9, -3.6], [4.3, -4.95], [5.6, -5.85], [11, -5.95]], T('needfog') + 0.2, T('needfog') + 9.0, 'walk', { armR: { ik: [-0.05, 1.6, 0.22], pole: [-0.9, 0.8, -0.3] }, expr: 'smug' }), 0.4],
   [T('films') - 0.6, (t) => ({ pos: [-2.45, 0, -2.55], yaw: 160 + Math.sin(t * 0.8) * 15, chest: [30, 0, 0], head: [20, 0, 0], ...H_ARMS, armL: { ik: [0.12, 0.95, 0.45], pole: [0.9, 1.0, -0.3] }, aimL: { finger: [0, -0.2, 1], palm: [0, 1, 0] }, expr: 'deducing' }), 0],
@@ -289,22 +406,40 @@ const holmesSegs = [
   [T('tells'), (t) => ({ ...SQUAT([GNOME_H[0], 0, GNOME_H[1]], 90), chest: [34, 0, 0], head: [-10, 0, -10], armR: { ik: [-0.12, 1.08, 0.3], pole: [-0.9, 0.6, 0.2] }, aimR: { finger: [0.4, 1, 0.3], palm: [1, 0, 0] }, expr: 'smug' }), 0.35],
   [T('makes'), (t) => ({ ...SQUAT([GNOME_H[0], 0, GNOME_H[1]], 90), head: [-8, 0, 0], expr: 'gnome' }), 0.4],
   [T('night2') - 0.6, (t) => ({ ...CHAIR_SIT([0.45, 0, 1.82], 180), armR: { ik: [-0.12, 0.95, 0.32], pole: [-0.9, 0.4, -0.3] }, expr: 'neutral' }), 0],
-  [T('takehim'), (t) => { const u = ez(t, T('takehim'), TE('takeyou') + 0.4); return { pos: [0.45, u * 1.3, 1.82 - u * 0.3], yaw: 180 + u * 60, lift: lerp(-0.5, 0, ez(t, T('takehim'), T('takehim') + 0.5)), hipL: [lerp(-84, -10, ez(t, T('takehim'), T('takehim') + 0.5)), 0, 6], hipR: [lerp(-84, -14, ez(t, T('takehim'), T('takehim') + 0.5)), 0, -6], kneeL: lerp(84, 20, ez(t, T('takehim'), T('takehim') + 0.5)), kneeR: lerp(84, 30, ez(t, T('takehim'), T('takehim') + 0.5)), armR: { ik: [-0.08, 1.98, 0.1], pole: [-0.9, 1, 0] }, armL: { sh: [-20, 0, 30], el: -20 }, expr: 'smug' }; }, 0.25],
+  [T('takehim'), (t) => { const u = ez(t, T('takehim'), TE('takeyou') + 0.4); return { pos: [0.45, u * 1.3, 1.82 - u * 0.3], yaw: 180 + u * 60, lift: lerp(-0.405, 0, ez(t, T('takehim'), T('takehim') + 0.5)), hipL: [lerp(-84, -10, ez(t, T('takehim'), T('takehim') + 0.5)), 0, 6], hipR: [lerp(-84, -14, ez(t, T('takehim'), T('takehim') + 0.5)), 0, -6], kneeL: lerp(76, 20, ez(t, T('takehim'), T('takehim') + 0.5)), kneeR: lerp(76, 30, ez(t, T('takehim'), T('takehim') + 0.5)), armR: { ik: [-0.08, 1.98, 0.1], pole: [-0.9, 1, 0] }, armL: { sh: [-20, 0, 30], el: -20 }, expr: 'smug' }; }, 0.25],
   [T('hisair') - 0.4, (t) => ({ pos: bk3(0.9, 0, 2.3), yaw: yawTo([0.9, 2.3], [2.4, 0.3]), armL: { ik: [0.042, 1.47, 0.19], pole: [0.9, 1.0, -0.1] }, armR: { ik: [-0.042, 1.47, 0.19], pole: [-0.9, 1.0, -0.1] }, aimL: { finger: [-0.25, 1, 0.12], palm: [-1, 0, 0] }, aimR: { finger: [0.25, 1, 0.12], palm: [1, 0, 0] }, expr: 'thinking' }), 0],
   [T('builds'), (t) => ({ pos: bk3(1.2, 0, 1.12), yaw: 180, chest: [22, 0, 0], head: [12, 0, 0], armR: { ik: [-0.15, 1.1 + Math.abs(Math.sin(t * 11)) * 0.22, 0.5], pole: [-0.9, 1.2, -0.2] }, armL: { ik: [0.15, 1.0, 0.5], pole: [0.9, 0.8, -0.2] }, expr: 'wild' }), 0.3],
   [T('backyard') + 0.2, (t) => ({ pos: bk3(1.2, 0, -0.9), yaw: 0, chest: [26, 0, 0], head: [4, 0, 0], ...MAG_EYE, armL: { ik: [0.05, 1.42, 0.36], pole: [0.9, 1.0, -0.3] }, armR: t > T('xword') - 0.4 && t < T('xword') + 0.6 ? { ik: [-0.08, 1.55, 0.62], pole: [-0.9, 1.0, -0.2] } : { ik: [-0.2, 0.95, 0.1] }, expr: t > T('case') ? 'smug' : 'deducing' }), 0],
 ];
 
 // ------------------------------------------------------------------ YOU
+// setting the code: bent over the keypad, a fingertip on 1, 8, 9 at their cues
+const YOU_LOCK = (() => { const c = KEYPAD.c, n = KEYPAD.n, h = Math.hypot(n[0], n[2]), nx = n[0] / h, nz = n[2] / h; return [c[0] + nx * 0.42 + nz * 0.22, 0, c[2] + nz * 0.42 - nx * 0.22]; })();   // a step to the right: the camera looks past his shoulder
+const YOU_LOCK_YAW = yawTo([YOU_LOCK[0], YOU_LOCK[2]], [LOCK[0], LOCK[2]]);
+const YOU_TIP = 0.12;   // wrist to fingertip (measured)
+function youAtLock(t) {
+  const taps = CUE.youTaps, code = ['1', '8', '9'];
+  let i = taps.findIndex((c) => t < c + 0.15); if (i < 0) i = 2;
+  const mv = ez(t, i > 0 ? taps[i - 1] + 0.15 : taps[0] - 0.7, taps[i] - 0.12);
+  const press = Math.exp(-(((t - taps[i]) / 0.06) ** 2));
+  const n = KEYPAD.n, f = v3.nrm(add3([-n[0], -n[1], -n[2]], [0, -1, 0], 0.35));
+  let tip = add3(v3.lerp(keyAt(code[Math.max(i - 1, 0)], 0.05), keyAt(code[i], 0.05), mv), n, -0.045 * press);
+  const back = ez(t, taps[2] + 0.15, taps[2] + 0.4);
+  const W = v3.lerp(add3(tip, f, -YOU_TIP), add3(YOU_LOCK, [0, 1.0, 0]), back);
+  const p = YOU_LOCK, y = YOU_LOCK_YAW;
+  return { pos: p, yaw: y, lift: -0.1, hipL: [-38, 0, 6], hipR: [-30, 0, -6], kneeL: 46, kneeR: 40, ankleL: -10, ankleR: -10, chest: [30 * (1 - back), 0, 0], head: [12, 0, 0],
+    armR: { ik: toLocal(p, y, W), pole: [-0.9, 0.6, -0.2] }, aimR: { finger: toLocal([0, 0, 0], y, f), palm: toLocal([0, 0, 0], y, [0, -1, 0]) },
+    armL: { ik: [0.17, 0.95, 0.12], pole: [0.9, 0.6, -0.3] }, expr: 'happy' };
+}
 const youSegs = [
   [-1, (t) => ({ pos: [2.7, -5, 3.7], yaw: 180 })],
   [3.55, walk([[2.7, 3.7], [1.6, 1.6], Y1], 3.55, 6.35, 'walk', { armR: { ik: [-0.12, 1.18, 0.24], pole: [-0.7, 1.0, -0.6] }, wristR: [-20, -60, 10], expr: 'confused' }), 0],
   [6.35, (t) => ({ pos: [Y1[0], 0, Y1[1]], yaw: yawTo(Y1, HC), armR: { ik: [-0.135, 1.13, 0.2], pole: [-0.7, 1.0, -0.6] }, wristR: [-20, -60, 10], head: [0, 0, 0], expr: t > T('london') ? 'worried' : 'confused' }), 0.3],
   [T('grill') - 0.2, walk([Y1, [2.85, -0.62]], T('grill') - 0.2, T('grill', 0.18), 'walk', { expr: 'neutral' }), 0.3],
   [T('grill', 0.18), (t) => ({ pos: [2.85, 0, -0.62], yaw: yawTo([2.85, -0.62], [GRILL[0], GRILL[2]]), chest: [16, 0, 0], head: [14, 0, 0], armL: { ik: [0.14, 1.02 + Math.sin(t * 9) * 0.04, 0.5], pole: [0.9, 0.9, -0.4] }, armR: { ik: [-0.14, 1.02 + Math.cos(t * 9) * 0.04, 0.5], pole: [-0.9, 0.9, -0.4] }, expr: 'neutral' }), 0.3],
-  [T('grill', 0.45), walk([[2.85, -0.62], [2.25, -1.25], [1.5, -2.05]], T('grill', 0.45), T('grill', 0.75), 'walk', { armL: { ik: [0.08, 1.0, 0.4] }, armR: { ik: [-0.08, 1.0, 0.4] }, expr: 'neutral' }), 0.3],
-  [T('grill', 0.75), (t) => ({ pos: [1.55, 0, -1.65], yaw: -30, armL: { ik: [0.2, 0.98, 0.02], pole: [1, 1, 0.3] }, armR: { ik: [-0.2, 0.98, 0.02], pole: [-1, 1, 0.3] }, aimL: { finger: [0, -1, 0.4], palm: [-1, 0, 0] }, aimR: { finger: [0, -1, 0.4], palm: [1, 0, 0] }, chest: [-4, 0, 0], expr: 'happy' }), 0.4],
-  [T('fog') + 0.6, walk([[1.55, -1.65], [0.6, -0.2], YS], T('fog') + 0.6, T('read') + 0.4, 'walk', { expr: 'neutral' }), 0.3],
+  [T('grill', 0.45), walk([[2.85, -0.62], [2.2, -0.95], [1.75, -1.3]], T('grill', 0.45), T('grill', 0.7), 'walk', { armL: { ik: [0.08, 1.0, 0.4] }, armR: { ik: [-0.08, 1.0, 0.4] }, expr: 'neutral' }), 0.3],
+  [T('grill', 0.7), (t) => ({ pos: [1.75, 0, -1.3], yaw: -30, armL: { ik: [0.2, 0.98, 0.02], pole: [1, 1, 0.3] }, armR: { ik: [-0.2, 0.98, 0.02], pole: [-1, 1, 0.3] }, aimL: { finger: [0, -1, 0.4], palm: [-1, 0, 0] }, aimR: { finger: [0, -1, 0.4], palm: [1, 0, 0] }, chest: [-4, 0, 0], expr: 'happy' }), 0.4],
+  [T('fog') + 0.6, walk([[1.75, -1.3], [0.6, -0.2], YS], T('fog') + 0.6, T('read') + 0.4, 'walk', { expr: 'neutral' }), 0.3],
   [T('read') + 0.4, (t) => ({ pos: [YS[0], 0, YS[1]], yaw: yawTo(YS, HS), armR: { ik: [-0.135, 1.13, 0.2], pole: [-0.7, 1.0, -0.6] }, wristR: [-20, -60, 10], expr: t > T('sailor') + 0.3 ? 'confused' : 'neutral' }), 0.3],
   [T('mud'), (t) => ({ pos: [YS[0], 0, YS[1]], yaw: yawTo(YS, HS), armR: { ik: [-0.135, 1.13, 0.2], pole: [-0.7, 1.0, -0.6] }, wristR: [-20, -60, 10], head: [28, 0, 0], chest: [6, 0, 0], expr: 'worried' }), 0.4],
   [T('rub'), walk([YS, [MUD[0], MUD[2]]], T('rub'), T('rub') + 0.55, 'walk', { expr: 'worried' }), 0.3],
@@ -319,26 +454,29 @@ const youSegs = [
   [T('unplug') - 0.6, (t) => ({ pos: [4.55, 0, -5.25], yaw: 42, armR: { ik: toLocal([4.55, 0, -5.25], 42, [BELL[0] - 0.02, BELL[1], BELL[2] - 0.04 - 0.25 * ez(t, T('unplug', 0.6), T('unplug', 0.85), ease.backOut)]), pole: [-0.9, 0.6, -0.3] }, armL: { sh: [-10, 0, 20], el: -20 }, chest: [-6 * ez(t, T('unplug', 0.6), T('unplug', 0.85)), 0, 0], expr: t > T('nomore') ? 'happy' : 'neutral' }), 0],
   [TE('unplug') + 0.05, walk([[4.55, -5.25], [5.4, -5.75], [12, -5.85]], TE('unplug') + 0.05, TE('nomore') + 0.6, 'run', { armR: { ik: [-0.12, 1.25, 0.3], pole: [-0.9, 0.8, -0.3] }, expr: 'happy' }), 0.3],
   [TE('nomore') + 0.6, (t) => ({ pos: [0, -5, 9], yaw: 0 }), 0],
-  [T('lock') - 0.5, (t) => { const k = Math.max(0, Math.sin((t - T('lock')) * 9)); return { pos: [0.42, 0, -1.0], yaw: 180, armR: { ik: toLocal([0.42, 0, -1.0], 180, [LOCK[0] - 0.02 + 0.03 * Math.sin(t * 3), LOCK[1] + 0.01, LOCK[2] + 0.06 + 0.04 * k]), pole: [-0.9, 0.8, -0.2] }, aimR: { finger: [0, 0.3, 1], palm: [-1, 0, 0] }, armL: { ik: [0.2, 0.9, 0.05] }, chest: [10, 0, 0], head: [16, 0, 0], expr: 'happy' }; }, 0],
-  [T('smudge') + 0.1, (t) => ({ pos: [1.15, 0, -0.55], yaw: 230, armR: { ik: [0.12, 1.2, 0.18] }, armL: { ik: [-0.12, 1.18, 0.2] }, expr: t > TE('smudge') - 0.3 ? 'shocked' : 'happy' }), 0.4],
+  [T('lock') - 0.5, youAtLock, 0],
+  [CUE.youTaps[2] + 0.35, walk([[YOU_LOCK[0], YOU_LOCK[2]], [1.15, -0.55]], CUE.youTaps[2] + 0.35, CUE.youTaps[2] + 1.05, 'walk', { expr: 'happy' }), 0.3],
+  [CUE.youTaps[2] + 1.05, (t) => ({ pos: [1.15, 0, -0.55], yaw: 230, armR: { ik: [0.07, 1.1, 0.19], pole: [-0.5, 0.9, 0.6] }, armL: { ik: [-0.07, 1.13, 0.17], pole: [0.5, 0.9, 0.6] }, expr: 'happy' }), 0.4],   // arms folded: it's locked
+  [CUE.unlock + 0.05, (t) => ({ pos: [1.15, 0, -0.55], yaw: 230, chest: [-6, 0, 0], armR: { ik: [-0.2, 1.3, 0.3], pole: [-0.9, 0.6, -0.3] }, armL: { ik: [0.2, 1.3, 0.3], pole: [0.9, 0.6, -0.3] }, expr: 'shocked' }), 0.25],
   [FRI_HIDE, (t) => ({ pos: [0, -5, 9], yaw: 0 }), 0],
-  [T('friday', 0.25), walk([[1.6, 2.8], [-0.6, 0.9], [-1.42, 0.38]], T('friday', 0.25), T('friday', 0.75), 'run', { expr: 'shocked' }), 0],
+  [FRI_HIDE + 0.02, walk([[1.6, 2.8], [-0.6, 0.9], [-1.42, 0.38]], FRI_HIDE + 0.02, T('friday', 0.75), 'run', { expr: 'shocked' }), 0],
   [T('friday', 0.75), (t) => ({ ...KNEEL([-1.42, 0, 0.38], yawTo([-1.42, 0.38], [POND[0], POND[2]])), armL: { ik: [0.2, 0.55, 0.6], pole: [0.9, 0.5, -0.2] }, armR: { ik: [-0.2, 0.55, 0.6], pole: [-0.9, 0.5, -0.2] }, expr: 'shocked' }), 0.35],
   [T('wax') - 0.25, (t) => ({ pos: [-1.42, 0, 0.38], yaw: YF, armR: { ik: [-0.36, 1.34, 0.28], pole: [-0.9, 0.6, -0.4] }, armL: { ik: [-0.12, 1.22, 0.38], pole: [0.9, 0.6, -0.3] }, head: [4, -12, 0], expr: 'shocked' }), 0.55],
   [T('real') + 0.2, (t) => ({ pos: [-1.42, 0, 0.38], yaw: YF + 10, chest: [0, 25, 0], head: [-6, 55, 0], armL: { sh: [-10, 0, 20] }, armR: { sh: [-25, 0, -30], el: -30 }, expr: 'shocked' }), 0.4],
   [T('needfog'), (t) => ({ pos: [-1.42, 0, 0.38], yaw: yawTo([-1.42, 0.38], (() => { const p = holmes.root.position; return [p.x, p.z]; })()), armL: { sh: [-10, 0, 20] }, armR: { sh: [-10, 0, -20] }, expr: 'confused' }), 0.5],
-  [T('saturday'), (t) => ({ pos: [-0.4, 0, -1.6], yaw: -60, expr: 'nervous' }), 0],
-  [T('police', 0.2), (t) => ({ pos: [-0.4, 0, -1.6], yaw: yawTo([-0.4, -1.6], [4.3, -4.8]), armR: { ik: [-0.15, 1.05, 0.25], pole: [-0.9, 0.6, -0.3] }, wristR: [0, 0, 0], expr: 'nervous' }), 0.4],
-  [T('gnome', 0.04), walk([[-0.4, -1.6], [-1.6, -3.3], [-2.35, -3.95]], T('gnome', 0.04), T('gnome', 0.3), 'run', { armR: { ik: [-0.15, 1.15, 0.3] }, expr: 'nervous' }), 0.25],
+  [T('saturday'), (t) => ({ pos: [-0.7, 0, -1.4], yaw: -60, expr: 'nervous' }), 0],
+  [T('police', 0.2), (t) => ({ pos: [-0.7, 0, -1.4], yaw: yawTo([-0.7, -1.4], [4.3, -4.8]), armR: { ik: [-0.15, 1.05, 0.25], pole: [-0.9, 0.6, -0.3] }, wristR: [0, 0, 0], expr: 'nervous' }), 0.4],
+  [T('gnome', 0.04), walk([[-0.7, -1.4], [-1.75, -3.0], [-2.35, -3.95]], T('gnome', 0.04), T('gnome', 0.3), 'run', { armR: { ik: [-0.15, 1.15, 0.3] }, expr: 'nervous' }), 0.25],
   [T('gnome', 0.3), (t) => { const p = [-2.35, 0, -3.95], y = yawTo([-2.35, -3.95], GNOME_H); return { pos: p, yaw: y, armR: { ik: toLocal(p, y, [GNOME_H[0] + 0.02, lerp(1.75, 1.32, ez(t, T('gnome', 0.34), T('gnome', 0.52))), GNOME_H[1] + 0.02]), pole: [-0.9, 0.8, -0.3] }, expr: 'nervous' }; }, 0.25],
-  [T('gnome', 0.6), walk([[-2.35, -3.95], [-1.6, -2.9], [-1.0, -2.3]], T('gnome', 0.6), T('gnome', 0.6) + 0.8, 'walk', { expr: 'nervous' }), 0.3],
-  [T('gnome', 0.6) + 0.8, (t) => ({ pos: [-1.0, 0, -2.3], yaw: yawTo([-1.0, -2.3], [-2.65, -3.7]), armL: { ik: [0.15, 1.08, 0.22] }, armR: { ik: [-0.15, 1.08, 0.22] }, aimL: { finger: [0, 1, 0], palm: [0, 0, 1] }, aimR: { finger: [0, 1, 0], palm: [0, 0, 1] }, expr: 'nervous' }), 0.35],
-  [T('night2') - 0.6, (t) => ({ ...CHAIR_SIT([1.35, 0, 1.82], 180), expr: 'neutral' }), 0],
-  [T('takeyou') - 0.2, (t) => { const u = ez(t, T('takeyou') - 0.2, TE('takeyou') + 0.5); const fl = Math.sin(t * 16) * 30; return { pos: [1.35, u * 1.4, 1.82 - u * 0.4], yaw: 180 - u * 50, lift: lerp(-0.5, 0, ez(t, T('takeyou') - 0.2, T('takeyou') + 0.3)), armL: { sh: [-140 + fl, 0, 30], el: -20 }, armR: { sh: [-140 - fl, 0, -30], el: -20 }, hipL: [-20 + fl * 0.3, 0, 0], hipR: [-10 - fl * 0.3, 0, 0], kneeL: 40, kneeR: 30, expr: 'shocked' }; }, 0.15],
-  [T('hisair') - 0.4, (t) => { const c = Math.min(coughs(t, [T('hisair') - 0.1, T('hisair') + 0.25, T('hisair') + 0.6, T('hisair') + 1.0, T('hisair') + 1.4]), 1.2); return { pos: bk3(2.4, 0, 0.3), yaw: yawTo([2.4, 0.3], [0.9, 2.3]) + 20, chest: [10 + 22 * c, 0, 0], head: [10 * c, 0, 0], armR: { ik: [-0.04, 1.5 - 0.08 * c, 0.2], pole: [-0.9, 0.9, -0.3] }, armL: { ik: [0.12, 1.15, 0.16] }, expr: c > 0.3 ? 'cough' : 'worried' }; }, 0],
+  [T('gnome', 0.6), walk([[-2.35, -3.95], [-1.7, -2.85], [-1.25, -2.15]], T('gnome', 0.6), T('gnome', 0.6) + 0.8, 'walk', { expr: 'nervous' }), 0.3],
+  [T('gnome', 0.6) + 0.8, (t) => ({ pos: [-1.25, 0, -2.15], yaw: yawTo([-1.25, -2.15], [-2.65, -3.7]), armL: { ik: [0.15, 1.08, 0.22] }, armR: { ik: [-0.15, 1.08, 0.22] }, aimL: { finger: [0, 1, 0], palm: [0, 0, 1] }, aimR: { finger: [0, 1, 0], palm: [0, 0, 1] }, expr: 'nervous' }), 0.35],
+  [T('night2') - 0.6, (t) => ({ ...CHAIR_SIT([1.35, 0, 1.82], 180, { hipL: [-80, 0, 6], hipR: [-80, 0, -6] }), expr: 'neutral' }), 0],
+  [T('takeyou') - 0.2, (t) => { const u = ez(t, T('takeyou') - 0.2, TE('takeyou') + 0.5); const fl = Math.sin(t * 16) * 30; return { pos: [1.35, u * 1.4, 1.82 - u * 0.4], yaw: 180 - u * 50, lift: lerp(-0.345, 0, ez(t, T('takeyou') - 0.2, T('takeyou') + 0.3)), armL: { sh: [-140 + fl, 0, 30], el: -20 }, armR: { sh: [-140 - fl, 0, -30], el: -20 }, hipL: [-20 + fl * 0.3, 0, 0], hipR: [-10 - fl * 0.3, 0, 0], kneeL: 40, kneeR: 30, expr: 'shocked' }; }, 0.15],
+  [T('hisair') - 0.4, (t) => { const C = coughBody(t, CUE.youCough); return { pos: bk3(2.4, 0, 0.3), yaw: yawTo([2.4, 0.3], [0.9, 2.3]) + 20, ...C, expr: C.k > 0.3 ? 'cough' : 'worried' }; }, 0],
   [T('builds') + 0.45, (t) => ({ pos: [0, -5, 9], yaw: 0 }), 0],
 ];
 
+for (const [nm, sg] of [['holmes', holmesSegs], ['you', youSegs]]) sg.forEach((k, i) => { if (i && k[0] < sg[i - 1][0]) console.error(`${nm} pose keys out of order at ${k[0]}`); });
 // ------------------------------------------------------------------ the wax dummy
 const waxSegs = [
   [-1, (t) => ({ pos: [POND[0] + 0.05, 0.12 + Math.sin(t * 2.4) * 0.015, POND[2] - 0.95], yaw: 8, pitch: 90, armL: { sh: [-170, 0, 30], el: -10 }, armR: { sh: [-170, 0, -30], el: -10 }, expr: 'thinking' })],
@@ -384,7 +522,7 @@ function extrasPose(t) {
   chief.root.visible = station;
   if (station) {
     const caught = t > T('chief', 0.5);
-    applyPose(chief, { ...CHAIR_SIT(stn(1.5, 0, -0.18), 0), ...(caught ? CUFFED : { armL: { ik: [0.18, 0.95, 0.45] }, armR: { ik: [-0.18, 0.95, 0.45] } }), chest: [caught ? 8 : 0, 0, 0], head: [caught ? 4 : -4, 0, 0], expr: t > T('chief') ? (caught ? 'sad' : 'shocked') : 'bored' });
+    applyPose(chief, { ...CHAIR_SIT(stn(1.5, 0, -0.18), 0, { seat: null, lift: -0.5, kneeL: 84, kneeR: 84 }), ...(caught ? CUFFED : { armL: { ik: [0.18, 0.95, 0.45] }, armR: { ik: [-0.18, 0.95, 0.45] } }), chest: [caught ? 8 : 0, 0, 0], head: [caught ? 4 : -4, 0, 0], expr: t > T('chief') ? (caught ? 'sad' : 'shocked') : 'bored' });
     chief.cuffs.set(caught);
   } else chief.cuffs.set(false);
   // last neighbour filming over the side fence
@@ -422,6 +560,22 @@ function ringFrom() {
   return ringStart;
 }
 ringFrom(); // resolve once at load, before any frame is posed
+// where the mouth is at each cough (posed once, at load): the puffs of that cough keep coming from there
+const mouthCache = new Map();
+function mouthAt(c, segs, tc) {
+  const key = c.root.name + tc;
+  if (!mouthCache.has(key)) {
+    poseSeq(c, tc + 0.07, segs);
+    const p = wpos(c.parts.headJ, [0, 0.03, 0.17]);
+    const d = (o) => { const q = wpos(c.parts.headJ, o); return [q[0] - p[0], q[1] - p[1], q[2] - p[2]]; };
+    const f = d([0, 0.03, 1.25]); f[1] = Math.max(f[1], -0.15);   // out, not down at the feet, even when he doubles over
+    const fl = Math.hypot(...f);
+    mouthCache.set(key, { p, f: f.map((x) => x / fl), s: d([1, 0.03, 0.25]), u: [0, 1, 0] });
+  }
+  return mouthCache.get(key);
+}
+for (const [tc] of CUE.holmesCough) mouthAt(holmes, holmesSegs, tc);
+for (const [tc] of CUE.youCough) mouthAt(you, youSegs, tc);
 
 // ------------------------------------------------------------------ camera
 const hHead = () => headOf(holmes, 0.05);
@@ -430,8 +584,10 @@ const phoneW = () => wpos(you.parts.phone);
 const hPhoneScreen = () => wpos(hScreen);
 const detFeet = () => { const a = wpos(dets[0].parts.legL.ankle), b = wpos(dets[0].parts.legR.ankle); return [(a[0] + b[0]) / 2, 0.06, (a[2] + b[2]) / 2]; };
 const hPhoneNormal = () => { const a = wpos(hScreen, [0, 0, 0]), b = wpos(hScreen, [0, 0, 1]); return [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; };
-const add3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const H_REST = (() => { applyPose(holmes, { pos: [HC[0], 0, HC[1]], yaw: yawTo(HC, Y1) - 15, chest: [7, 0, 0] }); return headOf(holmes, 0.05); })();
+const H_COUGH = (() => { const a = deg(yawTo(HC, Y1) - 15); return add3(H_REST, [Math.sin(a) * 0.12, -0.13, Math.cos(a) * 0.12]); })();   // between upright and doubled over
 const SWAP = T('street') + 0.25;   // through the phone screen into the doorbell feed
+const LOCK_EYE = (() => { const n = KEYPAD.n, h = Math.hypot(n[0], n[2]), nx = n[0] / h, nz = n[2] / h; return [LOCK[0] + nx * 0.55 - nz * 0.33, LOCK[1] + 0.3, LOCK[2] + nz * 0.55 + nx * 0.33]; })();
 const feedPose = { eye: [BELL[0], BELL[1], BELL[2] - 0.05], look: [2.6, 0.75, -14.5] };
 
 const camKeys = [
@@ -443,11 +599,11 @@ const camKeys = [
   { t: 3.5, eye: [1.05, 1.45, 3.0], look: [-2.2, 0.7, -0.5], fov: 45 },
   // 1 · the cough, YOU walks past the lens
   { t: 4.6, eye: [1.0, 1.5, 2.85], look: [-1.1, 1.15, -0.4], fov: 46 },
-  { t: 6.3, eye: [0.25, 1.62, 1.85], look: () => hHead(), fov: 40, mode: 'flow' },
-  { t: 8.0, eye: [-0.45, 1.72, 1.1], look: () => hHead(), fov: 35 },
+  { t: 6.3, eye: [0.25, 1.62, 1.85], look: H_COUGH, fov: 41, mode: 'flow' },   // a fixed aim: the cough moves him in the frame
+  { t: 8.0, eye: [-0.4, 1.7, 1.3], look: H_COUGH, fov: 41 },
   // 2 · London in a thought bubble
-  { t: 9.6, eye: [-0.3, 1.72, 1.35], look: () => add3(hHead(), [0.18, 0.42, 0]), fov: 40 },
-  { t: 11.15, eye: [-0.25, 1.72, 1.4], look: () => add3(hHead(), [0.2, 0.42, 0]), fov: 41 },
+  { t: 9.6, eye: [-0.3, 1.72, 1.35], look: add3(H_REST, [0.18, 0.4, 0]), fov: 40 },
+  { t: 11.15, eye: [-0.25, 1.72, 1.4], look: add3(H_REST, [0.2, 0.4, 0]), fov: 41 },
   // 3 · the grill, the duct, the tent
   { t: 11.95, eye: [2.35, 1.8, -3.85], look: [2.75, 1.08, -0.85], fov: 44, ease: ease.expoInOut },
   { t: 12.9, eye: [3.3, 1.8, -3.4], look: [2.6, 1.0, -0.8], fov: 43, mode: 'flow', lookMode: 'stop' },
@@ -462,8 +618,8 @@ const camKeys = [
   { t: T('read') + 1.15, eye: [1.85, 1.7, -0.75], look: () => hHead(), fov: 38, mode: 'flow', lookMode: 'stop' },
   { t: T('read') + 1.6, eye: [1.4, 1.74, -1.85], look: () => add3(yHead(), [0, -0.1, 0]), fov: 34 },
   { t: T('sailor') + 0.7, eye: [1.3, 1.72, -1.75], look: () => add3(yHead(), [0, 0.12, 0]), fov: 36, mode: 'flow' },
-  { t: T('mud') + 0.9, eye: [0.55, 0.48, 0.22], look: [-0.35, 0.16, 0.45], fov: 44 },
-  { t: T('rub') + 0.9, eye: [-0.15, 0.72, -0.35], look: [-1.15, 0.35, 0.9], fov: 44, mode: 'flow' },
+  { t: T('mud') + 0.9, eye: [0.55, 0.48, 0.22], look: () => add3(rel(you, [0, 0, 0.05]), [0, 0.16, 0]), fov: 44 },
+  { t: T('rub') + 0.95, eye: [-0.78, 0.55, -1.4], look: () => add3(rel(you, [0, 0, 0]), [0, 0.72, 0]), fov: 46, mode: 'flow' },   // low, in front: the whole of him scrubbing his shoes in the mud   // low and in front: the shoes in the mud, the whole of him scrubbing, then crane up to his face
   { t: T('four') + 0.7, eye: [0.1, 1.55, -0.9], look: () => add3(yHead(), [0, 0.25, 0]), fov: 40 },
   // 6 · twitching fingers, the hungry brain, crossword, podcast
   { t: T('twitch') + 0.6, eye: [-1.55, 1.45, -1.3], look: [0.36, 1.2, -1.0], fov: 42 },
@@ -476,7 +632,7 @@ const camKeys = [
   { t: T('host') + 0.55, eye: wrel(YS, YAW_YS, [-0.34, 1.56, -0.12]), look: [0.02, 1.54, 0.16], fov: 30 },   // where the phone is: tracking it would jerk when YOU lowers it
   // 7 · 3 a.m. — into Holmes's phone, out through the doorbell camera
   { t: T('3am') + 0.3, eye: [1.4, 2.6, 2.4], look: [0.25, 0.9, -2.4], fov: 44 },
-  { t: T('3am') + 1.7, eye: () => rel(holmes, [-0.14, 1.3, -1.25]), look: () => hPhoneScreen(), fov: 42, mode: 'flow' },
+  { t: T('3am') + 1.7, eye: () => rel(holmes, [-0.14, 1.3, -1.25]), look: (t) => v3.lerp(headOf(holmes, -0.05), hPhoneScreen(), ez(t, TE('host') + 1.95, TE('host') + 2.35)), fov: 42, mode: 'flow' },   // follow him in, then settle on the phone
   { t: T('street') - 0.45, eye: () => rel(holmes, [-0.34, 1.02, -0.3]), look: () => hPhoneScreen(), fov: 44, mode: 'flow' },
   { t: SWAP, eye: () => add3(hPhoneScreen(), hPhoneNormal(), 0.1122), look: () => hPhoneScreen(), fov: 60 },
   { t: SWAP + 0.001, eye: feedPose.eye, look: feedPose.look, fov: 40, ease: (u) => (u > 0 ? 1 : 0) },
@@ -500,9 +656,11 @@ const camKeys = [
   { t: T('chief') + 0.6, eye: stn(1.3, 1.38, 2.2), look: () => headOf(chief, -0.05), fov: 40 },
   { t: TE('chief') + 0.25, eye: stn(1.28, 1.38, 2.1), look: () => headOf(chief, -0.05), fov: 39 },
   // 10 · whip home to the code lock
-  { t: T('lock') + 0.45, eye: [0.66, 0.9, -1.2], look: LOCK, fov: 34, ease: ease.expoInOut },
-  { t: T('smudge') + 0.8, eye: [0.72, 0.86, -1.12], look: [LOCK[0] - 0.02, LOCK[1], LOCK[2]], fov: 32 },
-  { t: TE('smudge') + 0.3, eye: [-0.6, 1.55, 2.4], look: [0.67, 1.15, -0.65], fov: 44 },   // pull back past YOU: Holmes strolls out of the tent
+  // from the door side: YOU's finger comes in from the right, then the magnifier out of the zip on the left
+  { t: T('lock') + 0.45, eye: LOCK_EYE, look: LOCK, fov: 34, ease: ease.expoInOut },
+  { t: CUE.unlock, eye: add3(LOCK_EYE, KEYPAD.n, -0.12), look: add3(LOCK, [-0.015, -0.005, 0.01]), fov: 33 },
+  { t: CUE.unlock + 0.9, eye: [-0.15, 1.5, 2.55], look: [0.78, 0.95, -1.0], fov: 44, ease: ease.cubicInOut },   // pull back: Holmes shuffles out of the tent, YOU on the right
+  { t: CUE.fridayWhip[0], eye: [-0.2, 1.51, 2.6], look: [0.76, 0.98, -0.98], fov: 44 },
   // 11 · Friday: the pond, the wax dummy, the real Holmes
   { t: T('friday', 0.45), eye: [-1.3, 4.3, 1.6], look: [-2.6, 0.1, -0.5], fov: 44, ease: ease.expoInOut },
   { t: TE('friday'), eye: [-1.6, 3.6, 1.8], look: [-2.2, 0.2, -0.1], fov: 42, mode: 'flow' },
@@ -583,14 +741,14 @@ function seek(t) {
   // ---- characters
   holmes.root.visible = !on(t, FRI_HIDE, T('real') - 0.25) && t >= FALL0 - 0.05;
   const HP = poseSeq(holmes, t, holmesSegs);
-  holmes.disguise(on(t, T('night1') - 0.3, T('lock') + 0.1) ? 'granny' : on(t, T('gnome', 0.53), T('night2') - 0.6) ? 'gnome' : 'none');
+  holmes.disguise(on(t, T('night1') - 0.8, T('lock') + 0.1) ? 'granny' : on(t, T('gnome', 0.53), T('night2') - 0.6) ? 'gnome' : 'none');
   tint(holmes.skinMats, '#f08a8a', ez(t, T('pink'), TE('pink')) * (1 - ez(t, T('fog') - 0.5, T('fog') + 0.5)) * 0.62);
   holmes.parts.pipe.visible = on(t, T('grill'), T('twitch') - 0.3) || on(t, T('podcast'), T('host')) || on(t, T('real') - 0.3, T('films') - 0.7) || on(t, T('night2') - 0.6, T('hisair') - 0.4);
-  holmes.parts.magnifier.visible = on(t, T('read'), T('twitch')) || on(t, T('cold') + 0.1, TE('smudge') + 0.6) || on(t, T('films') - 0.6, T('gnome', 0.1)) || t > T('backyard') + 0.2;
-  hPhone.visible = on(t, TE('host') + 0.7, T('morning') + 0.2);
-  if (hPhone.visible) placeHolmesPhone();
+  holmes.parts.magnifier.visible = on(t, 18.1, T('twitch')) || on(t, T('cold') + 0.1, 61.9) || on(t, T('films') - 0.6, T('gnome', 0.1)) || t > T('backyard') + 0.2;
+  hPhone.visible = on(t, TE('host') + 2.2, T('morning') + 0.2);
+  if (on(t, TE('host'), T('morning') + 0.2)) placeHolmesPhone();   // placed while hidden too: the camera aims at it
 
-  you.root.visible = !(t < 3.5 || on(t, TE('host') + 0.95, T('unplug') - 0.6) || on(t, TE('nomore') + 0.6, T('lock') - 0.5) || on(t, FRI_HIDE, T('friday', 0.25)) || t >= T('builds') + 0.45);
+  you.root.visible = !(t < 3.5 || on(t, TE('host') + 0.95, T('unplug') - 0.6) || on(t, TE('nomore') + 0.6, T('lock') - 0.5) || on(t, FRI_HIDE, FRI_HIDE + 0.02) || t >= T('builds') + 0.45);
   poseSeq(you, t, youSegs);
   you.parts.phone.visible = t < T('grill') - 0.2 || on(t, T('read') + 0.4, T('rub')) || on(t, T('podcast') - 0.4, TE('host') + 0.5);
   youScreen.map = t > T('host') ? SCREENS.arrested : t > T('podcast') - 0.4 ? SCREENS.podcast : SCREENS.home;
@@ -616,11 +774,14 @@ function seek(t) {
   const deflate = ez(t, T('needfog') + 0.4, TE('own') + 0.6, ease.cubicIn);
   nb.tent.g.visible = t > T('grill', 0.55);
   nb.tent.g.scale.set(Math.max(tentUp, 0.01) * (1 + deflate * 0.15), Math.max(tentUp, 0.01) * (1 - deflate * 0.82), Math.max(tentUp, 0.01) * (1 + deflate * 0.15));
-  const locked = on(t, T('lock') - 0.5, TE('smudge') - 0.25);
-  nb.tent.closed.visible = locked; nb.tent.roll.visible = !locked && deflate < 0.5;
-  nb.tent.lock.visible = on(t, T('lock') - 0.5, TE('smudge') + 0.6);
-  nb.tent.led.material.emissive.set(t > TE('smudge') - 0.45 ? '#30ff50' : '#ff2020');
-  nb.tent.led.material.color.set(t > TE('smudge') - 0.45 ? '#30c040' : '#ff3030');
+  const locked = on(t, T('lock') - 0.5, CUE.doorRoll[1] + 0.05);
+  const doorUp = locked ? ez(t, CUE.doorRoll[0], CUE.doorRoll[1]) : 1;
+  nb.tent.setDoor(doorUp);   // the zipped panel rolls up into the roll
+  nb.tent.roll.visible = deflate < 0.5 && doorUp > 0.04;
+  nb.tent.roll.scale.set(lerp(0.45, 1, doorUp), 1, lerp(0.45, 1, doorUp));
+  nb.tent.lock.visible = on(t, T('lock') - 0.5, FRI_HIDE);
+  nb.tent.led.material.emissive.set(t > CUE.unlock ? '#30ff50' : '#ff2020');
+  nb.tent.led.material.color.set(t > CUE.unlock ? '#30c040' : '#ff3030');
   for (const k of nb.tent.keys) k.k.material.emissive?.set(k.smudge && on(t, T('smudge') + 0.3, TE('smudge')) ? '#7a5a30' : '#000000');
   const ductGrow = ez(t, T('grill', 0.45), T('grill', 0.78));
   nb.duct.visible = ductGrow > 0.01 && deflate < 0.6;
@@ -724,6 +885,22 @@ function seek(t) {
   if (on(t, TE('takeyou'), T('builds') + 0.6)) emit(fogP, t, { t0: TE('takeyou'), t1: T('hisair') + 0.6, rate: 16, life: 1.8, origin: (ts) => bk3(1.6 + hash(ts * 3) * 2.6, 0.4 + hash(ts * 5) * 1.6, -1.2 + hash(ts * 7) * 1.6), vel: [0.9, 0.2, -0.3], spread: 0.5, size: 0.22, grow: 1.3, seed: 12 });
   // YOU dissolves into a puff of London fog (and turns up again in the glass case)
   emit(fogP, t, { t0: T('builds') + 0.1, t1: T('builds') + 0.55, rate: 45, life: 0.9, origin: (ts) => bk3(2.4 + (hash(ts * 13) - 0.5) * 0.5, 0.3 + hash(ts * 17) * 1.5, 0.3 + (hash(ts * 19) - 0.5) * 0.5), vel: [0, 0.35, 0], spread: 0.3, size: 0.26, grow: 1.2, seed: 13 });
+  // cough puffs: a little burst of London out of the mouth, round the fist, on every cough
+  const coughPuffs = (c, segs, evs, pool) => { for (const [tc, a] of evs) {
+    const x = t - tc; if (x < 0.04 || x > 0.8) continue;
+    const m = mouthAt(c, segs, tc);
+    // the hand is over the mouth: the puffs squeeze out round its edges and fan sideways, clear of his face
+    for (let i = 0; i < 5; i++) {
+      const age = x - 0.04 - i * 0.025; if (age <= 0) continue;
+      const h1 = hash(tc * 13.1 + i), h2 = hash(tc * 17.3 + i * 3), h3 = hash(tc * 19.7 + i * 5);
+      const side = (i % 2 ? 1 : -1) * (0.9 + 0.8 * h1);
+      const d = (0.12 + 0.22 * a) * (1 - Math.exp(-age * 7)), sy = (h2 - 0.4) * 0.7;
+      const P = [0, 1, 2].map((j) => m.p[j] + d * (0.55 * m.f[j] + side * m.s[j] + sy * m.u[j]) + (j === 1 ? 0.1 * age : 0));
+      pool.put(...P, (0.018 + 0.045 * age) * (0.7 + 0.6 * h3) * (0.5 + 0.5 * a) * (1 - ez(age, 0.3, 0.62)));
+    }
+  } };
+  if (t < 11.5) coughPuffs(holmes, holmesSegs, CUE.holmesCough, darkSmoke);
+  if (on(t, T('hisair') - 0.5, T('builds'))) coughPuffs(you, youSegs, CUE.youCough, fogP);
   for (const p of [smoke, darkSmoke, fogP, water, portal]) p.end();
   ripples.end();
   // (puffs are kept off the lens after the camera is placed, below)
@@ -779,6 +956,7 @@ function seek(t) {
   for (const p of [smoke, darkSmoke, portal]) p.avoid(cs.eye, 0.3);
   fogP.avoid(cs.eye, 0.6, inBaker ? 1 : 0.15);
   camera.near = on(t, T('backyard') + 0.3, T('xword') - 0.4) ? 0.004 : 0.03;
+  if (window.__camOverride) { const o = window.__camOverride; camera.position.set(...o.eye); camera.up.set(0, 1, 0); camera.lookAt(...o.look); camera.fov = o.fov; }   // staging aid only
   camera.updateProjectionMatrix();
   // icons face the camera
   for (const k of Object.keys(icon)) icon[k].quaternion.copy(camera.quaternion);
@@ -907,5 +1085,6 @@ window.__film = {
   probe(t) { seek(t); const r = (v) => v.map((x) => +x.toFixed(2)); const c = camPath.at(t); const near = []; for (const [nm, P] of Object.entries({ smoke, darkSmoke, fogP, portal })) for (const m of P.meshes) if (m.visible) near.push([nm, +camera.position.distanceTo(m.position).toFixed(2), +m.scale.x.toFixed(2)]); near.sort((x, y) => x[1] / x[2] - y[1] / y[2]); return { near: near.slice(0, 4), hHead: r(hHead()), phone: r(phoneW()), holmes: r(wpos(holmes.root)), you: r(wpos(you.root)), d1: r(wpos(dets[0].root)), d2: r(wpos(dets[1].root)), ring: r(ring.position.toArray()), eye: r(c.eye), look: r(c.look) }; },
   chunks: tl.chunks.map((c) => [c.key, c.start, c.end]),
 };
+window.__dbg = { seek, holmes, you, wax, dets, nb, wpos, headOf, T, TE, camPath, camera, applyPose, H_SIT, SQUAT, KNEEL, CRAWL, KEYPAD, SEAM, YOU_LOCK, YOU_LOCK_YAW, THREE };
 if (q.has('t')) { renderAt(+q.get('t'), 1); }
 window.__ready = true;

@@ -49,10 +49,14 @@ export function buildTent(parent, pos, rotY = 0) {
   const R = 1.15, H = 1.3;
   const body = toon('#e8833a', { side: THREE.DoubleSide });
   const fly = toon('#2f6f8f');
-  // dome with a door cut-out facing +z (phi gap)
-  const shell = new THREE.SphereGeometry(R, 40, 20, deg(122), deg(296), 0, Math.PI / 2);
+  // dome with a door cut-out facing +z (phi gap) below a closed crown: the door is an arch, not a slot to the top
+  const DOOR_TOP = deg(20);
+  const shell = new THREE.SphereGeometry(R, 40, 20, deg(122), deg(296), DOOR_TOP, Math.PI / 2 - DOOR_TOP);
   shell.scale(1, H / R, 1);
   const dome = add(g, shell, body, [0, 0, 0]);
+  const crown = new THREE.SphereGeometry(R, 40, 4, 0, Math.PI * 2, 0, DOOR_TOP);
+  crown.scale(1, H / R, 1);
+  add(g, crown, body, [0, 0, 0]);
   // poles (arches)
   for (const a of [45, -45]) add(g, new THREE.TorusGeometry(R * 1.005, 0.018, 8, 48, Math.PI), fly, [0, 0, 0], { rot: [0, deg(a), 0], scale: [1, H / R, 1] });
   // door flap rolled on top of the opening
@@ -65,8 +69,11 @@ export function buildTent(parent, pos, rotY = 0) {
   add(g, geo.cyl(0.14, 0.18, 0.06, 20), fly, [0, H * 0.99, -0.15]);
   // mud-proof floor + inside dark
   add(g, new THREE.CircleGeometry(R * 0.98, 40), toon('#7a4a2a'), [0, 0.01, 0], { rot: [-Math.PI / 2, 0, 0], cast: false });
-  // code lock keypad (appears later) on the closed door
-  const lock = joint(g, 'lock', 0.28, 0.72, R * 0.86);
+  // code lock keypad (appears later) on the tent wall beside the zip, tilted to lie on the dome
+  const LPHI = deg(131), LY = 0.72, lr = R * Math.sqrt(1 - (LY / H) ** 2);
+  const ln = new THREE.Vector3(-Math.cos(LPHI) * lr / (R * R), LY / (H * H), Math.sin(LPHI) * lr / (R * R)).normalize();   // dome normal there
+  const lock = joint(g, 'lock', -Math.cos(LPHI) * lr + ln.x * 0.03, LY + ln.y * 0.03, Math.sin(LPHI) * lr + ln.z * 0.03);
+  lock.rotation.set(-Math.asin(ln.y), Math.atan2(ln.x, ln.z), 0, 'YXZ');
   add(lock, rbox(0.14, 0.2, 0.04, 0.012), toon('#2b2d33'), [0, 0, 0]);
   const keys = [];
   const keyTex = (n, lit) => { const c = makeCanvas(64, 64), x = c.getContext('2d'); x.fillStyle = lit ? '#e9e2c6' : '#d6d8dc'; x.fillRect(0, 0, 64, 64); if (lit) { x.fillStyle = 'rgba(120,90,60,0.55)'; x.beginPath(); x.ellipse(36, 36, 20, 16, 0.5, 0, Math.PI * 2); x.fill(); } x.fillStyle = '#222'; x.font = '700 40px Poppins'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n, 32, 34); return canvasTexture(c); };
@@ -80,13 +87,19 @@ export function buildTent(parent, pos, rotY = 0) {
   });
   const led = add(lock, SPH, toon('#ff3030', { emissive: '#ff2020', emissiveIntensity: 1 }), [0.0, 0.088, 0.024], { scale: [0.008, 0.008, 0.006], cast: false });
   lock.visible = false;
-  // closed door panel (zipped) shown when locked
-  const closedGeo = new THREE.SphereGeometry(R * 1.001, 20, 12, deg(58), deg(64), deg(20), deg(70));
-  closedGeo.scale(1, H / R, 1);
-  const closed = add(g, closedGeo, toon('#e07a35', { side: THREE.DoubleSide }), [0, 0, 0]);
+  // closed door panel (zipped) shown when locked; it rolls up from the bottom when unzipped
+  const doorGeo = (open) => { const gg = new THREE.SphereGeometry(R * 1.001, 20, 12, deg(58), deg(64), DOOR_TOP, deg(70) * (1 - open)); gg.scale(1, H / R, 1); return gg; };
+  const closed = add(g, doorGeo(0), toon('#e07a35', { side: THREE.DoubleSide }), [0, 0, 0]);
   closed.visible = false;
   flap.visible = false;
-  return { g, dome, door, flap, roll, lock, keys, led, closed, R, H };
+  let doorOpen = 0;
+  const setDoor = (open) => {
+    open = Math.min(Math.max(open, 0), 1);
+    closed.visible = open < 0.985;
+    if (Math.abs(open - doorOpen) > 1e-4 && closed.visible) { closed.geometry.dispose(); closed.geometry = doorGeo(open); }
+    doorOpen = open;
+  };
+  return { g, dome, door, flap, roll, lock, keys, led, closed, setDoor, R, H };
 }
 
 export function buildPoliceCar(parent, pos, rotY = 0) {
@@ -162,8 +175,8 @@ export function buildNeighborhood(scene) {
   const mud = add(W, new THREE.CircleGeometry(0.55, 32), toon('#8a6440', { outline: false }), [-1.15, 0.035, 0.9], { rot: [-Math.PI / 2, 0, 0], scale: [1.3, 0.8, 1], cast: false });
   const grill = buildGrill(W, [2.7, 0, -1.4]);
   const tent = buildTent(W, [0.2, 0, -2.7]);
-  // flexible aluminium duct from the grill lid to the tent side
-  const duct = add(W, geo.tube([[2.6, 1.12, -1.45], [2.3, 1.35, -1.7], [1.7, 1.1, -2.2], [1.25, 0.85, -2.55]], 0.06, 48), toon('#c9ced3'), [0, 0, 0]);
+  // flexible aluminium duct from the grill lid, pushed in through the tent wall
+  const duct = add(W, geo.tube([[2.6, 1.12, -1.45], [2.3, 1.35, -1.7], [1.7, 1.1, -2.2], [1.25, 0.87, -2.5], [0.97, 0.8, -2.62]], 0.06, 56), toon('#c9ced3'), [0, 0, 0]);
   const gnome = buildGnome(W, [-3.6, 0, -3.85], 0.45);
   buildBush(W, [-5.9, 0, -4.0], { s: 1.0 });
   buildBush(W, [6.0, 0, -3.9], { s: 0.9, color: '#55a04b' });

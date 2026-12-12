@@ -4,7 +4,8 @@
     python3 film/audio/score.py      ->  film/audio/bed.wav  (48 kHz stereo: music + effects, ducked under the narration)
 
 The narration itself stays in narration.wav; film/encode.sh mixes the two.
-Every cue is placed from timeline.json, so re-timing the narration moves the effects with it.
+Every cue is placed from timeline.json, so re-timing the narration moves the effects with it; the coughs, key presses,
+the unlock and the Friday whip come from cues.json, the same times film.js animates them on.
 """
 import json, os, wave
 import numpy as np
@@ -20,6 +21,7 @@ chunks = {c['key']: c for c in json.load(open(os.path.join(FILM, 'timeline.json'
 def T(k, frac=0.0):
     c = chunks[k]; return c['start'] + (c['end'] - c['start']) * frac
 def TE(k): return chunks[k]['end']
+CUE = json.load(open(os.path.join(FILM, 'cues.json')))
 
 music = np.zeros((2, N))
 sfx = np.zeros((2, N))
@@ -175,10 +177,21 @@ def splash(d=0.7):
         i = int(rng.uniform(0.05, 0.6) * d * SR); seg = x[i:i + len(y)]; seg += 0.25 * y[:len(seg)]
     return x / np.abs(x).max()
 
-def cough():
-    d = 0.22; x = band(noise(d), 250, 2600) * env(d, 0.006, curve=8)
-    x += 0.3 * np.sin(2 * np.pi * 160 * tt(d)) * env(d, 0.006, curve=10)
+def cough(a=1.0, lo=250, hi=2600, f0=160):
+    d = 0.16 + 0.1 * a; x = band(noise(d), lo, hi) * env(d, 0.006, curve=8)
+    x += 0.3 * np.sin(2 * np.pi * f0 * rng.uniform(0.9, 1.1) * tt(d)) * env(d, 0.006, curve=10)
     return x / np.abs(x).max()
+
+def rustle(d=0.6):
+    # fabric on fabric: filtered noise in small irregular scrapes
+    x = band(noise(d), 900, 6000); t = tt(d)
+    g = np.interp(t, np.linspace(0, d, 12), np.abs(rng.standard_normal(12)))
+    return x * g * np.minimum(1, np.minimum(t, d - t) / 0.05) / (np.abs(x).max() + 1e-9)
+
+def zipper(d=0.33):
+    t = tt(d); teeth = np.sin(2 * np.pi * np.cumsum(70 + 160 * t / d) / SR) > 0.6
+    x = band(noise(d), 1500, 8000) * (0.35 + teeth)
+    return x * np.minimum(1, np.minimum(t, d - t) / 0.02) / (np.abs(x).max() + 1e-9)
 
 def click(f=3200, d=0.04):
     return (band(noise(d), 2000, 9000) * 0.4 + np.sin(2 * np.pi * f * tt(d))) * env(d, 0.0005, curve=12)
@@ -242,7 +255,7 @@ def footsteps(t0, t1, step=0.17, gain=0.35):
 put(sfx, 0.05, whoosh(2.2, 200, 2500, 0.75), 0.35)
 put(sfx, 2.4, splash(), 0.55)
 put(sfx, 2.42, thump(70, 0.3), 0.4)
-for k, t in enumerate((4.15, 4.55, 4.95)): put(sfx, t, cough(), 0.42 - k * 0.05, -0.15)
+for t, a in CUE['holmesCough']: put(sfx, t - 0.03, cough(a), 0.16 + 0.24 * a, -0.15)
 # London thought bubble
 put(sfx, T('london') - 0.05, pop(500, 900, 0.09), 0.35, 0.3)
 put(sfx, TE('london') + 0.05, pop(900, 300, 0.08), 0.3, 0.3)
@@ -289,10 +302,15 @@ put(sfx, T('cold') + 1.2, bell(1760, 0.6), 0.2)
 put(sfx, T('chief') + 0.3, click(3200, 0.03), 0.25); put(sfx, T('chief') + 0.36, click(2700, 0.03), 0.2)
 # the code lock
 put(sfx, T('lock') + 0.05, whoosh(0.55, 400, 5000, 0.5), 0.35)
-for k in range(4): put(sfx, T('smudge') + 0.3 + k * 0.22, beep(1400 + 80 * k, 0.07), 0.13, 0.2)
-put(sfx, TE('smudge') - 0.45, bell(1047, 0.5), 0.2); put(sfx, TE('smudge') - 0.33, bell(1568, 0.7), 0.2)
+for k, t in enumerate(CUE['youTaps']): put(sfx, t, click(2400, 0.03), 0.12, 0.15); put(sfx, t + 0.01, beep(1400 + 80 * k, 0.07), 0.13, 0.2)
+for k, t in enumerate(CUE['holmesTaps']): put(sfx, t, click(4200, 0.025), 0.1, 0.1); put(sfx, t + 0.01, beep(1400 + 80 * k, 0.07), 0.13, 0.15)
+put(sfx, CUE['unlock'], bell(1047, 0.5), 0.2); put(sfx, CUE['unlock'] + 0.12, bell(1568, 0.7), 0.2)
+put(sfx, CUE['doorRoll'][0], zipper(CUE['doorRoll'][1] - CUE['doorRoll'][0]), 0.18, 0.1)
+# fabric: Holmes shuffling in and out of the tent
+for t0, t1 in ((14.95, 15.75), (17.3, 17.9), (TE('host') + 0.8, TE('host') + 2.2), (T('night1') - 0.75, T('night1') - 0.1), (60.42, 61.1)):
+    put(sfx, t0, rustle(t1 - t0), 0.07, 0.1)
 # Friday: the whip, a little splash, the reveal
-put(sfx, T('friday') + 0.25, whoosh(0.9, 300, 4000, 0.6), 0.35)
+put(sfx, CUE['fridayWhip'][0], whoosh(CUE['fridayWhip'][1] - CUE['fridayWhip'][0], 300, 4000, 0.5), 0.35)
 put(sfx, T('friday', 0.75), splash(0.5), 0.25, -0.3)
 put(sfx, T('real'), sting(), 0.45)
 put(sfx, T('real') + 0.6, whoosh(0.9, 150, 900, 0.3), 0.16)
@@ -317,7 +335,7 @@ put(sfx, T('takehim') - 0.2, whoosh(1.3, 300, 6000, 0.7), 0.35)
 for k in range(6): put(sfx, T('takehim') + 0.1 + k * 0.12, bell(mtof(81 + [0, 3, 7, 10, 12, 15][k]), 0.7), 0.06, -0.4 + 0.16 * k)
 put(sfx, T('takeyou') + 0.2, whoosh(0.85, 300, 8000, 0.85), 0.42)
 # Baker Street: YOU coughs, the glass case, the crossword
-for k, t in enumerate((T('hisair') + 0.15, T('hisair') + 0.55)): put(sfx, t, cough(), 0.35, 0.2)
+for t, a in CUE['youCough']: put(sfx, t - 0.03, cough(a, 350, 3200, 210), 0.14 + 0.22 * a, 0.2)
 for k in range(5): put(sfx, T('builds') + 0.15 + k * 0.17, bell(rng.uniform(3200, 4600), 0.35, ((1, 1, 12), (1.7, 0.4, 16))), 0.12, -0.3 + 0.15 * k)
 put(sfx, T('xword') + 0.33, thump(75, 0.25), 0.4); put(sfx, T('xword') + 0.35, band(noise(0.12), 1500, 7000) * env(0.12, 0.002, curve=8), 0.12)
 

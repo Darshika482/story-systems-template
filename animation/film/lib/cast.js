@@ -168,11 +168,17 @@ export const REST = {
 
 // P: { pos, yaw, pitch, roll, lift, pelvis, chest, neck, head, hipL, kneeL, ankleL, hipR, kneeR, ankleR,
 //      armL / armR: { sh, el } | { ik, pole }, wristL, wristR, aimL / aimR: { finger, palm }, expr }
+const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
+// a point / direction given in a joint's space, expressed in the character's root space
+function inRoot(c, j, v) { c.root.updateMatrixWorld(true); return c.root.worldToLocal(j.localToWorld(v)); }
+function dirInRoot(c, j, v) { j.getWorldQuaternion(_q1); c.root.getWorldQuaternion(_q2); return v.applyQuaternion(_q1).applyQuaternion(_q2.invert()); }
+
 export function applyPose(c, P) {
   const p = c.parts;
   c.root.position.set(...(P.pos || [0, 0, 0]));
   c.root.rotation.set(D(P.pitch), D(P.yaw), D(P.roll), 'YXZ');
-  p.pelvis.position.set(0, (c.pelvisY0 ?? 0.93) + (P.lift || 0), P.pelvisZ || 0);
+  // seat: the height the seat of the trousers rests on (chairs), whatever the character's leg length
+  p.pelvis.position.set(0, P.seat != null ? P.seat + 0.135 : (c.pelvisY0 ?? 0.93) + (P.lift || 0), P.pelvisZ || 0);
   const rot = (j, r) => { r = r || [0, 0, 0]; j.rotation.set(D(r[0]), D(r[1]), D(r[2])); };
   rot(p.pelvis, P.pelvis); rot(p.chest, P.chest); rot(p.neck, P.neck);
   if (P.expr && c.expression !== P.expr) c.setExpression(P.expr);
@@ -192,12 +198,20 @@ export function applyPose(c, P) {
     arm.wrist.rotation.set(0, 0, 0);
     if (A.ik) {
       c.root.updateMatrixWorld(true);
-      c.reach(s === 'L' ? 1 : -1, V(...A.ik), V(...(A.pole || [s === 'L' ? 0.8 : -0.8, 0.8, -0.6])));
+      // `space` names a joint (headJ, chest): the target then rides on it, so a hand stays on the mouth or chest however the body moves
+      const tgt = A.space ? inRoot(c, p[A.space], V(...A.ik)) : V(...A.ik);
+      c.reach(s === 'L' ? 1 : -1, tgt, V(...(A.pole || [s === 'L' ? 0.8 : -0.8, 0.8, -0.6])));
     } else {
       rot(arm.shoulder, A.sh); arm.elbow.rotation.set(D(A.el), 0, 0);
     }
     if (P['wrist' + s]) rot(arm.wrist, P['wrist' + s]);
-    if (P['aim' + s]) { c.root.updateMatrixWorld(true); c.aimHand(s === 'L' ? 1 : -1, V(...P['aim' + s].finger), V(...P['aim' + s].palm)); }
+    const aim = P['aim' + s];
+    if (aim) {
+      c.root.updateMatrixWorld(true);
+      const f = V(...aim.finger), pl = V(...aim.palm);
+      if (aim.space) { dirInRoot(c, p[aim.space], f); dirInRoot(c, p[aim.space], pl); }
+      c.aimHand(s === 'L' ? 1 : -1, f, pl);
+    }
   }
   c.root.updateMatrixWorld(true);
 }
