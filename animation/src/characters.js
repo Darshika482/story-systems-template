@@ -181,6 +181,7 @@ export function buildYou() {
     cough: { closed: true, brow: [14, -8, 14, -8], mouth: 'open' },
     happy: { eye: [4.2, 5.6], brow: [20, 2, 20, 2], mouth: 'grin' },
     worried: { eye: [4.2, 5.6], brow: [20, -9, 20, -9], mouth: 'flat' },
+    bliss: { closed: true, brow: [21, 3, 21, 3], mouth: 'grin' },
   };
   const draw = (ctx, P, x) => {
     const brown = '#3a2518';

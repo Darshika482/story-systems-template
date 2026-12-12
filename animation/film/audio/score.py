@@ -6,6 +6,7 @@
 The narration itself stays in narration.wav; film/encode.sh mixes the two.
 Every cue is placed from timeline.json, so re-timing the narration moves the effects with it; the coughs, key presses,
 the unlock and the Friday whip come from cues.json, the same times film.js animates them on.
+The film loops (its last frame is its first), so the bed does too: whatever rings past the end is wrapped round onto the start.
 """
 import json, os, wave
 import numpy as np
@@ -13,28 +14,30 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILM = os.path.dirname(HERE)
 SR = 48000
-DUR = 114.0
-N = int(DUR * SR)
 rng = np.random.default_rng(7)
 
-chunks = {c['key']: c for c in json.load(open(os.path.join(FILM, 'timeline.json')))['chunks']}
+TL = json.load(open(os.path.join(FILM, 'timeline.json')))
+chunks = {c['key']: c for c in TL['chunks']}
+DUR = round(TL['duration'] * 30) / 30          # whole frames, as film.js counts them
+N = int(round(DUR * SR))
+WRAP = 4.0                                     # seconds of tail rendered past the end, then folded onto the start
 def T(k, frac=0.0):
     c = chunks[k]; return c['start'] + (c['end'] - c['start']) * frac
 def TE(k): return chunks[k]['end']
 CUE = json.load(open(os.path.join(FILM, 'cues.json')))
 
-music = np.zeros((2, N))
-sfx = np.zeros((2, N))
+music = np.zeros((2, N + int(WRAP * SR)))
+sfx = np.zeros((2, N + int(WRAP * SR)))
 
 def mtof(m): return 440.0 * 2 ** ((m - 69) / 12)
 def tt(d): return np.arange(int(d * SR)) / SR
 
 def put(buf, t0, x, gain=1.0, pan=0.0):
     """Add mono x at time t0 (s) with equal-power pan (-1 left .. 1 right)."""
-    i0 = int(t0 * SR)
-    if i0 >= N or len(x) == 0: return
+    i0, n = int(t0 * SR), buf.shape[1]
+    if i0 >= n or len(x) == 0: return
     if i0 < 0: x = x[-i0:]; i0 = 0
-    x = x[:N - i0]
+    x = x[:n - i0]
     a = (pan + 1) * np.pi / 4
     buf[0, i0:i0 + len(x)] += x * gain * np.cos(a)
     buf[1, i0:i0 + len(x)] += x * gain * np.sin(a)
@@ -105,7 +108,15 @@ def section(t):
     if t < T('real') + 0.4: return 'suspense'
     if t < T('night2') - 0.3: return 'day'
     if t < TE('takeyou') + 0.06: return 'fog'
-    return 'baker'
+    if t < YARD0 - 0.01: return 'baker'
+    if t < CLEAN - 0.01: return 'yard'
+    return 'end'
+
+# the ending: 221B in half time; Holmes walks out conducting and the groove comes back with the yard he builds;
+# it resolves on a major chord for the clean air, then the fog pad returns and rings round into the opening
+YARD0 = GRID0 + np.ceil((106.75 - GRID0) / BEAT) * BEAT           # first beat after Holmes starts conducting
+CLEAN = GRID0 + np.floor((T('cleanair') - GRID0) / BEAT) * BEAT      # the beat YOU sinks back on
+DOOR, BUILD0, PLANTS0 = 106.05, 106.75, T('plants') + 0.1             # film.js DOOR_OPEN, BUILD0, PLANTS0
 
 bar = 0
 tb = GRID0
@@ -136,12 +147,20 @@ while tb < DUR:
             for b, m in motif[:2]:
                 put(music, tb + b * BEAT, marimba(mtof(m - 12)), 0.16, 0.3)
     elif sec == 'baker':
-        # half-time music box with the motif, then the final chord
-        if tb < T('xword') - 0.3:
-            for b, m in motif:
-                put(music, tb + b * BEAT * 1.0, musicbox(mtof(m + 12), 2.0), 0.13, 0.25)
-            put(music, tb, pluck(mtof(root), 1.0, 0.4), 0.35)
+        # half-time music box with the motif (only up to where the yard groove takes over)
+        for b, m in motif:
+            if tb + b * BEAT < YARD0 - 0.05: put(music, tb + b * BEAT * 1.0, musicbox(mtof(m + 12), 2.0), 0.13, 0.25)
+        put(music, tb, pluck(mtof(root), 1.0, 0.4), 0.35)
     tb += BAR; bar += 1
+
+# the yard groove, beat by beat, so it can start on the beat Holmes lifts the pipe and stop on the one YOU sits back on
+for k, tb in enumerate(np.arange(YARD0, CLEAN - 0.01, BEAT)):
+    n = int(round((tb - GRID0) / BEAT)); bt = n % 4; root, fifth, walk = CHORDS[(n // 4) % 4]
+    put(music, tb, pluck(mtof(root if bt % 2 == 0 else fifth), 0.45), 0.55)
+    if bt == 3: put(music, tb + BEAT / 2, pluck(mtof(walk), 0.4), 0.4)
+    put(music, tb + BEAT / 2, shaker(), 0.07, -0.5); put(music, tb + BEAT / 4 * 3, shaker(0.05), 0.04, -0.5)
+    for b, m in MOTIF[(n // 4) % 4]:
+        if int(b) == bt: put(music, tb + (b - bt) * BEAT, marimba(mtof(m)), 0.2, 0.35)
 
 # suspense on Friday: a low drone and a heartbeat; then the reveal sting
 d0, d1 = T('friday') + 0.2, T('real') + 0.5
@@ -153,11 +172,16 @@ for k in np.arange(d0 + 0.4, d1 - 0.4, 0.85):
 # the fog: a dark pad that swells, under a rumble
 f0, f1 = T('night2'), TE('takeyou') + 0.1
 put(music, f0, pad([mtof(38), mtof(41), mtof(45), mtof(50)], f1 - f0, 2.5, 0.4), 0.3)
-# Baker Street: a soft pad under the music box, and the last chord rings out
+# Baker Street: a soft pad under the music box
 b0 = TE('takeyou') + 0.06
-put(music, b0, pad([mtof(50), mtof(53), mtof(57)], DUR - b0, 1.0, 1.5), 0.16)
-for m, g in ((62, 0.22), (65, 0.16), (69, 0.16), (74, 0.12), (38, 0.3)):
-    put(music, T('xword') + 0.35, musicbox(mtof(m), 3.0) if m > 50 else pluck(mtof(m), 2.5, 0.4), g)
+put(music, b0, pad([mtof(50), mtof(53), mtof(57)], YARD0 + 0.6 - b0, 1.0, 1.2), 0.16)
+# the clean air: D major (the whole film sits in D minor), rung once and held
+for m, g in ((62, 0.22), (66, 0.17), (69, 0.16), (74, 0.12), (38, 0.3)):
+    put(music, CLEAN, musicbox(mtof(m), 3.2) if m > 50 else pluck(mtof(m), 2.6, 0.4), g)
+put(music, CLEAN, pad([mtof(50), mtof(54), mtof(57), mtof(62)], T('comesback') + 0.4 - CLEAN, 0.6, 1.0), 0.16)
+# the fog comes back: the dark pad from the night swells again and rings on past the end, into the first second
+c0 = T('comesback') - 0.1
+put(music, c0, pad([mtof(38), mtof(41), mtof(45), mtof(50)], DUR + 2.2 - c0, 1.8, 2.0), 0.32)
 
 # ------------------------------------------------------------------ effects
 def whoosh(d=0.6, lo=300, hi=3000, peak=0.5):
@@ -334,10 +358,26 @@ put(sfx, T('everywhere') - 0.4, whoosh(2.5, 150, 1200, 0.5), 0.22)
 put(sfx, T('takehim') - 0.2, whoosh(1.3, 300, 6000, 0.7), 0.35)
 for k in range(6): put(sfx, T('takehim') + 0.1 + k * 0.12, bell(mtof(81 + [0, 3, 7, 10, 12, 15][k]), 0.7), 0.06, -0.4 + 0.16 * k)
 put(sfx, T('takeyou') + 0.2, whoosh(0.85, 300, 8000, 0.85), 0.42)
-# Baker Street: YOU coughs, the glass case, the crossword
+# Baker Street: YOU coughs, Holmes throws the back door open
 for t, a in CUE['youCough']: put(sfx, t - 0.03, cough(a, 350, 3200, 210), 0.14 + 0.22 * a, 0.2)
-for k in range(5): put(sfx, T('builds') + 0.15 + k * 0.17, bell(rng.uniform(3200, 4600), 0.35, ((1, 1, 12), (1.7, 0.4, 16))), 0.12, -0.3 + 0.15 * k)
-put(sfx, T('xword') + 0.33, thump(75, 0.25), 0.4); put(sfx, T('xword') + 0.35, band(noise(0.12), 1500, 7000) * env(0.12, 0.002, curve=8), 0.12)
+put(sfx, DOOR, creak(0.45), 0.22, 0.3); put(sfx, DOOR + 0.32, thump(70, 0.25), 0.3, 0.4)
+put(sfx, DOOR + 0.3, band(noise(2.2), 200, 2500) * np.minimum(1, tt(2.2) / 0.3) * np.exp(-tt(2.2) * 1.4), 0.1, 0.3)   # outside air
+# the yard builds itself as he conducts: a wave of wooden clacks out from the door, and a whoosh with it
+pops = [107.14 + 0.83 * (k / 59) ** 0.8 for k in range(60)]        # film.js yardPops: 252 pieces between 107.14 and 107.97
+for k, t in enumerate(pops):
+    put(sfx, t + rng.uniform(-0.008, 0.008), mix_(pop(rng.uniform(700, 1300), 260, 0.05), click(rng.uniform(1800, 3000), 0.02) * 0.5), 0.13, rng.uniform(-0.7, 0.7))
+put(sfx, 106.95, whoosh(1.2, 300, 5000, 0.4), 0.2)
+put(sfx, 108.0, sparkle(), 0.16, 0.3)
+footsteps(107.3, 108.7, 0.2, 0.18)                                  # YOU running out onto the grass
+# he fills the tent with houseplants: rising leafy bloops (film.js: PLANTS0 + i * 0.075, then the outside ones)
+for i in range(9): put(sfx, PLANTS0 + i * 0.075, mix_(pop(500 + 90 * i, 900 + 140 * i, 0.08), rustle(0.12) * 0.25), 0.22, -0.3 + 0.07 * i)
+for i in range(5): put(sfx, 111.55 + i * 0.09, pop(700 + 110 * i, 1300 + 120 * i, 0.07), 0.16, 0.4 - 0.2 * i)
+put(sfx, 110.85, rustle(0.7), 0.08, 0.0)                            # YOU shuffles in on the seat
+put(sfx, T('cleanair') + 0.05, band(noise(1.6), 300, 2400) * np.sin(np.pi * tt(1.6) / 1.6) ** 2, 0.08)   # a long breath in
+# the fog comes back: a rumble under the crane, the lift up through the smoke, and the ring drawing in (into the opening)
+put(sfx, T('comesback') - 0.2, rumble(DUR + 1.5 - T('comesback'), 25, 140), 0.5)
+put(sfx, 113.9, whoosh(2.6, 200, 3200, 0.55), 0.3)
+put(sfx, DUR - 2.4, whoosh(2.6, 150, 1400, 0.95), 0.26)
 
 # ------------------------------------------------------------------ duck the music under the voice, write
 with wave.open(os.path.join(HERE, 'narration.wav')) as w:
@@ -348,10 +388,10 @@ sm = np.zeros_like(rms); a_att, a_rel = 1 - np.exp(-1 / 3), 1 - np.exp(-1 / 30)
 for i in range(1, len(rms)):
     sm[i] = sm[i - 1] + (a_att if rms[i] > sm[i - 1] else a_rel) * (rms[i] - sm[i - 1])
 duck = 1 - 0.55 * np.clip(sm / (np.percentile(rms[rms > 0.01], 60) + 1e-9), 0, 1)
-duck = np.interp(np.arange(N) / SR, np.arange(len(duck)) / 100, duck)
+duck = np.interp(np.arange(music.shape[1]) / SR, np.arange(len(duck)) / 100, duck)
 
-fade = np.minimum(1, (DUR - np.arange(N) / SR) / 1.5)
-bed = (music * 0.3 * duck + sfx * 0.7) * fade
+bed = music * 0.3 * duck + sfx * 0.7
+bed[:, :bed.shape[1] - N] += bed[:, N:]; bed = bed[:, :N]          # fold the tail onto the start: the loop has no seam
 peak = np.abs(bed).max(); bed *= min(1, 0.6 / peak)
 pcm = (np.clip(bed, -1, 1).T * 32767).astype(np.int16)
 with wave.open(os.path.join(HERE, 'bed.wav'), 'wb') as w:

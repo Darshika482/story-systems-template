@@ -74,6 +74,10 @@ def main(model, voices):
         print(f"{key:11s} {chunks[-1]['start']:7.2f} {dur:5.2f}s  {show}")
     pieces.append(np.zeros(int(cfg["tail"] * SR), np.float32))
     voice = np.concatenate(pieces)
+    # a whole number of video frames, so the film loops with the picture and the sound in step
+    if cfg.get("align_fps"):
+        per = SR // cfg["align_fps"]
+        voice = np.concatenate([voice, np.zeros(-len(voice) % per, np.float32)])
     voice *= 0.89 / max(np.abs(voice).max(), 1e-6)
     (HERE / "audio").mkdir(exist_ok=True)
     sf.write(HERE / "audio" / "narration.wav", voice, SR)

@@ -11,7 +11,7 @@ import { CameraPath, screenTravel } from './lib/camera.js';
 import { buildEnv, PRESETS } from './lib/env.js';
 import { PuffPool, emit, splash, Ripples } from './lib/fx.js';
 import { buildPerson, buildHolmesCast, buildWaxHolmes, buildYouCast, applyPose, poseBlend, walkParts, along, pathLen, tint, addCuffs } from './lib/cast.js';
-import { buildNeighborhood, buildStation, buildTownHall, buildBakerStreet, buildPoliceCar, makeIcon, signTexture } from './lib/sets.js';
+import { buildNeighborhood, buildStation, buildTownHall, buildBakerStreet, buildLondon, buildPoliceCar, makeIcon, signTexture } from './lib/sets.js';
 
 const q = new URLSearchParams(location.search);
 const SCALE = +(q.get('scale') || 1);
@@ -24,19 +24,19 @@ const on = (t, a, b) => t >= a && t < b;
 
 const tl = makeTimeline(await (await fetch('./timeline.json')).json());
 const { T, TE } = tl;
-const DUR = tl.duration;
+const DUR = Math.round(tl.duration * 30) / 30;   // a whole number of frames: the last one runs straight back into the first
 const CUE = await (await fetch('./cues.json')).json();   // cough / key-press times shared with audio/score.py
 await Promise.all(['700 100px Poppins', '600 100px Poppins'].map((f) => document.fonts.load(f)));
 
 // ------------------------------------------------------------------ world
 const scene = new THREE.Scene();
 const env = buildEnv(scene);
+PRESETS.smog = { ...PRESETS.london, fogN: 2.5, fogF: 24, sunI: 0.85, hemiI: 1.1, night: 0.3 };   // the yard behind 221B: thick, but you can see across it
 PRESETS.interior = { ...PRESETS.dusk, top: new THREE.Color('#2a1a14'), hor: new THREE.Color('#5a3a28'), sun: new THREE.Color('#ffd2a0'), sunI: 0.55, hemiS: new THREE.Color('#ffd9b0'), hemiG: new THREE.Color('#4a2e22'), hemiI: 1.05, fog: new THREE.Color('#3a2a20'), fogN: 30, fogF: 120, night: 0.3, sunDisc: 0 };
 const nb = buildNeighborhood(scene);
 const st = buildStation(nb.W);
 const th = buildTownHall(nb.W);
-const miniYou = buildYouCast();
-const bk = buildBakerStreet(scene, () => miniYou);
+const bk = buildBakerStreet(scene);
 const fxRoot = new THREE.Group(); scene.add(fxRoot);
 const smoke = new PuffPool(fxRoot, 260, '#c9c9c4');
 const darkSmoke = new PuffPool(fxRoot, 60, '#8f8c86');
@@ -44,6 +44,7 @@ const fogP = new PuffPool(fxRoot, 320, '#d9c891', { outlineScale: 0.5, opts: { e
 const water = new PuffPool(fxRoot, 60, '#d6f0ff', { outlineScale: 0.45 });
 const ripples = new Ripples(fxRoot, 8);
 const portal = new PuffPool(fxRoot, 40, '#9a9a94');
+const soot = new PuffPool(fxRoot, 90, '#6e675a', { outlineScale: 0.5 });
 
 // cast
 const holmes = buildHolmesCast(); scene.add(holmes.root);
@@ -78,7 +79,7 @@ dets.forEach((d) => scene.add(d.root));
 { const mudM = toon('#9a7246'); for (const s of ['legL', 'legR']) for (const [x, y, z, r] of [[0.03, -0.03, 0.12, 0.04], [-0.035, -0.05, 0.06, 0.036], [0.0, -0.02, 0.17, 0.03], [0.04, -0.055, -0.02, 0.032], [-0.03, 0.03, 0.0, 0.03]]) mesh(dets[0].parts[s].ankle, geo.sphere(14), mudM, { pos: [x, y, z], scale: [r, r * 0.6, r] }); }
 const chief = buildPerson({ style: 'uniform', top: '#2a3550', pants: '#2a3550', belly: 1.4, hat: 'chief', hatColor: '#1a2238', mustache: true, hair: '#8a8a8a', skin: '#e9b48f' }); scene.add(chief.root);
 chief.cuffs = addCuffs(chief, cuffMat);
-const ALL = [holmes, you, wax, miniYou, ...neighbors, lastN, ...officers, ...dets, chief];
+const ALL = [holmes, you, wax, ...neighbors, lastN, ...officers, ...dets, chief];
 
 // face shells are unlit: tint them with the light level
 const faceMats = [];
@@ -177,11 +178,13 @@ function poseSeq(c, t, segs, bl = 0.3) {
   return P;
 }
 // walk along a path between t0 and t1 (eases in and out)
-function walk(path, t0, t1, kind = 'walk', extra = {}, y = 0) {
+// accel > 0: up to speed over that fraction of the time, then even, then slowing down (a brisk walk, not a long ease)
+const trap = (u, a) => { const v = 1 / (1 - a); return u <= 0 ? 0 : u >= 1 ? 1 : u < a ? v * u * u / (2 * a) : u > 1 - a ? 1 - v * (1 - u) * (1 - u) / (2 * a) : v * (u - a / 2); };
+function walk(path, t0, t1, kind = 'walk', extra = {}, y = 0, accel = 0) {
   const L = pathLen(path);
   return (t) => {
     const u = ramp(t, t0, t1);
-    const s = u - Math.sin(2 * Math.PI * u) / (2 * Math.PI);
+    const s = accel ? trap(u, accel) : u - Math.sin(2 * Math.PI * u) / (2 * Math.PI);
     const d = s * L;
     const [x, z, yaw] = along(path, d);
     const step = kind === 'run' ? 1.8 : kind === 'sneak' ? 1.0 : 1.3;
@@ -248,6 +251,25 @@ const HREAL = [-0.907, 1.4];
 const wrel = (p2, yaw, [x, y, z]) => { const a = (yaw * Math.PI) / 180; return [p2[0] + x * Math.cos(a) + z * Math.sin(a), y, p2[1] - x * Math.sin(a) + z * Math.cos(a)]; };
 const YAW_YS = yawTo(YS, HS);
 
+// ------------------------------------------------------------------ London: 221B's back door opens onto a yard built just like yours
+const LT = [309.0, 0, -0.5];                                // the clean-air tent (door +z)
+const CLEAN_EYE = [LT[0], 1.25, LT[2] + 4.6];               // the held frame into its door; the last crane goes straight up from here
+const LOOP = [CLEAN_EYE[0] - 0.9, 0, CLEAN_EYE[2] - 6.2];   // the opening shot carried over London: shot 0 + LOOP is where the film ends
+const ld = buildLondon(scene, { tent: LT });
+const HB = [302.9, 2.4], YB = [303.75, 1.15];               // Holmes and YOU in the sitting room
+const L_OUT = [304.1, 2.25];                                // just inside the back door (the doorway is z 1.75..2.75 at x 304.5..304.75)
+const H_YARD = [307.4, 1.3], H_TENT = [LT[0] + 0.62, LT[2] + 1.55];
+const Y_STOP = [307.45, 2.15], Y_SQ = [LT[0], LT[2] + 1.37];
+const DOOR_OPEN = [106.1, 106.4];
+const BUILD0 = 106.75;                                      // the yard starts popping up round Holmes as he steps out
+const PLANTS0 = T('plants') + 0.1;
+// YOU's legs are a little shorter: the same seated pose sits lower
+const Y_SIT = (pos, yaw, x = {}) => ({ ...H_SIT(pos, yaw), lift: -0.8, armL: { ik: [0.16, 0.44, 0.31], pole: [0.9, 0.5, -0.3] }, armR: { ik: [-0.16, 0.44, 0.31], pole: [-0.9, 0.5, -0.3] }, ...x });
+const Y_SEAT = [LT[0], 0, LT[2] + 0.35];
+// Holmes conducts the yard into being with his pipe hand
+// the pipe beats time with the score (score.py: 100 bpm from 2.4 s): it bottoms out on every other beat, with the bass
+const CONDUCT = (t, k = 1, ph = (t - 2.4) * Math.PI / 0.6) => ({ armR: { ik: [-0.32 - 0.12 * Math.sin(ph) * k, 1.38 - 0.12 * Math.cos(ph) * k, 0.34], pole: [-0.9, 0.4, -0.4] }, wristR: [0, 0, 25 * Math.sin(ph) * k], armL: { ik: [0.32, 1.12, 0.22], pole: [0.9, 0.6, -0.4] }, chest: [-5, 0, 0], head: [-6, 0, 0], expr: 'smug' });
+
 // standard arm sets
 const H_ARMS = { armR: { ik: [-0.09, 1.28, 0.2], pole: [-0.8, 0.9, -0.5] }, wristR: [-10, -20, -10], armL: { ik: [0.25, 0.9, 0.07], pole: [0.5, 1.4, -0.8] }, wristL: [0, -70, 0] };
 // on the floor: knees up, feet flat 0.68 m ahead of the seat, hands resting on the knees
@@ -259,7 +281,7 @@ const CHAIR_SIT = (pos, yaw, x = {}) => ({ pos, yaw, seat: 0.45, hipL: [-84, 0, 
 const SQUAT = (pos, yaw, x = {}) => ({ pos, yaw, lift: -0.46, hipL: [-75, 0, 22], hipR: [-75, 0, -22], kneeL: 120, kneeR: 120, ankleL: -42, ankleR: -42, chest: [18, 0, 0], neck: [-12, 0, 0], armL: { ik: [0.2, 0.58, 0.34], pole: [1, 0.6, 0.2] }, armR: { ik: [-0.2, 0.58, 0.34], pole: [-1, 0.6, 0.2] }, ...x });
 const KNEEL = (pos, yaw, x = {}) => ({ pos, yaw, lift: -0.4, hipL: [-12, 0, 8], hipR: [-12, 0, -8], kneeL: 105, kneeR: 105, ankleL: 40, ankleR: 40, chest: [24, 0, 0], ...x });
 // shuffling along the floor on the seat: the hands plant beside the hips, then the seat swings between them (nothing slides)
-function scoot(from, to, t0, t1, yaw0, yaw1 = yaw0, x = {}, hops = 2) {
+function scoot(from, to, t0, t1, yaw0, yaw1 = yaw0, x = {}, hops = 2, lift0 = SIT_LEGS.lift) {
   const at = (s) => [lerp(from[0], to[0], s / hops), 0, lerp(from[2], to[2], s / hops)];
   const yawAt = (s) => lerp(yaw0, yaw1, s / hops);
   const plant = (k, side) => { const m = at(k + 0.5); return wrel([m[0], m[2]], yawAt(k + 0.5), [side * 0.25, 0.07, -0.06]); };
@@ -269,7 +291,7 @@ function scoot(from, to, t0, t1, yaw0, yaw1 = yaw0, x = {}, hops = 2) {
     const g = ease.sineInOut(clamp((f - 0.35) / 0.65, 0, 1)), h = ease.sineInOut(clamp(f / 0.35, 0, 1));
     const pos = at(k + g), yaw = yawAt(k + g), up = Math.sin(Math.PI * g);
     const hand = (side) => { const a = plant(Math.max(k - 1, 0), side), b = plant(k, side); return [lerp(a[0], b[0], h), a[1] + (k > 0 ? Math.sin(Math.PI * h) * 0.07 : 0), lerp(a[2], b[2], h)]; };
-    return { ...H_SIT(pos, yaw), lift: SIT_LEGS.lift + 0.05 * up, chest: [-2 + 8 * up, 0, 0], head: [6, 0, 0],
+    return { ...H_SIT(pos, yaw), lift: lift0 + 0.05 * up, chest: [-2 + 8 * up, 0, 0], head: [6, 0, 0],
       armL: { ik: toLocal(pos, yaw, hand(1)), pole: [0.7, 0.4, -0.6] }, aimL: { finger: [0.2, 0, 1], palm: [0, -1, 0] },
       armR: { ik: toLocal(pos, yaw, hand(-1)), pole: [-0.7, 0.4, -0.6] }, aimR: { finger: [-0.2, 0, 1], palm: [0, -1, 0] }, expr: 'neutral', ...x };
   };
@@ -296,6 +318,7 @@ const KNEEL_UP = (pos, yaw, x = {}) => ({ ...CRAWL(pos, yaw), chest: [8, 0, 0], 
 const CUFFED = { armL: { ik: [0.07, 0.93, -0.2], pole: [0.6, 1.1, -0.2] }, armR: { ik: [-0.07, 0.93, -0.2], pole: [-0.6, 1.1, -0.2] } };
 
 // ------------------------------------------------------------------ HOLMES
+const H_EXIT = walk([HB, L_OUT, [305.3, 2.1]], 105.6, 106.75, 'walk', { expr: 'smug' }, 0, 0.2);
 const FALL0 = 0.45, FALL1 = 2.4;
 function holmesFall(t) {
   const u = ramp(t, FALL0, FALL1);
@@ -407,9 +430,16 @@ const holmesSegs = [
   [T('makes'), (t) => ({ ...SQUAT([GNOME_H[0], 0, GNOME_H[1]], 90), head: [-8, 0, 0], expr: 'gnome' }), 0.4],
   [T('night2') - 0.6, (t) => ({ ...CHAIR_SIT([0.45, 0, 1.82], 180), armR: { ik: [-0.12, 0.95, 0.32], pole: [-0.9, 0.4, -0.3] }, expr: 'neutral' }), 0],
   [T('takehim'), (t) => { const u = ez(t, T('takehim'), TE('takeyou') + 0.4); return { pos: [0.45, u * 1.3, 1.82 - u * 0.3], yaw: 180 + u * 60, lift: lerp(-0.405, 0, ez(t, T('takehim'), T('takehim') + 0.5)), hipL: [lerp(-84, -10, ez(t, T('takehim'), T('takehim') + 0.5)), 0, 6], hipR: [lerp(-84, -14, ez(t, T('takehim'), T('takehim') + 0.5)), 0, -6], kneeL: lerp(76, 20, ez(t, T('takehim'), T('takehim') + 0.5)), kneeR: lerp(76, 30, ez(t, T('takehim'), T('takehim') + 0.5)), armR: { ik: [-0.08, 1.98, 0.1], pole: [-0.9, 1, 0] }, armL: { sh: [-20, 0, 30], el: -20 }, expr: 'smug' }; }, 0.25],
-  [T('hisair') - 0.4, (t) => ({ pos: bk3(0.9, 0, 2.3), yaw: yawTo([0.9, 2.3], [2.4, 0.3]), armL: { ik: [0.042, 1.47, 0.19], pole: [0.9, 1.0, -0.1] }, armR: { ik: [-0.042, 1.47, 0.19], pole: [-0.9, 1.0, -0.1] }, aimL: { finger: [-0.25, 1, 0.12], palm: [-1, 0, 0] }, aimR: { finger: [0.25, 1, 0.12], palm: [1, 0, 0] }, expr: 'thinking' }), 0],
-  [T('builds'), (t) => ({ pos: bk3(1.2, 0, 1.12), yaw: 180, chest: [22, 0, 0], head: [12, 0, 0], armR: { ik: [-0.15, 1.1 + Math.abs(Math.sin(t * 11)) * 0.22, 0.5], pole: [-0.9, 1.2, -0.2] }, armL: { ik: [0.15, 1.0, 0.5], pole: [0.9, 0.8, -0.2] }, expr: 'wild' }), 0.3],
-  [T('backyard') + 0.2, (t) => ({ pos: bk3(1.2, 0, -0.9), yaw: 0, chest: [26, 0, 0], head: [4, 0, 0], ...MAG_EYE, armL: { ik: [0.05, 1.42, 0.36], pole: [0.9, 1.0, -0.3] }, armR: t > T('xword') - 0.4 && t < T('xword') + 0.6 ? { ik: [-0.08, 1.55, 0.62], pole: [-0.9, 1.0, -0.2] } : { ik: [-0.2, 0.95, 0.1] }, expr: t > T('case') ? 'smug' : 'deducing' }), 0],
+  [T('hisair') - 0.4, (t) => ({ pos: [HB[0], 0, HB[1]], yaw: yawTo(HB, YB), armL: { ik: [0.042, 1.47, 0.19], pole: [0.9, 1.0, -0.1] }, armR: { ik: [-0.042, 1.47, 0.19], pole: [-0.9, 1.0, -0.1] }, aimL: { finger: [-0.25, 1, 0.12], palm: [-1, 0, 0] }, aimR: { finger: [0.25, 1, 0.12], palm: [1, 0, 0] }, expr: 'thinking' }), 0],
+  // he can't watch YOU choke: out through the back door, flung open
+  [105.6, H_EXIT, 0.3],
+  [105.95, (t) => { const P = H_EXIT(t); return { ...P, armL: { ik: toLocal(P.pos, P.yaw, [304.66, 1.02, lerp(1.84, 2.05, ez(t, DOOR_OPEN[0], DOOR_OPEN[1]))]), pole: [0.9, 0.2, -0.3] } }; }, 0.15],
+  [106.35, H_EXIT, 0.25],
+  [106.75, walk([[305.3, 2.1], H_YARD], 106.75, 107.75, 'walk', (t) => CONDUCT(t), 0, 0.2), 0.3],
+  [107.75, walk([H_YARD, H_TENT], 107.75, 109.55, 'walk', (t) => CONDUCT(t, 0.8), 0, 0.3), 0.2],
+  [109.55, (t) => ({ pos: [H_TENT[0], 0, H_TENT[1]], yaw: yawTo(H_TENT, [LT[0], LT[2] + 0.5]), ...CONDUCT(t) }), 0.3],
+  [PLANTS0 + 0.9, (t) => ({ pos: [H_TENT[0], 0, H_TENT[1]], yaw: yawTo(H_TENT, [LT[0] - 0.2, LT[2] + 1.6]), ...H_ARMS, head: [4, 28, 0], expr: 'smug' }), 0.45],
+  [T('comesback') - 0.2, (t) => ({ pos: [H_TENT[0], 0, H_TENT[1]], yaw: yawTo(H_TENT, [LT[0] - 0.2, LT[2] + 1.6]), ...H_ARMS, chest: [-8, 0, 0], neck: [-16, 0, 0], head: [-34, 12, 0], expr: 'surprised' }), 0.55],
 ];
 
 // ------------------------------------------------------------------ YOU
@@ -472,8 +502,17 @@ const youSegs = [
   [T('gnome', 0.6) + 0.8, (t) => ({ pos: [-1.25, 0, -2.15], yaw: yawTo([-1.25, -2.15], [-2.65, -3.7]), armL: { ik: [0.15, 1.08, 0.22] }, armR: { ik: [-0.15, 1.08, 0.22] }, aimL: { finger: [0, 1, 0], palm: [0, 0, 1] }, aimR: { finger: [0, 1, 0], palm: [0, 0, 1] }, expr: 'nervous' }), 0.35],
   [T('night2') - 0.6, (t) => ({ ...CHAIR_SIT([1.35, 0, 1.82], 180, { hipL: [-80, 0, 6], hipR: [-80, 0, -6] }), expr: 'neutral' }), 0],
   [T('takeyou') - 0.2, (t) => { const u = ez(t, T('takeyou') - 0.2, TE('takeyou') + 0.5); const fl = Math.sin(t * 16) * 30; return { pos: [1.35, u * 1.4, 1.82 - u * 0.4], yaw: 180 - u * 50, lift: lerp(-0.345, 0, ez(t, T('takeyou') - 0.2, T('takeyou') + 0.3)), armL: { sh: [-140 + fl, 0, 30], el: -20 }, armR: { sh: [-140 - fl, 0, -30], el: -20 }, hipL: [-20 + fl * 0.3, 0, 0], hipR: [-10 - fl * 0.3, 0, 0], kneeL: 40, kneeR: 30, expr: 'shocked' }; }, 0.15],
-  [T('hisair') - 0.4, (t) => { const C = coughBody(t, CUE.youCough); return { pos: bk3(2.4, 0, 0.3), yaw: yawTo([2.4, 0.3], [0.9, 2.3]) + 20, ...C, expr: C.k > 0.3 ? 'cough' : 'worried' }; }, 0],
-  [T('builds') + 0.45, (t) => ({ pos: [0, -5, 9], yaw: 0 }), 0],
+  [T('hisair') - 0.4, (t) => { const C = coughBody(t, CUE.youCough); return { pos: [YB[0], 0, YB[1]], yaw: yawTo(YB, HB) + 20, ...C, expr: C.k > 0.3 ? 'cough' : 'worried' }; }, 0],
+  [106.2, (t) => { const C = coughBody(t, CUE.youCough, 0.5); return { pos: [YB[0], 0, YB[1]], yaw: lerp(yawTo(YB, HB) + 20, yawTo(YB, [304.6, 2.25]), ez(t, 106.2, 106.7)), ...C, head: [-4, 0, 0], expr: 'shocked' }; }, 0.3],
+  [107.2, walk([YB, [304.0, 2.25], [305.3, 2.3], Y_STOP], 107.2, 108.75, 'run', { expr: 'happy' }, 0, 0.2), 0.3],   // out for air
+  // a backyard, just like yours
+  [108.75, (t) => ({ pos: [Y_STOP[0], 0, Y_STOP[1]], yaw: 100 + Math.sin((t - 108.75) * 1.6) * 10, head: [-6, Math.sin((t - 108.95) * 2.4) * 34, 0], armL: { sh: [-18, 0, 38], el: -28 }, armR: { sh: [-18, 0, -38], el: -28 }, expr: t < 109.1 ? 'shocked' : 'happy' }), 0.35],
+  [109.6, walk([Y_STOP, Y_SQ], 109.6, 110.75, 'walk', { expr: 'happy' }, 0, 0.2), 0.3],
+  [110.75, (t) => SQUAT([Y_SQ[0], 0, Y_SQ[1]], 0, { lift: -0.43, expr: 'happy' }), 0.3],
+  [111.0, scoot([LT[0], 0, LT[2] + 0.8], Y_SEAT, 111.05, 111.55, 0, 0, { expr: 'happy' }, 2, -0.8), 0.3],
+  // that's the clean air: a long breath in
+  [111.6, (t) => { const b = ez(t, 111.75, 112.55, ease.sineInOut) * (1 - ez(t, 112.75, 113.2)); return Y_SIT(Y_SEAT, 0, { chest: [-2 - 9 * b, 0, 0], neck: [-4 * b, 0, 0], head: [-6 - 10 * b, 0, 0], expr: t > 111.75 ? 'bliss' : 'happy' }); }, 0.3],
+  [T('comesback') - 0.05, (t) => Y_SIT(Y_SEAT, 0, { chest: [-4, 0, 0], neck: [-8, 0, 0], head: [-26, 0, 0], expr: 'confused' }), 0.5],
 ];
 
 for (const [nm, sg] of [['holmes', holmesSegs], ['you', youSegs]]) sg.forEach((k, i) => { if (i && k[0] < sg[i - 1][0]) console.error(`${nm} pose keys out of order at ${k[0]}`); });
@@ -590,9 +629,10 @@ const SWAP = T('street') + 0.25;   // through the phone screen into the doorbell
 const LOCK_EYE = (() => { const n = KEYPAD.n, h = Math.hypot(n[0], n[2]), nx = n[0] / h, nz = n[2] / h; return [LOCK[0] + nx * 0.55 - nz * 0.33, LOCK[1] + 0.3, LOCK[2] + nz * 0.55 + nx * 0.33]; })();
 const feedPose = { eye: [BELL[0], BELL[1], BELL[2] - 0.05], look: [2.6, 0.75, -14.5] };
 
+const camKey0 = { t: 0, eye: [0.9, 17.5, 6.2], look: [-2.7, 24.6, -0.5], fov: 58 };
 const camKeys = [
   // 0 · the fall
-  { t: 0, eye: [0.9, 17.5, 6.2], look: [-2.7, 24.6, -0.5], fov: 58 },
+  camKey0,
   { t: 0.9, eye: [0.8, 15.0, 5.6], look: () => wpos(holmes.parts.chest), fov: 54, mode: 'flow' },
   { t: 1.9, eye: [1.0, 5.0, 4.6], look: () => wpos(holmes.parts.chest), fov: 50, mode: 'flow' },
   { t: 2.45, eye: [1.35, 1.55, 3.8], look: [-2.5, 0.5, -0.5], fov: 47, mode: 'flow' },
@@ -703,17 +743,26 @@ const camKeys = [
   { t: T('takehim'), eye: [2.2, 1.5, 0.25], look: [0.2, 1.15, 0.0], fov: 40, mode: 'flow' },   // pan round level, never through the grass
   { t: T('takehim') + 0.7, eye: [1.4, 1.6, 0.0], look: () => hHead(), fov: 42, mode: 'flow' },
   { t: TE('takeyou') + 0.05, eye: [1.1, 2.2, 0.7], look: [1.0, 2.9, 1.7], fov: 46 },
-  // 15 · 221B Baker Street, the glass case
-  { t: TE('takeyou') + 0.06, eye: bk3(0.35, 1.62, 3.75), look: bk3(2.2, 1.3, 0.5), fov: 42, ease: (u) => (u > 0 ? 1 : 0) },
-  { t: T('builds') - 0.1, eye: bk3(0.6, 1.6, 3.55), look: bk3(2.0, 1.25, 0.5), fov: 42, mode: 'flow' },
-  { t: T('builds') + 1.1, eye: bk3(2.6, 1.55, 1.65), look: bk3(1.2, 1.05, 0.2), fov: 38 },
-  { t: T('backyard') + 1.2, eye: () => add3(headOf(miniYou, 0), [0.07, 0.015, 0.2]), look: () => add3(headOf(miniYou, 0), [0, -0.025, 0]), fov: 40, ease: ease.cubicInOut },
-  { t: T('case') + 0.2, eye: () => add3(headOf(miniYou, 0), [0.075, 0.02, 0.21]), look: () => add3(headOf(miniYou, 0), [0, -0.02, 0]), fov: 40 },
-  { t: T('xword') - 0.1, eye: bk3(1.95, 1.3, 1.35), look: bk3(1.22, 1.06, 0.1), fov: 40, ease: ease.cubicInOut },
-  { t: DUR, eye: bk3(2.05, 1.34, 1.45), look: bk3(1.22, 1.07, 0.1), fov: 40 },
+  // 15 · 221B Baker Street: YOU can't breathe, Holmes storms out the back door, the camera follows YOU through it
+  { t: TE('takeyou') + 0.06, eye: [302.55, 1.58, 4.7], look: [303.75, 1.3, 1.15], fov: 40, ease: (u) => (u > 0 ? 1 : 0) },
+  { t: T('hisair') + 1.0, eye: [302.65, 1.58, 4.45], look: [303.78, 1.3, 1.2], fov: 40, mode: 'flow', lookMode: 'stop' },
+  { t: 106.6, eye: [302.95, 1.64, 3.95], look: [304.6, 1.2, 2.2], fov: 42, mode: 'flow' },
+  { t: 107.2, eye: [303.55, 1.72, 2.85], look: [306.9, 0.95, 1.6], fov: 44, mode: 'flow', lookMode: 'stop' },   // the pan settles on the yard, then the tilt down takes over
+  { t: 107.65, eye: [304.62, 1.8, 2.3], look: [307.8, 0.75, 1.1], fov: 46, mode: 'flow' },
+  // 16 · out and up over the yard he built: just like yours (YOU comes out under the lens)
+  { t: 108.05, eye: [305.45, 2.75, 2.35], look: [309.2, 0.45, 0.9], fov: 48, mode: 'flow' },
+  { t: 109.0, eye: [305.45, 4.5, 2.3], look: [310.6, 0.0, 0.55], fov: 52, mode: 'flow' },
+  { t: T('plants') - 0.1, eye: [305.6, 4.4, 2.25], look: [310.5, 0.05, 0.45], fov: 52, mode: 'flow' },
+  { t: 110.9, eye: [307.7, 1.95, 4.3], look: [LT[0] + 0.1, 0.5, LT[2] + 0.6], fov: 46, mode: 'flow' },
+  // 17 · "That's the clean air." — the fog shot again, the other way round
+  { t: 111.65, eye: CLEAN_EYE, look: [LT[0] + 0.14, 0.6, LT[2] + 0.3], fov: 44 },
+  { t: T('comesback') - 0.25, eye: add3(CLEAN_EYE, [0, 0.02, -0.25]), look: [LT[0] + 0.14, 0.61, LT[2] + 0.3], fov: 44 },
+  // 18 · straight up through the smoke into the sky, where the fog is coming back: the film's first frame
+  { t: DUR, eye: add3(camKey0.eye, LOOP), look: add3(camKey0.look, LOOP), fov: camKey0.fov, ease: ease.cubicInOut },
 ];
 const camPath = new CameraPath(camKeys, {
-  hand: [[0, 0.012], [T('fog'), 0.004], [T('read'), 0.012], [T('street') - 0.8, 0.012], [SWAP - 0.25, 0], [SWAP + 0.6, 0], [SWAP + 1.0, 0.012], [T('move'), 0.002], [T('shoes'), 0.012], [T('backyard'), 0.004], [T('case'), 0.01]],
+  hand: [[0, 0.012], [T('fog'), 0.004], [T('read'), 0.012], [T('street') - 0.8, 0.012], [SWAP - 0.25, 0], [SWAP + 0.6, 0], [SWAP + 1.0, 0.012], [T('move'), 0.002], [T('shoes'), 0.012], [T('backyard'), 0.004], [T('cleanair'), 0.004], [DUR - 1.6, 0.012]],
+  loop: DUR,   // the operator's float at the end runs into the one at the start
   shakes: [[FALL1 + 0.02, 0.05, 0.6], [T('grill') + 0.3, 0.008], [T('grill', 0.6), 0.03, 0.5], [T('station') + 1.2, 0.02], [T('lock') + 0.45, 0.015], [T('films') + 1.1, 0.012], [T('marriage', 0.95), 0.02, 0.35]],
 });
 const camera = new THREE.PerspectiveCamera(50, W / H, 0.03, 600);
@@ -727,15 +776,36 @@ const ENV_KEYS = [
   [FRI_HIDE - 0.3, 'day'], [FRI_HIDE + 0.3, 'overcast'],
   [TE('own'), 'overcast'], [T('saturday') + 0.2, 'day'],
   [TE('marriage') + 0.4, 'day'], [T('night2') - 0.1, 'night'],
-  [TE('takeyou') + 0.05, 'night'], [TE('takeyou') + 0.06, 'interior'], [DUR + 1, 'interior'],
+  [TE('takeyou') + 0.05, 'night'], [TE('takeyou') + 0.06, 'interior'], [107.1, 'interior'], [107.8, 'smog'],
+  [T('comesback') + 0.1, 'smog'], [DUR - 1.0, 'day'], [DUR + 1, 'day'],   // up out of the smoke: the opening's sky
 ];
+
+// ---- the yard pops up in a wave from Holmes's pipe; the plants fill the tent one by one
+const yardPops = [];
+{
+  const from = [305.6, 2.1];
+  const at = (o, p, t0, mode) => {
+    const s0 = o.scale.clone(), y0 = o.position.y;
+    yardPops.push({ o, t0, set: mode === 'up' ? (k) => { o.scale.set(s0.x, s0.y * k, s0.z); o.position.y = y0 * k; } : mode === 'long' ? (k) => o.scale.set(s0.x * k, s0.y, s0.z) : (k) => o.scale.copy(s0).multiplyScalar(k) });
+  };
+  const dist = (p) => Math.hypot(p[0] - from[0], p[2] - from[1]);
+  for (const f of ld.fences) for (const m of f.children) {
+    const w = m.getWorldPosition(new THREE.Vector3()).toArray();
+    const long = m.geometry.parameters?.width > 1 || (m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox)).max.x > 0.5;
+    at(m, w, BUILD0 + 0.1 + dist(w) * 0.085, long ? 'long' : 'up');
+  }
+  for (const p of ld.pops) at(p.o, p.at, BUILD0 + 0.25 + dist(p.at) * 0.085, 'all');
+  ld.plants.forEach((p, i) => at(p.o, p.at, i < 9 ? PLANTS0 + i * 0.075 : 111.55 + (i - 9) * 0.09, 'all'));
+}
 
 // ------------------------------------------------------------------ seek(t)
 function vis(obj, v) { obj.visible = v; }
 let lastScreen = null;
 function seek(t) {
   const inBaker = t >= TE('takeyou') + 0.055;
-  vis(nb.W, !inBaker); vis(bk.B, t >= TE('takeyou') - 0.5);
+  vis(nb.W, !inBaker); vis(bk.B, t >= TE('takeyou') - 0.5); vis(ld.L, t >= TE('takeyou') - 0.5);
+  // in London the sky dome and its clouds sit over the yard as they sat over yours: the last frame is the first one
+  env.dome.position.set(inBaker ? LOOP[0] : 0, 0, inBaker ? LOOP[2] : 0); env.clouds.position.copy(env.dome.position);
   vis(st.I, on(t, T('station') + 0.4, T('lock') + 0.3));
 
   // ---- characters
@@ -743,12 +813,12 @@ function seek(t) {
   const HP = poseSeq(holmes, t, holmesSegs);
   holmes.disguise(on(t, T('night1') - 0.8, T('lock') + 0.1) ? 'granny' : on(t, T('gnome', 0.53), T('night2') - 0.6) ? 'gnome' : 'none');
   tint(holmes.skinMats, '#f08a8a', ez(t, T('pink'), TE('pink')) * (1 - ez(t, T('fog') - 0.5, T('fog') + 0.5)) * 0.62);
-  holmes.parts.pipe.visible = on(t, T('grill'), T('twitch') - 0.3) || on(t, T('podcast'), T('host')) || on(t, T('real') - 0.3, T('films') - 0.7) || on(t, T('night2') - 0.6, T('hisair') - 0.4);
-  holmes.parts.magnifier.visible = on(t, 18.1, T('twitch')) || on(t, T('cold') + 0.1, 61.9) || on(t, T('films') - 0.6, T('gnome', 0.1)) || t > T('backyard') + 0.2;
+  holmes.parts.pipe.visible = on(t, T('grill'), T('twitch') - 0.3) || on(t, T('podcast'), T('host')) || on(t, T('real') - 0.3, T('films') - 0.7) || on(t, T('night2') - 0.6, T('hisair') - 0.4) || t > 106.7;
+  holmes.parts.magnifier.visible = on(t, 18.1, T('twitch')) || on(t, T('cold') + 0.1, 61.9) || on(t, T('films') - 0.6, T('gnome', 0.1));
   hPhone.visible = on(t, TE('host') + 2.2, T('morning') + 0.2);
   if (on(t, TE('host'), T('morning') + 0.2)) placeHolmesPhone();   // placed while hidden too: the camera aims at it
 
-  you.root.visible = !(t < 3.5 || on(t, TE('host') + 0.95, T('unplug') - 0.6) || on(t, TE('nomore') + 0.6, T('lock') - 0.5) || on(t, FRI_HIDE, FRI_HIDE + 0.02) || t >= T('builds') + 0.45);
+  you.root.visible = !(t < 3.5 || on(t, TE('host') + 0.95, T('unplug') - 0.6) || on(t, TE('nomore') + 0.6, T('lock') - 0.5) || on(t, FRI_HIDE, FRI_HIDE + 0.02));
   poseSeq(you, t, youSegs);
   you.parts.phone.visible = t < T('grill') - 0.2 || on(t, T('read') + 0.4, T('rub')) || on(t, T('podcast') - 0.4, TE('host') + 0.5);
   youScreen.map = t > T('host') ? SCREENS.arrested : t > T('podcast') - 0.4 ? SCREENS.podcast : SCREENS.home;
@@ -757,17 +827,22 @@ function seek(t) {
   you.shoeMat.color.set('#f4f4f1').lerp(new THREE.Color('#6b4a2c'), ez(t, T('rub') + 0.7, TE('rub') + 0.3) * 0.85);
   paper.visible = on(t, T('crossword') - 0.2, T('podcast') - 0.2);
   handHat.visible = on(t, T('police', 0.2), T('gnome', 0.53));
-  tint(you.skinMats, '#9fb58a', on(t, T('hisair') - 0.4, T('builds') + 0.45) ? 0.55 : 0);
+  tint(you.skinMats, '#9fb58a', t >= T('hisair') - 0.4 ? 0.55 * (1 - ez(t, 111.75, 112.5)) : 0);   // green in his air, fine again in the plants' air
 
   wax.root.visible = on(t, FRI_HIDE, T('saturday'));
   if (wax.root.visible) poseSeq(wax, t, waxSegs);
   wax.flame.visible = t > T('wax') + 0.35;
   wax.flame.scale.set(0.016, 0.03 * (1 + 0.2 * Math.sin(t * 30)), 0.016);
 
-  miniYou.root.visible = t > T('builds') + 0.3;
-  if (miniYou.root.visible) applyPose(miniYou, { pos: [1.0, 0, 1.6], yaw: 25 + Math.sin(t * 0.7) * 20, armR: { ik: [-0.135, 1.13, 0.2], pole: [-0.7, 1.0, -0.6] }, wristR: [-20, -60, 10], head: [t > T('case') ? -20 : 0, 0, 0], expr: t > T('xword') + 0.3 ? 'confused' : t > T('case') - 0.2 ? 'shocked' : 'worried' });
 
   extrasPose(t);
+
+  // ---- 221B and the yard behind it
+  if (inBaker) {
+    bk.door.rotation.y = -deg(104) * ez(t, DOOR_OPEN[0], DOOR_OPEN[1], ease.cubicOut);
+    for (const p of yardPops) { const s = spring(t, p.t0, { freq: 2.6, damp: 0.42 }); p.o.visible = t >= p.t0; if (p.o.visible) p.set(Math.max(s, 0.001)); }
+    ld.tentLight.intensity = 1.0 * ez(t, PLANTS0, PLANTS0 + 0.6);
+  }
 
   // ---- props
   const tentUp = spring(t, T('grill', 0.55), { freq: 2.2, damp: 0.38 });
@@ -853,11 +928,16 @@ function seek(t) {
   }
 
   // ---- fx
-  for (const p of [smoke, darkSmoke, fogP, water, portal]) p.begin();
+  for (const p of [smoke, darkSmoke, fogP, water, portal, soot]) p.begin();
   ripples.begin();
   // the London-fog swirl Holmes falls out of
-  if (t < 2.2) for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2 + t * 1.4, r = 1.6 + Math.sin(i * 1.7) * 0.4; const k = 1 - ez(t, 1.0, 2.2); portal.put(POND[0] + Math.cos(a) * r, 24.8 + Math.sin(i * 2.3) * 0.35, POND[2] + Math.sin(a) * r, (0.55 + 0.2 * hash(i)) * k); }
-  if (t < 1.2) for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - t; portal.put(POND[0] + Math.cos(a) * 0.8, 25.0, POND[2] + Math.sin(a) * 0.8, 0.45 * (1 - ez(t, 0.6, 1.2))); }
+  // (the same swirl gathers again over London at the end, offset by LOOP, so the last frame is the first)
+  const swirl = (tt, O, gather) => {
+    if (tt < 2.2) for (let i = 0; i < 26; i++) { const g = gather(i), a = i / 26 * Math.PI * 2 + tt * 1.4, r = (1.6 + Math.sin(i * 1.7) * 0.4) * (1 + 1.8 * (1 - g)); const k = 1 - ez(tt, 1.0, 2.2); portal.put(O[0] + POND[0] + Math.cos(a) * r, 24.8 + Math.sin(i * 2.3) * 0.35 - 3.5 * (1 - g), O[2] + POND[2] + Math.sin(a) * r, (0.55 + 0.2 * hash(i)) * k * g); }
+    if (tt < 1.2) for (let i = 0; i < 10; i++) { const g = gather(i + 26), a = i / 10 * Math.PI * 2 - tt, r = 0.8 * (1 + 2.5 * (1 - g)); portal.put(O[0] + POND[0] + Math.cos(a) * r, 25.0 - 3.0 * (1 - g), O[2] + POND[2] + Math.sin(a) * r, 0.45 * (1 - ez(tt, 0.6, 1.2)) * g); }
+  };
+  swirl(t, [0, 0, 0], () => 1);
+  if (t > DUR - 3) swirl(t - DUR, LOOP, (i) => ez(t, DUR - 2.6 + 0.9 * hash(i * 3.7 + 1), DUR - 0.4, ease.cubicOut));
   splash(water, t, { t0: FALL1, at: [POND[0], 0.1, POND[2]], n: 34, speed: 2.4, up: 4.6, size: 0.045, life: 1.1 });
   for (let i = 0; i < 4; i++) ripples.ring(t, FALL1 + i * 0.18, [POND[0], 0.06, POND[2]], { maxR: 1.2, life: 1.4 });
   for (let i = 0; i < 3; i++) ripples.ring(t, 3.6 + i * 0.25, [POND[0] + 0.6, 0.06, POND[2]], { maxR: 0.5, life: 0.8 });
@@ -883,8 +963,18 @@ function seek(t) {
     emit(fogP, t, { t0: T('takehim') - 0.3, rate: 22, life: 2.0, origin: (ts) => { const a = ts * 7; return [0.9 + Math.cos(a) * 0.85, 0.3 + (ts - T('takehim')) * 0.9, 1.9 + Math.sin(a) * 0.85]; }, vel: [0, 0.9, 0], spread: 0.4, size: 0.32, grow: 1.4, seed: 11 });
   }
   if (on(t, TE('takeyou'), T('builds') + 0.6)) emit(fogP, t, { t0: TE('takeyou'), t1: T('hisair') + 0.6, rate: 16, life: 1.8, origin: (ts) => bk3(1.6 + hash(ts * 3) * 2.6, 0.4 + hash(ts * 5) * 1.6, -1.2 + hash(ts * 7) * 1.6), vel: [0.9, 0.2, -0.3], spread: 0.5, size: 0.22, grow: 1.3, seed: 12 });
-  // YOU dissolves into a puff of London fog (and turns up again in the glass case)
-  emit(fogP, t, { t0: T('builds') + 0.1, t1: T('builds') + 0.55, rate: 45, life: 0.9, origin: (ts) => bk3(2.4 + (hash(ts * 13) - 0.5) * 0.5, 0.3 + hash(ts * 17) * 1.5, 0.3 + (hash(ts * 19) - 0.5) * 0.5), vel: [0, 0.35, 0], spread: 0.3, size: 0.26, grow: 1.2, seed: 13 });
+  // London: soot from the chimney pots, Holmes's pipe
+  if (inBaker && t > 106.0) {
+    ld.chimneys.slice(0, 7).forEach((c, i) => emit(soot, t, { t0: 100 + i * 0.37, rate: 1.6, life: 4.5, origin: c, vel: [0.35, 0.55, 0.12], spread: 0.35, size: 0.32, grow: 2.2, seed: 30 + i }));
+    emit(smoke, t, { t0: 106.9, rate: 5, life: 2.0, origin: () => wpos(holmes.parts.pipe, [0, -0.01, 0.13]), vel: [0.05, 0.38, 0.05], spread: 0.22, size: 0.07, grow: 1.7, seed: 12 });
+    // the smoke lid over the yard the crane rises through
+    // (the lens goes up through a gap in it, so no puff ever fills the frame)
+    if (t > T('comesback') - 1) for (let i = 0; i < 110; i++) {
+      const x = (hash(i * 3.1) - 0.5) * 24 + (t - 110) * 0.25, z = (hash(i * 7.7) - 0.5) * 24, r = 0.55 + hash(i * 2.9) * 0.7;
+      if (Math.hypot(x, z - 0.1) < r + 3.4) continue;
+      fogP.put(CLEAN_EYE[0] + x, 7.6 + hash(i * 5.3) * 2.6, CLEAN_EYE[2] + z, r);
+    }
+  }
   // cough puffs: a little burst of London out of the mouth, round the fist, on every cough
   const coughPuffs = (c, segs, evs, pool) => { for (const [tc, a] of evs) {
     const x = t - tc; if (x < 0.04 || x > 0.8) continue;
@@ -901,7 +991,7 @@ function seek(t) {
   } };
   if (t < 11.5) coughPuffs(holmes, holmesSegs, CUE.holmesCough, darkSmoke);
   if (on(t, T('hisair') - 0.5, T('builds'))) coughPuffs(you, youSegs, CUE.youCough, fogP);
-  for (const p of [smoke, darkSmoke, fogP, water, portal]) p.end();
+  for (const p of [smoke, darkSmoke, fogP, water, portal, soot]) p.end();
   ripples.end();
   // (puffs are kept off the lens after the camera is placed, below)
 
@@ -937,25 +1027,17 @@ function seek(t) {
   for (const l of nb.lamps) l.material.emissiveIntensity = night * 1.4;
   gateLight.intensity = night * 9; porchLight.intensity = night * 5;
   tentLight.intensity = hPhone.visible ? 3.2 : 0;
-  bk.lampL.intensity = inBaker ? 9 : 0; bk.lampT.intensity = inBaker ? 6 : 0;
+  bk.lampL.intensity = inBaker ? 9 : 0; bk.lampT.intensity = inBaker ? 6 * (1 - ez(t, 107.2, 107.9)) + 2 : 0;
   bk.fire.forEach((f, i) => { f.scale.set(0.1, 0.16 * (1 + 0.3 * Math.sin(t * 12 + i * 2)), 0.08); });
   const faceTint = new THREE.Color('#ffffff').lerp(new THREE.Color('#7d8cbc'), night * 0.55 * (inBaker ? 0.3 : 1));
   for (const m of faceMats) m.color.copy(faceTint);
   void pr;
 
-  // ---- case + crossword in 221B
-  const build = ez(t, T('builds') + 0.1, T('builds') + 1.1, ease.backOut);
-  bk.panes.scale.set(1, Math.max(build, 0.001), 1);
-  bk.panes.visible = build > 0.01;
-  const xu = ramp(t, T('xword') - 0.15, T('xword') + 0.35);
-  bk.xword.visible = t > T('xword') - 0.15;
-  bk.xword.position.y = 0.004 + (1 - ease.cubicIn(xu)) * 0.55 + (xu >= 1 ? 0.03 * Math.max(0, Math.sin((t - T('xword') - 0.35) * 20)) * Math.exp(-(t - T('xword') - 0.35) * 8) : 0);
-
   // ---- camera
   const cs = camPath.apply(camera, t);
   for (const p of [smoke, darkSmoke, portal]) p.avoid(cs.eye, 0.3);
   fogP.avoid(cs.eye, 0.6, inBaker ? 1 : 0.15);
-  camera.near = on(t, T('backyard') + 0.3, T('xword') - 0.4) ? 0.004 : 0.03;
+  camera.near = 0.03;
   if (window.__camOverride) { const o = window.__camOverride; camera.position.set(...o.eye); camera.up.set(0, 1, 0); camera.lookAt(...o.look); camera.fov = o.fov; }   // staging aid only
   camera.updateProjectionMatrix();
   // icons face the camera
@@ -1076,7 +1158,7 @@ function renderAt(t, n) {
 }
 
 window.__film = {
-  W, H, FPS, duration: DUR, frames: Math.ceil(DUR * FPS),
+  W, H, FPS, duration: DUR, frames: Math.round(DUR * FPS),
   samplesFor(i) { const t = i / FPS; return clamp(Math.ceil(travel(t) / 9), 1, 10); },
   frame(i, n) { const t = i / FPS; const s = n ?? this.samplesFor(i); renderAt(t, s); return { url: out.toDataURL('image/jpeg', 0.93), samples: s }; },
   still(t, n = 1) { renderAt(t, n); return out.toDataURL('image/jpeg', 0.9); },
@@ -1085,6 +1167,6 @@ window.__film = {
   probe(t) { seek(t); const r = (v) => v.map((x) => +x.toFixed(2)); const c = camPath.at(t); const near = []; for (const [nm, P] of Object.entries({ smoke, darkSmoke, fogP, portal })) for (const m of P.meshes) if (m.visible) near.push([nm, +camera.position.distanceTo(m.position).toFixed(2), +m.scale.x.toFixed(2)]); near.sort((x, y) => x[1] / x[2] - y[1] / y[2]); return { near: near.slice(0, 4), hHead: r(hHead()), phone: r(phoneW()), holmes: r(wpos(holmes.root)), you: r(wpos(you.root)), d1: r(wpos(dets[0].root)), d2: r(wpos(dets[1].root)), ring: r(ring.position.toArray()), eye: r(c.eye), look: r(c.look) }; },
   chunks: tl.chunks.map((c) => [c.key, c.start, c.end]),
 };
-window.__dbg = { seek, holmes, you, wax, dets, nb, wpos, headOf, T, TE, camPath, camera, applyPose, H_SIT, SQUAT, KNEEL, CRAWL, KEYPAD, SEAM, YOU_LOCK, YOU_LOCK_YAW, THREE };
+window.__dbg = { seek, holmes, you, wax, dets, nb, wpos, headOf, T, TE, camPath, camera, yardPops, applyPose, H_SIT, SQUAT, KNEEL, CRAWL, KEYPAD, SEAM, YOU_LOCK, YOU_LOCK_YAW, THREE };
 if (q.has('t')) { renderAt(+q.get('t'), 1); }
 window.__ready = true;

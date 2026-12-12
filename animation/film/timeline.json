@@ -1,5 +1,5 @@
 {
- "duration": 113.949,
+ "duration": 117.367,
  "chunks": [
   {
    "key": "hook",
@@ -1958,38 +1958,102 @@
    ]
   },
   {
-   "key": "case",
-   "text": "A glass case.",
+   "key": "plants",
+   "text": "He fills the tent with houseplants.",
    "start": 109.746,
-   "end": 110.596,
+   "end": 111.485,
    "words": [
     {
-     "w": "A",
+     "w": "He",
      "t": 109.746
     },
     {
-     "w": "glass",
-     "t": 109.956
+     "w": "fills",
+     "t": 109.927
     },
     {
-     "w": "case.",
-     "t": 110.276
+     "w": "the",
+     "t": 110.171
+    },
+    {
+     "w": "tent",
+     "t": 110.372
+    },
+    {
+     "w": "with",
+     "t": 110.595
+    },
+    {
+     "w": "houseplants.",
+     "t": 110.818
     }
    ]
   },
   {
-   "key": "xword",
-   "text": "A crossword.",
-   "start": 110.996,
-   "end": 111.749,
+   "key": "cleanair",
+   "text": "That's the clean air.",
+   "start": 111.785,
+   "end": 112.722,
    "words": [
     {
-     "w": "A",
-     "t": 110.996
+     "w": "That's",
+     "t": 111.785
     },
     {
-     "w": "crossword.",
-     "t": 111.182
+     "w": "the",
+     "t": 112.051
+    },
+    {
+     "w": "clean",
+     "t": 112.253
+    },
+    {
+     "w": "air.",
+     "t": 112.498
+    }
+   ]
+  },
+  {
+   "key": "comesback",
+   "text": "Then one day, the fog comes back for him...",
+   "start": 113.322,
+   "end": 115.305,
+   "words": [
+    {
+     "w": "Then",
+     "t": 113.322
+    },
+    {
+     "w": "one",
+     "t": 113.522
+    },
+    {
+     "w": "day,",
+     "t": 113.703
+    },
+    {
+     "w": "the",
+     "t": 113.979
+    },
+    {
+     "w": "fog",
+     "t": 114.16
+    },
+    {
+     "w": "comes",
+     "t": 114.342
+    },
+    {
+     "w": "back",
+     "t": 114.686
+    },
+    {
+     "w": "for",
+     "t": 114.886
+    },
+    {
+     "w": "him...",
+     "t": 115.067
     }
    ]
   }

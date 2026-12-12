@@ -2,7 +2,8 @@
   "voice": "am_michael",
   "speed": 1.15,
   "lead_in": 0.6,
-  "tail": 2.2,
+  "tail": 2.0,
+  "align_fps": 30,
   "chunks": [
     ["hook", "If Sherlock Holmes falls into your backyard,", 0.08],
     ["home", "he has a new home.", 0.45],
@@ -63,7 +64,8 @@
     ["hisair", "You can't breathe his air.", 0.4],
     ["builds", "So he builds you a new home.", 0.25],
     ["backyard", "A backyard, just like yours.", 0.35],
-    ["case", "A glass case.", 0.4],
-    ["xword", "A crossword.", 0.0]
+    ["plants", "He fills the tent with houseplants.", 0.3],
+    ["cleanair", "That's the clean air.", 0.6],
+    ["comesback", "Then one day, the fog comes back for him.", 0.0, "Then one day, the fog comes back for him..."]
   ]
 }

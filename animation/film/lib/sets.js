@@ -1,5 +1,5 @@
 // Every set of the one-take: yard, street, town, police station (with interior),
-// town hall, and 221B Baker Street with the glass case. Units are metres, Y up.
+// town hall, 221B Baker Street, and the London yard behind it. Units are metres, Y up.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { toon, flat, rng, canvasTexture, grassTexture, woodTexture, makeCanvas } from '../../src/toon.js';
@@ -340,15 +340,25 @@ function wallpaper() {
   return canvasTexture(c, { repeat: [5, 2] });
 }
 
-export function buildBakerStreet(parent, makeMiniYou) {
+// the outline of a wall with a doorway notched out of its foot (no holes: earcut stays simple)
+function wallWithDoor(w, h, d0, d1, dh) {
+  const sh = new THREE.Shape();
+  sh.moveTo(-w / 2, 0); sh.lineTo(d0, 0); sh.lineTo(d0, dh); sh.lineTo(d1, dh); sh.lineTo(d1, 0);
+  sh.lineTo(w / 2, 0); sh.lineTo(w / 2, h); sh.lineTo(-w / 2, h); sh.closePath();
+  return new THREE.ShapeGeometry(sh);
+}
+
+export function buildBakerStreet(parent) {
   const B = group(parent, [300, 0, 0]);
   const wpMat = toon('#ffffff', { map: wallpaper(), outline: false });
   add(B, new THREE.PlaneGeometry(9, 7), toon('#5a3b28', { map: canvasTexture(woodTexture(8, '#6a4630'), { repeat: [6, 2] }), outline: false }), [0, 0, 0], { rot: [-Math.PI / 2, 0, 0], cast: false });
   add(B, new THREE.PlaneGeometry(5, 3.2), toon('#7a2e2e', { outline: false }), [0.2, 0.01, 0.4], { rot: [-Math.PI / 2, 0, 0], cast: false }); // rug
   add(B, new THREE.PlaneGeometry(9, 3.6), wpMat, [0, 1.8, -3.5], { cast: false });
   add(B, new THREE.PlaneGeometry(7, 3.6), wpMat, [-4.5, 1.8, 0], { rot: [0, Math.PI / 2, 0], cast: false });
-  add(B, new THREE.PlaneGeometry(7, 3.6), wpMat, [4.5, 1.8, 0], { rot: [0, -Math.PI / 2, 0], cast: false });
-  add(B, new THREE.PlaneGeometry(9, 7), toon('#d8c8a8', { outline: false, side: THREE.DoubleSide }), [0, 3.6, 0], { rot: [Math.PI / 2, 0, 0], cast: false });
+  // right wall: the back door out to the yard is cut into it (z 1.75..2.75, 2.15 high)
+  const wpDoor = wallpaper(); wpDoor.repeat.set(5 / 7, 2 / 3.6);
+  add(B, wallWithDoor(7, 3.6, 1.75, 2.75, 2.15), toon('#ffffff', { map: wpDoor, outline: false }), [4.5, 0, 0], { rot: [0, -Math.PI / 2, 0], cast: false });
+  add(B, new THREE.PlaneGeometry(9, 10.5), toon('#d8c8a8', { outline: false, side: THREE.DoubleSide }), [0, 3.6, 1.75], { rot: [Math.PI / 2, 0, 0], cast: false });   // runs on over the camera's head, under the house
   add(B, rbox(9, 0.2, 0.08), toon('#3a2618'), [0, 0.1, -3.46]);
   // fireplace on the back wall
   const fp = group(B, [-1.6, 0, -3.35]);
@@ -369,6 +379,18 @@ export function buildBakerStreet(parent, makeMiniYou) {
   const fogPane = add(win, new THREE.PlaneGeometry(1.4, 1.8), new THREE.MeshBasicMaterial({ color: '#d8c890', fog: false }), [0, 0, 0.05], { cast: false });
   add(win, rbox(0.06, 1.8, 0.06), toon('#3a2618'), [0, 0, 0.08]);
   add(win, rbox(1.4, 0.06, 0.06), toon('#3a2618'), [0, 0, 0.08]);
+  // the doorway: painted reveals through the thickness of the wall, and the door itself (hinged on its far side, opens out)
+  const trim = toon('#e9e1cf');
+  add(B, new THREE.BoxGeometry(0.27, 2.15, 0.04), trim, [4.625, 1.075, 1.73]);
+  add(B, new THREE.BoxGeometry(0.27, 2.15, 0.04), trim, [4.625, 1.075, 2.77]);
+  add(B, new THREE.BoxGeometry(0.27, 0.04, 1.08), trim, [4.625, 2.17, 2.25]);
+  const door = group(B, [4.7, 0, 2.735]);
+  const doorM = toon('#2f4f3a');
+  add(door, rbox(0.05, 2.12, 0.95, 0.01), doorM, [0, 1.07, -0.48]);
+  for (const sx of [-1, 1]) {
+    for (const [y, h] of [[0.55, 0.7], [1.5, 0.85]]) add(door, rbox(0.012, h, 0.66, 0.004), toon('#284536'), [sx * 0.028, y, -0.48]);
+    add(door, SPH, toon('#c9a03c'), [sx * 0.045, 1.0, -0.86], { scale: [0.03, 0.03, 0.03] });
+  }
   // armchairs + violin
   const chair = (x, z, ry, col) => {
     const c = group(B, [x, 0, z], ry);
@@ -382,56 +404,178 @@ export function buildBakerStreet(parent, makeMiniYou) {
   const violin = group(chairR, [0.1, 0.58, 0.05], 0);
   add(violin, SPH, toon('#a4521f'), [0, 0, 0], { scale: [0.14, 0.03, 0.22] });
   add(violin, rbox(0.04, 0.02, 0.3), toon('#2a1a10'), [0, 0.02, 0.32]);
-  // the table and the glass (Wardian) case
+  // the table, with chemistry on it
   const table = group(B, [1.2, 0, 0.2]);
   add(table, geo.cyl(0.85, 0.85, 0.07, 40), toon('#6a4630'), [0, 0.82, 0]);
   add(table, geo.cyl(0.09, 0.14, 0.8, 16), toon('#5a3b28'), [0, 0.41, 0]);
   add(table, geo.cyl(0.4, 0.4, 0.05, 24), toon('#5a3b28'), [0, 0.03, 0]);
-  const caseG = group(table, [0, 0.86, 0]);
-  const brass = toon('#c9a03c');
-  const cw = 1.0, cd = 0.7, ch = 0.55;
-  add(caseG, rbox(cw + 0.06, 0.06, cd + 0.06, 0.01), toon('#3a2618'), [0, 0.03, 0]);
-  const glassM = new THREE.MeshBasicMaterial({ color: '#dff2ff', transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
-  glassM.userData.outlineParameters = { visible: false };
-  const panes = group(caseG, [0, 0.06, 0]);
-  add(panes, new THREE.PlaneGeometry(cw, ch), glassM, [0, ch / 2, cd / 2], { cast: false });
-  add(panes, new THREE.PlaneGeometry(cw, ch), glassM, [0, ch / 2, -cd / 2], { cast: false });
-  add(panes, new THREE.PlaneGeometry(cd, ch), glassM, [cw / 2, ch / 2, 0], { rot: [0, Math.PI / 2, 0], cast: false });
-  add(panes, new THREE.PlaneGeometry(cd, ch), glassM, [-cw / 2, ch / 2, 0], { rot: [0, Math.PI / 2, 0], cast: false });
-  for (const s of [-1, 1]) add(panes, new THREE.PlaneGeometry(cw, Math.hypot(cd / 2, 0.22)), glassM, [0, ch + 0.11, s * cd / 4], { rot: [-s * (Math.PI / 2 - Math.atan2(0.22, cd / 2)), 0, 0], cast: false });
-  const bar = (a, b) => { const A = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b), d = Bv.clone().sub(A); const m = add(panes, geo.cyl(0.009, 0.009, d.length(), 8), brass, A.clone().add(Bv).multiplyScalar(0.5).toArray(), { cast: false }); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); };
-  for (const x of [-cw / 2, cw / 2]) for (const z of [-cd / 2, cd / 2]) bar([x, 0, z], [x, ch, z]);
-  for (const z of [-cd / 2, cd / 2]) bar([-cw / 2, ch, z], [cw / 2, ch, z]);
-  for (const x of [-cw / 2, cw / 2]) { bar([x, ch, -cd / 2], [x, ch + 0.22, 0]); bar([x, ch, cd / 2], [x, ch + 0.22, 0]); bar([x, 0, -cd / 2], [x, 0, cd / 2]); }
-  bar([-cw / 2, ch + 0.22, 0], [cw / 2, ch + 0.22, 0]);
-  // the miniature backyard inside (scale 1:12)
-  const mini = group(caseG, [0, 0.065, 0]);
-  const sc = 1 / 12;
-  const miniGrass = canvasTexture(grassTexture(9), { repeat: [3, 2] });
-  add(mini, new THREE.PlaneGeometry(cw - 0.02, cd - 0.02), toon('#ffffff', { map: miniGrass, outline: false }), [0, 0.002, 0], { rot: [-Math.PI / 2, 0, 0], cast: false });
-  const mf = group(mini, [0, 0, 0]); mf.scale.setScalar(sc);
-  buildFence(mf, { z: -3.9, x0: -5.8, x1: 5.8, height: 1.85 });
-  const mt = buildTent(mf, [-2.2, 0, -1.8]);
-  mt.flap.visible = false;
-  buildGrill(mf, [3.2, 0, -1.6]);
-  buildGnome(mf, [-4.6, 0, -3.2], 0.4);
-  buildBush(mf, [4.5, 0, -3.4], { s: 0.9 });
-  const miniYou = makeMiniYou ? makeMiniYou() : null;
-  if (miniYou) { mf.add(miniYou.root); }
-  // crossword booklet that drops in
-  const cwc = makeCanvas(256, 320), xg = cwc.getContext('2d');
-  xg.fillStyle = '#f4efe2'; xg.fillRect(0, 0, 256, 320); xg.fillStyle = '#c8102e'; xg.fillRect(0, 0, 256, 70);
-  xg.fillStyle = '#fff'; xg.font = '800 44px Poppins'; xg.textAlign = 'center'; xg.fillText('EASY', 128, 52);
-  xg.fillStyle = '#111'; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { xg.strokeStyle = '#111'; xg.lineWidth = 2; xg.strokeRect(38 + i * 30, 95 + j * 30, 30, 30); if ((i * 7 + j * 3) % 5 === 0) xg.fillRect(38 + i * 30, 95 + j * 30, 30, 30); }
-  const xword = add(mini, new THREE.PlaneGeometry(0.06, 0.075), new THREE.MeshToonMaterial({ map: canvasTexture(cwc) }), [0.12, 0.004, 0.1], { rot: [-Math.PI / 2, 0, 0.3], cast: false });
+  for (const [x, z, h, c] of [[-0.3, -0.2, 0.22, '#7fbf9a'], [-0.1, -0.35, 0.16, '#d98c5f'], [0.25, -0.15, 0.26, '#9db6d9']]) {
+    add(table, geo.cyl(0.035, 0.05, h, 16), toon(c), [x, 0.86 + h / 2, z]);
+  }
+  add(table, rbox(0.3, 0.05, 0.22, 0.01), toon('#8a2f2a'), [0.2, 0.88, 0.3], { rot: [0, 0.4, 0] });
   const lampL = new THREE.PointLight(0xffc27a, 0, 9, 1.3); lampL.position.set(-1.6, 1.0, -2.6); B.add(lampL);
   const lampT = new THREE.PointLight(0xffd8a0, 0, 7, 1.2); lampT.position.set(1.4, 2.6, 1.4); B.add(lampT);
   // gas lamp on the wall
   add(B, SPH, toon('#fff0c0', { emissive: '#ffc060', emissiveIntensity: 1 }), [3.0, 2.3, -3.4], { scale: [0.12, 0.16, 0.12], cast: false });
-  return { B, fire, table, caseG, panes, mini, mf, miniYou, xword, lampL, lampT, fogPane, origin: [300, 0, 0] };
+  return { B, fire, table, door, lampL, lampT, fogPane, origin: [300, 0, 0] };
 }
 
-// ------------------------------------------------------------------ billboard icons
+// ---------------------------------------------------------------- London: the yard behind 221B, built just like yours
+function brickCanvas(base, seed = 3, { windows = null, lit = 0.25 } = {}) {
+  // 8 bricks x 16 courses per tile; optional painted sash windows for the far terraces
+  const c = makeCanvas(256, 256), g = c.getContext('2d'), r = rng(seed);
+  g.fillStyle = '#a89a80'; g.fillRect(0, 0, 256, 256);
+  const col = new THREE.Color(base);
+  for (let row = 0; row < 16; row++) {
+    const off = (row % 2) * 16;
+    for (let x = -32; x < 256 + 32; x += 32) {
+      const k = 0.82 + r() * 0.3;
+      g.fillStyle = '#' + col.clone().multiplyScalar(k).getHexString();
+      g.fillRect(x + off + 1.5, row * 16 + 1.5, 29, 13);
+    }
+  }
+  if (windows) for (const [x, y, w, h] of windows) {
+    g.fillStyle = '#efe6d2'; g.fillRect(x - 4, y - 4, w + 8, h + 8);
+    g.fillStyle = r() < lit ? '#f2c873' : '#39424c'; g.fillRect(x, y, w, h);
+    g.fillStyle = '#efe6d2'; g.fillRect(x, y + h / 2 - 2, w, 4); g.fillRect(x + w / 2 - 2, y, 4, h);
+  }
+  return c;
+}
+
+const PLANT_GREENS = ['#3f8f4a', '#2f7a3f', '#5aa452', '#4b9a5c', '#6fae4e'];
+const POT_COLS = ['#c2673f', '#b85c3a', '#e2dccd', '#3f6f8f', '#c9a03c'];
+// a potted houseplant, origin at the foot of the pot
+export function buildPlant(parent, pos, kind, s = 1, seed = 1) {
+  const g = group(parent, pos, seed * 1.7); g.scale.setScalar(s);
+  const r = rng(seed + 17);
+  const pot = toon(POT_COLS[seed % POT_COLS.length]);
+  add(g, geo.cyl(0.105, 0.075, 0.19, 18), pot, [0, 0.095, 0]);
+  add(g, geo.cyl(0.12, 0.12, 0.04, 18), pot, [0, 0.19, 0]);
+  add(g, geo.cyl(0.098, 0.098, 0.012, 18), toon('#4a3626'), [0, 0.206, 0], { cast: false });
+  const leaf = toon(PLANT_GREENS[(seed * 3) % PLANT_GREENS.length]);
+  const leaf2 = toon(PLANT_GREENS[(seed * 3 + 2) % PLANT_GREENS.length]);
+  const stemM = toon('#4f7a3a');
+  const blade = (a, tilt, len, w, m, y0 = 0.2) => {   // a leaf from the soil, swung out by `tilt` (rad from vertical)
+    const j = group(g, [0, y0, 0], a);
+    const k = new THREE.Group(); k.rotation.x = tilt; j.add(k);
+    add(k, SPH, m, [0, len / 2, 0], { scale: [w, len / 2, w * 0.28] });
+  };
+  if (kind === 'fern') {
+    for (let i = 0; i < 11; i++) blade(i / 11 * Math.PI * 2 + r() * 0.3, 0.75 + r() * 0.5, 0.34 + r() * 0.1, 0.045, i % 2 ? leaf : leaf2);
+    for (let i = 0; i < 5; i++) blade(i / 5 * Math.PI * 2 + 0.4, 0.25 + r() * 0.2, 0.3, 0.04, leaf);
+  } else if (kind === 'snake') {
+    for (let i = 0; i < 7; i++) blade(i / 7 * Math.PI * 2, 0.08 + r() * 0.16, 0.45 + r() * 0.25, 0.04, i % 2 ? toon('#4f8a3c') : toon('#7aa64a'));
+  } else if (kind === 'monstera') {
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * Math.PI * 2 + r() * 0.4, len = 0.32 + r() * 0.12, tilt = 0.45 + r() * 0.35;
+      const j = group(g, [0, 0.2, 0], a); const k = new THREE.Group(); k.rotation.x = tilt; j.add(k);
+      add(k, geo.cyl(0.008, 0.01, len, 6), stemM, [0, len / 2, 0]);
+      add(k, SPH, i % 2 ? leaf : leaf2, [0, len + 0.05, 0.05], { scale: [0.13, 0.11, 0.018], rot: [-0.9, 0, 0] });
+    }
+  } else if (kind === 'palm') {
+    add(g, geo.cyl(0.018, 0.024, 0.32, 8), stemM, [0, 0.36, 0]);
+    for (let i = 0; i < 7; i++) { const j = group(g, [0, 0.5, 0], i / 7 * Math.PI * 2 + r() * 0.3); const k = new THREE.Group(); k.rotation.x = 1.0 + r() * 0.35; j.add(k); add(k, SPH, i % 2 ? leaf : leaf2, [0, 0.2, 0], { scale: [0.05, 0.22, 0.012] }); }
+  } else {
+    for (const [x, y, z, rr] of [[0, 0.36, 0, 0.17], [0.1, 0.3, 0.06, 0.12], [-0.1, 0.31, -0.04, 0.13], [0.02, 0.46, -0.05, 0.11]]) add(g, SPH, rr > 0.15 ? leaf : leaf2, [x, y, z], { scale: [rr, rr * 0.9, rr] });
+  }
+  return g;
+}
+
+export function buildLondon(parent, { tent: TP = [309, 0, -0.5], pond: PP = [312.6, 0, 1.4], grillAt: GP = [314.3, 0, -1.6], chairsAt: CP = [311.4, 0, 2.7] } = {}) {
+  const L = group(parent, [0, 0, 0]); L.name = 'london';
+  const X0 = 304.75, X1 = 315.6, Z1 = 5.5;   // the yard: from the back wall of 221B to the far fence, side fences at z = ±5.5
+  // ground: lawn in the yard, sooty dirt beyond
+  add(L, new THREE.PlaneGeometry(60, 110), toon('#5f5a49', { outline: false }), [X0 + 30, -0.004, 0], { rot: [-Math.PI / 2, 0, 0], cast: false });
+  const grass = canvasTexture(grassTexture(5), { repeat: [3.2, 3.2], aniso: 16 });
+  add(L, new THREE.PlaneGeometry(X1 - X0, Z1 * 2), toon('#ffffff', { map: grass, outline: false }), [(X0 + X1) / 2, 0.002, 0], { rot: [-Math.PI / 2, 0, 0], cast: false });
+
+  // the back of 221B: brick, with the room's window and the back door (z 1.75..2.75)
+  const bc = brickCanvas('#8f7552', 4);
+  const brickMap = (w, h) => canvasTexture(bc, { repeat: [w / 2.4, h / 1.6] });
+  const fMap = canvasTexture(bc, { repeat: [1 / 2.4, 1 / 1.6] });
+  add(L, wallWithDoor(14, 10.5, -2.75, -1.75, 2.15), toon('#ffffff', { map: fMap }), [X0, 0, 0], { rot: [0, Math.PI / 2, 0] });
+  add(L, rbox(8.7, 6.8, 14, 0.02), toon('#ffffff', { map: brickMap(14, 6.8) }), [X0 - 4.37, 7.1, 0]);   // the house above the sitting room
+  const trimL = toon('#efe6d2');
+  for (const z of [1.68, 2.82]) add(L, rbox(0.1, 2.3, 0.13, 0.015), trimL, [X0 + 0.04, 1.15, z]);
+  add(L, rbox(0.12, 0.14, 1.3, 0.015), trimL, [X0 + 0.05, 2.24, 2.25]);
+  add(L, rbox(0.55, 0.14, 1.4, 0.02), toon('#a8a298'), [X0 + 0.27, 0.07, 2.25]);   // stone step
+  const sash = (y, z, lit) => {
+    add(L, rbox(0.1, 1.75, 1.15, 0.015), trimL, [X0 + 0.04, y, z]);
+    add(L, new THREE.PlaneGeometry(0.95, 1.55), new THREE.MeshBasicMaterial({ color: lit ? '#f4cf86' : '#3c4650' }), [X0 + 0.1, y, z], { rot: [0, Math.PI / 2, 0], cast: false });
+    add(L, rbox(0.05, 0.05, 0.95, 0.01), trimL, [X0 + 0.12, y, z]);
+    add(L, rbox(0.05, 1.55, 0.05, 0.01), trimL, [X0 + 0.12, y, z]);
+    add(L, rbox(0.22, 0.08, 1.3, 0.015), trimL, [X0 + 0.1, y - 0.86, z]);
+  };
+  sash(1.8, -0.8, true);   // the sitting room
+  for (const [y, z, lit] of [[5.2, -4.2, false], [5.2, -0.8, true], [5.2, 2.6, false], [8.3, -4.2, false], [8.3, -0.8, false], [8.3, 2.6, true]]) sash(y, z, lit);
+  add(L, geo.cyl(0.05, 0.05, 10.4, 10), toon('#3a3d42'), [X0 + 0.12, 5.2, 4.9]);   // drainpipe
+  add(L, rbox(0.5, 0.35, 14.2, 0.02), toon('#e2d8c2'), [X0 - 0.05, 10.55, 0]);   // cornice
+
+  // chimney pots: where the soot comes from
+  const chimneys = [];
+  const stack = (x, y, z, n, col = '#7a5a40') => {
+    add(L, rbox(0.75, 1.5, 0.5 + n * 0.36, 0.02), toon(col), [x, y + 0.75, z]);
+    add(L, rbox(0.85, 0.12, 0.6 + n * 0.36, 0.02), toon('#5e4632'), [x, y + 1.52, z]);
+    for (let i = 0; i < n; i++) { const pz = z + (i - (n - 1) / 2) * 0.36; add(L, geo.cyl(0.09, 0.11, 0.42, 10), toon('#b8643e'), [x, y + 1.79, pz]); chimneys.push([x, y + 2.05, pz]); }
+  };
+  stack(X0 - 1.2, 10.5, -4.6, 4); stack(X0 - 1.2, 10.5, 4.2, 3);
+
+  // the terraces all round: neighbours' backs, soot-dark, lost in the fog
+  const looks = ['#8a5a44', '#7d6a50', '#94704c', '#6f5545', '#9a7a58'];
+  const terrace = (xFace, dir, z0, z1, seed) => {
+    const r = rng(seed); let z = z0;
+    while (z < z1) {
+      const w = 4.6 + r() * 1.6, h = 9.2 + r() * 2.8, d = 8;
+      const wins = []; for (let fl = 0; fl < 3; fl++) for (let c = 0; c < 2; c++) wins.push([40 + c * 120, 30 + fl * 78, 44, 52]);
+      const tex = canvasTexture(brickCanvas(looks[Math.floor(r() * looks.length)], seed + z, { windows: wins }), { repeat: [1, 1] });
+      const cx = xFace - dir * d / 2, cz = z + w / 2;
+      const m = add(L, rbox(d, h, w, 0.02), toon('#ffffff', { map: tex }), [cx, h / 2, cz], { cast: false });
+      m.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2; m.scale.set(1, 1, 1); m.geometry = rbox(w, h, d, 0.02);
+      add(L, rbox(d + 0.3, 0.3, w + 0.05, 0.02), toon('#4a4038'), [cx, h + 0.15, cz], { cast: false });
+      if (r() < 0.8) stack(cx + dir * (r() - 0.5) * 2, h, cz + (r() - 0.5) * 1.5, 2 + Math.floor(r() * 3), looks[Math.floor(r() * looks.length)]);
+      z += w + 0.05;
+    }
+  };
+  terrace(X0, 1, -42, -7.05, 31); terrace(X0, 1, 7.05, 42, 37);     // our side of the street, either side of 221B
+  terrace(X1 + 7.5, -1, -42, 42, 41);                              // the backs across the yards
+  // side walls between the gardens (the yards next door)
+  for (const z of [-Z1 - 7.5, Z1 + 7.5]) add(L, rbox(X1 + 7.4 - X0, 1.9, 0.25, 0.02), toon('#ffffff', { map: brickMap(10, 1.9) }), [(X0 + X1 + 7.4) / 2, 0.95, z]);
+
+  // the yard, just like yours: fences, tent, grill, pond, gnome, chairs, bushes (each pops in on its own)
+  const pops = [];
+  const fenceF = group(L, [X1, 0, 0], -Math.PI / 2); buildFence(fenceF, { z: 0, x0: -Z1, x1: Z1, seed: 6 });
+  const fenceN = group(L, [0, 0, -Z1]); buildFence(fenceN, { z: 0, x0: X0 + 0.05, x1: X1, seed: 7 });
+  const fenceS = group(L, [0, 0, Z1], Math.PI); buildFence(fenceS, { z: 0, x0: -X1, x1: -X0 - 0.05, seed: 8 });
+  const fences = [fenceF, fenceN, fenceS].map((f) => f.children[0]);
+  const tent = buildTent(L, TP, 0);
+  tent.roll.visible = true;
+  const grill = buildGrill(L, GP);
+  const pond = group(L, PP);
+  add(pond, new THREE.CircleGeometry(1.0, 48), toon('#5f7f86', { outline: false }), [0, 0.045, 0], { rot: [-Math.PI / 2, 0, 0], scale: [1.15, 1, 1], cast: false });
+  add(pond, new THREE.CircleGeometry(0.7, 48), toon('#7a9aa0', { outline: false }), [0.1, 0.05, 0.1], { rot: [-Math.PI / 2, 0, 0], scale: [1.2, 1, 1], cast: false });
+  const r = rng(23);
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; const ss = 0.12 + r() * 0.06; add(pond, SPH, toon(i % 3 ? '#8c8a82' : '#a6a39a'), [Math.cos(a) * 1.2, 0.06, Math.sin(a) * 1.05], { scale: [ss * 1.3, ss * 0.65, ss] }); }
+  const gnome = buildGnome(L, [PP[0] + 1.3, 0, PP[2] + 1.2], -0.6);
+  const chairs = group(L, CP);
+  for (const x of [-0.45, 0.45]) {
+    const c = group(chairs, [x, 0, 0], Math.PI);
+    add(c, rbox(0.55, 0.06, 0.5, 0.02), toon('#2f7d6d'), [0, 0.42, 0]);
+    add(c, rbox(0.55, 0.6, 0.06, 0.02), toon('#2f7d6d'), [0, 0.75, -0.24], { rot: [-0.25, 0, 0] });
+    for (const sx of [-0.24, 0.24]) for (const sz of [-0.2, 0.2]) add(c, geo.cyl(0.015, 0.015, 0.42), toon('#c9ced3'), [sx, 0.21, sz]);
+  }
+  const bushes = [buildBush(L, [X0 + 0.9, 0, -Z1 + 0.75], { s: 0.9 }), buildBush(L, [X1 - 0.8, 0, -Z1 + 0.8], { s: 1.0, color: '#55a04b' }), buildBush(L, [X1 - 0.75, 0, Z1 - 0.7], { s: 0.85 })];
+  pops.push({ o: pond, at: PP }, { o: tent.g, at: TP }, { o: grill.g, at: GP }, { o: gnome, at: [PP[0] + 1.3, 0, PP[2] + 1.2] }, { o: chairs, at: CP });
+  bushes.forEach((b) => pops.push({ o: b, at: b.position.toArray() }));
+
+  // houseplants for the tent: clean air, the Victorian way. Tent-local [x, z, kind, scale]
+  const PL = [[-0.5, -0.68, 'palm', 1.15], [0.05, -0.86, 'snake', 1.1], [0.55, -0.66, 'monstera', 1.1], [-0.86, -0.3, 'fern', 1.0], [0.88, -0.28, 'fern', 1.0],
+    [-0.92, 0.2, 'monstera', 0.9], [0.92, 0.22, 'snake', 0.95], [-0.72, 0.62, 'fern', 0.85], [0.74, 0.6, 'bush', 0.9], [-0.52, 0.93, 'snake', 0.7], [0.52, 0.93, 'fern', 0.72],
+    [-0.95, 1.45, 'monstera', 1.0], [1.3, 1.0, 'palm', 0.95], [-1.4, 0.9, 'fern', 1.05]];
+  const plants = PL.map(([x, z, k, sc], i) => ({ o: buildPlant(L, [TP[0] + x, 0, TP[2] + z], k, sc, i + 3), at: [TP[0] + x, 0, TP[2] + z] }));
+  const tentLight = new THREE.PointLight(0xe9ffe6, 0, 3.2, 1.4); tentLight.position.set(TP[0], 1.05, TP[2] - 0.15); L.add(tentLight);
+  return { L, fences, pops, tent, grill, pond, plants, chimneys, tentLight, X0, X1, Z1 };
+}
+
 export function iconTexture(kind) {
   const c = makeCanvas(256, 256), g = c.getContext('2d');
   const ink = '#2a1d17';

@@ -15,9 +15,10 @@ function hermite(p0, p1, m0, m1, u, h) {
 export class CameraPath {
   // keys: [{ t, eye, look, fov, roll = 0, mode = 'stop' | 'flow', lookMode, ease }]
   // ease on a key shapes the segment that ENDS at that key (overrides Hermite).
-  constructor(keys, { hand = [[0, 0.02]], shakes = [] } = {}) {
+  // loop: the film's length when it plays round, so the float in its last seconds runs into the float at t = 0
+  constructor(keys, { hand = [[0, 0.02]], shakes = [], loop = 0 } = {}) {
     this.keys = keys.slice().sort((a, b) => a.t - b.t);
-    this.hand = hand; this.shakes = shakes;
+    this.hand = hand; this.shakes = shakes; this.loop = loop;
   }
 
   sample(t, field) {
@@ -85,9 +86,10 @@ export class CameraPath {
     // operator's hand: slow two-sine float, scaled by distance to the subject
     const dist = Math.hypot(look[0] - eye[0], look[1] - eye[1], look[2] - eye[2]);
     const amp = keyed(t, this.hand) * Math.max(dist, 0.6);
-    const hx = noise1(t * 0.35, 1) * 0.6 + Math.sin(t * 0.83) * 0.4;
-    const hy = noise1(t * 0.31, 2) * 0.6 + Math.sin(t * 0.67 + 1) * 0.4;
-    const hz = noise1(t * 0.27, 3);
+    const float = (tt) => [noise1(tt * 0.35, 1) * 0.6 + Math.sin(tt * 0.83) * 0.4, noise1(tt * 0.31, 2) * 0.6 + Math.sin(tt * 0.67 + 1) * 0.4, noise1(tt * 0.27, 3), noise1(tt * 0.2, 7)];
+    let f = float(t);
+    if (this.loop && t > this.loop - 2) { const w = ramp(t, this.loop - 2, this.loop), k = w * w * (3 - 2 * w), g = float(t - this.loop); f = f.map((x, i) => x + (g[i] - x) * k); }
+    const [hx, hy, hz, hr] = f;
     let sx = 0, sy = 0;
     for (const [t0, a, dur = 0.45] of this.shakes) {
       sx += shake(t, t0, { dur, seed: t0 }) * a * dist;
@@ -96,7 +98,7 @@ export class CameraPath {
     return {
       eye: [eye[0] + hx * amp * 0.5, eye[1] + hy * amp * 0.35 + sy * 0.5, eye[2] + hz * amp * 0.4],
       look: [look[0] + hx * amp * 0.25 + sx, look[1] + hy * amp * 0.2 + sy, look[2]],
-      fov, roll: roll + noise1(t * 0.2, 7) * amp * 0.01 + sx * 0.02,
+      fov, roll: roll + hr * amp * 0.01 + sx * 0.02,
     };
   }
 
