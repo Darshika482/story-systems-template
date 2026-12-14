@@ -7,7 +7,7 @@ pauses are exact, then laid end to end. Writes:
   film/audio/narration.wav   mono, 24 kHz
   film/timeline.json         every chunk's start/end and every caption word's start
 
-Usage: python tts.py <kokoro-v1.0.onnx> <voices-v1.0.bin>
+Usage: python tts.py <kokoro-v1.0.onnx> <voices-v1.0.bin> [episode dir, default: this one]
 """
 import json
 import re
@@ -51,8 +51,8 @@ def word_times(words, start, dur):
     return out
 
 
-def main(model, voices):
-    cfg = json.loads((HERE / "narration.json").read_text())
+def main(model, voices, base=HERE):
+    cfg = json.loads((base / "narration.json").read_text())
     tts = Kokoro(model, voices)
     pieces = [np.zeros(int(cfg["lead_in"] * SR), np.float32)]
     t = cfg["lead_in"]
@@ -79,12 +79,12 @@ def main(model, voices):
         per = SR // cfg["align_fps"]
         voice = np.concatenate([voice, np.zeros(-len(voice) % per, np.float32)])
     voice *= 0.89 / max(np.abs(voice).max(), 1e-6)
-    (HERE / "audio").mkdir(exist_ok=True)
-    sf.write(HERE / "audio" / "narration.wav", voice, SR)
+    (base / "audio").mkdir(exist_ok=True)
+    sf.write(base / "audio" / "narration.wav", voice, SR)
     total = len(voice) / SR
-    (HERE / "timeline.json").write_text(json.dumps({"duration": round(total, 3), "chunks": chunks}, indent=1))
+    (base / "timeline.json").write_text(json.dumps({"duration": round(total, 3), "chunks": chunks}, indent=1))
     print(f"total {total:.2f}s")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], Path(sys.argv[3]).resolve() if len(sys.argv) > 3 else HERE)

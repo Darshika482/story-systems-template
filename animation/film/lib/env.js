@@ -93,12 +93,14 @@ export function buildEnv(scene) {
   scene.fog = new THREE.Fog(0xcfe7f4, 34, 140);
 
   const sunDir = new THREE.Vector3(-0.45, 0.62, 0.55).normalize();
+  const _sd = new THREE.Vector3();   // a shot may steer the sun (episode 2); episode 1 keeps the fixed direction
   const state = { night: 0 };
 
   return {
     dome, clouds, hemi, sun, state, uni,
     // keys: [[t, presetName], ...] with linear crossfade between consecutive keys
-    update(t, keys, { focus = [0, 1, 0], shadowSize = 8, fogOverride } = {}) {
+    update(t, keys, { focus = [0, 1, 0], shadowSize = 8, fogOverride, sunDir: sd } = {}) {
+      const dir = sd ? _sd.set(...sd).normalize() : sunDir;
       let p = PRESETS[keys[0][1]];
       for (let i = 1; i < keys.length; i++) {
         const [t1, n1] = keys[i], [t0, n0] = keys[i - 1];
@@ -108,11 +110,11 @@ export function buildEnv(scene) {
       if (fogOverride) p = blend(p, fogOverride.preset, fogOverride.k);
       uni.top.value.copy(p.top); uni.hor.value.copy(p.hor); uni.night.value = p.night; uni.sunDisc.value = p.sunDisc;
       uni.fogCol.value.copy(p.fog); uni.fogAmt.value = ramp(p.fogF, 60, 14) * 0.95;
-      uni.sunDir.value.copy(sunDir);
+      uni.sunDir.value.copy(dir);
       hemi.color.copy(p.hemiS); hemi.groundColor.copy(p.hemiG); hemi.intensity = p.hemiI;
       sun.color.copy(p.sun); sun.intensity = p.sunI;
       const f = new THREE.Vector3(...focus);
-      sun.position.copy(f).addScaledVector(sunDir, 30);
+      sun.position.copy(f).addScaledVector(dir, 30);
       sun.target.position.copy(f);
       const sc = sun.shadow.camera;
       sc.left = -shadowSize; sc.right = shadowSize; sc.top = shadowSize; sc.bottom = -shadowSize; sc.near = 1; sc.far = 70;

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Render the film to numbered JPEG frames, in parallel headless browsers.
-//   node film/render-film.cjs [scale=1] [workers=3] [from=0] [to=end] [out=film/frames] [only=i,j,k]
+//   node film/render-film.cjs [film=film] [scale=1] [workers=3] [from=0] [to=end] [out=<film>/frames] [only=i,j,k]
+// film names the episode folder (film = episode 1, ep2 = episode 2).
 // Each worker takes every Nth frame. Frames already on disk are skipped, so a stopped render resumes.
-// Encode afterwards with film/encode.sh.
+// Encode afterwards with <film>/encode.sh.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -13,7 +14,8 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
 const opt = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
 const SCALE = opt.scale || '1';
 const WORKERS = +(opt.workers || 3);
-const OUT = path.resolve(ROOT, opt.out || 'film/frames');
+const FILM = (opt.film || 'film').replace(/[^a-z0-9_-]/gi, '');
+const OUT = path.resolve(ROOT, opt.out || `${FILM}/frames`);
 const ONLY = opt.only ? opt.only.split(',').map(Number) : null;
 
 function serve() {
@@ -33,7 +35,7 @@ const name = (i) => path.join(OUT, `f_${String(i).padStart(5, '0')}.jpg`);
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const server = await serve();
-  const url = `http://127.0.0.1:${server.address().port}/film/index.html?scale=${SCALE}`;
+  const url = `http://127.0.0.1:${server.address().port}/${FILM}/index.html?scale=${SCALE}`;
   const t0 = Date.now();
   let done = 0, samples = 0, total = 0;
 

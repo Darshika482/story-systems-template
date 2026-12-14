@@ -1,12 +1,11 @@
 #!/usr/bin/env node
-// Draft stills of the film at chosen times: node film/stills.cjs [scale] t1 t2 ...  -> film/stills/t_XX.jpg
+// Draft stills of the film at chosen times: node film/stills.cjs [film=ep2] [s=scale] [n=samples] t1 t2 ...  -> <film>/stills/t_XX.jpg
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
-const OUT = path.join(__dirname, 'stills');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png' };
 
 function serve() {
@@ -23,6 +22,8 @@ function serve() {
 
 (async () => {
   const args = process.argv.slice(2);
+  const film = args[0] && args[0].startsWith('film=') ? args.shift().slice(5).replace(/[^a-z0-9_-]/gi, '') : 'film';
+  const OUT = path.join(ROOT, film, 'stills');
   const scale = args[0] && args[0].startsWith('s=') ? args.shift().slice(2) : '0.4';
   const samples = args[0] && args[0].startsWith('n=') ? +args.shift().slice(2) : 1;
   const times = args.map(Number);
@@ -33,7 +34,7 @@ function serve() {
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(`  ${m.type()}: ${m.text()}`); });
   page.on('pageerror', (e) => console.log(`  pageerror: ${e.message}\n${e.stack}`));
   const t0 = Date.now();
-  await page.goto(`http://127.0.0.1:${server.address().port}/film/index.html?scale=${scale}`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/${film}/index.html?scale=${scale}`);
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 300000 });
   console.log(`loaded in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   for (const t of times) {

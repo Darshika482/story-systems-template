@@ -1,0 +1,1125 @@
+{
+ "duration": 63.733,
+ "chunks": [
+  {
+   "key": "hook",
+   "text": "If Sherlock Holmes moves into your backyard,",
+   "start": 0.45,
+   "end": 2.471,
+   "words": [
+    {
+     "w": "If",
+     "t": 0.45
+    },
+    {
+     "w": "Sherlock",
+     "t": 0.594
+    },
+    {
+     "w": "Holmes",
+     "t": 0.947
+    },
+    {
+     "w": "moves",
+     "t": 1.267
+    },
+    {
+     "w": "into",
+     "t": 1.571
+    },
+    {
+     "w": "your",
+     "t": 1.858
+    },
+    {
+     "w": "backyard,",
+     "t": 2.035
+    }
+   ]
+  },
+  {
+   "key": "solves",
+   "text": "he starts solving your problems.",
+   "start": 2.521,
+   "end": 4.109,
+   "words": [
+    {
+     "w": "he",
+     "t": 2.521
+    },
+    {
+     "w": "starts",
+     "t": 2.705
+    },
+    {
+     "w": "solving",
+     "t": 2.974
+    },
+    {
+     "w": "your",
+     "t": 3.407
+    },
+    {
+     "w": "problems.",
+     "t": 3.634
+    }
+   ]
+  },
+  {
+   "key": "keys",
+   "text": "First, your keys.",
+   "start": 4.609,
+   "end": 5.487,
+   "words": [
+    {
+     "w": "First,",
+     "t": 4.609
+    },
+    {
+     "w": "your",
+     "t": 4.984
+    },
+    {
+     "w": "keys.",
+     "t": 5.224
+    }
+   ]
+  },
+  {
+   "key": "again",
+   "text": "You lost them again.",
+   "start": 5.637,
+   "end": 6.589,
+   "words": [
+    {
+     "w": "You",
+     "t": 5.637
+    },
+    {
+     "w": "lost",
+     "t": 5.82
+    },
+    {
+     "w": "them",
+     "t": 6.021
+    },
+    {
+     "w": "again.",
+     "t": 6.223
+    }
+   ]
+  },
+  {
+   "key": "door",
+   "text": "He says you didn't lose them.",
+   "start": 6.989,
+   "end": 8.382,
+   "words": [
+    {
+     "w": "He",
+     "t": 6.989
+    },
+    {
+     "w": "says",
+     "t": 7.178
+    },
+    {
+     "w": "you",
+     "t": 7.41
+    },
+    {
+     "w": "didn't",
+     "t": 7.62
+    },
+    {
+     "w": "lose",
+     "t": 7.896
+    },
+    {
+     "w": "them.",
+     "t": 8.128
+    }
+   ]
+  },
+  {
+   "key": "did",
+   "text": "The doorway did.",
+   "start": 8.482,
+   "end": 9.235,
+   "words": [
+    {
+     "w": "The",
+     "t": 8.482
+    },
+    {
+     "w": "doorway",
+     "t": 8.661
+    },
+    {
+     "w": "did.",
+     "t": 9.037
+    }
+   ]
+  },
+  {
+   "key": "wipe",
+   "text": "Walking through a door can wipe your short-term memory.",
+   "start": 9.685,
+   "end": 12.423,
+   "words": [
+    {
+     "w": "Walking",
+     "t": 9.685
+    },
+    {
+     "w": "through",
+     "t": 10.101
+    },
+    {
+     "w": "a",
+     "t": 10.381
+    },
+    {
+     "w": "door",
+     "t": 10.538
+    },
+    {
+     "w": "can",
+     "t": 10.757
+    },
+    {
+     "w": "wipe",
+     "t": 10.955
+    },
+    {
+     "w": "your",
+     "t": 11.173
+    },
+    {
+     "w": "short-term",
+     "t": 11.392
+    },
+    {
+     "w": "memory.",
+     "t": 11.87
+    }
+   ]
+  },
+  {
+   "key": "kitchen",
+   "text": "So you go back to the kitchen.",
+   "start": 12.623,
+   "end": 13.914,
+   "words": [
+    {
+     "w": "So",
+     "t": 12.623
+    },
+    {
+     "w": "you",
+     "t": 12.768
+    },
+    {
+     "w": "go",
+     "t": 12.929
+    },
+    {
+     "w": "back",
+     "t": 13.074
+    },
+    {
+     "w": "to",
+     "t": 13.252
+    },
+    {
+     "w": "the",
+     "t": 13.396
+    },
+    {
+     "w": "kitchen.",
+     "t": 13.558
+    }
+   ]
+  },
+  {
+   "key": "remember",
+   "text": "You remember.",
+   "start": 14.214,
+   "end": 14.882,
+   "words": [
+    {
+     "w": "You",
+     "t": 14.214
+    },
+    {
+     "w": "remember.",
+     "t": 14.381
+    }
+   ]
+  },
+  {
+   "key": "fridge",
+   "text": "They're in the fridge.",
+   "start": 15.032,
+   "end": 16.018,
+   "words": [
+    {
+     "w": "They're",
+     "t": 15.032
+    },
+    {
+     "w": "in",
+     "t": 15.327
+    },
+    {
+     "w": "the",
+     "t": 15.514
+    },
+    {
+     "w": "fridge.",
+     "t": 15.723
+    }
+   ]
+  },
+  {
+   "key": "noodles",
+   "text": "Next to noodles from three weeks ago.",
+   "start": 16.368,
+   "end": 18.21,
+   "words": [
+    {
+     "w": "Next",
+     "t": 16.368
+    },
+    {
+     "w": "to",
+     "t": 16.584
+    },
+    {
+     "w": "noodles",
+     "t": 16.759
+    },
+    {
+     "w": "from",
+     "t": 17.171
+    },
+    {
+     "w": "three",
+     "t": 17.387
+    },
+    {
+     "w": "weeks",
+     "t": 17.623
+    },
+    {
+     "w": "ago.",
+     "t": 17.859
+    }
+   ]
+  },
+  {
+   "key": "notices",
+   "text": "He notices.",
+   "start": 18.46,
+   "end": 19.233,
+   "words": [
+    {
+     "w": "He",
+     "t": 18.46
+    },
+    {
+     "w": "notices.",
+     "t": 18.643
+    }
+   ]
+  },
+  {
+   "key": "night",
+   "text": "That night, you can't sleep.",
+   "start": 19.783,
+   "end": 20.921,
+   "words": [
+    {
+     "w": "That",
+     "t": 19.783
+    },
+    {
+     "w": "night,",
+     "t": 19.981
+    },
+    {
+     "w": "you",
+     "t": 20.29
+    },
+    {
+     "w": "can't",
+     "t": 20.47
+    },
+    {
+     "w": "sleep.",
+     "t": 20.686
+    }
+   ]
+  },
+  {
+   "key": "replay",
+   "text": "Your brain keeps replaying tomorrow.",
+   "start": 21.071,
+   "end": 22.88,
+   "words": [
+    {
+     "w": "Your",
+     "t": 21.071
+    },
+    {
+     "w": "brain",
+     "t": 21.297
+    },
+    {
+     "w": "keeps",
+     "t": 21.545
+    },
+    {
+     "w": "replaying",
+     "t": 21.792
+    },
+    {
+     "w": "tomorrow.",
+     "t": 22.266
+    }
+   ]
+  },
+  {
+   "key": "list",
+   "text": "So he makes you write a to-do list.",
+   "start": 23.23,
+   "end": 24.951,
+   "words": [
+    {
+     "w": "So",
+     "t": 23.23
+    },
+    {
+     "w": "he",
+     "t": 23.388
+    },
+    {
+     "w": "makes",
+     "t": 23.545
+    },
+    {
+     "w": "you",
+     "t": 23.879
+    },
+    {
+     "w": "write",
+     "t": 24.054
+    },
+    {
+     "w": "a",
+     "t": 24.266
+    },
+    {
+     "w": "to-do",
+     "t": 24.406
+    },
+    {
+     "w": "list.",
+     "t": 24.739
+    }
+   ]
+  },
+  {
+   "key": "letsgo",
+   "text": "Your brain lets go.",
+   "start": 25.101,
+   "end": 26.194,
+   "words": [
+    {
+     "w": "Your",
+     "t": 25.101
+    },
+    {
+     "w": "brain",
+     "t": 25.374
+    },
+    {
+     "w": "lets",
+     "t": 25.673
+    },
+    {
+     "w": "go.",
+     "t": 25.946
+    }
+   ]
+  },
+  {
+   "key": "asleep",
+   "text": "You're asleep in minutes.",
+   "start": 26.294,
+   "end": 27.473,
+   "words": [
+    {
+     "w": "You're",
+     "t": 26.294
+    },
+    {
+     "w": "asleep",
+     "t": 26.512
+    },
+    {
+     "w": "in",
+     "t": 26.844
+    },
+    {
+     "w": "minutes.",
+     "t": 26.992
+    }
+   ]
+  },
+  {
+   "key": "reads",
+   "text": "But he reads the list.",
+   "start": 27.873,
+   "end": 28.94,
+   "words": [
+    {
+     "w": "But",
+     "t": 27.873
+    },
+    {
+     "w": "he",
+     "t": 28.074
+    },
+    {
+     "w": "reads",
+     "t": 28.254
+    },
+    {
+     "w": "the",
+     "t": 28.496
+    },
+    {
+     "w": "list.",
+     "t": 28.697
+    }
+   ]
+  },
+  {
+   "key": "callmom",
+   "text": "\"Call Mom\" has been on it for three weeks.",
+   "start": 29.19,
+   "end": 31.25,
+   "words": [
+    {
+     "w": "\"Call",
+     "t": 29.19
+    },
+    {
+     "w": "Mom\"",
+     "t": 29.445
+    },
+    {
+     "w": "has",
+     "t": 29.679
+    },
+    {
+     "w": "been",
+     "t": 29.891
+    },
+    {
+     "w": "on",
+     "t": 30.125
+    },
+    {
+     "w": "it",
+     "t": 30.315
+    },
+    {
+     "w": "for",
+     "t": 30.505
+    },
+    {
+     "w": "three",
+     "t": 30.717
+    },
+    {
+     "w": "weeks.",
+     "t": 30.973
+    }
+   ]
+  },
+  {
+   "key": "calls",
+   "text": "So he calls your mom.",
+   "start": 31.65,
+   "end": 32.679,
+   "words": [
+    {
+     "w": "So",
+     "t": 31.65
+    },
+    {
+     "w": "he",
+     "t": 31.827
+    },
+    {
+     "w": "calls",
+     "t": 32.005
+    },
+    {
+     "w": "your",
+     "t": 32.243
+    },
+    {
+     "w": "mom.",
+     "t": 32.461
+    }
+   ]
+  },
+  {
+   "key": "tells",
+   "text": "He tells her about the noodles.",
+   "start": 32.979,
+   "end": 34.497,
+   "words": [
+    {
+     "w": "He",
+     "t": 32.979
+    },
+    {
+     "w": "tells",
+     "t": 33.145
+    },
+    {
+     "w": "her",
+     "t": 33.368
+    },
+    {
+     "w": "about",
+     "t": 33.553
+    },
+    {
+     "w": "the",
+     "t": 33.904
+    },
+    {
+     "w": "noodles.",
+     "t": 34.089
+    }
+   ]
+  },
+  {
+   "key": "sunday",
+   "text": "Now she calls him every Sunday.",
+   "start": 34.897,
+   "end": 36.471,
+   "words": [
+    {
+     "w": "Now",
+     "t": 34.897
+    },
+    {
+     "w": "she",
+     "t": 35.074
+    },
+    {
+     "w": "calls",
+     "t": 35.251
+    },
+    {
+     "w": "him",
+     "t": 35.464
+    },
+    {
+     "w": "every",
+     "t": 35.641
+    },
+    {
+     "w": "Sunday.",
+     "t": 36.099
+    }
+   ]
+  },
+  {
+   "key": "notyou",
+   "text": "Not you.",
+   "start": 36.621,
+   "end": 37.282,
+   "words": [
+    {
+     "w": "Not",
+     "t": 36.621
+    },
+    {
+     "w": "you.",
+     "t": 36.935
+    }
+   ]
+  },
+  {
+   "key": "bank",
+   "text": "Then your bank calls.",
+   "start": 37.832,
+   "end": 38.942,
+   "words": [
+    {
+     "w": "Then",
+     "t": 37.832
+    },
+    {
+     "w": "your",
+     "t": 38.097
+    },
+    {
+     "w": "bank",
+     "t": 38.362
+    },
+    {
+     "w": "calls.",
+     "t": 38.627
+    }
+   ]
+  },
+  {
+   "key": "blocked",
+   "text": "Your account is blocked,",
+   "start": 39.092,
+   "end": 40.111,
+   "words": [
+    {
+     "w": "Your",
+     "t": 39.092
+    },
+    {
+     "w": "account",
+     "t": 39.259
+    },
+    {
+     "w": "is",
+     "t": 39.578
+    },
+    {
+     "w": "blocked,",
+     "t": 39.714
+    }
+   ]
+  },
+  {
+   "key": "otp",
+   "text": "unless you read out the OTP they just sent.",
+   "start": 40.161,
+   "end": 42.756,
+   "words": [
+    {
+     "w": "unless",
+     "t": 40.161
+    },
+    {
+     "w": "you",
+     "t": 40.654
+    },
+    {
+     "w": "read",
+     "t": 40.901
+    },
+    {
+     "w": "out",
+     "t": 41.173
+    },
+    {
+     "w": "the",
+     "t": 41.42
+    },
+    {
+     "w": "OTP",
+     "t": 41.667
+    },
+    {
+     "w": "they",
+     "t": 41.914
+    },
+    {
+     "w": "just",
+     "t": 42.186
+    },
+    {
+     "w": "sent.",
+     "t": 42.458
+    }
+   ]
+  },
+  {
+   "key": "takes",
+   "text": "Holmes takes the phone.",
+   "start": 43.106,
+   "end": 44.142,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 43.106
+    },
+    {
+     "w": "takes",
+     "t": 43.44
+    },
+    {
+     "w": "the",
+     "t": 43.756
+    },
+    {
+     "w": "phone.",
+     "t": 43.923
+    }
+   ]
+  },
+  {
+   "key": "never",
+   "text": "Real banks never ask for your OTP.",
+   "start": 44.442,
+   "end": 46.882,
+   "words": [
+    {
+     "w": "Real",
+     "t": 44.442
+    },
+    {
+     "w": "banks",
+     "t": 44.762
+    },
+    {
+     "w": "never",
+     "t": 45.112
+    },
+    {
+     "w": "ask",
+     "t": 45.662
+    },
+    {
+     "w": "for",
+     "t": 45.952
+    },
+    {
+     "w": "your",
+     "t": 46.242
+    },
+    {
+     "w": "OTP.",
+     "t": 46.562
+    }
+   ]
+  },
+  {
+   "key": "hurry",
+   "text": "And the hurry is the trap.",
+   "start": 47.032,
+   "end": 48.221,
+   "words": [
+    {
+     "w": "And",
+     "t": 47.032
+    },
+    {
+     "w": "the",
+     "t": 47.202
+    },
+    {
+     "w": "hurry",
+     "t": 47.372
+    },
+    {
+     "w": "is",
+     "t": 47.694
+    },
+    {
+     "w": "the",
+     "t": 47.846
+    },
+    {
+     "w": "trap.",
+     "t": 48.016
+    }
+   ]
+  },
+  {
+   "key": "rush",
+   "text": "Scammers rush you, so you don't think.",
+   "start": 48.321,
+   "end": 49.969,
+   "words": [
+    {
+     "w": "Scammers",
+     "t": 48.321
+    },
+    {
+     "w": "rush",
+     "t": 48.715
+    },
+    {
+     "w": "you,",
+     "t": 48.911
+    },
+    {
+     "w": "so",
+     "t": 49.182
+    },
+    {
+     "w": "you",
+     "t": 49.342
+    },
+    {
+     "w": "don't",
+     "t": 49.52
+    },
+    {
+     "w": "think.",
+     "t": 49.735
+    }
+   ]
+  },
+  {
+   "key": "forty",
+   "text": "He keeps the scammer talking for forty minutes.",
+   "start": 50.369,
+   "end": 52.667,
+   "words": [
+    {
+     "w": "He",
+     "t": 50.369
+    },
+    {
+     "w": "keeps",
+     "t": 50.526
+    },
+    {
+     "w": "the",
+     "t": 50.738
+    },
+    {
+     "w": "scammer",
+     "t": 50.913
+    },
+    {
+     "w": "talking",
+     "t": 51.282
+    },
+    {
+     "w": "for",
+     "t": 51.651
+    },
+    {
+     "w": "forty",
+     "t": 51.826
+    },
+    {
+     "w": "minutes.",
+     "t": 52.159
+    }
+   ]
+  },
+  {
+   "key": "crying",
+   "text": "By the end, the scammer is crying,",
+   "start": 52.967,
+   "end": 54.459,
+   "words": [
+    {
+     "w": "By",
+     "t": 52.967
+    },
+    {
+     "w": "the",
+     "t": 53.112
+    },
+    {
+     "w": "end,",
+     "t": 53.273
+    },
+    {
+     "w": "the",
+     "t": 53.518
+    },
+    {
+     "w": "scammer",
+     "t": 53.68
+    },
+    {
+     "w": "is",
+     "t": 54.019
+    },
+    {
+     "w": "crying,",
+     "t": 54.164
+    }
+   ]
+  },
+  {
+   "key": "ownmom",
+   "text": "and calling his own mom.",
+   "start": 54.509,
+   "end": 55.615,
+   "words": [
+    {
+     "w": "and",
+     "t": 54.509
+    },
+    {
+     "w": "calling",
+     "t": 54.687
+    },
+    {
+     "w": "his",
+     "t": 55.062
+    },
+    {
+     "w": "own",
+     "t": 55.24
+    },
+    {
+     "w": "mom.",
+     "t": 55.419
+    }
+   ]
+  },
+  {
+   "key": "week",
+   "text": "Next week, the scammer calls back.",
+   "start": 56.215,
+   "end": 57.773,
+   "words": [
+    {
+     "w": "Next",
+     "t": 56.215
+    },
+    {
+     "w": "week,",
+     "t": 56.424
+    },
+    {
+     "w": "the",
+     "t": 56.73
+    },
+    {
+     "w": "scammer",
+     "t": 56.919
+    },
+    {
+     "w": "calls",
+     "t": 57.317
+    },
+    {
+     "w": "back.",
+     "t": 57.545
+    }
+   ]
+  },
+  {
+   "key": "notscam",
+   "text": "Not to scam you.",
+   "start": 57.873,
+   "end": 58.787,
+   "words": [
+    {
+     "w": "Not",
+     "t": 57.873
+    },
+    {
+     "w": "to",
+     "t": 58.095
+    },
+    {
+     "w": "scam",
+     "t": 58.295
+    },
+    {
+     "w": "you.",
+     "t": 58.541
+    }
+   ]
+  },
+  {
+   "key": "lostkeys",
+   "text": "He lost his keys.",
+   "start": 59.087,
+   "end": 60.109,
+   "words": [
+    {
+     "w": "He",
+     "t": 59.087
+    },
+    {
+     "w": "lost",
+     "t": 59.305
+    },
+    {
+     "w": "his",
+     "t": 59.573
+    },
+    {
+     "w": "keys.",
+     "t": 59.816
+    }
+   ]
+  },
+  {
+   "key": "packs",
+   "text": "So Holmes packs up his tent...",
+   "start": 60.559,
+   "end": 61.847,
+   "words": [
+    {
+     "w": "So",
+     "t": 60.559
+    },
+    {
+     "w": "Holmes",
+     "t": 60.715
+    },
+    {
+     "w": "packs",
+     "t": 61.062
+    },
+    {
+     "w": "up",
+     "t": 61.272
+    },
+    {
+     "w": "his",
+     "t": 61.428
+    },
+    {
+     "w": "tent...",
+     "t": 61.601
+    }
+   ]
+  },
+  {
+   "key": "moves",
+   "text": "and moves into his backyard.",
+   "start": 61.967,
+   "end": 63.351,
+   "words": [
+    {
+     "w": "and",
+     "t": 61.967
+    },
+    {
+     "w": "moves",
+     "t": 62.14
+    },
+    {
+     "w": "into",
+     "t": 62.468
+    },
+    {
+     "w": "his",
+     "t": 62.778
+    },
+    {
+     "w": "backyard.",
+     "t": 62.951
+    }
+   ]
+  }
+ ]
+}
