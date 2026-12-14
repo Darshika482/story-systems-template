@@ -1,5 +1,5 @@
 {
-  "voice": "am_michael",
+  "voice": "af_heart",
   "speed": 1.15,
   "lead_in": 0.45,
   "tail": 0.35,
@@ -19,7 +19,7 @@
     ["notices", "He notices.", 0.55],
     ["night", "That night, you can't sleep.", 0.15],
     ["replay", "Your brain keeps replaying tomorrow.", 0.35],
-    ["list", "So he makes you write a to-do list.", 0.15],
+    ["list", "So he makes you write a to-do list.", 0.15, "So he makes you write a too-doo list."],
     ["letsgo", "Your brain lets go.", 0.1],
     ["asleep", "You're asleep in minutes.", 0.4],
     ["reads", "But he reads the list.", 0.25],

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Encode episode 2's rendered frames with the narration and the music/effects bed into the final MP4.
 #   ep2/encode.sh [out.mp4]
-# Needs: ep2/frames/f_*.jpg (node film/render-film.cjs film=ep2), audio/narration.wav (film/tts.py), audio/bed.wav (audio/score.py).
+# Needs: ep2/frames/f_*.jpg (node film/render-film.cjs film=ep2), audio/narration.wav (audio/fit_voice.py), audio/bed.wav (audio/score.py).
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT=${1:-out/holmes-solves-your-problems.mp4}
