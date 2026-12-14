@@ -334,6 +334,9 @@ export function buildHolmes() {
     wild: { eye: [4.6, 5.2], brow: [[25, -3], [25, -3]], mouth: 'smirk', lidUp: true },
     smug: { eye: [4.0, 2.4], brow: [[19, 5], [23, 0]], mouth: 'smirk', tilt: 5 },
     gnome: { eye: [4.0, 4.4], brow: [[21, 2], [21, 2]], mouth: 'smirk' },
+    happy: { happyEyes: true, brow: [[21, 3], [21, 3]], mouth: 'smile', blush: 0.45 },
+    laugh: { happyEyes: true, brow: [[23, 1], [23, 1]], mouth: 'laugh', blush: 0.6, tilt: -5 },
+    shy: { eye: [4.0, 3.2], brow: [[22, -5], [22, -5]], mouth: 'smile', blush: 0.85, tilt: 7 },
   };
   const draw = (ctx, P, x) => {
     const ink = INK_CSS;
@@ -341,7 +344,10 @@ export function buildHolmes() {
       const az = s * 17, el = 5;
       // gaunt cheek line
       curve(ctx, P, [s * 24, -12], [s * 26, -16], [s * 24.5, -21], 0.8, 'rgba(120,70,45,0.28)');
-      if (x.closed) {
+      if (x.blush) ellipse(ctx, P, s * 21, -11, 5.5, 3.2, `rgba(240,105,125,${x.blush})`);
+      if (x.happyEyes) {
+        curve(ctx, P, [az - 5, el - 1], [az, el + 3.8], [az + 5, el - 1], 1.7, ink);
+      } else if (x.closed) {
         curve(ctx, P, [az - 5, el + 0.5], [az, el - 3.5], [az + 5, el + 0.5], 1.5, ink);
       } else {
         ellipse(ctx, P, az, el, x.eye[0], x.eye[1], ink);
@@ -364,6 +370,12 @@ export function buildHolmes() {
     if (x.mouth === 'flat') line(ctx, P, [[-6, m], [6, m]], 1.3);
     if (x.mouth === 'smirk') curve(ctx, P, [-7, m - 0.5], [1, m - 2.2], [8, m + 2.4], 1.4);
     if (x.mouth === 'o') { ellipse(ctx, P, 0, m - 1, 2.6, 3.2, ink); ellipse(ctx, P, 0, m - 1, 1.7, 2.3, '#6e2e25'); }
+    if (x.mouth === 'smile') curve(ctx, P, [-9, m + 1.5], [0, m - 4.5], [9, m + 1.5], 1.5);
+    if (x.mouth === 'laugh') {
+      shape(ctx, P, [[-8.5, m + 1.5], [8.5, m + 1.5], [6, m - 4], [0, m - 6.5], [-6, m - 4]], '#6e2e25', ink, 1.3);
+      shape(ctx, P, [[-6.5, m + 1], [6.5, m + 1], [5.5, m - 0.6], [-5.5, m - 0.6]], '#ffffff');
+      ellipse(ctx, P, 0, m - 4.6, 3, 1.3, '#e0707a');
+    }
     curve(ctx, P, [-4, m - 6], [0, m - 7], [4, m - 6], 0.8, 'rgba(80,45,30,0.4)'); // chin crease
     headJ.rotation.z = deg(x.tilt || 0);
   };

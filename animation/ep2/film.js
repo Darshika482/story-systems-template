@@ -14,7 +14,7 @@ import { buildPerson, buildHolmesCast, buildYouCast, applyPose, poseBlend, walkP
 import { buildNeighborhood } from '../film/lib/sets.js';
 import { Rig } from './lib/rig.js';
 import { patchRim, setRim, Practicals, makeShaft, Post, gradeAt } from './lib/look.js';
-import { buildHome, buildScamRoom, buildKeys, buildNoodleBox, buildNotepad, drawList, buildPhone, buildTentBag, buildHeadset, makeIcon2, screenPainter, HOUSE } from './lib/home.js';
+import { buildHome, buildScamRoom, buildKeys, buildNoodleBox, buildNotepad, drawList, buildPhone, buildTentBag, buildHeadset, makeIcon2, makeMomBubble, screenPainter, HOUSE } from './lib/home.js';
 
 const q = new URLSearchParams(location.search);
 const SCALE = +(q.get('scale') || 1);
@@ -25,7 +25,7 @@ const on = (t, a, b) => t >= a && t < b;
 const tl = makeTimeline(await (await fetch('./timeline.json')).json());
 const { T, TE } = tl;
 const DUR = Math.round(tl.duration * 30) / 30;   // a whole number of frames
-const SEAM = 62.8;                               // inside the held sky: from here on the film is its own opening
+const SEAM = TE('moves') + 0.1;                  // inside the held sky: from here on the film is its own opening
 await Promise.all(['700 100px Poppins', '600 100px Poppins', '800 100px Poppins'].map((f) => document.fonts.load(f)));
 
 // ------------------------------------------------------------------ world
@@ -43,6 +43,7 @@ const nb = buildNeighborhood(scene);
 nb.house.visible = false;
 for (const o of nb.W.children) if (Math.abs(o.position.z - 7.9) < 1e-3 && Math.abs(o.position.x) < 1e-3) o.visible = false;   // episode 1's porch
 nb.duct.visible = false; nb.mud.visible = false;
+nb.grill.g.visible = false;   // one less thing in the yard behind Holmes
 const T_POS = [-0.9, 0, 2.6];                    // Holmes's tent: door toward your back door
 nb.tent.g.position.set(...T_POS);
 const home = buildHome(nb.W);
@@ -126,8 +127,10 @@ function setMonitors(a, b, k = 0) {
 }
 // icons
 const icon = {};
-for (const k of ['kbubble', 'kbubble2', 'q', 'bang', 'bulb', 'cal', 'alarm', 'mail', 'bang2', 'zzz', 'zzz2', 'zzz3', 'stink', 'stink2', 'heart', 'heart2', 'ring', 'clock', 'clock2', 'clock3', 'sun', 'tear', 'poof', 'x'])
+for (const k of ['kbubble', 'kbubble2', 'q', 'bang', 'bulb', 'cal', 'alarm', 'mail', 'bang2', 'zzz', 'zzz2', 'zzz3', 'stink', 'stink2', 'heart', 'heart2', 'heart3', 'heart4', 'heart5', 'heart6', 'ring', 'clock', 'clock2', 'clock3', 'sun', 'tear', 'poof', 'x'])
   icon[k] = makeIcon2(fxRoot, k.replace(/\d$/, ''), 0.3);
+// Mom on video: a call bubble out of Holmes's phone
+const mom = makeMomBubble(fxRoot, 0.52), MOM_SIZE = 1.2;
 // a light pool and shafts
 const prac = new Practicals(scene, 5);
 const shaftA = makeShaft(scene), shaftB = makeShaft(scene);
@@ -138,6 +141,7 @@ const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Eule
 const wpos = (obj, off = [0, 0, 0]) => { obj.updateMatrixWorld(true); return obj.localToWorld(_v.set(...off)).toArray(); };
 const headOf = (c, up = 0.1) => wpos(c.parts.headJ, [0, up, 0]);
 const add3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const mix3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 const toLocal = (pos, yaw, w) => { const a = -deg(yaw), dx = w[0] - pos[0], dz = w[2] - pos[2]; return [dx * Math.cos(a) + dz * Math.sin(a), w[1] - pos[1], -dx * Math.sin(a) + dz * Math.cos(a)]; };
 // put a free prop at a joint (with an offset in the joint's frame), or at a world spot
@@ -208,9 +212,10 @@ const SOFA_Y = [-3.0, 10.55];                         // YOU searching the sofa 
 const Y_MEET = [-2.55, 11.05];                        // YOU, come over to Holmes, by the doorway
 const FRIDGE_Y = [-1.88, 13.7];                       // YOU at the fridge
 const H_IN = [-1.55, 11.5];                           // Holmes inside, beside the kitchen doorway
-const H_FRIDGE = [-2.36, 13.22];                      // Holmes behind YOU's right shoulder at the fridge
+const H_FRIDGE = [-2.55, 13.2];                       // Holmes behind YOU's right shoulder at the fridge (clear of YOU in frame)
 const H_BEDCHAIR = [1.2, 11.55];
-const H_SNATCH = [-2.45, 7.15];                       // Holmes in front of YOU on the step
+const H_SNATCH = [-1.25, 7.25];                       // Holmes beside YOU on the step (YOU's right: the phone hand)
+const H_CALL_YAW = -165;                              // on the phone, facing the yard
 const SCAM_DESK = sc3(0, 0, -0.95), SCAM_KNEEL = sc3(0.3, 0, 1.15);
 const LAMP_SW = [0.57, 0.58, 11.18];                  // the bedside lamp's switch
 
@@ -224,24 +229,27 @@ const THRESH = T('wipe', 0.47);                        // the memory pops on the
 const RP1 = T('kitchen') - 0.2;                        // the replay has caught up with the present
 const FOPEN = T('fridge') - 0.05;                      // fridge door opens
 const GRAB_K = T('noodles') + 0.75;                    // YOU's hand closes on the keys
-const FSHUT0 = TE('notices') - 0.05, FSHUT1 = TE('notices') + 0.33;   // the door shuts on the camera
+const FSHUT0 = TE('notices') + 0.15, FSHUT1 = FSHUT0 + 0.45;          // the door shuts on the camera
 const DARK = FSHUT1 + 0.06;                            // black frame: the hidden hand-off into the bedroom
 const LAMP_ON = T('list') + 0.08, LAMP_OFF = T('asleep', 0.55);
-const FLY0 = T('sunday') - 0.05;                       // out of the bedroom window, into Sunday
-const SUNDAY = T('sunday') + 0.55;                     // Holmes is in his lawn chair from here (out of shot at the jump)
+const FLY0 = T('sunday') - 0.05;                       // into Mom's bubble in the bedroom; out of it on Sunday (at SUNDAY)
+const SUNDAY = T('sunday') + 0.55;
+const MOM1 = T('calls') + 0.35;                         // Mom picks up (bedroom)
+const MOM2 = SUNDAY + 0.45;                            // ...and every Sunday she calls him (the lawn chair)                     // Holmes is in his lawn chair from here (out of shot at the jump)
 const RING = T('bank') + 0.25;
 const SNATCH = T('takes') + 0.1;
 const SWAP1 = T('forty') + 0.22;                       // white: Holmes's phone -> the scammer's monitor
 const NEXTWEEK = T('week') - 0.1;
 const SWAP2 = TE('lostkeys') - 0.1;                    // white: the scammer's phone -> Holmes's phone
-const FOLD = T('packs', 0.5);                          // the tent folds back into its bag
+const PK0 = T('packs') + 0.05;                         // Holmes gets up out of the lawn chair
+const FOLD = T('packs', 0.75);                         // the tent folds back into its bag
 const CATCH = FOLD + 0.62;                             // ...which flies into his hand
 const WALKOFF = FOLD + 0.95;
 
 // ------------------------------------------------------------------ HOLMES
 const H_WALKIN = [[4.3, -4.0], [3.0, -1.0], [0.8, 3.7]];
 const H_TOSS = H_WALKIN[2];
-const BAG_SHOULDER = { armR: { ik: [-0.17, 1.52, -0.02], pole: [-0.9, 0.6, 0.4] }, wristR: [0, 0, 0] };
+const BAG_SHOULDER = { armR: { ik: [-0.3, 0.84, 0.04], pole: [-0.6, 0.2, 0.9] }, wristR: [0, 0, 0] };   // the bag hangs from his right hand at his side
 const H_TO_DOOR = [H_TOSS, [0.4, 5.5], [-1.55, 7.55], [-2.05, 8.4], [-1.85, 9.6], H_IN];
 const H_TO_FRIDGE = [H_IN, [-1.95, 12.5], H_FRIDGE];
 const tentYaw = yawTo(H_TOSS, [T_POS[0], T_POS[2]]);
@@ -249,6 +257,16 @@ const sitH = (x = {}) => CHAIR_SIT([H_BEDCHAIR[0], 0, H_BEDCHAIR[1]], 180, 0.47,
 const lampReach = (k) => ({ chest: [6 + 14 * k, 14 * k, -16 * k], armL: k > 0.02 ? { ik: [lerp(0.25, 0.6, k), lerp(0.75, 0.6, k), lerp(0.3, 0.36, k)], pole: [0.9, 0.6, -0.2] } : { sh: [-35, 0, 18], el: -45 } });
 const lawnSit = (x = {}) => CHAIR_SIT([L_CHAIR[0], 0, L_CHAIR[2]], L_YAW, 0.45, x);
 const YOUR_PHONE_AT_SNATCH = [-1.94, 0.66, 7.26];
+// getting up out of the lawn chair (still on the phone at first), turning to the tent, the snap, the catch
+function packsPose(t, ear) {
+    const up = ez(t, PK0, PK0 + 0.5);
+    const yaw = lerp(L_YAW, yawTo(L_STAND, [T_POS[0], T_POS[2]]), ez(t, PK0 + 0.3, FOLD - 0.1));
+    const snap = pulse(t, FOLD - 0.3, FOLD - 0.08, FOLD + 0.05, FOLD + 0.3);
+    const reach = pulse(t, CATCH - 0.3, CATCH - 0.02, CATCH + 0.05, CATCH + 0.3);
+    const S = STAND([L_STAND[0], 0, L_STAND[1]], yaw, { expr: 'smug', ...(ear ? EAR_L(1) : {}),
+      armR: reach > snap ? { ik: [-0.22, 1.22, 0.52], pole: [-0.9, 0.4, -0.3] } : { ik: [-0.2, 1.38 + 0.08 * snap, 0.38], pole: [-0.9, 0.3, -0.3] }, wristR: [0, 0, 40 * snap] });
+    return up < 0.999 ? { _blend: [lawnSit({ ...H_ARMS, ...(ear ? EAR_L(1) : { armL: { sh: [-35, 0, 18], el: -45 } }) }), S, up] } : S;
+  }
 const holmesSegs = [
   // in through the gate with the tent bag on his shoulder
   [-9, walk(H_WALKIN, -4.0, TOSS0, 'walk', { ...BAG_SHOULDER, armL: H_ARMS.armL, wristL: H_ARMS.wristL, expr: 'smug' }, { accel: 0.08, step: 1.4 })],
@@ -257,7 +275,7 @@ const holmesSegs = [
     const k = ez(t, TOSS0, THROW), k2 = ez(t, THROW - 0.05, THROW + 0.25);
     const yaw = lerp(yawTo(H_WALKIN[1], H_TOSS), tentYaw + 25, k);
     return { ...STAND([H_TOSS[0], 0, H_TOSS[1]], yaw), chest: [10 * k - 6 * k2, -20 * k + 25 * k2, 0],
-      armR: { ik: [lerp(-0.17, -0.3, k) + 0.2 * k2, lerp(1.52, 1.0, k) + 0.5 * k2, lerp(-0.02, -0.35, k) + 0.85 * k2], pole: [-0.9, 0.4, -0.2] }, expr: 'smug' };
+      armR: { ik: [lerp(-0.3, -0.34, k) + 0.24 * k2, lerp(0.84, 0.92, k) + 0.55 * k2, lerp(0.04, -0.42, k) + 0.95 * k2], pole: [-0.9, 0.4, -0.2] }, expr: 'smug' };
   }, 0.2],
   [POP + 0.05, (t) => ({ ...STAND([H_TOSS[0], 0, H_TOSS[1]], tentYaw + 10), chest: [-4, 0, 0], head: [-6, 0, 0], expr: 'smug' }), 0.4],
   // marches to the house and in through the back door
@@ -291,20 +309,30 @@ const holmesSegs = [
   // reads the list by the moon
   [T('reads') - 0.35, (t) => sitH({ chest: [12, 0, 0], neck: [10, 0, 0], head: [16, 0, 0], armL: { ik: [0.06, 0.98, 0.34], pole: [0.9, 0.3, -0.4] }, aimL: { finger: [0, 0.3, 1], palm: [0, 1, 0] }, armR: { ik: [-0.1, 1.0, 0.36], pole: [-0.9, 0.3, -0.4] }, aimR: { finger: [0.2, 0.3, 1], palm: [0, 1, 0] }, expr: t > T('callmom', 0.35) ? 'surprised' : 'deducing' }), 0.35],
   // calls your mom; pulls the noodles out of his coat and holds them up to the camera
-  [T('calls') - 0.3, (t) => {
+  [T('calls') + 0.05, (t) => {
     const pk = ez(t, T('tells') + 0.1, T('tells') + 0.45), up = ez(t, T('tells') + 0.55, T('tells') + 1.0);
-    return sitH({ chest: [4, 0, 0], head: [-4, 8, 0], armL: { ik: [0.1, 1.32, 0.38], pole: [0.9, 0.1, -0.3] }, aimL: { finger: [0, 1, 0.2], palm: [0, 0, 1] },
-      armR: pk < 0.02 ? { sh: [-35, 0, -18], el: -45 } : up < 0.02 ? { ik: [-0.24, 0.72, 0.02], pole: [-0.9, 0.5, -0.3] } : { ik: [lerp(-0.24, -0.06, up), lerp(0.72, 1.34, up), lerp(0.02, 0.4, up)], pole: [-0.9, 0.3, -0.4] },
-      expr: up > 0.5 ? 'deducing' : 'smug' });
+    const wave = pulse(t, MOM1 + 0.25, MOM1 + 0.55, T('tells') - 0.35, T('tells') - 0.05);       // waves back at her
+    const giggle = Math.max(pulse(t, MOM1 + 0.9, MOM1 + 1.1, T('tells') - 0.2, T('tells') + 0.1), ez(t, T('tells') + 1.0, T('tells') + 1.3));
+    const kick = Math.sin(t * 8.5) * 16 * giggle;
+    const armR = wave > 0.02 ? { ik: [lerp(-0.24, -0.2, wave), lerp(0.72, 1.5, wave), lerp(0.02, 0.3, wave)], pole: [-0.9, 0.2, -0.3] }
+      : pk < 0.02 ? { sh: [-35, 0, -18], el: -45 } : up < 0.02 ? { ik: [-0.24, 0.72, 0.02], pole: [-0.9, 0.5, -0.3] } : { ik: [lerp(-0.24, -0.06, up), lerp(0.72, 1.34, up), lerp(0.02, 0.4, up)], pole: [-0.9, 0.3, -0.4] };
+    return sitH({ chest: [4 + 5 * giggle * Math.abs(Math.sin(t * 10)), 0, 0], head: [-4, 8 + 6 * giggle, 6 * giggle], armL: { ik: [0.1, 1.32, 0.38], pole: [0.9, 0.1, -0.3] }, aimL: { finger: [0, 1, 0.2], palm: [0, 0, 1] },
+      armR, wristR: [0, 0, 35 * wave * Math.sin(t * 15)], kneeL: 80 + kick, kneeR: 80 - kick,
+      expr: t < MOM1 + 0.2 ? 'smug' : t < MOM1 + 0.9 ? 'happy' : t < T('tells') + 0.1 ? 'shy' : up < 0.5 ? 'happy' : 'laugh' });
   }, 0.35],
   // Sunday: in his lawn chair, laughing with Mom on video
-  [SUNDAY, (t) => lawnSit({ chest: [-10 + 6 * Math.max(0, Math.sin(t * 9)) * (t < T('notyou') ? 1 : 0.2), 0, 0], head: [-8, 0, 0], armL: { ik: [0.1, 1.3, 0.36], pole: [0.9, 0.1, -0.3] }, aimL: { finger: [0, 1, 0.2], palm: [0, 0, 1] }, armR: { sh: [-30, 0, -24], el: -40 }, expr: t < T('notyou') + 0.3 ? 'laugh' : 'smug' }), 0],
+  [SUNDAY, (t) => {
+    const kick = Math.sin(t * 8) * 20, cheek = pulse(t, MOM2 + 0.6, MOM2 + 0.9, MOM2 + 1.6, MOM2 + 1.9);   // hand to his cheek when she blows the kiss
+    return lawnSit({ chest: [-10 + 7 * Math.abs(Math.sin(t * 9)), 0, 0], head: [-8, 0, 8 * Math.sin(t * 2.2)], armL: { ik: [0.1, 1.3, 0.36], pole: [0.9, 0.1, -0.3] }, aimL: { finger: [0, 1, 0.2], palm: [0, 0, 1] },
+      armR: cheek > 0.02 ? { ik: [lerp(-0.2, -0.1, cheek), lerp(0.9, 1.6, cheek), lerp(0.25, 0.12, cheek)], pole: [-0.9, 0.2, -0.3] } : { sh: [-30, 0, -24], el: -40 },
+      kneeL: 80 + kick, kneeR: 80 - kick, expr: cheek > 0.3 ? 'shy' : 'laugh' });
+  }, 0],
   // gets up and wanders over to YOU on the step
-  [T('blocked') + 0.2, walk([L_STAND, [-1.0, 5.9], H_SNATCH], T('blocked') + 0.2, SNATCH - 0.4, 'walk', { ...H_ARMS, expr: 'deducing' }, { accel: 0.3, step: 1.3 }), 0.6],
+  [T('blocked') + 0.2, walk([L_STAND, [0.1, 6.7], H_SNATCH], T('blocked') + 0.2, SNATCH - 0.4, 'walk', { ...H_ARMS, expr: 'deducing' }, { accel: 0.3, step: 1.3 }), 0.6],
   // takes the phone, turns away with it at his ear
   [SNATCH - 0.4, (t) => {
     const k = pulse(t, SNATCH - 0.35, SNATCH - 0.02, SNATCH + 0.08, SNATCH + 0.4), k2 = ez(t, SNATCH + 0.15, SNATCH + 0.65);
-    const yaw = lerp(yawTo(H_SNATCH, STEP), 161, ez(t, SNATCH + 0.1, SNATCH + 0.75));
+    const yaw = lerp(yawTo(H_SNATCH, STEP), H_CALL_YAW, ez(t, SNATCH + 0.1, SNATCH + 0.85));
     const reach = toLocal([H_SNATCH[0], 0, H_SNATCH[1]], yawTo(H_SNATCH, STEP), YOUR_PHONE_AT_SNATCH);
     const P = { ...STAND([H_SNATCH[0], 0, H_SNATCH[1]], yaw), chest: [38 * k, 0, 0], neck: [10 * k, 0, 0], expr: 'smug' };
     return k2 > 0.02 ? { ...P, ...EAR_L(k2) } : { ...P, armL: { ik: [lerp(0.25, reach[0], k), lerp(0.9, reach[1], k), lerp(0.07, reach[2], k)], pole: [0.9, 0.5, -0.3] }, aimL: { finger: [0, 0, 1], palm: [-0.3, -1, 0] } };
@@ -312,22 +340,15 @@ const holmesSegs = [
   // on the phone with the "bank": calm, pipe going; turns the countdown round to show it
   [T('never') - 0.2, (t) => {
     const show = pulse(t, T('hurry') - 0.05, T('hurry') + 0.35, T('rush', 0.5), TE('rush') - 0.05);
-    const yaw = 161 + 8 * Math.sin((t - T('never')) * 0.9);
+    const yaw = H_CALL_YAW + 6 * Math.sin((t - T('never')) * 0.7);
     const P = { ...STAND([H_SNATCH[0], 0, H_SNATCH[1]], yaw), chest: [-3, 0, 0], head: [-4, -12 * show, 0], expr: 'smug' };
     return show > 0.02 ? { ...P, armL: { ik: [lerp(0.15, 0.14, show), lerp(1.55, 1.32, show), lerp(0.05, 0.42, show)], pole: [0.9, -0.2, -0.4] }, aimL: { finger: [0, 1, 0.1], palm: [0, 0, -1] } } : { ...P, ...EAR_L(1) };
   }, 0.3],
   // next week: in the lawn chair with the scammer on the phone
-  [NEXTWEEK, (t) => lawnSit({ chest: [-6, 0, 0], ...EAR_L(1 - ez(t, SWAP2 + 0.5, SWAP2 + 0.85)), armR: { sh: [-30, 0, -24], el: -40 }, expr: 'smug' }), 0],
+  [NEXTWEEK, (t) => lawnSit({ chest: [-6, 0, 0], ...EAR_L(1), armR: { sh: [-30, 0, -24], el: -40 }, expr: 'smug' }), 0],
   // stands, turns to the tent and snaps his fingers: it folds into its bag, which flies into his hand
-  [T('packs') - 0.05, (t) => {
-    const up = ez(t, T('packs') - 0.05, T('packs') + 0.45);
-    const yaw = lerp(L_YAW, yawTo(L_STAND, [T_POS[0], T_POS[2]]), ez(t, T('packs') + 0.2, FOLD - 0.1));
-    const snap = pulse(t, FOLD - 0.3, FOLD - 0.08, FOLD + 0.05, FOLD + 0.3);
-    const reach = pulse(t, CATCH - 0.3, CATCH - 0.02, CATCH + 0.05, CATCH + 0.3);
-    const S = STAND([L_STAND[0], 0, L_STAND[1]], yaw, { expr: 'smug',
-      armR: reach > snap ? { ik: [-0.22, 1.22, 0.52], pole: [-0.9, 0.4, -0.3] } : { ik: [-0.2, 1.38 + 0.08 * snap, 0.38], pole: [-0.9, 0.3, -0.3] }, wristR: [0, 0, 40 * snap] });
-    return up < 0.999 ? { _blend: [lawnSit({ ...H_ARMS, armL: { sh: [-35, 0, 18], el: -45 } }), S, up] } : S;
-  }, 0],
+  [PK0, (t) => packsPose(t, true), 0],
+  [PK0 + 1.35, (t) => packsPose(t, false), 0.4],
   // shoulders the bag and walks off to the gate
   [CATCH + 0.2, walk([L_STAND, [2.4, 0.5], [4.3, -3.6], [4.3, -7.5]], WALKOFF, WALKOFF + 6, 'walk', { ...BAG_SHOULDER, armL: H_ARMS.armL, wristL: H_ARMS.wristL, expr: 'smug' }, { accel: 0.08, step: 1.4 }), 0.35],
 ];
@@ -419,7 +440,7 @@ const youSegs = [
   }, 0.25],
   // next week: still on the step; waves Holmes off
   [NEXTWEEK, (t) => {
-    const wave = ez(t, CATCH, CATCH + 0.35) * (1 - ez(t, 62.9, 63.4));
+    const wave = ez(t, CATCH, CATCH + 0.35) * (1 - ez(t, SEAM + 0.1, SEAM + 0.6));
     return STEP_SIT({ yaw: 180 + 25 * ez(t, FOLD - 0.3, FOLD + 0.4), chest: [4, 0, 0], ...HAND_KNEE_L,
       armR: wave > 0.02 ? { ik: [-0.3, 1.32 + 0.04 * Math.sin(t * 13), 0.1], pole: [-0.9, 0.3, -0.3] } : { ik: [-0.12, 0.44, 0.42], pole: [-0.9, 0.5, -0.3] }, wristR: [0, 0, 30 * Math.sin(t * 13) * wave], expr: wave > 0.3 ? 'happy' : 'neutral' });
   }, 0],
@@ -454,6 +475,19 @@ const yPhone = () => wpos(you.parts.phone), hPhoneW = () => wpos(hPhone.screen),
 const scrNormal = (o) => { const a = wpos(o, [0, 0, 0]), b = wpos(o, [0, 0, 1]); return [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; };
 // a screen filling the frame: the eye on its normal at the distance where its height fills a portrait frame
 const fillEye = (o, h, fov, extra = 1) => () => { const c = wpos(o), n = scrNormal(o), d = (h / 2) / Math.tan(deg(fov) / 2) * extra; return add3(c, n, d); };
+// the same view as looking at the screen, but aimed through it at a far point: steady when the eye moves off past its edge
+const lookThrough = (o) => () => add3(wpos(o), scrNormal(o), -4);
+// Mom's two calls: where her bubble sits (beside Holmes's head, away from YOU) and what she does
+const MOM_CALLS = [
+  { t0: MOM1, t1: SUNDAY - 1e-4, side: -0.34, up: 0.2, R: [-0.966, 0, -0.259], popIn: true, popOut: false, mood: (u) => u < T('tells') + 0.6 ? 'wave' : u < T('tells') + 1.4 ? 'laugh' : 'kiss' },
+  { t0: SUNDAY, t1: T('bank') + 0.1, side: -0.12, up: 0.5, R: [-0.883, 0, -0.469], popIn: false, popOut: true, mood: (u) => u < SUNDAY + 0.9 ? 'kiss' : u < T('notyou') + 1.6 ? 'laugh' : 'wave' },
+];
+const momCall = (t) => MOM_CALLS[t < SUNDAY ? 0 : 1];
+const momC = (t) => { const C = momCall(t); return add3(add3(hHead(), C.R, C.side), [0, C.up + 0.02 * Math.sin(t * 2.4), 0]); };
+// the eye that fills the frame with her face: in front of the bubble, on the line to where the camera comes from / goes to
+const MOM_FROM = [[1.95, 1.6, 8.7], [2.4, 1.2, 1.3]];
+const momFill = (t) => { const c = add3(momC(t), [0, 0.02, 0]), f = MOM_FROM[t < SUNDAY ? 0 : 1], d = sub3(f, c), L = Math.hypot(...d); return add3(c, d, 0.55 / L); };
+const SW2_OFF = [-0.1736, 0.0455, -0.0312];   // eye offset from Holmes's phone screen at the swap (its fill distance along the screen normal)
 const SKY_YAW = 161, SKY_PITCH = 52;
 const skyLook = (eye) => { const a = deg(SKY_YAW), p = deg(SKY_PITCH); return [eye[0] + Math.sin(a) * Math.cos(p) * 10, eye[1] + Math.sin(p) * 10, eye[2] + Math.cos(a) * Math.cos(p) * 10]; };
 // looking straight down on the bed, the top of the frame toward `a` (degrees, 270 = toward the pillow)
@@ -461,109 +495,94 @@ const OVH = (a, y) => ({ eye: [0.85, y, 9.95], look: [0.85 + Math.sin(deg(a)) * 
 const OPEN_EYE = [0.6, 0.55, 6.6], END_EYE = [0.1, 2.3, 5.35];
 const MON0 = sr.screens[0].scr;
 const DZ_FOV1 = (2 * Math.atan(Math.tan(deg(36)) * 2.5 / 7.5) * 180) / Math.PI;   // the doorway keeps its size from 2.5 m to 7.5 m
+// One move per line, then a hold: every set-up arrives and settles (stop) before the next line moves it.
 const camKeys = [
   // pre-roll (only played after the seam): the sky, tilting down onto Holmes walking in
   { t: SEAM - DUR, eye: OPEN_EYE, look: skyLook(OPEN_EYE), fov: 46, stop: true },
-  { t: 0.45, eye: [0.62, 0.58, 6.55], look: () => add3(hHead(), [0, -0.2, 0]), fov: 44, ease: ease.cubicInOut },
-  { t: TOSS0, eye: [0.62, 0.7, 6.45], look: () => add3(hHead(), [-0.15, -0.4, 0]), fov: 46 },
-  // the throw: rise and pan with the bag as the tent pops up
-  { t: POP, eye: [0.78, 0.92, 6.95], look: [-0.1, 0.7, 3.1], fov: 56 },
-  { t: POP + 0.4, eye: [0.95, 1.1, 7.4], look: [-0.1, 0.85, 3.2], fov: 54 },
-  // he marches past the lens; pan round with him to the back door and YOU inside
-  { t: T('solves') + 0.9, eye: [1.05, 1.3, 6.6], look: () => add3(hHead(), [0, -0.15, 0]), fov: 50 },
-  { t: T('keys'), eye: [1.0, 1.4, 6.2], look: () => mix3(hHead(), [-2.0, 1.2, 8.6], 0.45), fov: 50 },
-  { t: T('again') - 0.1, eye: [-0.6, 1.5, 6.4], look: [SOFA_Y[0], 1.0, SOFA_Y[1]], fov: 48 },
-  { t: T('again') + 0.75, eye: [-1.95, 1.55, 7.5], look: [SOFA_Y[0], 0.95, SOFA_Y[1]], fov: 52 },
-  { t: T('door') + 0.2, eye: [-2.3, 1.5, 8.5], look: () => mix3(yHead(), hHead(), 0.5), fov: 60 },
-  { t: DZ0 - 0.4, eye: [-2.3, 1.45, 9.2], look: [-2.05, 1.3, 11.3], fov: 60 },
+  { t: 0.7, eye: [0.62, 0.58, 6.55], look: () => add3(hHead(), [0, -0.2, 0]), fov: 44, ease: ease.cubicInOut },
+  // the throw: rise with the bag as the tent pops up, and settle wide on both, Holmes and his tent side by side
+  { t: POP, eye: [0.82, 0.95, 7.0], look: [0.2, 0.82, 3.2], fov: 60 },
+  { t: POP + 0.9, eye: [1.1, 1.2, 7.45], look: [0.1, 0.9, 3.2], fov: 60, stop: true },
+  // he marches to the house: the camera stays by the wall and turns with him as he passes and goes along the house
+  { t: T('solves', 0.7), eye: [2.0, 1.4, 6.95], look: () => add3(hHead(), [0, -0.1, 0]), fov: 52 },
+  { t: T('keys') + 0.45, eye: [0.9, 1.5, 5.95], look: () => add3(hHead(), [0, -0.35, 0]), fov: 50 },
+  // out into the yard a little and in at the door head-on, once he is through: YOU searching, Holmes watching
+  { t: T('again') + 0.65, eye: [-1.95, 1.55, 7.3], via: [-1.0, 1.5, 6.05], look: () => mix3([SOFA_Y[0], 1.0, SOFA_Y[1]], hHead(), 0.3), fov: 52, ease: ease.sineInOut, stop: true },
+  // a step inside: YOU comes over to Holmes
+  { t: T('door') + 0.35, eye: [-2.25, 1.55, 8.55], look: () => mix3(yHead(), hHead(), 0.5), fov: 58, stop: true },
   // "The doorway did." — onto the axis, then dolly out through the back door while zooming in
   { t: DZ0, eye: [-2.0, 1.25, 10.0], look: [-2.0, 1.1, 12.5], fov: 72, ease: ease.cubicInOut },
   { t: DZ1, eye: [-2.0, 1.25, 5.0], look: [-2.0, 1.1, 12.5], fov: DZ_FOV1, ease: ease.sineInOut },
   // the replay: push back in along the axis with YOU coming through the doorway
   { t: RW1, eye: [-2.0, 1.27, 5.6], look: [-2.0, 1.15, 12.5], fov: 30 },
   { t: THRESH, eye: [-2.03, 1.32, 7.4], look: () => add3(yHead(), [0, 0.1, 0]), fov: 38 },
-  { t: RP1, eye: [-2.12, 1.42, 9.25], look: () => yHead(), fov: 46 },
-  // follow YOU through the doorway into the kitchen
-  { t: T('kitchen', 0.75), eye: [-2.45, 1.55, 10.2], look: () => add3(yHead(), [0, -0.1, 0]), fov: 42 },
-  { t: T('remember') + 0.3, eye: [-2.25, 1.6, 11.85], look: () => add3(yHead(), [0, 0.05, 0]), fov: 46 },
-  // over YOU's right shoulder into the open fridge; turn round inside it
-  { t: FOPEN + 0.5, eye: [-2.34, 1.55, 13.35], look: [-2.0, 1.32, 14.6], fov: 50 },
-  { t: FOPEN + 1.0, eye: [-2.06, 1.38, 14.45], look: [-2.0, 1.36, 15.3], fov: 54 },
-  { t: T('noodles') + 0.1, eye: [-2.0, 1.36, 14.76], look: () => mix3(yHead(), KEYS_SHELF, 0.25), fov: 58, ease: ease.cubicInOut },
-  { t: T('noodles', 0.6), eye: [-2.0, 1.36, 14.77], look: () => yHead(), fov: 58 },
-  { t: T('notices') - 0.2, eye: [-2.0, 1.36, 14.78], look: () => mix3(yHead(), hHead(), 0.45), fov: 60 },
-  { t: FSHUT0, eye: [-2.0, 1.36, 14.79], look: () => mix3(yHead(), hHead(), 0.45), fov: 60 },
+  { t: RP1, eye: [-2.12, 1.42, 9.25], look: () => yHead(), fov: 46, stop: true },
+  // back to the kitchen: follow YOU at a distance into the doorway, the fridge ahead
+  { t: T('remember') + 0.1, eye: [-2.35, 1.9, 11.1], look: () => mix3(yHead(), [-1.9, 1.1, 14.3], 0.5), fov: 50 },
+  { t: FOPEN - 0.05, eye: [-2.12, 1.85, 12.3], look: [-1.95, 1.15, 14.3], fov: 52, stop: true },
+  // round YOU's right shoulder into the open fridge, turning to face YOU from inside it
+  { t: T('noodles') + 0.45, eye: [-2.0, 1.36, 14.76], via: [-3.2, 1.5, 13.5], look: () => mix3(yHead(), KEYS_SHELF, 0.25), fov: 58, ease: ease.sineInOut },
+  { t: T('notices') - 0.1, eye: [-2.0, 1.36, 14.78], look: () => mix3(yHead(), hHead(), 0.4), fov: 60, stop: true },
+  { t: FSHUT0, eye: [-2.0, 1.36, 14.79], look: () => mix3(yHead(), hHead(), 0.4), fov: 60, stop: true },
   { t: DARK, eye: [-2.0, 1.36, 14.8], look: [-2.0, 1.36, 13.5], fov: 60, ease: ease.sineIn },
-  // the bedroom: high over the bed looking straight down, turning
+  // the bedroom: high over the bed looking straight down, turning slowly
   { t: DARK + 0.0001, ...OVH(250, 2.1), fov: 60, stop: true },
-  { t: T('replay'), ...OVH(266, 2.35), fov: 56 },
-  { t: LAMP_ON - 0.1, ...OVH(290, 2.45), fov: 54 },
-  // crane down to the foot of the bed: YOU sitting up, Holmes in his chair
-  { t: T('list', 0.6), eye: [4.05, 1.5, 10.15], look: () => mix3(yHead(), hHead(), 0.42), fov: 54, ease: ease.cubicInOut },
-  { t: T('letsgo') + 0.6, eye: [3.8, 1.42, 10.2], look: () => mix3(yHead(), hHead(), 0.5), fov: 50 },
-  { t: T('asleep') + 0.9, eye: [3.5, 1.32, 10.25], look: () => mix3(yHead(), hHead(), 0.5), fov: 46 },
-  // over Holmes's right shoulder onto the list
-  // the list, from above (the top of the page up the frame); his hat just below the frame
-  { t: T('reads') + 0.5, eye: () => add3(wpos(pad.g), [0, 0.6, -0.02]), look: () => add3(wpos(pad.g), [0, 0, -0.14]), fov: 38, stop: true },
-  { t: T('callmom', 0.7), eye: () => add3(wpos(pad.g), [0, 0.46, -0.03]), look: () => add3(wpos(pad.g), [0, 0, -0.1]), fov: 34, stop: true },
-  { t: T('calls') + 0.1, eye: [2.5, 1.5, 11.25], look: () => add3(hHead(), [0, -0.1, 0]), fov: 40 },
-  // he calls her: back past the bed, YOU asleep in the foreground
-  { t: T('tells') + 0.4, eye: [2.3, 1.05, 9.6], look: () => add3(hHead(), [0, -0.12, 0]), fov: 44 },
-  { t: FLY0 - 0.2, eye: [2.36, 1.1, 9.35], look: () => add3(hHead(), [0, -0.1, 0]), fov: 46 },
-  // out of the window into Sunday, round Holmes in his lawn chair
-  { t: FLY0 + 0.5, eye: [2.25, 1.45, 8.75], look: [2.25, 1.4, 6.0], fov: 50 },
-  { t: FLY0 + 0.9, eye: [2.35, 1.5, 7.0], look: () => hHead(), fov: 50 },
-  { t: T('notyou') - 0.35, eye: [2.7, 1.3, 4.2], look: () => hHead(), fov: 44 },
-  { t: T('notyou'), eye: [1.9, 1.1, 2.6], look: () => mix3(hHead(), yHead(), 0.5), fov: 34 },
-  { t: TE('notyou') + 0.3, eye: [1.75, 1.05, 2.8], look: () => yHead(), fov: 32 },
-  // the bank calls: in on YOU, then over the right shoulder onto the screen
-  { t: T('blocked') + 0.2, eye: [-1.35, 1.05, 5.75], look: () => yHead(), fov: 40 },
-  { t: T('otp') + 0.1, eye: [-1.15, 1.15, 6.95], look: () => yPhone(), fov: 44 },
-  { t: T('otp', 0.5), eye: [-1.78, 1.2, 7.62], look: () => yPhone(), fov: 42 },
-  { t: SNATCH - 0.05, eye: [-1.79, 1.2, 7.6], look: () => yPhone(), fov: 42 },
-  // whip up to Holmes with the phone at his ear
-  { t: SNATCH + 0.6, eye: [-2.5, 1.5, 5.55], via: [-1.15, 1.5, 6.35], look: () => add3(hHead(), [0, -0.1, 0]), fov: 48, ease: ease.cubicInOut },
-  { t: T('hurry') + 0.1, eye: [-2.6, 1.45, 5.3], look: () => mix3(hHead(), yHead(), 0.3), fov: 50 },
-  { t: T('rush', 0.4), eye: [-2.9, 1.35, 4.9], look: () => mix3(hHead(), yHead(), 0.5), fov: 54 },
+  { t: LAMP_ON - 0.5, ...OVH(285, 2.45), fov: 54 },
+  // crane down to the foot of the bed: YOU sitting up, Holmes in his chair; then a slow push in
+  { t: T('list', 0.7), eye: [1.75, 1.95, 8.5], look: () => add3(mix3(yHead(), hHead(), 0.5), [0, -0.15, 0]), fov: 52, ease: ease.cubicInOut },
+  { t: T('reads') - 0.9, eye: [1.68, 1.86, 8.72], look: () => add3(mix3(yHead(), hHead(), 0.5), [0, -0.12, 0]), fov: 48, stop: true },
+  // the list in his hands: straight in over the bed, square to the page; a slow push onto "Call Mom"
+  { t: T('reads') + 0.45, eye: () => add3(wpos(pad.g), [0, 0.42, -0.4]), look: () => add3(wpos(pad.g), [0, 0.02, 0]), fov: 34, stop: true },
+  { t: T('callmom', 0.85), eye: () => add3(wpos(pad.g), [0, 0.36, -0.34]), look: () => wpos(pad.g), fov: 32, stop: true },
+  // he calls her: back past the foot of the bed, YOU asleep in the foreground
+  { t: T('calls') + 1.0, eye: [1.9, 1.62, 8.75], look: () => add3(hHead(), [0.2, -0.04, 0]), fov: 42, stop: true },
+  { t: T('tells', 0.75), eye: MOM_FROM[0], look: () => add3(hHead(), [0.2, -0.04, 0]), fov: 43, stop: true },
+  // into Mom's bubble as she blows him a kiss... and out of it on a Sunday morning: Holmes in his lawn chair,
+  // still on with her; YOU on the step behind, nobody calling
+  { t: SUNDAY - 1e-4, eye: () => momFill(SUNDAY - 1e-3), look: () => momC(SUNDAY - 1e-3), fov: 40, ease: ease.sineInOut },
+  { t: SUNDAY, eye: () => momFill(SUNDAY + 1e-3), look: () => momC(SUNDAY + 1e-3), fov: 40, stop: true },
+  { t: SUNDAY + 0.35, eye: () => momFill(SUNDAY + 0.35), look: () => momC(SUNDAY + 0.35), fov: 40, stop: true },
+  { t: T('notyou') + 0.9, eye: MOM_FROM[1], look: () => add3(mix3(hHead(), yHead(), 0.27), [0, 0.12, 0]), fov: 40, ease: ease.sineInOut, stop: true },
+  { t: T('bank') - 0.3, eye: [2.38, 1.2, 1.32], look: () => add3(mix3(hHead(), yHead(), 0.27), [0, 0.12, 0]), fov: 40, stop: true },
+  // the bank calls: a slow push and zoom onto YOU on the step; Holmes gets up and comes over
+  { t: T('blocked'), eye: [1.2, 1.15, 2.6], look: () => add3(yHead(), [0, -0.08, 0]), fov: 26, stop: true },
+  { t: T('otp', 0.8), eye: [-0.6, 1.15, 4.6], look: () => add3(yHead(), [0, -0.1, 0]), fov: 34, stop: true },
+  // the snatch: widen to hold them both, Holmes on the phone beside YOU
+  { t: SNATCH + 1.2, eye: [-0.75, 1.35, 4.35], look: () => mix3(hHead(), yHead(), 0.45), fov: 44, stop: true },
+  { t: SWAP1 - 1.0, eye: [-0.8, 1.37, 4.55], look: () => mix3(hHead(), yHead(), 0.42), fov: 43, stop: true },
   // into the phone at his ear until its white screen fills the frame
-  { t: SWAP1 - 0.62, eye: [-2.85, 1.45, 5.3], look: () => hPhoneW(), fov: 50 },
   { t: SWAP1, eye: fillEye(hPhone.screen, hPhone.h, 40, 0.98), look: () => hPhoneW(), fov: 40, ease: ease.cubicIn },
-  // out of the scammer's white monitor, round to his face, the clock behind him
-  { t: SWAP1 + 0.0001, eye: fillEye(MON0, 0.37, 40, 0.98), look: () => wpos(MON0), fov: 40, stop: true },
-  { t: SWAP1 + 0.9, eye: sc3(-0.15, 1.45, -0.3), look: sc3(-0.3, 1.15, -1.9), fov: 50 },
-  { t: T('forty', 0.85), eye: sc3(0.88, 1.28, -1.78), look: () => add3(sHead(), [0, -0.1, 0]), fov: 50 },
-  { t: T('crying', 0.6), eye: sc3(0.8, 1.24, -1.84), look: () => add3(sHead(), [0, -0.12, 0]), fov: 46 },
-  { t: NEXTWEEK - 0.25, eye: sc3(0.74, 1.22, -1.85), look: () => add3(sHead(), [0, -0.1, 0]), fov: 44 },
-  // a week goes by in a whip pan: daylight, the sofa
-  { t: NEXTWEEK + 0.3, eye: sc3(1.6, 1.45, -0.3), look: sc3(0.3, 0.8, 1.2), fov: 50, ease: ease.cubicInOut },
-  { t: T('notscam') + 0.4, eye: sc3(1.55, 1.3, 0.9), look: () => add3(sHead(), [0, -0.2, 0]), fov: 48 },
-  { t: T('lostkeys') + 0.2, eye: sc3(1.25, 1.22, 1.05), look: () => sHead(), fov: 44 },
-  { t: SWAP2 - 0.45, eye: sc3(1.0, 1.2, 0.6), look: () => sPhoneW(), fov: 44 },
+  // out of the scammer's white monitor, round to his face, the clock behind him; then a slow push
+  { t: SWAP1 + 0.0001, eye: fillEye(MON0, 0.37, 40, 0.98), look: lookThrough(MON0), fov: 40, stop: true },
+  { t: SWAP1 + 1.4, eye: sc3(1.12, 1.32, -1.92), look: () => add3(sHead(), [0, 0.02, 0]), fov: 54, ease: ease.cubicInOut },
+  { t: T('ownmom') + 0.4, eye: sc3(1.02, 1.29, -1.96), look: () => add3(sHead(), [0, 0.02, 0]), fov: 49, stop: true },
+  { t: NEXTWEEK - 0.45, eye: sc3(1.0, 1.28, -1.97), look: () => add3(sHead(), [0, 0.02, 0]), fov: 48, stop: true },
+  // a week goes by in one whip pan: daylight, the sofa; then a slow push on "He lost his keys"
+  { t: NEXTWEEK + 0.55, eye: sc3(1.65, 1.35, 0.75), look: () => add3(sHead(), [0, -0.2, 0]), fov: 48, ease: ease.cubicInOut },
+  { t: T('lostkeys') + 0.1, eye: sc3(1.3, 1.25, 0.95), look: () => sHead(), fov: 44, stop: true },
+  { t: SWAP2 - 0.55, eye: sc3(0.95, 1.24, 0.55), look: () => sPhoneW(), fov: 44 },
   { t: SWAP2, eye: fillEye(sPhone.screen, sPhone.h, 40, 0.98), look: () => sPhoneW(), fov: 40, ease: ease.cubicIn },
-  // out of Holmes's phone in the yard; the tent folds; he walks off; up into the sky
-  { t: SWAP2 + 0.0001, eye: fillEye(hPhone.screen, hPhone.h, 40, 0.98), look: () => hPhoneW(), fov: 40, stop: true },
-  { t: SWAP2 + 0.5, eye: [-0.75, 1.4, 4.15], look: () => add3(hHead(), [0, -0.15, 0]), fov: 48 },
-  { t: T('packs') + 0.3, eye: [0.2, 1.6, 5.9], look: () => add3(hHead(), [0, -0.2, 0]), fov: 50 },
-  { t: FOLD - 0.2, eye: [1.0, 1.8, 6.4], look: () => mix3(hHead(), [T_POS[0], 0.7, T_POS[2]], 0.55), fov: 54 },
-  { t: CATCH, eye: [1.1, 1.85, 6.6], look: () => mix3(hHead(), wpos(bag), 0.5), fov: 54 },
-  { t: WALKOFF + 0.1, eye: [0.9, 1.95, 6.2], look: () => add3(hHead(), [0, -0.2, 0]), fov: 50 },
-  { t: SEAM - 0.05, eye: END_EYE, look: skyLook(END_EYE), fov: 46, ease: ease.cubicInOut },
-  { t: SEAM, eye: END_EYE, look: skyLook(END_EYE), fov: 46, stop: true },
+  // out of Holmes's phone in the yard; he packs the tent; one rise into the sky as he walks off
+  { t: SWAP2 + 0.0001, eye: () => add3(wpos(hPhone.screen), SW2_OFF), look: () => add3(wpos(hPhone.screen), SW2_OFF, -22), fov: 40, stop: true },
+  { t: PK0 + 1.3, eye: [1.8, 1.85, 6.85], via: [0.15, 2.3, 5.7], look: () => mix3(hHead(), [T_POS[0], 0.7, T_POS[2]], 0.55), fov: 52, ease: ease.cubicInOut },
+  { t: CATCH, eye: [1.75, 1.88, 6.8], look: () => mix3(hHead(), [T_POS[0], 0.7, T_POS[2]], 0.45), fov: 52, stop: true },
+  { t: SEAM, eye: END_EYE, look: skyLook(END_EYE), fov: 46, ease: ease.cubicInOut, stop: true },
 ];
 const rig = new Rig(camKeys, {
-  hand: [[-1, 0], [0.6, 0.006], [DZ0 - 0.1, 0.003], [DZ1 + 0.1, 0.0], [DZ1 + 0.4, 0.005], [FOPEN + 0.4, 0.003], [DARK, 0.0], [LAMP_ON, 0.0], [LAMP_ON + 0.6, 0.004], [FLY0, 0.004], [SUNDAY, 0.007], [SWAP1 - 0.6, 0], [SWAP1 + 0.6, 0.006], [SWAP2 - 0.4, 0], [SWAP2 + 0.5, 0.007], [SEAM - 0.6, 0]],
-  shakes: [[POP + 0.05, 0.02, 0.4], [RING, 0.006, 0.5], [SNATCH + 0.1, 0.012, 0.35]],
+  hand: [[-3, 0.0012], [DUR + 3, 0.0012]],                 // a breath of life, no wander
+  shakes: [[POP + 0.05, 0.01, 0.4]],
 });
 const camera = new THREE.PerspectiveCamera(50, W / H, 0.03, 600);
 // lens: aperture (blur in px at infinity, full-res); focus follows the look point except where a rack focus says otherwise
 const AP = [[-1, 0], [0.45, 4], [POP, 3], [T('keys'), 5], [DZ0, 2], [DZ1, 6], [RP1, 5], [FOPEN + 0.9, 10], [DARK, 3], [LAMP_ON, 6], [T('reads'), 10], [T('calls'), 8],
-  [FLY0 + 0.5, 2], [SUNDAY, 8], [T('notyou'), 12], [T('bank'), 8], [T('otp'), 12], [SNATCH + 0.5, 7], [SWAP1 - 0.3, 3], [SWAP1, 0], [SWAP1 + 0.6, 8], [NEXTWEEK, 8],
+  [SUNDAY - 0.2, 2], [SUNDAY + 0.5, 6], [T('notyou'), 7], [T('bank'), 8], [T('otp'), 12], [SNATCH + 0.5, 7], [SWAP1 - 0.3, 3], [SWAP1, 0], [SWAP1 + 0.6, 8], [NEXTWEEK, 8],
   [SWAP2 - 0.3, 3], [SWAP2, 0], [SWAP2 + 0.6, 5], [SEAM - 0.6, 0]];
 const RACKS = [
   // the noodles in the fridge foreground, then back to YOU's face
   [T('noodles', 0.3), T('noodles', 0.85), () => NOODLE_SHELF],
   // Holmes in front, then YOU behind on "not you"
-  [FLY0 + 0.9, T('notyou') + 0.05, () => hHead()],
+  [MOM2 + 0.2, T('notyou'), () => hHead()],
+  [T('notyou') + 0.15, T('bank') + 0.3, () => yHead()],
 ];
 function lensAt(t, cs) {
   let f = 1 / Math.max(cs.dist, 0.1);
@@ -578,13 +597,13 @@ function lensAt(t, cs) {
 const ENV_KEYS = [
   [-2, 'day'], [T('keys') + 0.6, 'day'], [T('again') + 0.6, 'indoor'], [DZ1 - 0.25, 'indoor'], [DZ1, 'day'], [RW1, 'day'], [RP1, 'indoor'],
   [DARK - 0.01, 'indoor'], [DARK, 'moon'], [LAMP_ON, 'moon'], [LAMP_ON + 0.05, 'lamp'], [LAMP_OFF, 'lamp'], [LAMP_OFF + 0.1, 'moon'],
-  [FLY0 + 0.4, 'moon'], [FLY0 + 0.9, 'dawn'], [SUNDAY + 0.4, 'golden'], [SWAP1, 'golden'], [SWAP1 + 0.0001, 'scam'], [NEXTWEEK - 0.2, 'scam'], [NEXTWEEK + 0.4, 'scamDay'],
+  [SUNDAY - 0.01, 'moon'], [SUNDAY + 0.01, 'golden'], [SWAP1, 'golden'], [SWAP1 + 0.0001, 'scam'], [NEXTWEEK - 0.2, 'scam'], [NEXTWEEK + 0.4, 'scamDay'],
   [SWAP2, 'scamDay'], [SWAP2 + 0.0001, 'day'], [DUR + 2, 'day'],
 ];
 // toward the sun (or moon), per stretch
 const SUN = (t) => {
   if (t < DARK) return [0.32, 0.61, -0.73];
-  if (t < FLY0 + 0.6) return [0.56, 0.34, -0.76];          // the moon, low, through the bedroom window
+  if (t < SUNDAY) return [0.56, 0.34, -0.76];          // the moon, low, through the bedroom window
   if (t < SWAP1) return [0.75, 0.3, -0.6];                 // golden Sunday sun, low from the side
   if (t < SWAP2) return [-0.82, 0.42, -0.38];              // through the scammer's blinds
   return [0.32, 0.61, -0.73];
@@ -604,7 +623,7 @@ const G = {
 };
 const GRADE_KEYS = [
   [-2, 'day'], [T('again'), 'day'], [T('again') + 0.6, 'indoor'], [FOPEN + 0.3, 'indoor'], [FOPEN + 0.9, 'fridge'], [FSHUT1 - 0.12, 'fridge'], [DARK, 'black'], [DARK + 0.0001, 'black'], [DARK + 0.45, 'night'],
-  [LAMP_ON, 'night'], [LAMP_ON + 0.1, 'lamp'], [LAMP_OFF, 'lamp'], [LAMP_OFF + 0.15, 'night'], [FLY0 + 0.4, 'night'], [SUNDAY + 0.3, 'golden'],
+  [LAMP_ON, 'night'], [LAMP_ON + 0.1, 'lamp'], [LAMP_OFF, 'lamp'], [LAMP_OFF + 0.15, 'night'], [SUNDAY - 0.3, 'night'], [SUNDAY + 0.3, 'golden'],
   [RING, 'golden'], [T('blocked'), 'bank'], [SNATCH + 0.3, 'bank'], [T('never') + 0.4, 'golden'], [SWAP1 - 0.25, 'golden'], [SWAP1, 'white'], [SWAP1 + 0.0001, 'white'], [SWAP1 + 0.3, 'scam'],
   [NEXTWEEK - 0.2, 'scam'], [NEXTWEEK + 0.4, 'scamDay'], [SWAP2 - 0.25, 'scamDay'], [SWAP2, 'white'], [SWAP2 + 0.0001, 'white'], [SWAP2 + 0.3, 'day'], [DUR + 2, 'day'],
 ];
@@ -615,7 +634,7 @@ const RIMS = (t) => {
   if (t < DARK) return [[0.0, -0.1, 1.0], '#d8f0ff', 0.8];       // the fridge light, from inside
   if (t < LAMP_ON) return [[0.56, 0.34, -0.76], '#9db8ff', 1.1];  // moon
   if (t < LAMP_OFF) return [[-0.6, 0.2, 0.8], '#ffcf8a', 0.7];
-  if (t < FLY0 + 0.5) return [[0.56, 0.34, -0.76], '#9db8ff', 1.1];
+  if (t < SUNDAY) return [[0.56, 0.34, -0.76], '#9db8ff', 1.1];
   if (t < T('blocked')) return [[0.75, 0.3, -0.6], '#ffc27a', 1.2];
   if (t < SNATCH + 0.3) return [[0.0, -0.3, -1.0], '#ff4a5a', 0.8];   // the red screen
   if (t < SWAP1) return [[0.75, 0.3, -0.6], '#ffc27a', 1.1];
@@ -629,9 +648,9 @@ const SHUTTER = 0.5 / FPS;
 const lastScreens = {};
 function seek(t0) {
   const t = t0 >= SEAM ? t0 - DUR : t0;   // the loop: past the seam, the film is its own opening
-  const inYard = t < T('again') + 0.6 || (t >= FLY0 + 0.55 && t < SWAP1) || t >= SWAP2;
+  const inYard = t < T('again') + 0.6 || (t >= SUNDAY && t < SWAP1) || t >= SWAP2;
   const inHouse = t >= T('solves') && t < DARK;
-  const inBed = t >= DARK && t < FLY0 + 0.7;
+  const inBed = t >= DARK && t < SUNDAY;
   const inScam = t >= SWAP1 && t < SWAP2;
 
   // ---- characters
@@ -643,11 +662,11 @@ function seek(t0) {
   if (inScam) poseSeq(scam, t, scamSegs);
   pipe.visible = !(t < POP + 0.15) && !on(t, DARK, SUNDAY) && !(t > CATCH - 0.35);
   glass.visible = on(t, T('notices') - 0.8, DARK);
-  hPhone.g.visible = on(t, T('calls') - 0.25, SUNDAY + 10) || on(t, SNATCH, SWAP1 + 0.01) || on(t, SWAP2 - 0.01, T('packs') + 0.2);
+  hPhone.g.visible = on(t, T('calls') + 0.15, T('blocked') + 0.3) || on(t, SNATCH, SWAP1 + 0.01) || on(t, SWAP2 - 0.01, PK0 + 1.6);
   you.parts.phone.visible = on(t, SUNDAY - 0.2, SNATCH);
   sPhone.g.visible = inScam && (on(t, T('ownmom') - 0.15, TE('ownmom') + 0.5) || t >= NEXTWEEK);
   headset.visible = inScam && t < NEXTWEEK;
-  lawn.visible = t > FLY0;
+  lawn.visible = t >= SUNDAY;
 
   // ---- screens
   if (you.parts.phone.visible) {
@@ -709,18 +728,20 @@ function seek(t0) {
   nb.tent.g.visible = tentK > 0.01;
   { const s = Math.max(tentK, 0.01); nb.tent.g.scale.set(s, s * (t < FOLD ? 1 + 0.15 * Math.sin(Math.min(1, (t - POP) * 3) * Math.PI) : 1), s); }
   {
-    const hand = holmes.parts.armR.hand, onShoulder = [0, -0.05, -0.05], rotS = [0, 0, Math.PI / 2];
-    if (t < THROW) { bag.visible = true; attach(bag, hand, onShoulder, rotS); }
+    const hand = holmes.parts.armR.hand;
+    // carried: hanging under his hand by its strap, lying along the way he walks, swinging a little with his step
+    const carry = () => place(bag, add3(wpos(hand), [0, -0.29, 0]), [0, holmes.root.rotation.y - Math.PI / 2, 0.12 * Math.sin(t * 5.4)]);
+    if (t < THROW + 0.15) { bag.visible = true; carry(); }   // let go on the forward swing
     else if (t < POP) {
-      const u = ramp(t, THROW, POP);
+      const u = ramp(t, THROW + 0.15, POP);
       const p = mix3(BAG_FROM, BAG_REST, u); p[1] += Math.sin(Math.PI * u) * 0.75;
       bag.visible = true; place(bag, p, [u * 5, 0.3, Math.PI / 2 + u * 3]);
     } else if (t < FOLD + 0.2) bag.visible = false;
     else if (t < CATCH) {
       const u = ez(t, FOLD + 0.25, CATCH, ease.sineInOut), s = ez(t, FOLD + 0.2, FOLD + 0.35, ease.backOut);
-      const to = wpos(hand, onShoulder), p = mix3(BAG_REST, to, u); p[1] += Math.sin(Math.PI * u) * 0.6;
+      const to = add3(wpos(hand), [0, -0.29, 0]), p = mix3(BAG_REST, to, u); p[1] += Math.sin(Math.PI * u) * 0.6;
       bag.visible = true; place(bag, p, [-u * 5, 0.3, Math.PI / 2 - u * 3], Math.max(0.01, s));
-    } else { bag.visible = true; attach(bag, hand, onShoulder, rotS); }
+    } else { bag.visible = true; carry(); }
   }
   // keys: on the shelf until YOU's hand closes on them; the noodles stay put (until Holmes has them in the bedroom)
   keys.visible = t > FOPEN - 1 && t < DARK;
@@ -730,22 +751,22 @@ function seek(t0) {
   if (t < DARK) place(noodles, NOODLE_SHELF, [0, 0.5, 0]);
   else attach(noodles, holmes.parts.armR.hand, [0, -0.1, 0.06], [0, 0, 0]);
   // notepad: Holmes's lap -> his hand -> YOU's lap -> back to Holmes -> his lap -> read
-  pad.g.visible = on(t, DARK, FLY0 + 0.6);
+  pad.g.visible = on(t, DARK, SUNDAY);
   pen.visible = on(t, T('list', 0.55), TE('list') + 0.4);
   if (pad.g.visible) {
     const hm = mJoint(holmes.parts.armL.hand, [0, -0.1, 0.04], [Math.PI / 2, Math.PI, 0]);
-    const lapH = mWorld([H_BEDCHAIR[0] + 0.05, 0.68, H_BEDCHAIR[1] - 0.22], [0, 0, 0]);
+    const lapH = mWorld([H_BEDCHAIR[0] + 0.05, 0.68, H_BEDCHAIR[1] - 0.22], [0, Math.PI, 0]);
     const lapY = mWorld([BED[0] + 0.4, 0.8, BED[2]], [0, -Math.PI / 2, 0]);
     // reading: held in both hands, the page tipped up toward his face
-    const mRead = () => { const a = wpos(holmes.parts.armL.hand), b = wpos(holmes.parts.armR.hand); return mWorld(add3(mix3(a, b, 0.5), [0, 0.03, -0.02]), [0.53, 0, 0])(); };
+    const mRead = () => { const a = wpos(holmes.parts.armL.hand), b = wpos(holmes.parts.armR.hand); return mWorld(add3(mix3(a, b, 0.5), [0, 0.03, -0.02]), [-0.53, Math.PI, 0])(); };   // tipped toward the camera at the foot of the room
     const g1 = T('list', 0.5), g2 = T('list', 0.6), g3 = T('letsgo') + 0.0, g4 = T('letsgo') + 0.3, g5 = T('letsgo') + 0.9;
     if (t < LAMP_ON + 0.45) placeBetween(pad.g, lapH, lapH, 0);
     else if (t < g1) placeBetween(pad.g, lapH, hm, ez(t, LAMP_ON + 0.45, LAMP_ON + 0.8));
     else if (t < g3) placeBetween(pad.g, hm, lapY, ez(t, g1, g2));
     else if (t < g5) placeBetween(pad.g, lapY, hm, ez(t, g3, g4));
     else if (t < T('reads') - 0.35) placeBetween(pad.g, hm, lapH, ez(t, g5, g5 + 0.4));
-    else if (t < T('calls') - 0.5) placeBetween(pad.g, lapH, mRead, ez(t, T('reads') - 0.35, T('reads') + 0.05));
-    else placeBetween(pad.g, mRead, lapH, ez(t, T('calls') - 0.5, T('calls') - 0.2));
+    else if (t < T('calls')) placeBetween(pad.g, lapH, mRead, ez(t, T('reads') - 0.35, T('reads') + 0.05));
+    else placeBetween(pad.g, mRead, lapH, ez(t, T('calls'), T('calls') + 0.3));
   }
   if (pen.visible) attach(pen, you.parts.armR.hand, [0, -0.07, 0.03], [0.4, 0, 0]);
   // doors, gate, curtains of cushions
@@ -756,8 +777,8 @@ function seek(t0) {
     const k = ez(t, T('again') + 0.1, T('again') + 0.55);
     home.cushions[0].position.set(-0.45 + 0.8 * k, 0.5 + Math.sin(Math.PI * k) * 0.9 - 0.45 * k, 0.06 + 1.6 * k); home.cushions[0].rotation.set(2.6 * k, 0.4 * k, 0);
     const k2 = ez(t, T('notscam') - 0.1, T('notscam') + 0.4), k3 = ez(t, T('notscam') + 0.35, T('notscam') + 0.8);
-    sr.cushions[0].position.set(-0.42 - 0.7 * k2, 0.49 + Math.sin(Math.PI * k2) * 0.8 - 0.42 * k2, 0.06 + 0.9 * k2); sr.cushions[0].rotation.set(2.2 * k2, 0, 0.5 * k2);
-    sr.cushions[1].position.set(0.42 + 0.7 * k3, 0.49 + Math.sin(Math.PI * k3) * 0.8 - 0.42 * k3, 0.06 + 1.0 * k3); sr.cushions[1].rotation.set(-2.0 * k3, 0, -0.4 * k3);
+    sr.cushions[0].position.set(-0.42 - 0.12 * k2, 0.49 + Math.sin(Math.PI * k2) * 0.3 - 0.06 * k2, 0.06 + 0.12 * k2); sr.cushions[0].rotation.set(0.5 * k2, 0, 0.2 * k2);
+    sr.cushions[1].position.set(0.42 + 0.12 * k3, 0.49 + Math.sin(Math.PI * k3) * 0.3 - 0.06 * k3, 0.06 + 0.1 * k3); sr.cushions[1].rotation.set(-0.5 * k3, 0, -0.2 * k3);
   }
 
   // ---- camera (before the icons, which face it)
@@ -798,7 +819,26 @@ function seek(t0) {
   }
   if (t >= T('asleep') && t < T('reads') + 0.2) ['zzz', 'zzz2', 'zzz3'].forEach((k, i) => { const u = ((t - T('asleep')) * 0.7 + i / 3) % 1; const m = icon[k]; m.visible = true; m.position.set(...add3(headOf(you, 0), [0.1 + u * 0.3, 0.25 + u * 0.5, -0.05 - u * 0.1])); m.scale.setScalar(0.25 + 0.35 * u); });
   if (t >= T('tells') + 1.0 && t < SUNDAY - 0.3) { const m = icon.stink2; m.visible = true; m.position.set(...add3(wpos(noodles), [0, 0.18, 0])); m.scale.setScalar(0.35); }
-  if (t >= SUNDAY && t < T('notyou')) { pop('heart', add3(hHead(), [0.25, 0.35, 0.1]), SUNDAY + 0.2, T('notyou'), 0.8); pop('sun', add3(hHead(), [-0.35, 0.5, 0]), SUNDAY + 0.4, T('notyou'), 0.9); }
+  {
+    // Mom: on in the bedroom until the night turns to Sunday, and on again in the lawn chair until the bank calls
+    mom.m.visible = false;
+    for (const C of MOM_CALLS) {
+      const { t0, t1, R, popIn, popOut } = C;
+      if (t < t0 || t > t1) continue;
+      const c = momC(t);
+      const sc = MOM_SIZE * (popIn ? Math.min(spring(t, t0, { freq: 2.6, damp: 0.42 }), 1.2) : 1) * (popOut ? 1 - ez(t, t1 - 0.25, t1, ease.cubicIn) : 1);
+      mom.m.visible = sc > 0.01; mom.m.position.set(...c); mom.m.scale.setScalar(Math.max(sc, 0.001)); mom.m.quaternion.copy(camera.quaternion);
+      mom.draw(t, C.mood(t));
+      // hearts drift up out of the bubble
+      ['heart', 'heart2', 'heart3', 'heart4', 'heart5', 'heart6'].forEach((k, i) => {
+        const u = ((t - t0) * 0.55 + i / 6) % 1, on2 = ez(t, t0 + 0.4 + i * 0.12, t0 + 0.7 + i * 0.12) * (1 - ez(t, t1 - 0.4, t1 - 0.1));
+        if (on2 < 0.01) return;
+        const m = icon[k]; m.visible = true;
+        m.position.set(...add3(add3(c, R, 0.1 * Math.sin(u * 7 + i * 2) + (i % 2 ? 0.26 : -0.26)), [0, 0.12 + 0.5 * u, 0]));
+        m.scale.setScalar(Math.max(0.001, 0.42 * on2 * Math.sin(Math.PI * Math.min(1, u * 1.25))));
+      });
+    }
+  }
   if (t >= RING - 0.05 && t < RING + 0.7) pop('ring', add3(yPhone(), [0, 0.2, 0]), RING - 0.05, RING + 0.7, 0.8);
   if (t >= T('blocked') + 0.2 && t < T('otp')) pop('bang', above(you, 0.3), T('blocked') + 0.2, T('otp'), 0.6);
   if (t >= T('rush') && t < TE('rush') + 0.3) ['clock', 'clock2', 'clock3'].forEach((k, i) => { const a = t * 4 + i * 2.1; const c = headOf(you, 0.1); const m = icon[k]; m.visible = true; m.position.set(c[0] + Math.cos(a) * 0.38, c[1] + 0.2 + 0.08 * Math.sin(a * 2), c[2] + Math.sin(a) * 0.38); m.scale.setScalar(0.6 * Math.min(spring(t, T('rush') + i * 0.08), 1.2) * (1 - ez(t, TE('rush'), TE('rush') + 0.3))); });
@@ -809,7 +849,7 @@ function seek(t0) {
 
   // ---- fx: pipe smoke, tears, dust when the tent pops / folds
   smoke.begin(); dust.begin(); tears.begin();
-  if (pipe.visible && (inYard || inHouse)) emit(smoke, t, { t0: -5, rate: 3, life: 2.2, origin: () => wpos(pipe, [0, 0.01, 0.128]), vel: [0, 0.35, 0], spread: 0.05, size: 0.04, grow: 1.4, seed: 3 });
+  if (pipe.visible && (inYard || inHouse)) emit(smoke, t, { t0: -5, rate: 1.1, life: 1.5, origin: () => wpos(pipe, [0, 0.01, 0.128]), vel: [0, 0.3, 0], spread: 0.04, size: 0.026, grow: 1.6, seed: 3 });
   emit(dust, t, { t0: POP, t1: POP + 0.25, rate: 40, life: 0.9, origin: (ts) => [T_POS[0] + Math.sin(ts * 91) * 1.1, 0.08, T_POS[2] + Math.cos(ts * 91) * 1.1], vel: [0, 0.4, 0], spread: 0.3, size: 0.12, seed: 5 });
   emit(dust, t, { t0: FOLD, t1: FOLD + 0.25, rate: 40, life: 0.8, origin: (ts) => [T_POS[0] + Math.sin(ts * 91) * 0.6, 0.08, T_POS[2] + Math.cos(ts * 91) * 0.6], vel: [0, 0.4, 0], spread: 0.25, size: 0.1, seed: 7 });
   if (inScam && t > T('crying') && t < NEXTWEEK) for (const s of [-1, 1]) emit(tears, t, { t0: T('crying'), t1: NEXTWEEK, rate: 5, life: 0.5, origin: () => wpos(scam.parts.headJ, [s * 0.045, 0.07, 0.1]), vel: [0, -0.35, 0.03], spread: 0.01, size: 0.013, grow: 0.2, seed: s + 3 });
@@ -828,7 +868,7 @@ function seek(t0) {
   home.bShade.material.emissiveIntensity = 1.3 * lampK;
   if (lampK > 0) prac.put(wpos(home.bShade, [0, 0.02, 0]), '#ffc88a', 0.9 * lampK, 4.5, 1.2);
   if (inBed && t > T('reads') - 0.3 && t < T('calls')) prac.put(add3(wpos(pad.g), [0.25, 0.45, -0.3]), '#a9c2ff', 0.45 * ez(t, T('reads') - 0.3, T('reads') + 0.2), 1.5, 1);   // moonlight on the page
-  if (inBed && hPhone.g.visible) prac.put(add3(hPhoneW(), scrNormal(hPhone.screen), 0.1), '#dfe9ff', 0.22, 1.5, 1);
+  if (inBed && hPhone.g.visible) prac.put(add3(hPhoneW(), scrNormal(hPhone.screen), 0.1), t > MOM1 ? '#ffd9c8' : '#dfe9ff', t > MOM1 ? 0.6 : 0.22, 1.6, 1);   // Mom's video lights his face
   if (you.parts.phone.visible && t >= RING && t < SNATCH) prac.put(add3(yPhone(), [0, 0.05, -0.12]), '#ff3344', 0.3, 1.5, 1);
   if (inScam && t < NEXTWEEK) { prac.put(sc3(0, 1.25, -1.6), '#6fd8ff', 0.9 * (t < SWAP1 + 0.4 ? 3 : 1), 4, 1); prac.put(wpos(sr.bulb), '#ffcf8a', 0.35, 5, 1.2); }
   prac.end();
@@ -844,7 +884,7 @@ function seek(t0) {
 
   return { ...cs, ...lensAt(t, cs), t };
 }
-const BAG_FROM = [H_TOSS[0] - 0.25, 1.2, H_TOSS[1] - 0.2];
+const BAG_FROM = [0.541, 1.037, 3.5];   // where his hand lets go of it (measured at the release)
 
 // ------------------------------------------------------------------ render
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -874,17 +914,18 @@ for (const c of tl.chunks) {
 groups.forEach((gr, i) => { const nx = groups[i + 1]; gr.t1 = nx ? Math.min(nx.t0, gr.chunkEnd + 0.35) : gr.chunkEnd + 0.6; });
 const clean = (w) => w.replace(/[^a-z0-9'"\-.]/g, '').replace(/\.+$/, '').replace(/^otp$/, 'OTP');
 function drawCaption(t) {
+  if (t >= T('never', 0.25) - 0.05 && t < TE('never') + 0.45) return;   // the stamp says it
   const gr = groups.find((x) => t >= x.t0 && t < x.t1);
   if (!gr) return;
   const text = gr.words.filter((w) => t >= w.t - 0.02).map((w) => clean(w.w)).join(' ');
   if (!text) return;
   const pop = 1 + 0.12 * Math.exp(-(t - gr.t0) * 18);
-  const fs = Math.round(104 * SCALE * pop);
+  const fs = Math.round(88 * SCALE * pop);
   g.save();
   g.font = `700 ${fs}px Poppins`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  const y = H * (gr.t0 > T('reads') + 0.2 && gr.t0 < T('callmom', 0.85) ? 0.3 : 0.7);   // up out of the way while the list fills the bottom of the frame
+  const y = H * (gr.t0 > T('reads') + 0.2 && gr.t0 < T('callmom', 0.85) ? 0.17 : 0.7);   // up out of the way while the list fills the bottom of the frame
   g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 20 * SCALE; g.shadowOffsetY = 7 * SCALE;
-  g.strokeStyle = 'rgba(16,12,10,0.92)'; g.lineWidth = 17 * SCALE; g.strokeText(text, W / 2, y);
+  g.strokeStyle = 'rgba(16,12,10,0.92)'; g.lineWidth = 15 * SCALE; g.strokeText(text, W / 2, y);
   g.shadowColor = 'transparent'; g.fillStyle = /otp|scam/i.test(text) ? '#ffd23f' : '#ffffff'; g.fillText(text, W / 2, y);
   g.restore();
 }
@@ -909,7 +950,7 @@ function drawStamp(t) {
   const k = spring(t, t0, { freq: 3.2, damp: 0.45 }), fade = 1 - ez(t, TE('never') + 0.2, TE('never') + 0.45);
   if (fade <= 0) return;
   g.save(); g.globalAlpha = fade;
-  g.translate(W / 2, H * 0.5); g.rotate(-0.07); const s = 2.0 - 1.1 * Math.min(k, 1.1); g.scale(s, s);
+  g.translate(W / 2, H * 0.2); g.rotate(-0.05); const s = (2.0 - 1.1 * Math.min(k, 1.1)) * 0.85; g.scale(s, s);
   const w = 780 * SCALE, h = 230 * SCALE;
   g.fillStyle = 'rgba(255,255,255,0.93)'; g.strokeStyle = '#c0182b'; g.lineWidth = 14 * SCALE;
   g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 26 * SCALE); g.fill(); g.stroke();
@@ -920,7 +961,7 @@ function drawStamp(t) {
 
 // how many sub-frame samples a frame needs: on-screen travel across the shutter
 const _p = new THREE.Vector3();
-const CUTS = [DARK, SWAP1 + 0.00005, SWAP2 + 0.00005, SEAM];
+const CUTS = [DARK, SUNDAY, SWAP1 + 0.00005, SWAP2 + 0.00005, SEAM];   // SUNDAY: through Mom's bubble
 const sideOf = (t, ts) => { for (const c of CUTS) { if (t < c && ts >= c) return c - 1e-4; if (t >= c && ts < c) return c; } return ts; };
 function travel(t) {
   const proj = (p) => { _p.set(...p).project(camera); return [(_p.x + 1) * W / 2, (1 - _p.y) * H / 2, _p.z]; };
@@ -958,7 +999,7 @@ window.__film = {
   scan(step = 1 / 30) { const res = []; for (let t = 0; t < DUR; t += step) { const c = rig.at(t >= SEAM ? t - DUR : t); const d = [c.look[0] - c.eye[0], c.look[1] - c.eye[1], c.look[2] - c.eye[2]]; const n = Math.hypot(...d); res.push([+t.toFixed(3), +(Math.asin(d[1] / n) * 180 / Math.PI).toFixed(1), +(Math.atan2(d[0], d[2]) * 180 / Math.PI).toFixed(1), c.eye.map((x) => +x.toFixed(2)), +c.fov.toFixed(1)]); } return res; },
   probe(t) { seek(t); const r = (v) => v.map((x) => +x.toFixed(2)); return { holmes: r(wpos(holmes.root)), you: r(wpos(you.root)), hHead: r(hHead()), yHead: r(yHead()), eye: r(camera.position.toArray()) }; },
   chunks: tl.chunks.map((c) => [c.key, c.start, c.end]),
-  cues: { POP, THROW, DZ0, DZ1, RW0, RW1, RP1, THRESH, FOPEN, FSHUT0, FSHUT1, DARK, LAMP_ON, LAMP_OFF, FLY0, SUNDAY, RING, SNATCH, SWAP1, NEXTWEEK, SWAP2, FOLD, CATCH, WALKOFF, SEAM, GRAB_K },
+  cues: { POP, THROW, DZ0, DZ1, RW0, RW1, RP1, THRESH, FOPEN, FSHUT0, FSHUT1, DARK, LAMP_ON, LAMP_OFF, FLY0, MOM1, SUNDAY, RING, SNATCH, SWAP1, NEXTWEEK, SWAP2, FOLD, CATCH, WALKOFF, SEAM, GRAB_K },
 };
 window.__dbg = { seek, holmes, you, scam, home, sr, nb, wpos, headOf, T, TE, rig, camera, applyPose, THREE, scene, hPhone, sPhone, pad, keys, noodles, bag, lawn, icon, memT, cues: window.__film.cues, TM: { TM_START, TM_CROSS, TM_MEET } };
 if (q.has('t')) renderAt(+q.get('t'), 1);

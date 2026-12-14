@@ -492,6 +492,73 @@ export function makeIcon2(parent, kind, size = 0.35) {
   return m;
 }
 
+// ------------------------------------------------------------------ Mom, on video
+// A round call bubble that pops out of Holmes's phone: your mom in her kitchen, waving, laughing, blowing kisses.
+// draw(t, mood) repaints it; moods: 'wave', 'laugh', 'kiss', 'bye'.
+export function makeMomBubble(parent, size = 0.5) {
+  const W = 512, c = makeCanvas(W, W), g = c.getContext('2d');
+  const tex = canvasTexture(c); tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping; tex.repeat.set(1, 1);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+  m.material.userData.outlineParameters = { visible: false };
+  m.renderOrder = 6; m.visible = false; parent.add(m);
+  const INKC = '#2a1d17', skin = '#f0c4a2', hairC = '#b9b4b0', hairD = '#8f8984', card = '#c77dba';
+  let last = '';
+  const draw = (t, mood) => {
+    const blink = (t % 2.7) < 0.12 && mood !== 'laugh';
+    const key = mood + Math.round(t * 30);
+    if (key === last) return; last = key;
+    g.clearRect(0, 0, W, W);
+    const cx = 256, cy = 236, R = 200;
+    // the bubble: a soft shadow, a white rim, a pink ring, and its tail toward the phone (bottom left)
+    g.fillStyle = 'rgba(40,20,30,0.25)'; g.beginPath(); g.arc(cx + 6, cy + 10, R + 22, 0, 7); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(cx - 120, cy + 150); g.lineTo(cx - 175, cy + 262); g.lineTo(cx - 40, cy + 190); g.closePath(); g.fill();
+    g.beginPath(); g.arc(cx, cy, R + 18, 0, 7); g.fill();
+    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+    // her kitchen: a warm wall, a window with a plant
+    const gr = g.createLinearGradient(0, cy - R, 0, cy + R); gr.addColorStop(0, '#ffe2c4'); gr.addColorStop(1, '#ffc6a8'); g.fillStyle = gr; g.fillRect(0, 0, W, W);
+    g.fillStyle = '#bfe3f2'; g.fillRect(cx + 70, cy - 150, 110, 120); g.strokeStyle = '#ffffff'; g.lineWidth = 10; g.strokeRect(cx + 70, cy - 150, 110, 120);
+    g.fillStyle = '#6bbf73'; for (const [dx, dy, r] of [[110, -40, 22], [130, -55, 20], [150, -38, 18]]) { g.beginPath(); g.arc(cx + dx, cy + dy, r, 0, 7); g.fill(); }
+    g.fillStyle = '#e07a5f'; g.fillRect(cx + 108, cy - 32, 44, 30);
+    // her: shoulders in a cardigan, head with a bun, round glasses
+    const bob = Math.sin(t * 3.1) * 4 + (mood === 'laugh' ? Math.abs(Math.sin(t * 11)) * -8 : 0);
+    const hx = cx - 10, hy = cy + 10 + bob, tilt = mood === 'laugh' ? -0.12 : mood === 'kiss' ? 0.1 : Math.sin(t * 1.7) * 0.05;
+    g.fillStyle = card; g.beginPath(); g.ellipse(hx, cy + 205, 150, 110, 0, Math.PI, 0); g.fill();
+    g.fillStyle = '#f7f0d8'; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(hx, cy + 130 + i * 28, 6, 0, 7); g.fill(); }
+    g.save(); g.translate(hx, hy); g.rotate(tilt);
+    g.fillStyle = hairD; g.beginPath(); g.arc(0, -112, 40, 0, 7); g.fill();                       // bun
+    g.fillStyle = hairC; g.beginPath(); g.ellipse(0, -30, 92, 96, 0, Math.PI, 0); g.fill(); g.fillRect(-92, -32, 184, 46);
+    g.fillStyle = skin; g.beginPath(); g.ellipse(0, 0, 78, 88, 0, 0, 7); g.fill();
+    g.fillStyle = hairC; g.beginPath(); g.ellipse(-34, -62, 52, 30, 0.35, 0, 7); g.fill(); g.beginPath(); g.ellipse(36, -64, 50, 28, -0.35, 0, 7); g.fill();
+    g.fillStyle = 'rgba(239,90,111,0.45)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 46, 28, 17, 11, 0, 0, 7); g.fill(); }
+    g.strokeStyle = INKC; g.fillStyle = INKC; g.lineWidth = 7; g.lineCap = 'round';
+    for (const s of [-1, 1]) {
+      if (mood === 'laugh' || mood === 'kiss' || blink) { g.beginPath(); g.arc(s * 30, mood === 'laugh' ? 6 : 0, 11, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+      else { g.beginPath(); g.arc(s * 30, 0, 9, 0, 7); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(s * 30 - 3, -3, 3, 0, 7); g.fill(); g.fillStyle = INKC; }
+      g.lineWidth = 5; g.beginPath(); g.arc(s * 30, 2, 22, 0, 7); g.stroke(); g.lineWidth = 7;        // glasses
+      g.beginPath(); g.arc(s * 30, -36, 15, Math.PI * 1.15, Math.PI * 1.85); g.stroke();             // brows
+    }
+    g.lineWidth = 5; g.beginPath(); g.moveTo(-8, 2); g.lineTo(8, 2); g.stroke();
+    if (mood === 'laugh') { g.fillStyle = '#8a3a30'; g.beginPath(); g.arc(0, 38, 26, 0, Math.PI); g.fill(); g.fillStyle = '#ff8c8c'; g.beginPath(); g.ellipse(0, 56, 12, 6, 0, 0, 7); g.fill(); }
+    else if (mood === 'kiss') { g.fillStyle = '#d64f6a'; g.beginPath(); g.ellipse(8, 44, 11, 9, 0, 0, 7); g.fill(); }
+    else { const talk = mood === 'bye' ? 0.5 : 0.5 + 0.5 * Math.abs(Math.sin(t * 13)); g.fillStyle = '#8a3a30'; g.beginPath(); g.ellipse(0, 40, 22, 6 + 12 * talk, 0, 0, Math.PI); g.fill(); g.lineWidth = 6; g.beginPath(); g.arc(0, 30, 26, 0.25, Math.PI - 0.25); g.stroke(); }
+    g.restore();
+    // her hand: waving, on her cheek when she laughs, at her lips for the kiss
+    const hand = (x, y, a) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = skin; g.strokeStyle = 'rgba(120,60,40,0.5)'; g.lineWidth = 3;
+      for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(-21 + i * 14, -40, 7, 20, 0, 0, 7); g.fill(); g.stroke(); }
+      g.beginPath(); g.ellipse(-34, -6, 8, 17, -0.9, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, -8, 30, 30, 0, 0, 7); g.fill(); g.restore(); };
+    if (mood === 'wave' || mood === 'bye') hand(cx + 118, cy + 40, Math.sin(t * (mood === 'bye' ? 9 : 7)) * 0.45);
+    else if (mood === 'laugh') hand(hx + 92, hy + 30, -0.5);
+    else if (mood === 'kiss') hand(hx + 70 - 30 * Math.min(1, (t * 2) % 2), hy + 70, 0.3);
+    g.restore();
+    // the ring, and her name tag
+    g.strokeStyle = '#ef476f'; g.lineWidth = 10; g.beginPath(); g.arc(cx, cy, R + 4, 0, 7); g.stroke();
+    g.fillStyle = '#ef476f'; g.beginPath(); g.roundRect(cx - 78, cy + R - 30, 156, 54, 27); g.fill();
+    g.fillStyle = '#ffffff'; g.font = '700 34px Poppins'; g.textAlign = 'center'; g.fillText('MOM ♥', cx, cy + R + 9);
+    tex.needsUpdate = true;
+  };
+  return { m, draw };
+}
+
 // ------------------------------------------------------------------ phone screens
 // Canvases are 360 x 720; `draw` repaints one for the state at time t (only when it changed).
 export function screenPainter() {

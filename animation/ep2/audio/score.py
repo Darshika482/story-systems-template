@@ -108,7 +108,7 @@ def section(t):
     if t < C['DARK']: return 'day'
     if t < C['LAMP_ON']: return 'night'
     if t < C['LAMP_OFF']: return 'lamp'
-    if t < C['FLY0'] + 0.3: return 'night'
+    if t < C['SUNDAY']: return 'night'
     if t < C['RING']: return 'sunday'
     if t < C['SNATCH']: return None                 # the scam call: drone and heartbeat
     if t < C['SWAP1'] - 0.1: return 'heist'
@@ -161,7 +161,7 @@ for i, (b, m) in enumerate(MOTIF[0] + MOTIF[1]):
 # night pad; the lamp warms it
 put(music, C['DARK'] + 0.1, pad([mtof(38), mtof(45), mtof(53)], C['LAMP_ON'] - C['DARK'] + 0.4, 1.2, 0.5), 0.2)
 put(music, C['LAMP_ON'], pad([mtof(50), mtof(53), mtof(57), mtof(60)], C['LAMP_OFF'] - C['LAMP_ON'] + 0.4, 0.3, 0.6), 0.16)
-put(music, C['LAMP_OFF'], pad([mtof(38), mtof(45), mtof(53)], C['FLY0'] - C['LAMP_OFF'] + 0.8, 0.6, 0.8), 0.2)
+put(music, C['LAMP_OFF'], pad([mtof(38), mtof(45), mtof(53)], C['SUNDAY'] - C['LAMP_OFF'] + 0.6, 0.6, 0.8), 0.2)
 # the scam call: a low drone and a heartbeat, then the snatch
 d0, d1 = C['RING'] + 0.3, C['SNATCH'] + 0.3
 put(music, d0, pad([mtof(38), mtof(45), mtof(51)], d1 - d0, 1.2, 0.3), 0.33)
@@ -326,7 +326,7 @@ put(sfx, T('notices') - 0.15, sparkle(), 0.2, -0.3)                             
 put(sfx, T('notices', 0.4), sting((79, 84, 72), 50), 0.25)
 put(sfx, C['FSHUT1'] - 0.05, mix_(thump(60, 0.3), click(500, 0.04) * 0.5), 0.5)             # the door shuts on us
 # 4. night: crickets, the clock, tomorrow circling
-crickets(C['DARK'] + 0.2, C['FLY0'] + 0.6, 0.04)
+crickets(C['DARK'] + 0.2, C['SUNDAY'], 0.04)
 ticks(C['DARK'] + 0.3, C['LAMP_ON'] - 0.1, 1.0, gain=0.06, f=1800)
 for i in range(4): put(sfx, T('night') + 0.4 + i * 0.3, pop(500 + 120 * i, 900 + 150 * i, 0.08), 0.22, -0.4 + 0.25 * i)
 put(sfx, C['LAMP_ON'] - 0.02, click(1500, 0.05), 0.35, -0.2)
@@ -347,8 +347,12 @@ put(sfx, T('tells') + 0.1, rustle(0.4), 0.12, 0.2)
 put(sfx, T('tells') + 0.6, bell(1047, 0.6, ((1, 1, 6), (2.0, 0.3, 9))), 0.18, 0.3)
 put(sfx, T('tells', 0.75), squish(), 0.2)
 # 6. out of the window into Sunday
-put(sfx, C['FLY0'] - 0.1, whoosh(1.1, 300, 6000, 0.5), 0.4)
-birds(C['FLY0'] + 0.7, C['RING'] + 0.2, 0.035)
+# Mom picks up: a bubble pop and a little music-box hello; her laugh, her kiss; then in through her bubble to Sunday
+put(sfx, C['MOM1'], pop(600, 1100, 0.09), 0.3, -0.3); put(sfx, C['MOM1'] + 0.08, sparkle(), 0.1, -0.3)
+for i, m in enumerate([79, 83, 86, 91]): put(music, C['MOM1'] + 0.15 + i * 0.12, musicbox(mtof(m), 1.2), 0.1, -0.2)
+for i, m in enumerate([86, 88, 91]): put(music, T('tells') + 1.4 + i * 0.1, musicbox(mtof(m), 1.0), 0.09, -0.2)
+put(sfx, C['SUNDAY'] - 1.3, whoosh(1.4, 250, 2500, 0.65), 0.25)
+birds(C['SUNDAY'] + 0.3, C['RING'] + 0.2, 0.035)
 birds(C['NEXTWEEK'] + 0.5, C['SWAP2'], 0.02)
 birds(C['SWAP2'] + 0.3, DUR + 2.0, 0.03)
 put(sfx, C['SUNDAY'] + 0.2, pop(500, 900, 0.08), 0.2, 0.3); put(sfx, C['SUNDAY'] + 0.4, sparkle(), 0.12, -0.3)
@@ -386,15 +390,13 @@ put(sfx, C['CATCH'], mix_(thump(120, 0.12), rustle(0.25) * 0.4), 0.35, 0.2)
 put(sfx, C['SEAM'] - 1.2, whoosh(2.2, 200, 3000, 0.55), 0.2)
 
 # ------------------------------------------------------------------ duck the music under the voice, write
-with wave.open(os.path.join(HERE, 'narration.wav')) as w:
-    vsr = w.getframerate(); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
-    if w.getnchannels() == 2: v = v[::2]
-hop = vsr // 100
-rms = np.sqrt(np.convolve(v ** 2, np.ones(hop) / hop, 'same'))[::hop]          # 10 ms frames
-sm = np.zeros_like(rms); a_att, a_rel = 1 - np.exp(-1 / 3), 1 - np.exp(-1 / 30)
-for i in range(1, len(rms)):
-    sm[i] = sm[i - 1] + (a_att if rms[i] > sm[i - 1] else a_rel) * (rms[i] - sm[i - 1])
-duck = 1 - 0.55 * np.clip(sm / (np.percentile(rms[rms > 0.01], 60) + 1e-9), 0, 1)
+# the voice: where the timeline says the words are (10 ms frames), smoothed with a quick attack and a slow release
+vo = np.zeros(int(DUR * 100) + 1)
+for c in TL['chunks']: vo[int(c['start'] * 100):int(c['end'] * 100) + 1] = 1
+sm = np.zeros_like(vo); a_att, a_rel = 1 - np.exp(-1 / 4), 1 - np.exp(-1 / 30)
+for i in range(1, len(vo)):
+    sm[i] = sm[i - 1] + (a_att if vo[i] > sm[i - 1] else a_rel) * (vo[i] - sm[i - 1])
+duck = 1 - 0.5 * sm
 dk = np.interp(np.arange(music.shape[1]) / SR, np.arange(len(duck)) / 100, duck)
 dk[N:] = np.interp(np.arange(music.shape[1] - N) / SR, np.arange(len(duck)) / 100, duck)   # the tail lands on the start: duck it with the start's voice
 
