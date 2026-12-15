@@ -24,7 +24,7 @@ export function buildDust(parent, rect, stripe, paws, { y = 0.024, ppm = 220, wi
   const c = makeCanvas(Math.round(w * ppm), Math.round(d * ppm)), x = c.getContext('2d');
   const px = (X, Z) => [(X - x0) * ppm, (Z - z0) * ppm];
   const r = rng(7);
-  x.fillStyle = 'rgba(132,122,108,0.42)'; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = 'rgba(150,142,128,0.78)'; x.fillRect(0, 0, c.width, c.height);
   for (let i = 0; i < 9000; i++) { x.fillStyle = r() < 0.5 ? 'rgba(90,82,72,0.35)' : 'rgba(190,182,168,0.35)'; const s = 1 + r() * 3; x.fillRect(r() * c.width, r() * c.height, s, s); }
   for (let i = 0; i < 40; i++) { x.fillStyle = 'rgba(110,100,90,0.25)'; x.beginPath(); x.ellipse(r() * c.width, r() * c.height, 6 + r() * 14, 4 + r() * 10, r() * 3, 0, 7); x.fill(); }   // dust bunnies
   // the cut-outs
@@ -116,8 +116,9 @@ function mug(x, kind, X, Y, S) {
 export function buildBoard(parent, w = 1.3, h = 0.92) {
   const g = group(parent);
   const CW = 1040, CH = Math.round(CW * h / w);
-  const c = makeCanvas(CW, CH), x = c.getContext('2d');
-  const tex = clampTex(c);
+  const SC = 2;                                         // drawn at twice the size: the camera ends the film a hand's width from a mugshot
+  const c = makeCanvas(CW * SC, CH * SC), x = c.getContext('2d');
+  const tex = clampTex(c); tex.anisotropy = 4;
   add(g, rbox(w + 0.06, h + 0.06, 0.04, 0.01), toon('#7a4d33'), [0, 0, -0.012]);
   add(g, new THREE.PlaneGeometry(w, h), toon('#ffffff', { map: tex, outlineScale: 0.3 }), [0, 0, 0.01], { cast: false });
   const SLOT = [-0.32, 0, 0.32];                       // slot centres along x, as a fraction of the width
@@ -125,14 +126,15 @@ export function buildBoard(parent, w = 1.3, h = 0.92) {
   let last = '';
   const cork = (() => { const cc = makeCanvas(CW, CH), cx = cc.getContext('2d'), r = rng(11); cx.fillStyle = '#c89a62'; cx.fillRect(0, 0, CW, CH); for (let i = 0; i < 6000; i++) { cx.fillStyle = r() < 0.5 ? 'rgba(120,80,40,0.4)' : 'rgba(230,190,130,0.4)'; cx.fillRect(r() * CW, r() * CH, 2 + r() * 3, 2 + r() * 3); } return cc; })();
   const set = (slots, { string = false } = {}) => {
-    const key = slots.join(',') + string;
+    const key = slots.map((k) => (k === null ? '#' : k)).join(',') + string;
     if (key === last) return; last = key;
-    x.drawImage(cork, 0, 0);
+    x.setTransform(SC, 0, 0, SC, 0, 0);
+    x.drawImage(cork, 0, 0, CW, CH);
     x.fillStyle = '#2a1d17'; x.font = '800 74px Poppins'; x.textAlign = 'center'; x.fillText('SUSPECTS', CW / 2, 96);
     const pos = (i) => [CW / 2 + SLOT[i] * CW, CH * 0.56];
     if (string) { x.strokeStyle = '#c0262d'; x.lineWidth = 7; x.beginPath(); x.moveTo(...pos(0)); x.quadraticCurveTo(CW / 2, CH * 0.85, ...pos(2)); x.stroke(); }
     slots.forEach((k, i) => {
-      if (!k) { x.fillStyle = '#5a3a28'; x.beginPath(); x.arc(pos(i)[0], pos(i)[1] - 170, 6, 0, 7); x.fill(); return; }   // just the pin hole
+      if (!k) { if (k !== null) return; x.fillStyle = '#5a3a28'; x.beginPath(); x.arc(pos(i)[0], pos(i)[1] - 170, 6, 0, 7); x.fill(); return; }   // just the pin hole
       const [X, Y] = pos(i);
       x.save(); x.translate(X, Y); x.rotate((i - 1) * 0.05);
       x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 14; x.shadowOffsetY = 6;
@@ -148,7 +150,7 @@ export function buildBoard(parent, w = 1.3, h = 0.92) {
   };
   // the world position of a slot's photo centre (call after the board is placed)
   const photo = (i) => { g.updateMatrixWorld(true); return g.localToWorld(new THREE.Vector3(SLOT[i] * w, h * (0.5 - 0.56) + h * 20 / CH, 0.012)).toArray(); };
-  set(['vac', null, null]);
+  set(['vac', '', '']);
   return { g, set, photo, w, h };
 }
 
@@ -169,5 +171,34 @@ export function buildMoustache(parent) {
   const g = group(parent);
   const m = toon('#2a1d17');
   for (const s of [-1, 1]) add(g, SPH, m, [s * 0.032, 0, 0], { scale: [0.04, 0.016, 0.016], rot: [0, 0, s * -0.35] });
+  return g;
+}
+
+// ------------------------------------------------------------------ icons: a WOOF burst, a clock face and its hand (the hand turns about the icon's own z)
+function iconTex5(kind) {
+  const c = makeCanvas(256, 256), g = c.getContext('2d');
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  const fs = (fill, lw = 10) => { g.fillStyle = fill; g.strokeStyle = INKC; g.lineWidth = lw; g.fill(); g.stroke(); };
+  if (kind === 'woof') {
+    g.beginPath(); for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? 84 : 120; g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r * 0.78); } g.closePath(); fs('#ffd23f');
+    g.font = '800 70px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = INKC; g.strokeText('WOOF!', 128, 134); g.fillStyle = '#d23b32'; g.fillText('WOOF!', 128, 134);
+  }
+  if (kind === 'clock') {
+    g.beginPath(); g.arc(128, 128, 108, 0, 7); fs('#fbf8f1', 14);
+    g.fillStyle = INKC; for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; g.beginPath(); g.arc(128 + Math.cos(a) * 84, 128 + Math.sin(a) * 84, i % 3 ? 5 : 9, 0, 7); g.fill(); }
+  }
+  if (kind === 'hand') { g.strokeStyle = INKC; g.lineWidth = 14; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 50); g.stroke(); g.lineWidth = 10; g.beginPath(); g.moveTo(128, 128); g.lineTo(176, 128); g.stroke(); g.fillStyle = '#d23b32'; g.beginPath(); g.arc(128, 128, 12, 0, 7); g.fill(); }
+  return clampTex(c);
+}
+export function makeIcon5(parent, kind, size = 0.35) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: iconTex5(kind), transparent: true, depthWrite: false, fog: false }));
+  m.material.userData.outlineParameters = { visible: false };
+  m.renderOrder = kind === 'hand' ? 6 : 5; m.visible = false; parent.add(m);
+  return m;
+}
+// a photo card, back side out (in a hand)
+export function buildCard(parent) {
+  const g = group(parent);
+  add(g, rbox(0.11, 0.135, 0.006, 0.003), toon('#fbf8f1'), [0, 0, 0], { cast: false });
   return g;
 }

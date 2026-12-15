@@ -42,25 +42,33 @@ export function buildDog(parent) {
   add(head, SPH, fur, [0, 0.07, 0], { scale: [0.11, 0.1, 0.1] });
   add(head, SPH, white, [0, 0.03, 0.08], { scale: [0.065, 0.05, 0.07] });                 // muzzle
   add(head, SPH, dark, [0, 0.06, 0.15], { scale: [0.022, 0.017, 0.015] });                // nose
-  const ears = [];
+  const ears = [], eyes = [], glints = [];
   for (const s of [-1, 1]) {
     const e = joint(head, 'ear', s * 0.06, 0.14, -0.01);
     add(e, new THREE.ConeGeometry(0.045, 0.12, 14), fur, [0, 0.05, 0], { rot: [0, 0, s * -0.25] });
     add(e, new THREE.ConeGeometry(0.028, 0.08, 12), pink, [0, 0.045, 0.012], { rot: [0, 0, s * -0.25] });
     ears.push(e);
-    add(head, SPH, dark, [s * 0.042, 0.1, 0.085], { scale: [0.016, 0.02, 0.012] });          // eyes
-    add(head, SPH, white, [s * 0.042 - 0.005, 0.107, 0.095], { scale: [0.005, 0.006, 0.004] });
+    eyes.push(add(head, SPH, dark, [s * 0.042, 0.1, 0.085], { scale: [0.016, 0.02, 0.012] }));          // eyes
+    glints.push(add(head, SPH, white, [s * 0.042 - 0.005, 0.107, 0.095], { scale: [0.005, 0.006, 0.004] }));
   }
   const tongue = add(head, SPH, pink, [0, -0.005, 0.12], { scale: [0.022, 0.012, 0.03] });
+  const mouth = add(head, SPH, dark, [0, 0.005, 0.105], { scale: [0.04, 0.03, 0.03], cast: false }); mouth.visible = false;   // open, for a bark
   add(body, geo.torus(0.085, 0.014), toon('#d63c4e'), [0, 0.13, 0.08], { rot: [deg(70), 0, 0] });   // collar
-  // pose: tilt the head (deg), wag (0..1), pant (0..1)
-  const set = (t, { tilt = 0, wag = 0.5, pant = 0.5, look = 0 } = {}) => {
-    head.rotation.set(deg(-6), deg(look), deg(tilt));
+  // pose: tilt the head (deg), wag (0..1), pant (0..1); sleep closes the eyes, bark (0..1) throws the head up
+  // with the mouth open, lie (0..1) sinks the body down onto its belly, pitch nods the head (deg)
+  const set = (t, { tilt = 0, wag = 0.5, pant = 0.5, look = 0, sleep = 0, bark = 0, lie = 0, pitch = 0 } = {}) => {
+    head.rotation.set(deg(-6 - 22 * bark + pitch), deg(look), deg(tilt));
+    body.position.y = 0.2 - 0.13 * lie;
     tail.rotation.set(0, Math.sin(t * 22) * 0.6 * wag, 0);
+    const shut = sleep > 0.5;
+    for (const e of eyes) e.scale.y = shut ? 0.004 : 0.02;
+    for (const e of glints) e.visible = !shut;
+    mouth.visible = bark > 0.3; mouth.scale.y = 0.03 * bark;
+    tongue.visible = !shut;
     tongue.scale.set(0.022, 0.012, 0.03 * (0.6 + 0.4 * pant * (0.5 + 0.5 * Math.sin(t * 14))));
-    ears.forEach((e, i) => { e.rotation.z = (i ? -1 : 1) * 0.08 * Math.sin(t * 3 + i); });
+    ears.forEach((e, i) => { e.rotation.z = (i ? -1 : 1) * (0.08 * Math.sin(t * 3 + i) + 0.35 * bark); });
   };
-  return { g, head, tail, set };
+  return { g, body, head, tail, set };
 }
 
 // ------------------------------------------------------------------ scooter with a delivery box

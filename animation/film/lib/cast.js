@@ -314,6 +314,16 @@ export function buildHolmesCast() {
   for (let i = 0; i < 4; i++) mesh(card, geo.sphere(12), toon('#f7f0d8'), { pos: [0.03, 1.3 - i * 0.12 - 0.99, 0.14], scale: [0.012, 0.012, 0.006] });
   mesh(card, geo.torus(0.19, 0.016), cm2, { pos: [0, 0.76 - 0.99, 0], rot: [Math.PI / 2, 0, 0], scale: [1, 0.74, 1] });
   card.visible = false;
+  // your bathrobe: pink, down to the shins, a white towelling collar and a belt
+  const robeJ = joint(p.chest, 'robe');
+  const rprof = [[0.25, 0.3], [0.235, 0.5], [0.21, 0.75], [0.19, 0.95], [0.184, 1.06], [0.19, 1.2], [0.198, 1.36], [0.176, 1.46], [0.104, 1.54], [0.07, 1.58]].map(([r, y]) => [r, y - 0.99]);
+  mesh(robeJ, geo.lathe(rprof, 56), toon('#f08fb4', { side: THREE.DoubleSide }), { scale: [1, 1, 0.76] });
+  mesh(robeJ, geo.torus(0.192, 0.024), toon('#fff4f7'), { pos: [0, 1.04 - 0.99, 0], rot: [Math.PI / 2, 0, 0], scale: [1, 0.76, 1] });
+  mesh(robeJ, geo.sphere(12), toon('#fff4f7'), { pos: [0.03, 1.03 - 0.99, 0.15], scale: [0.03, 0.022, 0.018] });
+  for (const sx of [-1, 1]) mesh(robeJ, geo.sphere(12), toon('#fff4f7'), { pos: [sx * 0.045 + 0.03, 0.96 - 0.99, 0.15], rot: [0, 0, sx * 0.25], scale: [0.016, 0.07, 0.012] });
+  for (const sx of [-1, 1]) mesh(robeJ, geo.sphere(16), toon('#fff4f7'), { pos: [sx * 0.05, 1.38 - 0.99, 0.125], rot: [0.1, 0, sx * -0.42], scale: [0.036, 0.17, 0.02] });   // the lapels
+  mesh(robeJ, geo.torus(0.25, 0.02), toon('#fff4f7'), { pos: [0, 0.31 - 0.99, 0], rot: [Math.PI / 2, 0, 0], scale: [1, 0.76, 1] });
+  robeJ.visible = false;
   const gHat = joint(p.headJ, 'grannyHat', 0, 0.2, -0.004);
   mesh(gHat, geo.cyl(0.08, 0.098, 0.1, 32), toon('#8a5bb0'), { pos: [0, 0.03, 0] });
   mesh(gHat, geo.cyl(0.19, 0.19, 0.012, 40), toon('#7a4d9e'), { pos: [0, -0.02, 0] });
@@ -327,7 +337,7 @@ export function buildHolmesCast() {
   // mud on the cuffs is not needed; give Holmes a smoke anchor at the pipe bowl
   h.disguise = (mode) => {
     const granny = mode === 'granny', gnome = mode === 'gnome', robe = mode === 'robe';   // robe: your pink bathrobe, no hat
-    card.visible = granny || robe; gHat.visible = granny; gnomeHat.visible = gnome;
+    card.visible = granny; robeJ.visible = robe; gHat.visible = granny; gnomeHat.visible = gnome;
     p.hat.visible = !granny && !gnome && !robe;
     for (const m of h.coatMeshes) m.visible = !granny && !robe;
   };
