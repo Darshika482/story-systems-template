@@ -230,6 +230,7 @@ export function buildYou() {
       ctx.quadraticCurveTo(P.x(3.5), P.y(m - 4.5), P.x(7), P.y(m)); ctx.stroke();
     }
     if (x.mouth === 'pout') ellipse(ctx, P, 0, m - 1, 2.2, 2.4, INK_CSS);
+    if (x.mouth === 'yawn') { ellipse(ctx, P, 0, m - 3, 6.2, 9.0, INK_CSS); ellipse(ctx, P, 0, m - 3, 4.9, 7.6, '#7a3329'); ellipse(ctx, P, 0, m - 8, 3.4, 2.6, '#c4605a'); }
     if (x.sweat) {
       ctx.fillStyle = '#9fd3f0'; ctx.strokeStyle = INK_CSS; ctx.lineWidth = P.s(0.9);
       const ax = 40, ey = 16; ctx.beginPath();

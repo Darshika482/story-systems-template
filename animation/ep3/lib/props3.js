@@ -426,13 +426,55 @@ export function makeBackHome(parent, size = 0.55) {
       g.globalAlpha = 1 - u; g.fillStyle = 'rgba(120,80,50,0.8)'; g.save(); g.translate(360, 180 - u * 90); g.scale(0.6 + u * 0.6, 0.6 + u * 0.6);
       g.beginPath(); g.moveTo(0, 20); g.bezierCurveTo(-30, 0, -20, -25, 0, -10); g.bezierCurveTo(20, -25, 30, 0, 0, 20); g.fill(); g.restore(); g.globalAlpha = 1;
     }
+    if (kind === 'rule') {
+      // a wall of suspects, crossed out one by one; one question mark left standing
+      g.fillStyle = SEP2; g.fillRect(0, 330, W, 130);
+      const faces = [[120, 150], [256, 130], [392, 150], [150, 290], [362, 290]];
+      faces.forEach(([x, y], i) => {
+        g.fillStyle = PAPER2; g.strokeStyle = SEP; g.lineWidth = 5; g.fillRect(x - 46, y - 56, 92, 112); g.strokeRect(x - 46, y - 56, 92, 112);
+        g.fillStyle = SEP; g.beginPath(); g.arc(x, y - 12, 22, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y + 44, 36, 26, 0, Math.PI, 0); g.fill();
+        const k = Math.min(1, Math.max(0, t * 1.6 - i * 0.55));
+        if (k > 0) { g.strokeStyle = '#9b2a1a'; g.lineWidth = 9; g.beginPath(); g.moveTo(x - 40, y - 50); g.lineTo(x - 40 + 80 * k, y - 50 + 100 * k); g.stroke();
+          if (k > 0.5) { const k2 = (k - 0.5) * 2; g.beginPath(); g.moveTo(x + 40, y - 50); g.lineTo(x + 40 - 80 * k2, y - 50 + 100 * k2); g.stroke(); } }
+      });
+      g.fillStyle = SEP; g.font = '800 120px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 256, 300 + bob);
+      g.textBaseline = 'alphabetic';
+    }
+    if (kind === 'spider') {
+      // Moriarty in his chair at the centre of a web over London's rooftops
+      g.fillStyle = SEP2; for (let i = 0; i < 9; i++) { const x = i * 60 - 10, h = 50 + (i * 37) % 60; g.fillRect(x, 420 - h, 52, h); g.fillRect(x + 12, 400 - h, 8, 22); }
+      g.strokeStyle = 'rgba(91,58,30,0.75)'; g.lineWidth = 3;
+      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.beginPath(); g.moveTo(256, 220); g.lineTo(256 + Math.cos(a) * 240, 220 + Math.sin(a) * 240); g.stroke(); }
+      for (let r = 40; r < 230; r += 38) { g.beginPath(); for (let i = 0; i <= 12; i++) { const a = i * Math.PI / 6, rr = r + (i % 2) * 6; g[i ? 'lineTo' : 'moveTo'](256 + Math.cos(a) * rr, 220 + Math.sin(a) * rr); } g.stroke(); }
+      g.save(); g.translate(256, 225 + bob * 0.5); g.fillStyle = SEP;
+      g.beginPath(); g.roundRect(-62, -40, 124, 120, 26); g.fill();                     // the chair
+      g.fillStyle = '#3a2412'; g.beginPath(); g.moveTo(-34, -8); g.lineTo(-40, 70); g.lineTo(40, 70); g.lineTo(34, -8); g.fill();
+      g.fillStyle = PAPER2; g.beginPath(); g.ellipse(0, -30, 21, 26, 0, 0, 7); g.fill();    // a high, domed forehead
+      g.fillStyle = SEP; g.fillRect(-11, -32, 7, 3); g.fillRect(4, -32, 7, 3);
+      g.beginPath(); g.moveTo(-8, -16); g.quadraticCurveTo(0, -12, 8, -16); g.lineWidth = 3; g.strokeStyle = SEP; g.stroke();
+      g.restore();
+    }
+    if (kind === 'vr') {
+      // 221B's wall: V.R. in bullet holes; Holmes slumped in his armchair, bored
+      g.fillStyle = SEP2; g.fillRect(0, 0, W, 330); g.fillStyle = SEP; for (let x = 0; x < W; x += 64) g.fillRect(x, 0, 3, 330);
+      const dots = [];
+      const ln = (a, b, n) => { for (let i = 0; i <= n; i++) dots.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); };
+      ln([120, 80], [175, 220], 6); ln([175, 220], [230, 80], 6); dots.push([250, 218]);
+      ln([290, 220], [290, 80], 6); for (let i = 0; i <= 6; i++) { const a = -Math.PI / 2 + Math.PI * i / 6; dots.push([296 + Math.cos(a) * 46, 120 + Math.sin(a) * 40]); } ln([300, 160], [350, 220], 4); dots.push([372, 218]);
+      const shown = Math.floor(Math.min(1, t * 0.9) * dots.length);
+      dots.slice(0, Math.max(shown, dots.length)).forEach(([x, y]) => { g.fillStyle = '#1e1208'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); g.fillStyle = 'rgba(243,227,191,0.5)'; g.beginPath(); g.arc(x - 2, y - 2, 2, 0, 7); g.fill(); });
+      g.fillStyle = SEP; g.beginPath(); g.roundRect(150, 280, 220, 160, 40); g.fill();
+      holmes(260, 300, 0.8, { sit: true, pipe: false });
+      for (let i = 0; i < 3; i++) { const u = (t * 0.7 + i / 3) % 1; g.globalAlpha = 1 - u; g.fillStyle = 'rgba(91,58,30,0.6)'; g.beginPath(); g.arc(380 + u * 30, 160 - u * 60, 10 + u * 16, 0, 7); g.fill(); }
+      g.globalAlpha = 1;
+    }
     // aged edges
     const v = g.createRadialGradient(cx, cy, R * 0.6, cx, cy, R); v.addColorStop(0, 'rgba(90,55,20,0)'); v.addColorStop(1, 'rgba(90,55,20,0.35)');
     g.fillStyle = v; g.fillRect(0, 0, W, W);
     g.restore();
     g.strokeStyle = SEP; g.lineWidth = 10; g.beginPath(); g.arc(cx, cy, R + 3, 0, 7); g.stroke();
     g.strokeStyle = PAPER2; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R - 10, 0, 7); g.stroke();
-    ribbon(kind === 'strand' ? 'LONDON, 1891' : kind === 'boswell' ? 'BAKER ST.' : 'BACK HOME');
+    ribbon(kind === 'strand' ? 'LONDON, 1891' : kind === 'boswell' || kind === 'vr' ? 'BAKER ST.' : kind === 'spider' ? 'MORIARTY' : 'BACK HOME');
     tex.needsUpdate = true;
   };
   return { m, draw };
