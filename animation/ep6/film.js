@@ -231,8 +231,8 @@ const pianoP = (w) => pianoAt(w).pos;
 const TOAST_HOP = [[-0.75, 3.55], [0.4, 3.0]];
 const DOG_A = mover([D0, TOAST_HOP[0]], POP - 0.15, POP + 0.2, 0.3);
 const DOG_B = mover([TOAST_HOP[1], [-0.3, 2.65], [-1.1, 3.2], D_REST], POP + 0.8, POP + 2.1, 0.2);
-const DOG_F = mover([D_REST, [-0.6, 2.5], [0.9, 2.1], [1.62, 2.6], [1.62, 3.22]], DOGF0, DOGF1, 0.2);
-const DOG_R = mover([[1.62, 3.22], [1.3, 2.4], [-0.4, 1.7], [-1.6, 2.6], D_REST], GRAB + 0.1, DOGB1, 0.2);
+const DOG_F = mover([D_REST, [-0.3, 3.95], [0.6, 3.6], [1.3, 3.25], [1.62, 3.22]], DOGF0, DOGF1, 0.2);
+const DOG_R = mover([[1.62, 3.22], [1.1, 3.4], [0.5, 3.65], [-0.3, 3.95], D_REST], GRAB + 0.1, DOGB1, 0.2);
 function dogAt(w) {
   const D = { x: D0[0], z: D0[1], y: 0, yaw: 150, tilt: 0, wag: 0.5, pant: 0.6, look: 0, sleep: 0, bark: 0, lie: 0, pitch: 0 };
   const go = (m, extra = {}) => { const r = m(w); Object.assign(D, { x: r.x, z: r.z, yaw: r.yaw * 180 / Math.PI, y: r.moving ? Math.abs(Math.sin(w * 22)) * 0.03 : 0, wag: 1, pant: 1 }, extra); return r; };
@@ -251,7 +251,7 @@ function dogAt(w) {
     if (w > FRIDGE_L - 0.5) Object.assign(D, { pitch: -24 * pulse(w, FRIDGE_L - 0.5, FRIDGE_L - 0.3, FRIDGE_L, FRIDGE_L + 0.1), lie: 1 - ez(w, FRIDGE_L, FRIDGE_L + 0.2), y: hop(w, FRIDGE_L, 0.22, 0.32) });
   } else if (w < GRAB + 0.1) {
     const r = go(DOG_F);
-    if (!r.moving) Object.assign(D, { yaw: 0, pitch: -10 + 14 * Math.sin((w - DOGF1) * 20), y: 0, wag: 1 });
+    if (!r.moving) Object.assign(D, { yaw: 20, pitch: -10 + 14 * Math.sin((w - DOGF1) * 20), y: 0, wag: 1 });
   } else {
     const r = go(DOG_R);
     if (!r.moving) {
