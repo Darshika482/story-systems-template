@@ -188,10 +188,17 @@ export function buildYou() {
     for (const s of [-1, 1]) {
       const az = s * 19, el = 4;
       if (x.circles) curve(ctx, P, [az - 5, el - 6.5], [az, el - 10], [az + 5, el - 6.5], 2.2, 'rgba(110,70,95,0.55)');
+      if (x.blush) ellipse(ctx, P, s * 25, -13, 6, 3.4, `rgba(240,110,130,${x.blush})`);
+      if (x.happyEyes) { curve(ctx, P, [az - 5, el - 1.5], [az, el + 4.2], [az + 5, el - 1.5], 2.0); const bE = x.brow[0], bT = x.brow[1]; brow(ctx, P, s, 19, bE, 8, bT, 2.3, 1.4, brown); continue; }
       if (x.closed) { curve(ctx, P, [az - 5, el], [az, el - 3.5], [az + 5, el], 1.8); const bEl0 = x.brow[0], bT0 = x.brow[1]; brow(ctx, P, s, 19, bEl0, 8, bT0, 2.3, 1.4, brown); continue; }
       if (x.sclera) ellipse(ctx, P, az, el, x.eye[0] + 2.2, x.eye[1] + 2.2, '#ffffff');
       ellipse(ctx, P, az, el, x.eye[0], x.eye[1], INK_CSS);
       ellipse(ctx, P, az - 1.3, el + 2, 1.1, 1.3, '#ffffff');
+      if (x.sparkle) { // big shiny anime eyes: second highlight + tiny star
+        ellipse(ctx, P, az + 1.6, el - 2.2, 0.75, 0.75, '#ffffff');
+        const sx = az - 1.8, sy = el + 2.6, r = 2.9, q = 0.7;
+        shape(ctx, P, [[sx, sy + r], [sx + q, sy + q], [sx + r, sy], [sx + q, sy - q], [sx, sy - r], [sx - q, sy - q], [sx - r, sy], [sx - q, sy + q]], '#ffffff');
+      }
       if (x.lid) { // heavy lids
         const top = el + x.eye[1] + 0.3, cut = el + x.eye[1] - x.eye[1] * 2 * x.lid;
         shape(ctx, P, [[az - x.eye[0] - 1.2, top], [az + x.eye[0] + 1.2, top], [az + x.eye[0] + 1.2, cut], [az - x.eye[0] - 1.2, cut]], '#e9b994');
@@ -212,6 +219,17 @@ export function buildYou() {
       line(ctx, P, [[-12, m - 1], [12, m - 1]], 0.9);
       for (const a of [-6.5, -2, 2.5, 7]) line(ctx, P, [[a, m + 2.4], [a, m - 4.4]], 0.8);
     }
+    if (x.mouth === 'beam') { // open happy smile, tongue showing
+      ctx.fillStyle = INK_CSS; ctx.beginPath(); ctx.moveTo(P.x(-11), P.y(m + 2));
+      ctx.quadraticCurveTo(P.x(0), P.y(m - 16), P.x(11), P.y(m + 2)); ctx.closePath(); ctx.fill();
+      ellipse(ctx, P, 0, m - 4.8, 4.4, 2.4, '#d9686a');
+    }
+    if (x.mouth === 'cat') { // little :3 mouth
+      ctx.strokeStyle = INK_CSS; ctx.lineWidth = P.s(1.5); ctx.lineCap = 'round'; ctx.beginPath();
+      ctx.moveTo(P.x(-7), P.y(m)); ctx.quadraticCurveTo(P.x(-3.5), P.y(m - 4.5), P.x(0), P.y(m - 0.5));
+      ctx.quadraticCurveTo(P.x(3.5), P.y(m - 4.5), P.x(7), P.y(m)); ctx.stroke();
+    }
+    if (x.mouth === 'pout') ellipse(ctx, P, 0, m - 1, 2.2, 2.4, INK_CSS);
     if (x.sweat) {
       ctx.fillStyle = '#9fd3f0'; ctx.strokeStyle = INK_CSS; ctx.lineWidth = P.s(0.9);
       const ax = 40, ey = 16; ctx.beginPath();
