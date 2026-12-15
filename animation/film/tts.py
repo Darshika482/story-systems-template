@@ -18,6 +18,21 @@ import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
+# Text to phonemes with misaki, Kokoro's own G2P: it reads homographs from context ("lives" in
+# "Holmes lives here", "read" as past tense) and keeps the American r. kokoro-onnx's built-in
+# espeak path gets those wrong ("lives" as in "nine lives"), so it is only the fallback.
+#   pip install misaki num2words spacy phonemizer-fork espeakng-loader && python -m spacy download en_core_web_sm
+try:
+    import espeakng_loader
+    from phonemizer.backend.espeak.wrapper import EspeakWrapper
+    EspeakWrapper.set_library(espeakng_loader.get_library_path())
+    EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+    from misaki import en, espeak
+    G2P = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False))
+except ImportError:
+    G2P = None
+    print("misaki not installed: falling back to espeak phonemes (homographs like 'lives' may be misread)")
+
 HERE = Path(__file__).resolve().parent
 SR = 24000
 
@@ -60,7 +75,10 @@ def main(model, voices, base=HERE):
     for row in cfg["chunks"]:
         key, say, pause = row[0], row[1], row[2]
         show = row[3] if len(row) > 3 else say
-        audio, sr = tts.create(say, voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
+        if G2P:
+            audio, sr = tts.create(G2P(say)[0], voice=cfg["voice"], speed=cfg["speed"], lang="en-us", is_phonemes=True)
+        else:
+            audio, sr = tts.create(say, voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
         assert sr == SR, sr
         audio = trim(audio.astype(np.float32))
         dur = len(audio) / SR

@@ -27,7 +27,7 @@
     ["closed", "Case closed.", 0.7],
     ["garden", "But the gnome was in the garden.", 0.25],
     ["doors", "And a vacuum can't open doors.", 0.55],
-    ["night", "That night, at 3 A.M., someone creeps into the kitchen.", 0.45, "That night, at 3 AM, someone creeps into the kitchen."],
+    ["night", "That night, at 3 AM, someone creeps into the kitchen.", 0.45, "That night, at 3 A.M., someone creeps into the kitchen."],
     ["you", "It's you.", 0.6],
     ["took", "You took the slipper. You took the remote.", 0.2],
     ["fed", "You fed them to the vacuum.", 0.4],
