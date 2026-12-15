@@ -1,0 +1,657 @@
+{
+ "duration": 42.333,
+ "chunks": [
+  {
+   "key": "hook",
+   "text": "This is you. That is a piano.",
+   "start": 0.3,
+   "end": 1.641,
+   "words": [
+    {
+     "w": "This",
+     "t": 0.3
+    },
+    {
+     "w": "is",
+     "t": 0.487
+    },
+    {
+     "w": "you.",
+     "t": 0.64
+    },
+    {
+     "w": "That",
+     "t": 0.827
+    },
+    {
+     "w": "is",
+     "t": 1.014
+    },
+    {
+     "w": "a",
+     "t": 1.167
+    },
+    {
+     "w": "piano.",
+     "t": 1.301
+    }
+   ]
+  },
+  {
+   "key": "back",
+   "text": "To explain, we go back one minute.",
+   "start": 2.141,
+   "end": 3.667,
+   "words": [
+    {
+     "w": "To",
+     "t": 2.141
+    },
+    {
+     "w": "explain,",
+     "t": 2.285
+    },
+    {
+     "w": "we",
+     "t": 2.705
+    },
+    {
+     "w": "go",
+     "t": 2.848
+    },
+    {
+     "w": "back",
+     "t": 2.992
+    },
+    {
+     "w": "one",
+     "t": 3.169
+    },
+    {
+     "w": "minute.",
+     "t": 3.329
+    }
+   ]
+  },
+  {
+   "key": "intro",
+   "text": "Sherlock Holmes lives in your backyard. You were having coffee.",
+   "start": 4.317,
+   "end": 7.243,
+   "words": [
+    {
+     "w": "Sherlock",
+     "t": 4.317
+    },
+    {
+     "w": "Holmes",
+     "t": 4.722
+    },
+    {
+     "w": "lives",
+     "t": 5.089
+    },
+    {
+     "w": "in",
+     "t": 5.438
+    },
+    {
+     "w": "your",
+     "t": 5.602
+    },
+    {
+     "w": "backyard.",
+     "t": 5.805
+    },
+    {
+     "w": "You",
+     "t": 6.229
+    },
+    {
+     "w": "were",
+     "t": 6.413
+    },
+    {
+     "w": "having",
+     "t": 6.616
+    },
+    {
+     "w": "coffee.",
+     "t": 6.983
+    }
+   ]
+  },
+  {
+   "key": "sock",
+   "text": "Then a sock fell out of the sky.",
+   "start": 7.643,
+   "end": 8.932,
+   "words": [
+    {
+     "w": "Then",
+     "t": 7.643
+    },
+    {
+     "w": "a",
+     "t": 7.818
+    },
+    {
+     "w": "sock",
+     "t": 7.945
+    },
+    {
+     "w": "fell",
+     "t": 8.12
+    },
+    {
+     "w": "out",
+     "t": 8.296
+    },
+    {
+     "w": "of",
+     "t": 8.455
+    },
+    {
+     "w": "the",
+     "t": 8.597
+    },
+    {
+     "w": "sky.",
+     "t": 8.757
+    }
+   ]
+  },
+  {
+   "key": "wool",
+   "text": "Holmes examined it. Wool. Left foot. No sign of the owner.",
+   "start": 9.682,
+   "end": 12.409,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 9.682
+    },
+    {
+     "w": "examined",
+     "t": 10.023
+    },
+    {
+     "w": "it.",
+     "t": 10.634
+    },
+    {
+     "w": "Wool.",
+     "t": 10.805
+    },
+    {
+     "w": "Left",
+     "t": 11.01
+    },
+    {
+     "w": "foot.",
+     "t": 11.198
+    },
+    {
+     "w": "No",
+     "t": 11.404
+    },
+    {
+     "w": "sign",
+     "t": 11.557
+    },
+    {
+     "w": "of",
+     "t": 11.745
+    },
+    {
+     "w": "the",
+     "t": 11.898
+    },
+    {
+     "w": "owner.",
+     "t": 12.068
+    }
+   ]
+  },
+  {
+   "key": "toaster",
+   "text": "Then a toaster.",
+   "start": 12.809,
+   "end": 13.566,
+   "words": [
+    {
+     "w": "Then",
+     "t": 12.809
+    },
+    {
+     "w": "a",
+     "t": 13.013
+    },
+    {
+     "w": "toaster.",
+     "t": 13.159
+    }
+   ]
+  },
+  {
+   "key": "chair",
+   "text": "Then an armchair.",
+   "start": 14.566,
+   "end": 15.355,
+   "words": [
+    {
+     "w": "Then",
+     "t": 14.566
+    },
+    {
+     "w": "an",
+     "t": 14.768
+    },
+    {
+     "w": "armchair.",
+     "t": 14.932
+    }
+   ]
+  },
+  {
+   "key": "conv",
+   "text": "Holmes called it convenient.",
+   "start": 16.255,
+   "end": 17.454,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 16.255
+    },
+    {
+     "w": "called",
+     "t": 16.551
+    },
+    {
+     "w": "it",
+     "t": 16.847
+    },
+    {
+     "w": "convenient.",
+     "t": 16.98
+    }
+   ]
+  },
+  {
+   "key": "plates",
+   "text": "Then every plate you own.",
+   "start": 17.954,
+   "end": 18.973,
+   "words": [
+    {
+     "w": "Then",
+     "t": 17.954
+    },
+    {
+     "w": "every",
+     "t": 18.115
+    },
+    {
+     "w": "plate",
+     "t": 18.491
+    },
+    {
+     "w": "you",
+     "t": 18.667
+    },
+    {
+     "w": "own.",
+     "t": 18.812
+    }
+   ]
+  },
+  {
+   "key": "caught",
+   "text": "You caught four. You own twelve.",
+   "start": 19.473,
+   "end": 20.72,
+   "words": [
+    {
+     "w": "You",
+     "t": 19.473
+    },
+    {
+     "w": "caught",
+     "t": 19.653
+    },
+    {
+     "w": "four.",
+     "t": 19.888
+    },
+    {
+     "w": "You",
+     "t": 20.105
+    },
+    {
+     "w": "own",
+     "t": 20.285
+    },
+    {
+     "w": "twelve.",
+     "t": 20.465
+    }
+   ]
+  },
+  {
+   "key": "fridge",
+   "text": "Then the fridge.",
+   "start": 21.52,
+   "end": 22.222,
+   "words": [
+    {
+     "w": "Then",
+     "t": 21.52
+    },
+    {
+     "w": "the",
+     "t": 21.74
+    },
+    {
+     "w": "fridge.",
+     "t": 21.94
+    }
+   ]
+  },
+  {
+   "key": "theory",
+   "text": "Holmes had a theory. Someone up there is moving out, in a hurry.",
+   "start": 23.522,
+   "end": 26.248,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 23.522
+    },
+    {
+     "w": "had",
+     "t": 23.821
+    },
+    {
+     "w": "a",
+     "t": 23.971
+    },
+    {
+     "w": "theory.",
+     "t": 24.09
+    },
+    {
+     "w": "Someone",
+     "t": 24.405
+    },
+    {
+     "w": "up",
+     "t": 24.72
+    },
+    {
+     "w": "there",
+     "t": 24.854
+    },
+    {
+     "w": "is",
+     "t": 25.035
+    },
+    {
+     "w": "moving",
+     "t": 25.169
+    },
+    {
+     "w": "out,",
+     "t": 25.468
+    },
+    {
+     "w": "in",
+     "t": 25.695
+    },
+    {
+     "w": "a",
+     "t": 25.83
+    },
+    {
+     "w": "hurry.",
+     "t": 25.948
+    }
+   ]
+  },
+  {
+   "key": "yours",
+   "text": "You had a better one. That's your sock. Your toaster. Your fridge.",
+   "start": 26.748,
+   "end": 29.506,
+   "words": [
+    {
+     "w": "You",
+     "t": 26.748
+    },
+    {
+     "w": "had",
+     "t": 26.927
+    },
+    {
+     "w": "a",
+     "t": 27.107
+    },
+    {
+     "w": "better",
+     "t": 27.25
+    },
+    {
+     "w": "one.",
+     "t": 27.609
+    },
+    {
+     "w": "That's",
+     "t": 27.808
+    },
+    {
+     "w": "your",
+     "t": 28.043
+    },
+    {
+     "w": "sock.",
+     "t": 28.242
+    },
+    {
+     "w": "Your",
+     "t": 28.459
+    },
+    {
+     "w": "toaster.",
+     "t": 28.657
+    },
+    {
+     "w": "Your",
+     "t": 29.054
+    },
+    {
+     "w": "fridge.",
+     "t": 29.252
+    }
+   ]
+  },
+  {
+   "key": "up",
+   "text": "So you looked up.",
+   "start": 29.956,
+   "end": 30.673,
+   "words": [
+    {
+     "w": "So",
+     "t": 29.956
+    },
+    {
+     "w": "you",
+     "t": 30.087
+    },
+    {
+     "w": "looked",
+     "t": 30.234
+    },
+    {
+     "w": "up.",
+     "t": 30.526
+    }
+   ]
+  },
+  {
+   "key": "mor",
+   "text": "Moriarty. Your robot vacuum. On your roof. With a catapult.",
+   "start": 31.373,
+   "end": 34.494,
+   "words": [
+    {
+     "w": "Moriarty.",
+     "t": 31.373
+    },
+    {
+     "w": "Your",
+     "t": 31.95
+    },
+    {
+     "w": "robot",
+     "t": 32.163
+    },
+    {
+     "w": "vacuum.",
+     "t": 32.528
+    },
+    {
+     "w": "On",
+     "t": 32.933
+    },
+    {
+     "w": "your",
+     "t": 33.106
+    },
+    {
+     "w": "roof.",
+     "t": 33.319
+    },
+    {
+     "w": "With",
+     "t": 33.551
+    },
+    {
+     "w": "a",
+     "t": 33.764
+    },
+    {
+     "w": "catapult.",
+     "t": 33.916
+    }
+   ]
+  },
+  {
+   "key": "last",
+   "text": "He loaded one last thing.",
+   "start": 34.994,
+   "end": 36.083,
+   "words": [
+    {
+     "w": "He",
+     "t": 34.994
+    },
+    {
+     "w": "loaded",
+     "t": 35.149
+    },
+    {
+     "w": "one",
+     "t": 35.494
+    },
+    {
+     "w": "last",
+     "t": 35.666
+    },
+    {
+     "w": "thing.",
+     "t": 35.857
+    }
+   ]
+  },
+  {
+   "key": "odd",
+   "text": "And Holmes said: that's odd. You don't own a piano.",
+   "start": 37.483,
+   "end": 39.696,
+   "words": [
+    {
+     "w": "And",
+     "t": 37.483
+    },
+    {
+     "w": "Holmes",
+     "t": 37.658
+    },
+    {
+     "w": "said:",
+     "t": 38.009
+    },
+    {
+     "w": "that's",
+     "t": 38.22
+    },
+    {
+     "w": "odd.",
+     "t": 38.45
+    },
+    {
+     "w": "You",
+     "t": 38.644
+    },
+    {
+     "w": "don't",
+     "t": 38.819
+    },
+    {
+     "w": "own",
+     "t": 39.031
+    },
+    {
+     "w": "a",
+     "t": 39.206
+    },
+    {
+     "w": "piano.",
+     "t": 39.345
+    }
+   ]
+  },
+  {
+   "key": "loop",
+   "text": "Which is how you got here.",
+   "start": 40.596,
+   "end": 41.572,
+   "words": [
+    {
+     "w": "Which",
+     "t": 40.596
+    },
+    {
+     "w": "is",
+     "t": 40.783
+    },
+    {
+     "w": "how",
+     "t": 40.922
+    },
+    {
+     "w": "you",
+     "t": 41.076
+    },
+    {
+     "w": "got",
+     "t": 41.231
+    },
+    {
+     "w": "here.",
+     "t": 41.386
+    }
+   ]
+  }
+ ]
+}

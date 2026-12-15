@@ -1,0 +1,27 @@
+{
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "lead_in": 0.3,
+  "tail": 0.45,
+  "align_fps": 30,
+  "chunks": [
+    ["hook", "This is you. That is a piano.", 0.5],
+    ["back", "To explain, we go back one minute.", 0.65],
+    ["intro", "Sherlock Holmes lives in your backyard. You were having coffee.", 0.4],
+    ["sock", "Then a sock fell out of the sky.", 0.75],
+    ["wool", "Holmes examined it. Wool. Left foot. No sign of the owner.", 0.4],
+    ["toaster", "Then a toaster.", 1.0],
+    ["chair", "Then an armchair.", 0.9],
+    ["conv", "Holmes called it convenient.", 0.5],
+    ["plates", "Then every plate you own.", 0.5],
+    ["caught", "You caught four. You own twelve.", 0.8],
+    ["fridge", "Then the fridge.", 1.3],
+    ["theory", "Holmes had a theory. Someone up there is moving out, in a hurry.", 0.5],
+    ["yours", "You had a better one. That's your sock. Your toaster. Your fridge.", 0.45],
+    ["up", "So you looked up.", 0.7],
+    ["mor", "Moriarty. Your robot vacuum. On your roof. With a catapult.", 0.5],
+    ["last", "He loaded one last thing.", 1.4],
+    ["odd", "And Holmes said: that's odd. You don't own a piano.", 0.9],
+    ["loop", "Which is how you got here.", 0.3]
+  ]
+}

@@ -503,6 +503,29 @@ export function makeBackHome(parent, size = 0.55) {
       g.restore();
       for (let i = 0; i < 6; i++) { const a = t * 2 + i; g.fillStyle = 'rgba(243,227,191,0.8)'; g.beginPath(); g.arc(330 + Math.cos(a) * 60, 430 + Math.sin(a * 1.3) * 16, 12, 0, 7); g.fill(); }
     }
+    if (kind === 'moving') {
+      // someone up there is moving out: a little man on a cloud, heaving the furniture over the edge
+      const rock = Math.sin(t * 5) * 0.12;
+      g.save(); g.translate(256, 118); g.rotate(rock * 0.5);
+      g.fillStyle = SEP; g.beginPath(); g.ellipse(0, -52, 17, 20, 0, 0, 7); g.fill(); g.fillRect(-18, -34, 36, 46);
+      g.strokeStyle = SEP; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(-14, -26); g.lineTo(-34, -70); g.moveTo(14, -26); g.lineTo(34, -70); g.stroke();
+      g.fillStyle = SEP2; g.fillRect(-44, -104, 88, 36); g.strokeStyle = SEP; g.lineWidth = 4; g.strokeRect(-44, -104, 88, 36); g.beginPath(); g.moveTo(0, -104); g.lineTo(0, -68); g.stroke();
+      g.restore();
+      g.fillStyle = 'rgba(251,244,226,0.98)'; g.strokeStyle = SEP; g.lineWidth = 5;
+      for (const [x, y, r] of [[120, 160, 62], [200, 140, 70], [300, 142, 74], [392, 162, 60], [256, 176, 118]]) { g.beginPath(); g.ellipse(x, y, r, r * 0.55, 0, 0, 7); g.fill(); }
+      g.strokeStyle = 'rgba(91,58,30,0.5)'; g.lineWidth = 4; g.beginPath(); g.ellipse(256, 196, 150, 30, 0, 0.15, Math.PI - 0.15); g.stroke();
+      const things = [
+        () => { g.fillRect(-26, -8, 52, 26); g.fillRect(-26, -34, 12, 30); g.fillRect(14, -34, 12, 30); g.fillRect(-26, -40, 52, 12); },            // an armchair
+        () => { g.beginPath(); g.moveTo(-20, 0); g.lineTo(20, 0); g.lineTo(10, -30); g.lineTo(-10, -30); g.fill(); g.fillRect(-3, 0, 6, 34); g.fillRect(-14, 32, 28, 6); },   // a lamp
+        () => { g.fillRect(-24, -18, 48, 36); g.fillStyle = PAPER; g.fillRect(-4, -18, 8, 36); },                                                 // a box
+        () => { g.fillRect(-9, -26, 18, 36); g.beginPath(); g.ellipse(6, 14, 20, 10, 0, 0, 7); g.fill(); },                                       // a sock
+      ];
+      things.forEach((fn, i) => {
+        const y = 228 + ((t * 150 + i * 62) % 230), x = 130 + i * 84;
+        g.save(); g.translate(x, y); g.rotate(t * (1.5 + i * 0.4) + i); g.fillStyle = SEP; fn(); g.restore();
+        g.strokeStyle = 'rgba(138,98,54,0.55)'; g.lineWidth = 4; for (const dx of [-14, 0, 14]) { g.beginPath(); g.moveTo(x + dx, y - 62); g.lineTo(x + dx, y - 40); g.stroke(); }
+      });
+    }
     if (kind === 'bookseller') {
       // Baker Street: a bent old bookseller with a pile of books; he straightens up into Holmes, and Watson faints
       g.fillStyle = SEP2; g.fillRect(0, 330, W, 130);
@@ -525,7 +548,7 @@ export function makeBackHome(parent, size = 0.55) {
     g.restore();
     g.strokeStyle = SEP; g.lineWidth = 10; g.beginPath(); g.arc(cx, cy, R + 3, 0, 7); g.stroke();
     g.strokeStyle = PAPER2; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R - 10, 0, 7); g.stroke();
-    ribbon(kind === 'strand' ? 'LONDON, 1891' : kind === 'boswell' || kind === 'vr' ? 'BAKER ST.' : kind === 'spider' ? 'MORIARTY' : kind === 'falls' ? 'REICHENBACH' : kind === 'bookseller' ? 'LONDON, 1894' : kind === 'nightdog' ? 'SILVER BLAZE' : 'BACK HOME');
+    ribbon(kind === 'moving' ? 'MOVING DAY' : kind === 'strand' ? 'LONDON, 1891' : kind === 'boswell' || kind === 'vr' ? 'BAKER ST.' : kind === 'spider' ? 'MORIARTY' : kind === 'falls' ? 'REICHENBACH' : kind === 'bookseller' ? 'LONDON, 1894' : kind === 'nightdog' ? 'SILVER BLAZE' : 'BACK HOME');
     tex.needsUpdate = true;
   };
   return { m, draw };
