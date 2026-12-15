@@ -326,10 +326,10 @@ export function buildHolmesCast() {
   gnomeHat.visible = false;
   // mud on the cuffs is not needed; give Holmes a smoke anchor at the pipe bowl
   h.disguise = (mode) => {
-    const granny = mode === 'granny', gnome = mode === 'gnome';
-    card.visible = granny; gHat.visible = granny; gnomeHat.visible = gnome;
-    p.hat.visible = !granny && !gnome;
-    for (const m of h.coatMeshes) m.visible = !granny;
+    const granny = mode === 'granny', gnome = mode === 'gnome', robe = mode === 'robe';   // robe: your pink bathrobe, no hat
+    card.visible = granny || robe; gHat.visible = granny; gnomeHat.visible = gnome;
+    p.hat.visible = !granny && !gnome && !robe;
+    for (const m of h.coatMeshes) m.visible = !granny && !robe;
   };
   h.disguise('none');
   return h;

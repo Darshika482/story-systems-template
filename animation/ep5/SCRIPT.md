@@ -5,10 +5,9 @@ broken out. Holmes follows a trail, works the case with a clue from the
 stories, solves it, then loses the final showdown to a cliff sensor. The last
 line loops into the first.
 
-The narration is in `narration.json` (same format as episode 4). The voice is
-`am_fenrir` at normal speed, lowered slightly and given a fuller sound by the
-`post` filter chain. This file is the script with the pictures, the planted
-clues and the facts behind the "Back home" lines.
+The narration is in `narration.json` (same format as episode 4), in the same
+voice as episodes 3 and 4 (`am_fenrir`). This file is the script with the
+pictures, the planted clues and the facts behind the "Back home" lines.
 
 ## How the mystery works
 

@@ -1,10 +1,9 @@
 {
   "voice": "am_fenrir",
-  "speed": 1.0,
+  "speed": 1.1,
   "lead_in": 0.35,
   "tail": 0.5,
   "align_fps": 30,
-  "post": "rubberband=pitch=0.9:formant=preserved:pitchq=quality,highpass=f=60,equalizer=f=140:t=q:w=1:g=4,equalizer=f=350:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2",
   "chunks": [
     ["hook", "If Sherlock Holmes lives in your backyard, your robot vacuum has a criminal record.", 0.45],
     ["jail", "Last week, he locked it under a laundry basket, and named it Moriarty.", 0.4],

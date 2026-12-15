@@ -468,13 +468,56 @@ export function makeBackHome(parent, size = 0.55) {
       for (let i = 0; i < 3; i++) { const u = (t * 0.7 + i / 3) % 1; g.globalAlpha = 1 - u; g.fillStyle = 'rgba(91,58,30,0.6)'; g.beginPath(); g.arc(380 + u * 30, 160 - u * 60, 10 + u * 16, 0, 7); g.fill(); }
       g.globalAlpha = 1;
     }
+    if (kind === 'nightdog') {
+      // a stable at night under the moon: a horse at its half-door, a dog curled up asleep, a man with a lantern going by
+      g.fillStyle = 'rgba(40,25,10,0.35)'; g.fillRect(0, 0, W, W);
+      g.fillStyle = PAPER; g.beginPath(); g.arc(380, 100, 34, 0, 7); g.fill(); g.fillStyle = 'rgba(243,227,191,0.6)'; g.beginPath(); g.arc(394, 92, 30, 0, 7); g.fill();
+      g.fillStyle = SEP; g.fillRect(40, 150, 250, 230); g.beginPath(); g.moveTo(30, 150); g.lineTo(165, 90); g.lineTo(300, 150); g.fill();
+      g.fillStyle = '#3a2412'; g.fillRect(120, 200, 100, 70); g.fillStyle = SEP2; g.fillRect(120, 270, 100, 110);
+      g.fillStyle = PAPER2; g.beginPath(); g.ellipse(168, 228, 22, 34, -0.35, 0, 7); g.fill(); g.beginPath(); g.ellipse(150, 252, 14, 12, 0, 0, 7); g.fill();   // the horse's head over the door
+      g.fillStyle = SEP2; g.fillRect(0, 380, W, 80);
+      g.fillStyle = PAPER2; g.beginPath(); g.ellipse(250, 370, 40, 18, 0, 0, 7); g.fill(); g.beginPath(); g.arc(222, 362, 15, 0, 7); g.fill();          // the dog, curled up
+      g.fillStyle = SEP; g.font = '800 26px Poppins'; g.textAlign = 'center'; g.fillText('z', 236 + bob, 330); g.font = '800 20px Poppins'; g.fillText('z', 252 + bob, 310);
+      const u = (t * 0.3) % 1, mx = 470 - u * 260;
+      g.fillStyle = SEP; g.beginPath(); g.moveTo(mx - 18, 280); g.lineTo(mx - 22, 378); g.lineTo(mx + 22, 378); g.lineTo(mx + 18, 280); g.fill(); g.beginPath(); g.arc(mx, 262, 16, 0, 7); g.fill();   // a man walking past
+      g.fillStyle = 'rgba(255,215,130,0.85)'; g.beginPath(); g.arc(mx - 32, 330, 10, 0, 7); g.fill();
+    }
+    if (kind === 'falls') {
+      // the Reichenbach Falls: a cliff path, a torrent, two figures locked together at the edge
+      g.fillStyle = SEP2; g.beginPath(); g.moveTo(0, 0); g.lineTo(200, 0); g.lineTo(230, 460); g.lineTo(0, 460); g.fill();
+      g.fillStyle = 'rgba(243,227,191,0.9)'; g.fillRect(250, 0, 160, 460);
+      g.strokeStyle = 'rgba(138,98,54,0.55)'; g.lineWidth = 4; for (let i = 0; i < 9; i++) { const y = ((t * 220 + i * 60) % 520) - 40; g.beginPath(); g.moveTo(262 + i * 16, y); g.lineTo(262 + i * 16, y + 40); g.stroke(); }
+      g.fillStyle = SEP; g.beginPath(); g.moveTo(410, 0); g.lineTo(W, 0); g.lineTo(W, 460); g.lineTo(400, 460); g.fill();
+      g.fillStyle = SEP; g.fillRect(0, 250, 250, 26);
+      g.save(); g.translate(200, 250); g.rotate(Math.sin(t * 3) * 0.08);
+      holmes(-30, -110, 0.75, { pipe: false });
+      g.fillStyle = SEP; g.beginPath(); g.moveTo(10, -100); g.lineTo(0, 0); g.lineTo(56, 0); g.lineTo(50, -100); g.fill(); g.fillStyle = PAPER2; g.beginPath(); g.ellipse(30, -128, 17, 22, 0, 0, 7); g.fill();   // Moriarty
+      g.restore();
+      for (let i = 0; i < 6; i++) { const a = t * 2 + i; g.fillStyle = 'rgba(243,227,191,0.8)'; g.beginPath(); g.arc(330 + Math.cos(a) * 60, 430 + Math.sin(a * 1.3) * 16, 12, 0, 7); g.fill(); }
+    }
+    if (kind === 'bookseller') {
+      // Baker Street: a bent old bookseller with a pile of books; he straightens up into Holmes, and Watson faints
+      g.fillStyle = SEP2; g.fillRect(0, 330, W, 130);
+      const reveal = Math.min(1, Math.max(0, (t - 1.6) * 1.5)), faint = Math.min(1, Math.max(0, (t - 3.3) * 2.2));
+      g.save(); g.translate(170, 230); g.rotate((1 - reveal) * 0.45);
+      if (reveal < 0.5) {
+        g.fillStyle = SEP; g.beginPath(); g.moveTo(-34, 0); g.lineTo(-40, 110); g.lineTo(40, 110); g.lineTo(34, 0); g.fill();
+        g.fillStyle = PAPER2; g.beginPath(); g.ellipse(0, -26, 22, 26, 0, 0, 7); g.fill();
+        g.fillStyle = PAPER; g.beginPath(); g.ellipse(0, -2, 20, 16, 0, 0, Math.PI); g.fill();      // a white beard
+        g.fillStyle = SEP; g.fillRect(-26, -54, 52, 10);
+      } else holmes(0, -10, 0.9);
+      g.restore();
+      for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#3a2412' : SEP; g.fillRect(90 + i * 4, 300 - i * 20, 70, 18); }
+      g.save(); g.translate(360, 330); g.rotate(faint * 1.45); watson(0, -100, 0.95, { book: false }); g.restore();
+      if (faint > 0.9) { g.fillStyle = SEP; g.font = '800 30px Poppins'; g.textAlign = 'center'; g.fillText('*', 430, 240 + bob); g.fillText('*', 460, 214 - bob); }
+    }
     // aged edges
     const v = g.createRadialGradient(cx, cy, R * 0.6, cx, cy, R); v.addColorStop(0, 'rgba(90,55,20,0)'); v.addColorStop(1, 'rgba(90,55,20,0.35)');
     g.fillStyle = v; g.fillRect(0, 0, W, W);
     g.restore();
     g.strokeStyle = SEP; g.lineWidth = 10; g.beginPath(); g.arc(cx, cy, R + 3, 0, 7); g.stroke();
     g.strokeStyle = PAPER2; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R - 10, 0, 7); g.stroke();
-    ribbon(kind === 'strand' ? 'LONDON, 1891' : kind === 'boswell' || kind === 'vr' ? 'BAKER ST.' : kind === 'spider' ? 'MORIARTY' : 'BACK HOME');
+    ribbon(kind === 'strand' ? 'LONDON, 1891' : kind === 'boswell' || kind === 'vr' ? 'BAKER ST.' : kind === 'spider' ? 'MORIARTY' : kind === 'falls' ? 'REICHENBACH' : kind === 'bookseller' ? 'LONDON, 1894' : kind === 'nightdog' ? 'SILVER BLAZE' : 'BACK HOME');
     tex.needsUpdate = true;
   };
   return { m, draw };
