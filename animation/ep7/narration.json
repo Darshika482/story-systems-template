@@ -1,0 +1,23 @@
+{
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "lead_in": 0.3,
+  "tail": 0.45,
+  "align_fps": 30,
+  "chunks": [
+    ["hook", "Every appliance you own is standing on your lawn. They have demands.", 0.5],
+    ["intro", "Sherlock Holmes lives in your backyard. He thinks the toaster is in charge.", 0.45],
+    ["toaster", "The toaster fired first.", 0.8],
+    ["sprinkler", "Then the sprinkler found you.", 0.8],
+    ["mower", "Then the lawn mower. You have never run so fast.", 0.6],
+    ["leader", "Then Holmes found the real leader. Moriarty. Your robot vacuum.", 0.45],
+    ["flag", "He offered to negotiate.", 0.7],
+    ["counter", "They made a counter offer.", 1.6],
+    ["run", "Holmes said: remarkable. Run.", 0.9],
+    ["cord", "Then you saw it. One extension cord. One plug.", 0.5],
+    ["pull", "You pulled it.", 1.3],
+    ["four", "All but one. And he was at four percent.", 1.0],
+    ["toast", "Next morning, you wanted toast. So you plugged them back in.", 0.5],
+    ["loop", "Which is why.", 0.3]
+  ]
+}

@@ -1,0 +1,525 @@
+{
+ "duration": 38.2,
+ "chunks": [
+  {
+   "key": "hook",
+   "text": "Every appliance you own is standing on your lawn. They have demands.",
+   "start": 0.3,
+   "end": 3.602,
+   "words": [
+    {
+     "w": "Every",
+     "t": 0.3
+    },
+    {
+     "w": "appliance",
+     "t": 0.785
+    },
+    {
+     "w": "you",
+     "t": 1.218
+    },
+    {
+     "w": "own",
+     "t": 1.405
+    },
+    {
+     "w": "is",
+     "t": 1.592
+    },
+    {
+     "w": "standing",
+     "t": 1.76
+    },
+    {
+     "w": "on",
+     "t": 2.174
+    },
+    {
+     "w": "your",
+     "t": 2.342
+    },
+    {
+     "w": "lawn.",
+     "t": 2.549
+    },
+    {
+     "w": "They",
+     "t": 2.775
+    },
+    {
+     "w": "have",
+     "t": 2.982
+    },
+    {
+     "w": "demands.",
+     "t": 3.188
+    }
+   ]
+  },
+  {
+   "key": "intro",
+   "text": "Sherlock Holmes lives in your backyard. He thinks the toaster is in charge.",
+   "start": 4.102,
+   "end": 8.013,
+   "words": [
+    {
+     "w": "Sherlock",
+     "t": 4.102
+    },
+    {
+     "w": "Holmes",
+     "t": 4.558
+    },
+    {
+     "w": "lives",
+     "t": 4.971
+    },
+    {
+     "w": "in",
+     "t": 5.363
+    },
+    {
+     "w": "your",
+     "t": 5.548
+    },
+    {
+     "w": "backyard.",
+     "t": 5.776
+    },
+    {
+     "w": "He",
+     "t": 6.254
+    },
+    {
+     "w": "thinks",
+     "t": 6.439
+    },
+    {
+     "w": "the",
+     "t": 6.71
+    },
+    {
+     "w": "toaster",
+     "t": 6.916
+    },
+    {
+     "w": "is",
+     "t": 7.351
+    },
+    {
+     "w": "in",
+     "t": 7.536
+    },
+    {
+     "w": "charge.",
+     "t": 7.721
+    }
+   ]
+  },
+  {
+   "key": "toaster",
+   "text": "The toaster fired first.",
+   "start": 8.463,
+   "end": 9.588,
+   "words": [
+    {
+     "w": "The",
+     "t": 8.463
+    },
+    {
+     "w": "toaster",
+     "t": 8.642
+    },
+    {
+     "w": "fired",
+     "t": 9.017
+    },
+    {
+     "w": "first.",
+     "t": 9.355
+    }
+   ]
+  },
+  {
+   "key": "sprinkler",
+   "text": "Then the sprinkler found you.",
+   "start": 10.388,
+   "end": 11.556,
+   "words": [
+    {
+     "w": "Then",
+     "t": 10.388
+    },
+    {
+     "w": "the",
+     "t": 10.58
+    },
+    {
+     "w": "sprinkler",
+     "t": 10.753
+    },
+    {
+     "w": "found",
+     "t": 11.155
+    },
+    {
+     "w": "you.",
+     "t": 11.364
+    }
+   ]
+  },
+  {
+   "key": "mower",
+   "text": "Then the lawn mower. You have never run so fast.",
+   "start": 12.356,
+   "end": 14.7,
+   "words": [
+    {
+     "w": "Then",
+     "t": 12.356
+    },
+    {
+     "w": "the",
+     "t": 12.566
+    },
+    {
+     "w": "lawn",
+     "t": 12.756
+    },
+    {
+     "w": "mower.",
+     "t": 12.966
+    },
+    {
+     "w": "You",
+     "t": 13.347
+    },
+    {
+     "w": "have",
+     "t": 13.538
+    },
+    {
+     "w": "never",
+     "t": 13.748
+    },
+    {
+     "w": "run",
+     "t": 14.109
+    },
+    {
+     "w": "so",
+     "t": 14.3
+    },
+    {
+     "w": "fast.",
+     "t": 14.47
+    }
+   ]
+  },
+  {
+   "key": "leader",
+   "text": "Then Holmes found the real leader. Moriarty. Your robot vacuum.",
+   "start": 15.3,
+   "end": 18.668,
+   "words": [
+    {
+     "w": "Then",
+     "t": 15.3
+    },
+    {
+     "w": "Holmes",
+     "t": 15.524
+    },
+    {
+     "w": "found",
+     "t": 15.929
+    },
+    {
+     "w": "the",
+     "t": 16.174
+    },
+    {
+     "w": "real",
+     "t": 16.376
+    },
+    {
+     "w": "leader.",
+     "t": 16.6
+    },
+    {
+     "w": "Moriarty.",
+     "t": 17.026
+    },
+    {
+     "w": "Your",
+     "t": 17.634
+    },
+    {
+     "w": "robot",
+     "t": 17.857
+    },
+    {
+     "w": "vacuum.",
+     "t": 18.242
+    }
+   ]
+  },
+  {
+   "key": "flag",
+   "text": "He offered to negotiate.",
+   "start": 19.118,
+   "end": 20.145,
+   "words": [
+    {
+     "w": "He",
+     "t": 19.118
+    },
+    {
+     "w": "offered",
+     "t": 19.238
+    },
+    {
+     "w": "to",
+     "t": 19.611
+    },
+    {
+     "w": "negotiate.",
+     "t": 19.73
+    }
+   ]
+  },
+  {
+   "key": "counter",
+   "text": "They made a counter offer.",
+   "start": 20.845,
+   "end": 21.927,
+   "words": [
+    {
+     "w": "They",
+     "t": 20.845
+    },
+    {
+     "w": "made",
+     "t": 21.013
+    },
+    {
+     "w": "a",
+     "t": 21.181
+    },
+    {
+     "w": "counter",
+     "t": 21.302
+    },
+    {
+     "w": "offer.",
+     "t": 21.622
+    }
+   ]
+  },
+  {
+   "key": "run",
+   "text": "Holmes said: remarkable. Run.",
+   "start": 23.527,
+   "end": 24.851,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 23.527
+    },
+    {
+     "w": "said:",
+     "t": 23.849
+    },
+    {
+     "w": "remarkable.",
+     "t": 24.044
+    },
+    {
+     "w": "Run.",
+     "t": 24.673
+    }
+   ]
+  },
+  {
+   "key": "cord",
+   "text": "Then you saw it. One extension cord. One plug.",
+   "start": 25.751,
+   "end": 28.133,
+   "words": [
+    {
+     "w": "Then",
+     "t": 25.751
+    },
+    {
+     "w": "you",
+     "t": 25.979
+    },
+    {
+     "w": "saw",
+     "t": 26.186
+    },
+    {
+     "w": "it.",
+     "t": 26.393
+    },
+    {
+     "w": "One",
+     "t": 26.6
+    },
+    {
+     "w": "extension",
+     "t": 26.806
+    },
+    {
+     "w": "cord.",
+     "t": 27.427
+    },
+    {
+     "w": "One",
+     "t": 27.676
+    },
+    {
+     "w": "plug.",
+     "t": 27.883
+    }
+   ]
+  },
+  {
+   "key": "pull",
+   "text": "You pulled it.",
+   "start": 28.633,
+   "end": 29.292,
+   "words": [
+    {
+     "w": "You",
+     "t": 28.633
+    },
+    {
+     "w": "pulled",
+     "t": 28.798
+    },
+    {
+     "w": "it.",
+     "t": 29.127
+    }
+   ]
+  },
+  {
+   "key": "four",
+   "text": "All but one. And he was at four percent.",
+   "start": 30.592,
+   "end": 32.421,
+   "words": [
+    {
+     "w": "All",
+     "t": 30.592
+    },
+    {
+     "w": "but",
+     "t": 30.771
+    },
+    {
+     "w": "one.",
+     "t": 30.95
+    },
+    {
+     "w": "And",
+     "t": 31.148
+    },
+    {
+     "w": "he",
+     "t": 31.327
+    },
+    {
+     "w": "was",
+     "t": 31.488
+    },
+    {
+     "w": "at",
+     "t": 31.667
+    },
+    {
+     "w": "four",
+     "t": 31.828
+    },
+    {
+     "w": "percent.",
+     "t": 32.026
+    }
+   ]
+  },
+  {
+   "key": "toast",
+   "text": "Next morning, you wanted toast. So you plugged them back in.",
+   "start": 33.421,
+   "end": 36.263,
+   "words": [
+    {
+     "w": "Next",
+     "t": 33.421
+    },
+    {
+     "w": "morning,",
+     "t": 33.627
+    },
+    {
+     "w": "you",
+     "t": 34.116
+    },
+    {
+     "w": "wanted",
+     "t": 34.302
+    },
+    {
+     "w": "toast.",
+     "t": 34.675
+    },
+    {
+     "w": "So",
+     "t": 34.919
+    },
+    {
+     "w": "you",
+     "t": 35.086
+    },
+    {
+     "w": "plugged",
+     "t": 35.273
+    },
+    {
+     "w": "them",
+     "t": 35.665
+    },
+    {
+     "w": "back",
+     "t": 35.871
+    },
+    {
+     "w": "in.",
+     "t": 36.076
+    }
+   ]
+  },
+  {
+   "key": "loop",
+   "text": "Which is why.",
+   "start": 36.763,
+   "end": 37.423,
+   "words": [
+    {
+     "w": "Which",
+     "t": 36.763
+    },
+    {
+     "w": "is",
+     "t": 37.011
+    },
+    {
+     "w": "why.",
+     "t": 37.196
+    }
+   ]
+  }
+ ]
+}
