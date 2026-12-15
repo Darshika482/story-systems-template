@@ -1,5 +1,5 @@
 {
- "duration": 32.433,
+ "duration": 63.333,
  "chunks": [
   {
    "key": "hook",
@@ -126,350 +126,866 @@
    ]
   },
   {
+   "key": "seal",
+   "text": "He sealed it in an envelope, and sat down to watch.",
+   "start": 9.412,
+   "end": 11.873,
+   "words": [
+    {
+     "w": "He",
+     "t": 9.412
+    },
+    {
+     "w": "sealed",
+     "t": 9.566
+    },
+    {
+     "w": "it",
+     "t": 9.91
+    },
+    {
+     "w": "in",
+     "t": 10.064
+    },
+    {
+     "w": "an",
+     "t": 10.218
+    },
+    {
+     "w": "envelope,",
+     "t": 10.373
+    },
+    {
+     "w": "and",
+     "t": 10.96
+    },
+    {
+     "w": "sat",
+     "t": 11.132
+    },
+    {
+     "w": "down",
+     "t": 11.304
+    },
+    {
+     "w": "to",
+     "t": 11.494
+    },
+    {
+     "w": "watch.",
+     "t": 11.648
+    }
+   ]
+  },
+  {
    "key": "marble",
    "text": "The dominoes hit a marble. You caught the marble.",
-   "start": 9.562,
-   "end": 11.687,
+   "start": 12.473,
+   "end": 14.599,
    "words": [
     {
      "w": "The",
-     "t": 9.562
+     "t": 12.473
     },
     {
      "w": "dominoes",
-     "t": 9.723
+     "t": 12.634
     },
     {
      "w": "hit",
-     "t": 10.189
+     "t": 13.1
     },
     {
      "w": "a",
-     "t": 10.35
+     "t": 13.261
     },
     {
      "w": "marble.",
-     "t": 10.478
+     "t": 13.389
     },
     {
      "w": "You",
-     "t": 10.816
+     "t": 13.727
     },
     {
      "w": "caught",
-     "t": 10.977
+     "t": 13.888
     },
     {
      "w": "the",
-     "t": 11.188
+     "t": 14.099
     },
     {
      "w": "marble.",
-     "t": 11.349
+     "t": 14.26
     }
    ]
   },
   {
    "key": "skate",
    "text": "And stepped back, onto the skateboard.",
-   "start": 12.287,
-   "end": 13.841,
+   "start": 15.199,
+   "end": 16.752,
    "words": [
     {
      "w": "And",
-     "t": 12.287
+     "t": 15.199
     },
     {
      "w": "stepped",
-     "t": 12.432
+     "t": 15.343
     },
     {
      "w": "back,",
-     "t": 12.737
+     "t": 15.648
     },
     {
      "w": "onto",
-     "t": 12.972
+     "t": 15.883
     },
     {
      "w": "the",
-     "t": 13.232
+     "t": 16.143
     },
     {
      "w": "skateboard.",
-     "t": 13.377
+     "t": 16.288
     }
    ]
   },
   {
    "key": "rake",
    "text": "The skateboard hit the rake. The rake hit you.",
-   "start": 14.291,
-   "end": 16.244,
+   "start": 17.202,
+   "end": 19.156,
    "words": [
     {
      "w": "The",
-     "t": 14.291
+     "t": 17.202
     },
     {
      "w": "skateboard",
-     "t": 14.461
+     "t": 17.372
     },
     {
      "w": "hit",
-     "t": 14.987
+     "t": 17.898
     },
     {
      "w": "the",
-     "t": 15.157
+     "t": 18.068
     },
     {
      "w": "rake.",
-     "t": 15.326
+     "t": 18.237
     },
     {
      "w": "The",
-     "t": 15.531
+     "t": 18.442
     },
     {
      "w": "rake",
-     "t": 15.701
+     "t": 18.612
     },
     {
      "w": "hit",
-     "t": 15.888
+     "t": 18.799
     },
     {
      "w": "you.",
-     "t": 16.057
+     "t": 18.968
+    }
+   ]
+  },
+  {
+   "key": "hose",
+   "text": "You fell on the garden hose. The hose woke up the sprinkler.",
+   "start": 19.856,
+   "end": 22.732,
+   "words": [
+    {
+     "w": "You",
+     "t": 19.856
+    },
+    {
+     "w": "fell",
+     "t": 20.051
+    },
+    {
+     "w": "on",
+     "t": 20.266
+    },
+    {
+     "w": "the",
+     "t": 20.442
+    },
+    {
+     "w": "garden",
+     "t": 20.637
+    },
+    {
+     "w": "hose.",
+     "t": 21.028
+    },
+    {
+     "w": "The",
+     "t": 21.263
+    },
+    {
+     "w": "hose",
+     "t": 21.459
+    },
+    {
+     "w": "woke",
+     "t": 21.674
+    },
+    {
+     "w": "up",
+     "t": 21.89
+    },
+    {
+     "w": "the",
+     "t": 22.065
+    },
+    {
+     "w": "sprinkler.",
+     "t": 22.26
+    }
+   ]
+  },
+  {
+   "key": "tap",
+   "text": "You dived for the tap. You turned it the wrong way.",
+   "start": 23.182,
+   "end": 25.352,
+   "words": [
+    {
+     "w": "You",
+     "t": 23.182
+    },
+    {
+     "w": "dived",
+     "t": 23.346
+    },
+    {
+     "w": "for",
+     "t": 23.658
+    },
+    {
+     "w": "the",
+     "t": 23.822
+    },
+    {
+     "w": "tap.",
+     "t": 23.987
+    },
+    {
+     "w": "You",
+     "t": 24.168
+    },
+    {
+     "w": "turned",
+     "t": 24.332
+    },
+    {
+     "w": "it",
+     "t": 24.661
+    },
+    {
+     "w": "the",
+     "t": 24.808
+    },
+    {
+     "w": "wrong",
+     "t": 24.973
+    },
+    {
+     "w": "way.",
+     "t": 25.171
+    }
+   ]
+  },
+  {
+   "key": "ladder",
+   "text": "The sprinkler spun round, and knocked over the ladder.",
+   "start": 25.952,
+   "end": 28.324,
+   "words": [
+    {
+     "w": "The",
+     "t": 25.952
+    },
+    {
+     "w": "sprinkler",
+     "t": 26.12
+    },
+    {
+     "w": "spun",
+     "t": 26.508
+    },
+    {
+     "w": "round,",
+     "t": 26.693
+    },
+    {
+     "w": "and",
+     "t": 26.982
+    },
+    {
+     "w": "knocked",
+     "t": 27.15
+    },
+    {
+     "w": "over",
+     "t": 27.503
+    },
+    {
+     "w": "the",
+     "t": 27.804
+    },
+    {
+     "w": "ladder.",
+     "t": 27.971
     }
    ]
   },
   {
    "key": "ball",
-   "text": "The rake flipped the seesaw. The seesaw launched the bowling ball.",
-   "start": 16.944,
-   "end": 19.841,
+   "text": "The ladder hit the seesaw. The seesaw launched the bowling ball.",
+   "start": 28.724,
+   "end": 31.67,
    "words": [
     {
      "w": "The",
-     "t": 16.944
+     "t": 28.724
     },
     {
-     "w": "rake",
-     "t": 17.117
+     "w": "ladder",
+     "t": 28.901
     },
     {
-     "w": "flipped",
-     "t": 17.306
+     "w": "hit",
+     "t": 29.256
     },
     {
      "w": "the",
-     "t": 17.669
+     "t": 29.433
     },
     {
      "w": "seesaw.",
-     "t": 17.841
+     "t": 29.61
     },
     {
      "w": "The",
-     "t": 18.203
+     "t": 29.983
     },
     {
      "w": "seesaw",
-     "t": 18.375
+     "t": 30.16
     },
     {
      "w": "launched",
-     "t": 18.719
+     "t": 30.515
     },
     {
      "w": "the",
-     "t": 19.099
+     "t": 30.906
     },
     {
      "w": "bowling",
-     "t": 19.271
+     "t": 31.083
     },
     {
      "w": "ball.",
-     "t": 19.633
+     "t": 31.456
+    }
+   ]
+  },
+  {
+   "key": "higher",
+   "text": "Higher than the house.",
+   "start": 32.07,
+   "end": 32.854,
+   "words": [
+    {
+     "w": "Higher",
+     "t": 32.07
+    },
+    {
+     "w": "than",
+     "t": 32.36
+    },
+    {
+     "w": "the",
+     "t": 32.52
+    },
+    {
+     "w": "house.",
+     "t": 32.664
+    }
+   ]
+  },
+  {
+   "key": "dog",
+   "text": "The dog saw it first. The dog went inside.",
+   "start": 33.554,
+   "end": 35.698,
+   "words": [
+    {
+     "w": "The",
+     "t": 33.554
+    },
+    {
+     "w": "dog",
+     "t": 33.76
+    },
+    {
+     "w": "saw",
+     "t": 33.966
+    },
+    {
+     "w": "it",
+     "t": 34.172
+    },
+    {
+     "w": "first.",
+     "t": 34.356
+    },
+    {
+     "w": "The",
+     "t": 34.626
+    },
+    {
+     "w": "dog",
+     "t": 34.832
+    },
+    {
+     "w": "went",
+     "t": 35.038
+    },
+    {
+     "w": "inside.",
+     "t": 35.265
     }
    ]
   },
   {
    "key": "left",
    "text": "You did the maths. You ran left.",
-   "start": 20.441,
-   "end": 21.728,
+   "start": 36.298,
+   "end": 37.585,
    "words": [
     {
      "w": "You",
-     "t": 20.441
+     "t": 36.298
     },
     {
      "w": "did",
-     "t": 20.612
+     "t": 36.469
     },
     {
      "w": "the",
-     "t": 20.783
+     "t": 36.64
     },
     {
      "w": "maths.",
-     "t": 20.954
+     "t": 36.812
     },
     {
      "w": "You",
-     "t": 21.179
+     "t": 37.036
     },
     {
      "w": "ran",
-     "t": 21.35
+     "t": 37.207
     },
     {
      "w": "left.",
-     "t": 21.521
+     "t": 37.378
     }
    ]
   },
   {
    "key": "also",
    "text": "Holmes had done the maths too.",
-   "start": 22.228,
-   "end": 23.422,
+   "start": 38.085,
+   "end": 39.279,
    "words": [
     {
      "w": "Holmes",
-     "t": 22.228
+     "t": 38.085
     },
     {
      "w": "had",
-     "t": 22.55
+     "t": 38.407
     },
     {
      "w": "done",
-     "t": 22.711
+     "t": 38.568
     },
     {
      "w": "the",
-     "t": 22.889
+     "t": 38.746
     },
     {
      "w": "maths",
-     "t": 23.05
+     "t": 38.907
     },
     {
      "w": "too.",
-     "t": 23.244
+     "t": 39.101
+    }
+   ]
+  },
+  {
+   "key": "asked",
+   "text": "Soaking wet, you asked him what was in the envelope.",
+   "start": 40.579,
+   "end": 42.803,
+   "words": [
+    {
+     "w": "Soaking",
+     "t": 40.579
+    },
+    {
+     "w": "wet,",
+     "t": 40.901
+    },
+    {
+     "w": "you",
+     "t": 41.134
+    },
+    {
+     "w": "asked",
+     "t": 41.287
+    },
+    {
+     "w": "him",
+     "t": 41.578
+    },
+    {
+     "w": "what",
+     "t": 41.731
+    },
+    {
+     "w": "was",
+     "t": 41.9
+    },
+    {
+     "w": "in",
+     "t": 42.053
+    },
+    {
+     "w": "the",
+     "t": 42.191
+    },
+    {
+     "w": "envelope.",
+     "t": 42.344
     }
    ]
   },
   {
    "key": "open",
-   "text": "Then he opened the envelope.",
-   "start": 24.622,
-   "end": 25.661,
+   "text": "He opened it.",
+   "start": 43.203,
+   "end": 43.838,
    "words": [
     {
-     "w": "Then",
-     "t": 24.622
-    },
-    {
-     "w": "he",
-     "t": 24.754
+     "w": "He",
+     "t": 43.203
     },
     {
      "w": "opened",
-     "t": 24.861
+     "t": 43.328
+    },
+    {
+     "w": "it.",
+     "t": 43.7
+    }
+   ]
+  },
+  {
+   "key": "card",
+   "text": "Touches it. Catches the marble. Turns the tap the wrong way. Runs left. Gets wet.",
+   "start": 44.638,
+   "end": 48.85,
+   "words": [
+    {
+     "w": "Touches",
+     "t": 44.638
+    },
+    {
+     "w": "it.",
+     "t": 45.096
+    },
+    {
+     "w": "Catches",
+     "t": 45.314
     },
     {
      "w": "the",
-     "t": 25.183
+     "t": 45.772
     },
     {
-     "w": "envelope.",
-     "t": 25.303
+     "w": "marble.",
+     "t": 45.989
+    },
+    {
+     "w": "Turns",
+     "t": 46.447
+    },
+    {
+     "w": "the",
+     "t": 46.71
+    },
+    {
+     "w": "tap",
+     "t": 46.928
+    },
+    {
+     "w": "the",
+     "t": 47.146
+    },
+    {
+     "w": "wrong",
+     "t": 47.363
+    },
+    {
+     "w": "way.",
+     "t": 47.626
+    },
+    {
+     "w": "Runs",
+     "t": 47.866
+    },
+    {
+     "w": "left.",
+     "t": 48.107
+    },
+    {
+     "w": "Gets",
+     "t": 48.369
+    },
+    {
+     "w": "wet.",
+     "t": 48.609
+    }
+   ]
+  },
+  {
+   "key": "look",
+   "text": "You looked down. You were still holding the marble.",
+   "start": 49.55,
+   "end": 51.491,
+   "words": [
+    {
+     "w": "You",
+     "t": 49.55
+    },
+    {
+     "w": "looked",
+     "t": 49.702
+    },
+    {
+     "w": "down.",
+     "t": 50.007
+    },
+    {
+     "w": "You",
+     "t": 50.191
+    },
+    {
+     "w": "were",
+     "t": 50.344
+    },
+    {
+     "w": "still",
+     "t": 50.512
+    },
+    {
+     "w": "holding",
+     "t": 50.696
+    },
+    {
+     "w": "the",
+     "t": 51.017
+    },
+    {
+     "w": "marble.",
+     "t": 51.17
     }
    ]
   },
   {
    "key": "you",
    "text": "He wasn't predicting the dominoes. He was predicting you.",
-   "start": 26.861,
-   "end": 29.518,
+   "start": 52.091,
+   "end": 54.747,
    "words": [
     {
      "w": "He",
-     "t": 26.861
+     "t": 52.091
     },
     {
      "w": "wasn't",
-     "t": 27.016
+     "t": 52.245
     },
     {
      "w": "predicting",
-     "t": 27.242
+     "t": 52.471
     },
     {
      "w": "the",
-     "t": 27.777
+     "t": 53.006
     },
     {
      "w": "dominoes.",
-     "t": 27.949
+     "t": 53.178
     },
     {
      "w": "He",
-     "t": 28.466
+     "t": 53.695
     },
     {
      "w": "was",
-     "t": 28.62
+     "t": 53.85
     },
     {
      "w": "predicting",
-     "t": 28.793
+     "t": 54.022
     },
     {
      "w": "you.",
-     "t": 29.328
+     "t": 54.557
+    }
+   ]
+  },
+  {
+   "key": "line",
+   "text": "There was one more line, at the bottom.",
+   "start": 55.547,
+   "end": 57.004,
+   "words": [
+    {
+     "w": "There",
+     "t": 55.547
+    },
+    {
+     "w": "was",
+     "t": 55.724
+    },
+    {
+     "w": "one",
+     "t": 55.871
+    },
+    {
+     "w": "more",
+     "t": 56.018
+    },
+    {
+     "w": "line,",
+     "t": 56.179
+    },
+    {
+     "w": "at",
+     "t": 56.417
+    },
+    {
+     "w": "the",
+     "t": 56.549
+    },
+    {
+     "w": "bottom.",
+     "t": 56.696
+    }
+   ]
+  },
+  {
+   "key": "rematch",
+   "text": "Asks for a rematch.",
+   "start": 57.504,
+   "end": 58.503,
+   "words": [
+    {
+     "w": "Asks",
+     "t": 57.504
+    },
+    {
+     "w": "for",
+     "t": 57.72
+    },
+    {
+     "w": "a",
+     "t": 57.916
+    },
+    {
+     "w": "rematch.",
+     "t": 58.071
+    }
+   ]
+  },
+  {
+   "key": "asked2",
+   "text": "You asked for a rematch.",
+   "start": 59.403,
+   "end": 60.466,
+   "words": [
+    {
+     "w": "You",
+     "t": 59.403
+    },
+    {
+     "w": "asked",
+     "t": 59.557
+    },
+    {
+     "w": "for",
+     "t": 59.849
+    },
+    {
+     "w": "a",
+     "t": 60.003
+    },
+    {
+     "w": "rematch.",
+     "t": 60.126
     }
    ]
   },
   {
    "key": "again",
-   "text": "And tomorrow, he'll say the same thing.",
-   "start": 30.118,
-   "end": 31.653,
+   "text": "So tomorrow, he'll say the same thing.",
+   "start": 61.066,
+   "end": 62.577,
    "words": [
     {
-     "w": "And",
-     "t": 30.118
+     "w": "So",
+     "t": 61.066
     },
     {
      "w": "tomorrow,",
-     "t": 30.271
+     "t": 61.202
     },
     {
      "w": "he'll",
-     "t": 30.793
+     "t": 61.722
     },
     {
      "w": "say",
-     "t": 30.978
+     "t": 61.905
     },
     {
      "w": "the",
-     "t": 31.131
+     "t": 62.058
     },
     {
      "w": "same",
-     "t": 31.284
+     "t": 62.21
     },
     {
      "w": "thing.",
-     "t": 31.453
+     "t": 62.378
     }
    ]
   }
