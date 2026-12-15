@@ -99,6 +99,18 @@ def main(model, voices, base=HERE):
     voice *= 0.89 / max(np.abs(voice).max(), 1e-6)
     (base / "audio").mkdir(exist_ok=True)
     sf.write(base / "audio" / "narration.wav", voice, SR)
+    # optional voice treatment (an ffmpeg filter chain, e.g. a slightly lower, fuller voice): it must not
+    # change the length, so pitch only, never tempo
+    if cfg.get("post"):
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "raw.wav"
+            sf.write(src, voice, SR)
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-af", cfg["post"],
+                            "-ar", str(SR), "-ac", "1", str(base / "audio" / "narration.wav")], check=True)
+        voice2, _ = sf.read(base / "audio" / "narration.wav", dtype="float32")
+        voice2 = np.concatenate([voice2, np.zeros(max(0, len(voice) - len(voice2)), np.float32)])[:len(voice)]
+        sf.write(base / "audio" / "narration.wav", voice2 * (0.89 / max(np.abs(voice2).max(), 1e-6)), SR)
     total = len(voice) / SR
     (base / "timeline.json").write_text(json.dumps({"duration": round(total, 3), "chunks": chunks}, indent=1))
     print(f"total {total:.2f}s")
