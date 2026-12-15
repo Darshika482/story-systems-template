@@ -1,0 +1,2061 @@
+{
+ "duration": 117.367,
+ "chunks": [
+  {
+   "key": "hook",
+   "text": "If Sherlock Holmes falls into your backyard,",
+   "start": 0.6,
+   "end": 2.627,
+   "words": [
+    {
+     "w": "If",
+     "t": 0.6
+    },
+    {
+     "w": "Sherlock",
+     "t": 0.752
+    },
+    {
+     "w": "Holmes",
+     "t": 1.127
+    },
+    {
+     "w": "falls",
+     "t": 1.467
+    },
+    {
+     "w": "into",
+     "t": 1.672
+    },
+    {
+     "w": "your",
+     "t": 1.977
+    },
+    {
+     "w": "backyard,",
+     "t": 2.164
+    }
+   ]
+  },
+  {
+   "key": "home",
+   "text": "he has a new home.",
+   "start": 2.707,
+   "end": 3.59,
+   "words": [
+    {
+     "w": "he",
+     "t": 2.707
+    },
+    {
+     "w": "has",
+     "t": 2.869
+    },
+    {
+     "w": "a",
+     "t": 3.049
+    },
+    {
+     "w": "new",
+     "t": 3.192
+    },
+    {
+     "w": "home.",
+     "t": 3.372
+    }
+   ]
+  },
+  {
+   "key": "cough",
+   "text": "But then he starts coughing...",
+   "start": 4.04,
+   "end": 5.19,
+   "words": [
+    {
+     "w": "But",
+     "t": 4.04
+    },
+    {
+     "w": "then",
+     "t": 4.208
+    },
+    {
+     "w": "he",
+     "t": 4.394
+    },
+    {
+     "w": "starts",
+     "t": 4.545
+    },
+    {
+     "w": "coughing...",
+     "t": 4.766
+    }
+   ]
+  },
+  {
+   "key": "pink",
+   "text": "and turning pink.",
+   "start": 5.49,
+   "end": 6.251,
+   "words": [
+    {
+     "w": "and",
+     "t": 5.49
+    },
+    {
+     "w": "turning",
+     "t": 5.666
+    },
+    {
+     "w": "pink.",
+     "t": 6.038
+    }
+   ]
+  },
+  {
+   "key": "air",
+   "text": "He can't breathe your air.",
+   "start": 6.551,
+   "end": 7.634,
+   "words": [
+    {
+     "w": "He",
+     "t": 6.551
+    },
+    {
+     "w": "can't",
+     "t": 6.721
+    },
+    {
+     "w": "breathe",
+     "t": 6.949
+    },
+    {
+     "w": "your",
+     "t": 7.216
+    },
+    {
+     "w": "air.",
+     "t": 7.425
+    }
+   ]
+  },
+  {
+   "key": "clean",
+   "text": "It's too clean.",
+   "start": 7.754,
+   "end": 8.619,
+   "words": [
+    {
+     "w": "It's",
+     "t": 7.754
+    },
+    {
+     "w": "too",
+     "t": 8.034
+    },
+    {
+     "w": "clean.",
+     "t": 8.287
+    }
+   ]
+  },
+  {
+   "key": "london",
+   "text": "Back home, London air is mostly coal smoke.",
+   "start": 8.919,
+   "end": 11.315,
+   "words": [
+    {
+     "w": "Back",
+     "t": 8.919
+    },
+    {
+     "w": "home,",
+     "t": 9.159
+    },
+    {
+     "w": "London",
+     "t": 9.511
+    },
+    {
+     "w": "air",
+     "t": 9.945
+    },
+    {
+     "w": "is",
+     "t": 10.162
+    },
+    {
+     "w": "mostly",
+     "t": 10.357
+    },
+    {
+     "w": "coal",
+     "t": 10.791
+    },
+    {
+     "w": "smoke.",
+     "t": 11.03
+    }
+   ]
+  },
+  {
+   "key": "grill",
+   "text": "So you burn charcoal in your grill and pipe the smoke into a camping tent.",
+   "start": 11.615,
+   "end": 15.594,
+   "words": [
+    {
+     "w": "So",
+     "t": 11.615
+    },
+    {
+     "w": "you",
+     "t": 11.806
+    },
+    {
+     "w": "burn",
+     "t": 12.02
+    },
+    {
+     "w": "charcoal",
+     "t": 12.256
+    },
+    {
+     "w": "in",
+     "t": 12.727
+    },
+    {
+     "w": "your",
+     "t": 12.919
+    },
+    {
+     "w": "grill",
+     "t": 13.155
+    },
+    {
+     "w": "and",
+     "t": 13.413
+    },
+    {
+     "w": "pipe",
+     "t": 13.626
+    },
+    {
+     "w": "the",
+     "t": 13.862
+    },
+    {
+     "w": "smoke",
+     "t": 14.076
+    },
+    {
+     "w": "into",
+     "t": 14.334
+    },
+    {
+     "w": "a",
+     "t": 14.717
+    },
+    {
+     "w": "camping",
+     "t": 14.886
+    },
+    {
+     "w": "tent.",
+     "t": 15.336
+    }
+   ]
+  },
+  {
+   "key": "fog",
+   "text": "That's the fog.",
+   "start": 15.844,
+   "end": 16.659,
+   "words": [
+    {
+     "w": "That's",
+     "t": 15.844
+    },
+    {
+     "w": "the",
+     "t": 16.157
+    },
+    {
+     "w": "fog.",
+     "t": 16.396
+    }
+   ]
+  },
+  {
+   "key": "read",
+   "text": "But he tries to read you like he did back home.",
+   "start": 17.359,
+   "end": 19.49,
+   "words": [
+    {
+     "w": "But",
+     "t": 17.359
+    },
+    {
+     "w": "he",
+     "t": 17.546
+    },
+    {
+     "w": "tries",
+     "t": 17.713
+    },
+    {
+     "w": "to",
+     "t": 17.939
+    },
+    {
+     "w": "read",
+     "t": 18.106
+    },
+    {
+     "w": "you",
+     "t": 18.312
+    },
+    {
+     "w": "like",
+     "t": 18.499
+    },
+    {
+     "w": "he",
+     "t": 18.704
+    },
+    {
+     "w": "did",
+     "t": 18.872
+    },
+    {
+     "w": "back",
+     "t": 19.058
+    },
+    {
+     "w": "home.",
+     "t": 19.264
+    }
+   ]
+  },
+  {
+   "key": "sailor",
+   "text": "He says you're a sailor with three wives.",
+   "start": 19.64,
+   "end": 21.439,
+   "words": [
+    {
+     "w": "He",
+     "t": 19.64
+    },
+    {
+     "w": "says",
+     "t": 19.795
+    },
+    {
+     "w": "you're",
+     "t": 19.985
+    },
+    {
+     "w": "a",
+     "t": 20.212
+    },
+    {
+     "w": "sailor",
+     "t": 20.349
+    },
+    {
+     "w": "with",
+     "t": 20.694
+    },
+    {
+     "w": "three",
+     "t": 20.885
+    },
+    {
+     "w": "wives.",
+     "t": 21.094
+    }
+   ]
+  },
+  {
+   "key": "mud",
+   "text": "Here, nobody has mud on their boots.",
+   "start": 21.739,
+   "end": 23.631,
+   "words": [
+    {
+     "w": "Here,",
+     "t": 21.739
+    },
+    {
+     "w": "nobody",
+     "t": 22.055
+    },
+    {
+     "w": "has",
+     "t": 22.578
+    },
+    {
+     "w": "mud",
+     "t": 22.772
+    },
+    {
+     "w": "on",
+     "t": 22.967
+    },
+    {
+     "w": "their",
+     "t": 23.141
+    },
+    {
+     "w": "boots.",
+     "t": 23.376
+    }
+   ]
+  },
+  {
+   "key": "rub",
+   "text": "So you rub mud on your shoes.",
+   "start": 23.931,
+   "end": 25.415,
+   "words": [
+    {
+     "w": "So",
+     "t": 23.931
+    },
+    {
+     "w": "you",
+     "t": 24.115
+    },
+    {
+     "w": "rub",
+     "t": 24.321
+    },
+    {
+     "w": "mud",
+     "t": 24.527
+    },
+    {
+     "w": "on",
+     "t": 24.733
+    },
+    {
+     "w": "your",
+     "t": 24.918
+    },
+    {
+     "w": "shoes.",
+     "t": 25.145
+    }
+   ]
+  },
+  {
+   "key": "four",
+   "text": "Now you have four wives.",
+   "start": 25.535,
+   "end": 26.859,
+   "words": [
+    {
+     "w": "Now",
+     "t": 25.535
+    },
+    {
+     "w": "you",
+     "t": 25.748
+    },
+    {
+     "w": "have",
+     "t": 25.961
+    },
+    {
+     "w": "four",
+     "t": 26.197
+    },
+    {
+     "w": "wives.",
+     "t": 26.433
+    }
+   ]
+  },
+  {
+   "key": "twitch",
+   "text": "His fingers start twitching.",
+   "start": 27.359,
+   "end": 28.613,
+   "words": [
+    {
+     "w": "His",
+     "t": 27.359
+    },
+    {
+     "w": "fingers",
+     "t": 27.546
+    },
+    {
+     "w": "start",
+     "t": 27.938
+    },
+    {
+     "w": "twitching.",
+     "t": 28.163
+    }
+   ]
+  },
+  {
+   "key": "hungry",
+   "text": "His brain is hungry.",
+   "start": 28.713,
+   "end": 29.852,
+   "words": [
+    {
+     "w": "His",
+     "t": 28.713
+    },
+    {
+     "w": "brain",
+     "t": 28.932
+    },
+    {
+     "w": "is",
+     "t": 29.196
+    },
+    {
+     "w": "hungry.",
+     "t": 29.392
+    }
+   ]
+  },
+  {
+   "key": "crossword",
+   "text": "So you give him a crossword.",
+   "start": 30.152,
+   "end": 31.418,
+   "words": [
+    {
+     "w": "So",
+     "t": 30.152
+    },
+    {
+     "w": "you",
+     "t": 30.309
+    },
+    {
+     "w": "give",
+     "t": 30.485
+    },
+    {
+     "w": "him",
+     "t": 30.679
+    },
+    {
+     "w": "a",
+     "t": 30.854
+    },
+    {
+     "w": "crossword.",
+     "t": 30.994
+    }
+   ]
+  },
+  {
+   "key": "refuse",
+   "text": "He won't touch it.",
+   "start": 31.518,
+   "end": 32.292,
+   "words": [
+    {
+     "w": "He",
+     "t": 31.518
+    },
+    {
+     "w": "won't",
+     "t": 31.679
+    },
+    {
+     "w": "touch",
+     "t": 31.895
+    },
+    {
+     "w": "it.",
+     "t": 32.112
+    }
+   ]
+  },
+  {
+   "key": "podcast",
+   "text": "So you give him a true crime podcast.",
+   "start": 32.592,
+   "end": 34.529,
+   "words": [
+    {
+     "w": "So",
+     "t": 32.592
+    },
+    {
+     "w": "you",
+     "t": 32.778
+    },
+    {
+     "w": "give",
+     "t": 32.986
+    },
+    {
+     "w": "him",
+     "t": 33.216
+    },
+    {
+     "w": "a",
+     "t": 33.424
+    },
+    {
+     "w": "true",
+     "t": 33.589
+    },
+    {
+     "w": "crime",
+     "t": 33.818
+    },
+    {
+     "w": "podcast.",
+     "t": 34.07
+    }
+   ]
+  },
+  {
+   "key": "solves",
+   "text": "He solves the case...",
+   "start": 34.679,
+   "end": 35.663,
+   "words": [
+    {
+     "w": "He",
+     "t": 34.679
+    },
+    {
+     "w": "solves",
+     "t": 34.845
+    },
+    {
+     "w": "the",
+     "t": 35.216
+    },
+    {
+     "w": "case...",
+     "t": 35.401
+    }
+   ]
+  },
+  {
+   "key": "host",
+   "text": "then the host.",
+   "start": 35.963,
+   "end": 36.757,
+   "words": [
+    {
+     "w": "then",
+     "t": 35.963
+    },
+    {
+     "w": "the",
+     "t": 36.228
+    },
+    {
+     "w": "host.",
+     "t": 36.468
+    }
+   ]
+  },
+  {
+   "key": "3am",
+   "text": "At 3 a.m., your doorbell camera turns on.",
+   "start": 37.307,
+   "end": 39.93,
+   "words": [
+    {
+     "w": "At",
+     "t": 37.307
+    },
+    {
+     "w": "3",
+     "t": 37.511
+    },
+    {
+     "w": "a.m.,",
+     "t": 37.692
+    },
+    {
+     "w": "your",
+     "t": 38.061
+    },
+    {
+     "w": "doorbell",
+     "t": 38.312
+    },
+    {
+     "w": "camera",
+     "t": 38.815
+    },
+    {
+     "w": "turns",
+     "t": 39.428
+    },
+    {
+     "w": "on.",
+     "t": 39.703
+    }
+   ]
+  },
+  {
+   "key": "street",
+   "text": "He's watching the street.",
+   "start": 40.05,
+   "end": 41.131,
+   "words": [
+    {
+     "w": "He's",
+     "t": 40.05
+    },
+    {
+     "w": "watching",
+     "t": 40.259
+    },
+    {
+     "w": "the",
+     "t": 40.675
+    },
+    {
+     "w": "street.",
+     "t": 40.864
+    }
+   ]
+  },
+  {
+   "key": "morning",
+   "text": "By morning, nine of your neighbors are in handcuffs.",
+   "start": 41.431,
+   "end": 43.986,
+   "words": [
+    {
+     "w": "By",
+     "t": 41.431
+    },
+    {
+     "w": "morning,",
+     "t": 41.604
+    },
+    {
+     "w": "nine",
+     "t": 42.109
+    },
+    {
+     "w": "of",
+     "t": 42.322
+    },
+    {
+     "w": "your",
+     "t": 42.495
+    },
+    {
+     "w": "neighbors",
+     "t": 42.708
+    },
+    {
+     "w": "are",
+     "t": 43.154
+    },
+    {
+     "w": "in",
+     "t": 43.347
+    },
+    {
+     "w": "handcuffs.",
+     "t": 43.52
+    }
+   ]
+  },
+  {
+   "key": "unplug",
+   "text": "So you unplug the camera.",
+   "start": 44.436,
+   "end": 45.713,
+   "words": [
+    {
+     "w": "So",
+     "t": 44.436
+    },
+    {
+     "w": "you",
+     "t": 44.585
+    },
+    {
+     "w": "unplug",
+     "t": 44.751
+    },
+    {
+     "w": "the",
+     "t": 45.083
+    },
+    {
+     "w": "camera.",
+     "t": 45.249
+    }
+   ]
+  },
+  {
+   "key": "nomore",
+   "text": "No more cases.",
+   "start": 45.813,
+   "end": 46.831,
+   "words": [
+    {
+     "w": "No",
+     "t": 45.813
+    },
+    {
+     "w": "more",
+     "t": 46.041
+    },
+    {
+     "w": "cases.",
+     "t": 46.322
+    }
+   ]
+  },
+  {
+   "key": "night1",
+   "text": "That night he puts on your grandma's cardigan,",
+   "start": 47.381,
+   "end": 49.531,
+   "words": [
+    {
+     "w": "That",
+     "t": 47.381
+    },
+    {
+     "w": "night",
+     "t": 47.578
+    },
+    {
+     "w": "he",
+     "t": 47.794
+    },
+    {
+     "w": "puts",
+     "t": 47.954
+    },
+    {
+     "w": "on",
+     "t": 48.151
+    },
+    {
+     "w": "your",
+     "t": 48.311
+    },
+    {
+     "w": "grandma's",
+     "t": 48.508
+    },
+    {
+     "w": "cardigan,",
+     "t": 48.921
+    }
+   ]
+  },
+  {
+   "key": "hat",
+   "text": "fills her hat with grill smoke,",
+   "start": 49.611,
+   "end": 50.996,
+   "words": [
+    {
+     "w": "fills",
+     "t": 49.611
+    },
+    {
+     "w": "her",
+     "t": 49.842
+    },
+    {
+     "w": "hat",
+     "t": 50.033
+    },
+    {
+     "w": "with",
+     "t": 50.224
+    },
+    {
+     "w": "grill",
+     "t": 50.435
+    },
+    {
+     "w": "smoke,",
+     "t": 50.666
+    }
+   ]
+  },
+  {
+   "key": "station",
+   "text": "and sneaks into the police station.",
+   "start": 51.076,
+   "end": 52.673,
+   "words": [
+    {
+     "w": "and",
+     "t": 51.076
+    },
+    {
+     "w": "sneaks",
+     "t": 51.248
+    },
+    {
+     "w": "into",
+     "t": 51.472
+    },
+    {
+     "w": "the",
+     "t": 51.78
+    },
+    {
+     "w": "police",
+     "t": 51.952
+    },
+    {
+     "w": "station.",
+     "t": 52.295
+    }
+   ]
+  },
+  {
+   "key": "cold",
+   "text": "He solves every cold case in the building...",
+   "start": 52.973,
+   "end": 55.134,
+   "words": [
+    {
+     "w": "He",
+     "t": 52.973
+    },
+    {
+     "w": "solves",
+     "t": 53.133
+    },
+    {
+     "w": "every",
+     "t": 53.49
+    },
+    {
+     "w": "cold",
+     "t": 53.952
+    },
+    {
+     "w": "case",
+     "t": 54.149
+    },
+    {
+     "w": "in",
+     "t": 54.346
+    },
+    {
+     "w": "the",
+     "t": 54.506
+    },
+    {
+     "w": "building...",
+     "t": 54.685
+    }
+   ]
+  },
+  {
+   "key": "chief",
+   "text": "then he solves the chief.",
+   "start": 55.434,
+   "end": 56.484,
+   "words": [
+    {
+     "w": "then",
+     "t": 55.434
+    },
+    {
+     "w": "he",
+     "t": 55.618
+    },
+    {
+     "w": "solves",
+     "t": 55.767
+    },
+    {
+     "w": "the",
+     "t": 56.1
+    },
+    {
+     "w": "chief.",
+     "t": 56.266
+    }
+   ]
+  },
+  {
+   "key": "lock",
+   "text": "So you put a code lock on the tent.",
+   "start": 57.034,
+   "end": 58.656,
+   "words": [
+    {
+     "w": "So",
+     "t": 57.034
+    },
+    {
+     "w": "you",
+     "t": 57.195
+    },
+    {
+     "w": "put",
+     "t": 57.376
+    },
+    {
+     "w": "a",
+     "t": 57.556
+    },
+    {
+     "w": "code",
+     "t": 57.699
+    },
+    {
+     "w": "lock",
+     "t": 57.898
+    },
+    {
+     "w": "on",
+     "t": 58.097
+    },
+    {
+     "w": "the",
+     "t": 58.259
+    },
+    {
+     "w": "tent.",
+     "t": 58.439
+    }
+   ]
+  },
+  {
+   "key": "smudge",
+   "text": "But he reads the code off the smudges.",
+   "start": 58.806,
+   "end": 60.681,
+   "words": [
+    {
+     "w": "But",
+     "t": 58.806
+    },
+    {
+     "w": "he",
+     "t": 59.006
+    },
+    {
+     "w": "reads",
+     "t": 59.184
+    },
+    {
+     "w": "the",
+     "t": 59.424
+    },
+    {
+     "w": "code",
+     "t": 59.623
+    },
+    {
+     "w": "off",
+     "t": 59.843
+    },
+    {
+     "w": "the",
+     "t": 60.042
+    },
+    {
+     "w": "smudges.",
+     "t": 60.241
+    }
+   ]
+  },
+  {
+   "key": "friday",
+   "text": "On Friday you find him face down in the pond, not moving.",
+   "start": 61.231,
+   "end": 64.396,
+   "words": [
+    {
+     "w": "On",
+     "t": 61.231
+    },
+    {
+     "w": "Friday",
+     "t": 61.422
+    },
+    {
+     "w": "you",
+     "t": 61.849
+    },
+    {
+     "w": "find",
+     "t": 62.063
+    },
+    {
+     "w": "him",
+     "t": 62.298
+    },
+    {
+     "w": "face",
+     "t": 62.512
+    },
+    {
+     "w": "down",
+     "t": 62.747
+    },
+    {
+     "w": "in",
+     "t": 62.983
+    },
+    {
+     "w": "the",
+     "t": 63.174
+    },
+    {
+     "w": "pond,",
+     "t": 63.388
+    },
+    {
+     "w": "not",
+     "t": 63.734
+    },
+    {
+     "w": "moving.",
+     "t": 63.947
+    }
+   ]
+  },
+  {
+   "key": "broke",
+   "text": "You think you broke him...",
+   "start": 64.696,
+   "end": 65.734,
+   "words": [
+    {
+     "w": "You",
+     "t": 64.696
+    },
+    {
+     "w": "think",
+     "t": 64.877
+    },
+    {
+     "w": "you",
+     "t": 65.096
+    },
+    {
+     "w": "broke",
+     "t": 65.277
+    },
+    {
+     "w": "him...",
+     "t": 65.496
+    }
+   ]
+  },
+  {
+   "key": "wax",
+   "text": "but it's a wax dummy.",
+   "start": 66.034,
+   "end": 67.097,
+   "words": [
+    {
+     "w": "but",
+     "t": 66.034
+    },
+    {
+     "w": "it's",
+     "t": 66.214
+    },
+    {
+     "w": "a",
+     "t": 66.413
+    },
+    {
+     "w": "wax",
+     "t": 66.556
+    },
+    {
+     "w": "dummy.",
+     "t": 66.736
+    }
+   ]
+  },
+  {
+   "key": "faked",
+   "text": "He faked his death.",
+   "start": 67.247,
+   "end": 68.118,
+   "words": [
+    {
+     "w": "He",
+     "t": 67.247
+    },
+    {
+     "w": "faked",
+     "t": 67.4
+    },
+    {
+     "w": "his",
+     "t": 67.724
+    },
+    {
+     "w": "death.",
+     "t": 67.894
+    }
+   ]
+  },
+  {
+   "key": "real",
+   "text": "The real one is behind you, with a pipe.",
+   "start": 68.468,
+   "end": 70.478,
+   "words": [
+    {
+     "w": "The",
+     "t": 68.468
+    },
+    {
+     "w": "real",
+     "t": 68.657
+    },
+    {
+     "w": "one",
+     "t": 68.866
+    },
+    {
+     "w": "is",
+     "t": 69.055
+    },
+    {
+     "w": "behind",
+     "t": 69.225
+    },
+    {
+     "w": "you,",
+     "t": 69.603
+    },
+    {
+     "w": "with",
+     "t": 69.891
+    },
+    {
+     "w": "a",
+     "t": 70.099
+    },
+    {
+     "w": "pipe.",
+     "t": 70.249
+    }
+   ]
+  },
+  {
+   "key": "needfog",
+   "text": "He doesn't need the fog anymore.",
+   "start": 70.728,
+   "end": 72.16,
+   "words": [
+    {
+     "w": "He",
+     "t": 70.728
+    },
+    {
+     "w": "doesn't",
+     "t": 70.882
+    },
+    {
+     "w": "need",
+     "t": 71.126
+    },
+    {
+     "w": "the",
+     "t": 71.316
+    },
+    {
+     "w": "fog",
+     "t": 71.488
+    },
+    {
+     "w": "anymore.",
+     "t": 71.661
+    }
+   ]
+  },
+  {
+   "key": "own",
+   "text": "He makes his own.",
+   "start": 72.26,
+   "end": 73.084,
+   "words": [
+    {
+     "w": "He",
+     "t": 72.26
+    },
+    {
+     "w": "makes",
+     "t": 72.411
+    },
+    {
+     "w": "his",
+     "t": 72.73
+    },
+    {
+     "w": "own.",
+     "t": 72.898
+    }
+   ]
+  },
+  {
+   "key": "saturday",
+   "text": "By Saturday, your town has no crime.",
+   "start": 73.534,
+   "end": 75.529,
+   "words": [
+    {
+     "w": "By",
+     "t": 73.534
+    },
+    {
+     "w": "Saturday,",
+     "t": 73.718
+    },
+    {
+     "w": "your",
+     "t": 74.418
+    },
+    {
+     "w": "town",
+     "t": 74.645
+    },
+    {
+     "w": "has",
+     "t": 74.871
+    },
+    {
+     "w": "no",
+     "t": 75.076
+    },
+    {
+     "w": "crime.",
+     "t": 75.26
+    }
+   ]
+  },
+  {
+   "key": "mayor",
+   "text": "And no mayor.",
+   "start": 75.829,
+   "end": 76.567,
+   "words": [
+    {
+     "w": "And",
+     "t": 75.829
+    },
+    {
+     "w": "no",
+     "t": 76.059
+    },
+    {
+     "w": "mayor.",
+     "t": 76.265
+    }
+   ]
+  },
+  {
+   "key": "films",
+   "text": "Then your last neighbor films over the fence.",
+   "start": 77.167,
+   "end": 79.363,
+   "words": [
+    {
+     "w": "Then",
+     "t": 77.167
+    },
+    {
+     "w": "your",
+     "t": 77.391
+    },
+    {
+     "w": "last",
+     "t": 77.614
+    },
+    {
+     "w": "neighbor",
+     "t": 77.838
+    },
+    {
+     "w": "films",
+     "t": 78.286
+    },
+    {
+     "w": "over",
+     "t": 78.531
+    },
+    {
+     "w": "the",
+     "t": 78.894
+    },
+    {
+     "w": "fence.",
+     "t": 79.097
+    }
+   ]
+  },
+  {
+   "key": "police",
+   "text": "There's a police car outside, and two detectives at your gate.",
+   "start": 79.563,
+   "end": 82.828,
+   "words": [
+    {
+     "w": "There's",
+     "t": 79.563
+    },
+    {
+     "w": "a",
+     "t": 79.955
+    },
+    {
+     "w": "police",
+     "t": 80.103
+    },
+    {
+     "w": "car",
+     "t": 80.476
+    },
+    {
+     "w": "outside,",
+     "t": 80.662
+    },
+    {
+     "w": "and",
+     "t": 81.151
+    },
+    {
+     "w": "two",
+     "t": 81.337
+    },
+    {
+     "w": "detectives",
+     "t": 81.523
+    },
+    {
+     "w": "at",
+     "t": 82.23
+    },
+    {
+     "w": "your",
+     "t": 82.397
+    },
+    {
+     "w": "gate.",
+     "t": 82.603
+    }
+   ]
+  },
+  {
+   "key": "gnome",
+   "text": "So you put a red hat on him and say he's a garden gnome.",
+   "start": 83.078,
+   "end": 86.176,
+   "words": [
+    {
+     "w": "So",
+     "t": 83.078
+    },
+    {
+     "w": "you",
+     "t": 83.266
+    },
+    {
+     "w": "put",
+     "t": 83.475
+    },
+    {
+     "w": "a",
+     "t": 83.685
+    },
+    {
+     "w": "red",
+     "t": 83.851
+    },
+    {
+     "w": "hat",
+     "t": 84.06
+    },
+    {
+     "w": "on",
+     "t": 84.269
+    },
+    {
+     "w": "him",
+     "t": 84.457
+    },
+    {
+     "w": "and",
+     "t": 84.667
+    },
+    {
+     "w": "say",
+     "t": 84.876
+    },
+    {
+     "w": "he's",
+     "t": 85.085
+    },
+    {
+     "w": "a",
+     "t": 85.316
+    },
+    {
+     "w": "garden",
+     "t": 85.483
+    },
+    {
+     "w": "gnome.",
+     "t": 85.901
+    }
+   ]
+  },
+  {
+   "key": "bends",
+   "text": "One of them bends down for a closer look.",
+   "start": 86.426,
+   "end": 88.411,
+   "words": [
+    {
+     "w": "One",
+     "t": 86.426
+    },
+    {
+     "w": "of",
+     "t": 86.618
+    },
+    {
+     "w": "them",
+     "t": 86.791
+    },
+    {
+     "w": "bends",
+     "t": 87.003
+    },
+    {
+     "w": "down",
+     "t": 87.236
+    },
+    {
+     "w": "for",
+     "t": 87.448
+    },
+    {
+     "w": "a",
+     "t": 87.641
+    },
+    {
+     "w": "closer",
+     "t": 87.793
+    },
+    {
+     "w": "look.",
+     "t": 88.178
+    }
+   ]
+  },
+  {
+   "key": "move",
+   "text": "Holmes doesn't move...",
+   "start": 88.611,
+   "end": 89.557,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 88.611
+    },
+    {
+     "w": "doesn't",
+     "t": 89.003
+    },
+    {
+     "w": "move...",
+     "t": 89.28
+    }
+   ]
+  },
+  {
+   "key": "shoes",
+   "text": "until he sees mud on the detective's shoes.",
+   "start": 89.857,
+   "end": 91.92,
+   "words": [
+    {
+     "w": "until",
+     "t": 89.857
+    },
+    {
+     "w": "he",
+     "t": 90.183
+    },
+    {
+     "w": "sees",
+     "t": 90.337
+    },
+    {
+     "w": "mud",
+     "t": 90.527
+    },
+    {
+     "w": "on",
+     "t": 90.698
+    },
+    {
+     "w": "the",
+     "t": 90.853
+    },
+    {
+     "w": "detective's",
+     "t": 91.025
+    },
+    {
+     "w": "shoes.",
+     "t": 91.694
+    }
+   ]
+  },
+  {
+   "key": "tells",
+   "text": "He tells him where he was last night.",
+   "start": 92.12,
+   "end": 93.839,
+   "words": [
+    {
+     "w": "He",
+     "t": 92.12
+    },
+    {
+     "w": "tells",
+     "t": 92.298
+    },
+    {
+     "w": "him",
+     "t": 92.539
+    },
+    {
+     "w": "where",
+     "t": 92.738
+    },
+    {
+     "w": "he",
+     "t": 92.979
+    },
+    {
+     "w": "was",
+     "t": 93.158
+    },
+    {
+     "w": "last",
+     "t": 93.357
+    },
+    {
+     "w": "night.",
+     "t": 93.577
+    }
+   ]
+  },
+  {
+   "key": "makes",
+   "text": "The detective makes it out.",
+   "start": 94.139,
+   "end": 95.392,
+   "words": [
+    {
+     "w": "The",
+     "t": 94.139
+    },
+    {
+     "w": "detective",
+     "t": 94.297
+    },
+    {
+     "w": "makes",
+     "t": 94.773
+    },
+    {
+     "w": "it",
+     "t": 95.074
+    },
+    {
+     "w": "out.",
+     "t": 95.216
+    }
+   ]
+  },
+  {
+   "key": "marriage",
+   "text": "His marriage doesn't.",
+   "start": 95.592,
+   "end": 96.549,
+   "words": [
+    {
+     "w": "His",
+     "t": 95.592
+    },
+    {
+     "w": "marriage",
+     "t": 95.794
+    },
+    {
+     "w": "doesn't.",
+     "t": 96.242
+    }
+   ]
+  },
+  {
+   "key": "night2",
+   "text": "That night, you're both watching the street.",
+   "start": 97.199,
+   "end": 98.885,
+   "words": [
+    {
+     "w": "That",
+     "t": 97.199
+    },
+    {
+     "w": "night,",
+     "t": 97.388
+    },
+    {
+     "w": "you're",
+     "t": 97.682
+    },
+    {
+     "w": "both",
+     "t": 97.906
+    },
+    {
+     "w": "watching",
+     "t": 98.095
+    },
+    {
+     "w": "the",
+     "t": 98.472
+    },
+    {
+     "w": "street.",
+     "t": 98.643
+    }
+   ]
+  },
+  {
+   "key": "everywhere",
+   "text": "There's fog everywhere.",
+   "start": 99.085,
+   "end": 100.183,
+   "words": [
+    {
+     "w": "There's",
+     "t": 99.085
+    },
+    {
+     "w": "fog",
+     "t": 99.415
+    },
+    {
+     "w": "everywhere.",
+     "t": 99.572
+    }
+   ]
+  },
+  {
+   "key": "notgrill",
+   "text": "It isn't from your grill.",
+   "start": 100.383,
+   "end": 101.604,
+   "words": [
+    {
+     "w": "It",
+     "t": 100.383
+    },
+    {
+     "w": "isn't",
+     "t": 100.578
+    },
+    {
+     "w": "from",
+     "t": 100.84
+    },
+    {
+     "w": "your",
+     "t": 101.08
+    },
+    {
+     "w": "grill.",
+     "t": 101.319
+    }
+   ]
+  },
+  {
+   "key": "takehim",
+   "text": "It came to take him back...",
+   "start": 102.004,
+   "end": 103.015,
+   "words": [
+    {
+     "w": "It",
+     "t": 102.004
+    },
+    {
+     "w": "came",
+     "t": 102.145
+    },
+    {
+     "w": "to",
+     "t": 102.319
+    },
+    {
+     "w": "take",
+     "t": 102.461
+    },
+    {
+     "w": "him",
+     "t": 102.634
+    },
+    {
+     "w": "back...",
+     "t": 102.792
+    }
+   ]
+  },
+  {
+   "key": "takeyou",
+   "text": "and it takes you too.",
+   "start": 103.315,
+   "end": 104.307,
+   "words": [
+    {
+     "w": "and",
+     "t": 103.315
+    },
+    {
+     "w": "it",
+     "t": 103.483
+    },
+    {
+     "w": "takes",
+     "t": 103.634
+    },
+    {
+     "w": "you",
+     "t": 103.953
+    },
+    {
+     "w": "too.",
+     "t": 104.121
+    }
+   ]
+  },
+  {
+   "key": "hisair",
+   "text": "You can't breathe his air.",
+   "start": 104.757,
+   "end": 105.814,
+   "words": [
+    {
+     "w": "You",
+     "t": 104.757
+    },
+    {
+     "w": "can't",
+     "t": 104.942
+    },
+    {
+     "w": "breathe",
+     "t": 105.164
+    },
+    {
+     "w": "his",
+     "t": 105.425
+    },
+    {
+     "w": "air.",
+     "t": 105.61
+    }
+   ]
+  },
+  {
+   "key": "builds",
+   "text": "So he builds you a new home.",
+   "start": 106.214,
+   "end": 107.543,
+   "words": [
+    {
+     "w": "So",
+     "t": 106.214
+    },
+    {
+     "w": "he",
+     "t": 106.381
+    },
+    {
+     "w": "builds",
+     "t": 106.549
+    },
+    {
+     "w": "you",
+     "t": 106.794
+    },
+    {
+     "w": "a",
+     "t": 106.982
+    },
+    {
+     "w": "new",
+     "t": 107.13
+    },
+    {
+     "w": "home.",
+     "t": 107.317
+    }
+   ]
+  },
+  {
+   "key": "backyard",
+   "text": "A backyard, just like yours.",
+   "start": 107.793,
+   "end": 109.396,
+   "words": [
+    {
+     "w": "A",
+     "t": 107.793
+    },
+    {
+     "w": "backyard,",
+     "t": 107.974
+    },
+    {
+     "w": "just",
+     "t": 108.594
+    },
+    {
+     "w": "like",
+     "t": 108.846
+    },
+    {
+     "w": "yours.",
+     "t": 109.097
+    }
+   ]
+  },
+  {
+   "key": "plants",
+   "text": "He fills the tent with houseplants.",
+   "start": 109.746,
+   "end": 111.485,
+   "words": [
+    {
+     "w": "He",
+     "t": 109.746
+    },
+    {
+     "w": "fills",
+     "t": 109.927
+    },
+    {
+     "w": "the",
+     "t": 110.171
+    },
+    {
+     "w": "tent",
+     "t": 110.372
+    },
+    {
+     "w": "with",
+     "t": 110.595
+    },
+    {
+     "w": "houseplants.",
+     "t": 110.818
+    }
+   ]
+  },
+  {
+   "key": "cleanair",
+   "text": "That's the clean air.",
+   "start": 111.785,
+   "end": 112.722,
+   "words": [
+    {
+     "w": "That's",
+     "t": 111.785
+    },
+    {
+     "w": "the",
+     "t": 112.051
+    },
+    {
+     "w": "clean",
+     "t": 112.253
+    },
+    {
+     "w": "air.",
+     "t": 112.498
+    }
+   ]
+  },
+  {
+   "key": "comesback",
+   "text": "Then one day, the fog comes back for him...",
+   "start": 113.322,
+   "end": 115.305,
+   "words": [
+    {
+     "w": "Then",
+     "t": 113.322
+    },
+    {
+     "w": "one",
+     "t": 113.522
+    },
+    {
+     "w": "day,",
+     "t": 113.703
+    },
+    {
+     "w": "the",
+     "t": 113.979
+    },
+    {
+     "w": "fog",
+     "t": 114.16
+    },
+    {
+     "w": "comes",
+     "t": 114.342
+    },
+    {
+     "w": "back",
+     "t": 114.686
+    },
+    {
+     "w": "for",
+     "t": 114.886
+    },
+    {
+     "w": "him...",
+     "t": 115.067
+    }
+   ]
+  }
+ ]
+}

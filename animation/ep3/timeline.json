@@ -1,0 +1,1173 @@
+{
+ "duration": 67.767,
+ "chunks": [
+  {
+   "key": "hook",
+   "text": "If Sherlock Holmes lives in your backyard, he needs a Watson.",
+   "start": 0.35,
+   "end": 3.482,
+   "words": [
+    {
+     "w": "If",
+     "t": 0.35
+    },
+    {
+     "w": "Sherlock",
+     "t": 0.518
+    },
+    {
+     "w": "Holmes",
+     "t": 0.931
+    },
+    {
+     "w": "lives",
+     "t": 1.306
+    },
+    {
+     "w": "in",
+     "t": 1.661
+    },
+    {
+     "w": "your",
+     "t": 1.829
+    },
+    {
+     "w": "backyard,",
+     "t": 2.036
+    },
+    {
+     "w": "he",
+     "t": 2.546
+    },
+    {
+     "w": "needs",
+     "t": 2.714
+    },
+    {
+     "w": "a",
+     "t": 2.94
+    },
+    {
+     "w": "Watson.",
+     "t": 3.088
+    }
+   ]
+  },
+  {
+   "key": "watson",
+   "text": "Back home, Watson followed him everywhere, and wrote down his cases.",
+   "start": 3.782,
+   "end": 7.436,
+   "words": [
+    {
+     "w": "Back",
+     "t": 3.782
+    },
+    {
+     "w": "home,",
+     "t": 3.992
+    },
+    {
+     "w": "Watson",
+     "t": 4.3
+    },
+    {
+     "w": "followed",
+     "t": 4.679
+    },
+    {
+     "w": "him",
+     "t": 5.23
+    },
+    {
+     "w": "everywhere,",
+     "t": 5.419
+    },
+    {
+     "w": "and",
+     "t": 6.238
+    },
+    {
+     "w": "wrote",
+     "t": 6.428
+    },
+    {
+     "w": "down",
+     "t": 6.657
+    },
+    {
+     "w": "his",
+     "t": 6.867
+    },
+    {
+     "w": "cases.",
+     "t": 7.056
+    }
+   ]
+  },
+  {
+   "key": "follow",
+   "text": "So you follow him everywhere.",
+   "start": 7.636,
+   "end": 8.955,
+   "words": [
+    {
+     "w": "So",
+     "t": 7.636
+    },
+    {
+     "w": "you",
+     "t": 7.771
+    },
+    {
+     "w": "follow",
+     "t": 7.921
+    },
+    {
+     "w": "him",
+     "t": 8.221
+    },
+    {
+     "w": "everywhere.",
+     "t": 8.371
+    }
+   ]
+  },
+  {
+   "key": "mailman",
+   "text": "He reads the mailman.",
+   "start": 9.255,
+   "end": 10.284,
+   "words": [
+    {
+     "w": "He",
+     "t": 9.255
+    },
+    {
+     "w": "reads",
+     "t": 9.429
+    },
+    {
+     "w": "the",
+     "t": 9.662
+    },
+    {
+     "w": "mailman.",
+     "t": 9.856
+    }
+   ]
+  },
+  {
+   "key": "dog",
+   "text": "Then the dog.",
+   "start": 10.434,
+   "end": 11.145,
+   "words": [
+    {
+     "w": "Then",
+     "t": 10.434
+    },
+    {
+     "w": "the",
+     "t": 10.679
+    },
+    {
+     "w": "dog.",
+     "t": 10.9
+    }
+   ]
+  },
+  {
+   "key": "youread",
+   "text": "Then you.",
+   "start": 11.295,
+   "end": 11.822,
+   "words": [
+    {
+     "w": "Then",
+     "t": 11.295
+    },
+    {
+     "w": "you.",
+     "t": 11.559
+    }
+   ]
+  },
+  {
+   "key": "gym",
+   "text": "He says you haven't been to the gym since March.",
+   "start": 12.122,
+   "end": 14.211,
+   "words": [
+    {
+     "w": "He",
+     "t": 12.122
+    },
+    {
+     "w": "says",
+     "t": 12.283
+    },
+    {
+     "w": "you",
+     "t": 12.481
+    },
+    {
+     "w": "haven't",
+     "t": 12.661
+    },
+    {
+     "w": "been",
+     "t": 13.04
+    },
+    {
+     "w": "to",
+     "t": 13.238
+    },
+    {
+     "w": "the",
+     "t": 13.399
+    },
+    {
+     "w": "gym",
+     "t": 13.579
+    },
+    {
+     "w": "since",
+     "t": 13.759
+    },
+    {
+     "w": "March.",
+     "t": 13.976
+    }
+   ]
+  },
+  {
+   "key": "bag",
+   "text": "Your gym bag still smells new.",
+   "start": 14.411,
+   "end": 15.992,
+   "words": [
+    {
+     "w": "Your",
+     "t": 14.411
+    },
+    {
+     "w": "gym",
+     "t": 14.671
+    },
+    {
+     "w": "bag",
+     "t": 14.906
+    },
+    {
+     "w": "still",
+     "t": 15.141
+    },
+    {
+     "w": "smells",
+     "t": 15.425
+    },
+    {
+     "w": "new.",
+     "t": 15.733
+    }
+   ]
+  },
+  {
+   "key": "rent",
+   "text": "Back home, his rent was so high, he could have bought the house.",
+   "start": 16.442,
+   "end": 19.376,
+   "words": [
+    {
+     "w": "Back",
+     "t": 16.442
+    },
+    {
+     "w": "home,",
+     "t": 16.655
+    },
+    {
+     "w": "his",
+     "t": 16.969
+    },
+    {
+     "w": "rent",
+     "t": 17.162
+    },
+    {
+     "w": "was",
+     "t": 17.376
+    },
+    {
+     "w": "so",
+     "t": 17.569
+    },
+    {
+     "w": "high,",
+     "t": 17.742
+    },
+    {
+     "w": "he",
+     "t": 18.056
+    },
+    {
+     "w": "could",
+     "t": 18.229
+    },
+    {
+     "w": "have",
+     "t": 18.463
+    },
+    {
+     "w": "bought",
+     "t": 18.676
+    },
+    {
+     "w": "the",
+     "t": 18.929
+    },
+    {
+     "w": "house.",
+     "t": 19.123
+    }
+   ]
+  },
+  {
+   "key": "coins",
+   "text": "So he pays you in gold coins.",
+   "start": 19.576,
+   "end": 21.108,
+   "words": [
+    {
+     "w": "So",
+     "t": 19.576
+    },
+    {
+     "w": "he",
+     "t": 19.767
+    },
+    {
+     "w": "pays",
+     "t": 19.957
+    },
+    {
+     "w": "you",
+     "t": 20.192
+    },
+    {
+     "w": "in",
+     "t": 20.404
+    },
+    {
+     "w": "gold",
+     "t": 20.595
+    },
+    {
+     "w": "coins.",
+     "t": 20.83
+    }
+   ]
+  },
+  {
+   "key": "worth",
+   "text": "Each one is worth hundreds now.",
+   "start": 21.308,
+   "end": 22.803,
+   "words": [
+    {
+     "w": "Each",
+     "t": 21.308
+    },
+    {
+     "w": "one",
+     "t": 21.528
+    },
+    {
+     "w": "is",
+     "t": 21.726
+    },
+    {
+     "w": "worth",
+     "t": 21.905
+    },
+    {
+     "w": "hundreds",
+     "t": 22.145
+    },
+    {
+     "w": "now.",
+     "t": 22.583
+    }
+   ]
+  },
+  {
+   "key": "anything",
+   "text": "So you put up with anything.",
+   "start": 23.103,
+   "end": 24.304,
+   "words": [
+    {
+     "w": "So",
+     "t": 23.103
+    },
+    {
+     "w": "you",
+     "t": 23.239
+    },
+    {
+     "w": "put",
+     "t": 23.391
+    },
+    {
+     "w": "up",
+     "t": 23.543
+    },
+    {
+     "w": "with",
+     "t": 23.68
+    },
+    {
+     "w": "anything.",
+     "t": 23.848
+    }
+   ]
+  },
+  {
+   "key": "violin",
+   "text": "The violin at 3 A.M.",
+   "start": 24.504,
+   "end": 25.91,
+   "words": [
+    {
+     "w": "The",
+     "t": 24.504
+    },
+    {
+     "w": "violin",
+     "t": 24.747
+    },
+    {
+     "w": "at",
+     "t": 25.232
+    },
+    {
+     "w": "3",
+     "t": 25.45
+    },
+    {
+     "w": "A.M.",
+     "t": 25.642
+    }
+   ]
+  },
+  {
+   "key": "acid",
+   "text": "The acid burns on your kitchen table.",
+   "start": 26.11,
+   "end": 27.986,
+   "words": [
+    {
+     "w": "The",
+     "t": 26.11
+    },
+    {
+     "w": "acid",
+     "t": 26.296
+    },
+    {
+     "w": "burns",
+     "t": 26.629
+    },
+    {
+     "w": "on",
+     "t": 26.853
+    },
+    {
+     "w": "your",
+     "t": 27.019
+    },
+    {
+     "w": "kitchen",
+     "t": 27.224
+    },
+    {
+     "w": "table.",
+     "t": 27.614
+    }
+   ]
+  },
+  {
+   "key": "eyes",
+   "text": "Then he needs eyes on the street.",
+   "start": 28.436,
+   "end": 29.86,
+   "words": [
+    {
+     "w": "Then",
+     "t": 28.436
+    },
+    {
+     "w": "he",
+     "t": 28.642
+    },
+    {
+     "w": "needs",
+     "t": 28.81
+    },
+    {
+     "w": "eyes",
+     "t": 29.035
+    },
+    {
+     "w": "on",
+     "t": 29.241
+    },
+    {
+     "w": "the",
+     "t": 29.409
+    },
+    {
+     "w": "street.",
+     "t": 29.596
+    }
+   ]
+  },
+  {
+   "key": "irregulars",
+   "text": "Back home, he paid street kids a shilling a day to spy for him.",
+   "start": 30.06,
+   "end": 33.179,
+   "words": [
+    {
+     "w": "Back",
+     "t": 30.06
+    },
+    {
+     "w": "home,",
+     "t": 30.276
+    },
+    {
+     "w": "he",
+     "t": 30.594
+    },
+    {
+     "w": "paid",
+     "t": 30.769
+    },
+    {
+     "w": "street",
+     "t": 30.985
+    },
+    {
+     "w": "kids",
+     "t": 31.242
+    },
+    {
+     "w": "a",
+     "t": 31.458
+    },
+    {
+     "w": "shilling",
+     "t": 31.613
+    },
+    {
+     "w": "a",
+     "t": 32.045
+    },
+    {
+     "w": "day",
+     "t": 32.2
+    },
+    {
+     "w": "to",
+     "t": 32.396
+    },
+    {
+     "w": "spy",
+     "t": 32.572
+    },
+    {
+     "w": "for",
+     "t": 32.768
+    },
+    {
+     "w": "him.",
+     "t": 32.963
+    }
+   ]
+  },
+  {
+   "key": "riders",
+   "text": "So he hires the delivery riders.",
+   "start": 33.379,
+   "end": 35.071,
+   "words": [
+    {
+     "w": "So",
+     "t": 33.379
+    },
+    {
+     "w": "he",
+     "t": 33.525
+    },
+    {
+     "w": "hires",
+     "t": 33.672
+    },
+    {
+     "w": "the",
+     "t": 33.981
+    },
+    {
+     "w": "delivery",
+     "t": 34.144
+    },
+    {
+     "w": "riders.",
+     "t": 34.728
+    }
+   ]
+  },
+  {
+   "key": "pizza",
+   "text": "By Friday, every pizza in town comes with a report.",
+   "start": 35.271,
+   "end": 38.227,
+   "words": [
+    {
+     "w": "By",
+     "t": 35.271
+    },
+    {
+     "w": "Friday,",
+     "t": 35.439
+    },
+    {
+     "w": "every",
+     "t": 35.91
+    },
+    {
+     "w": "pizza",
+     "t": 36.394
+    },
+    {
+     "w": "in",
+     "t": 36.749
+    },
+    {
+     "w": "town",
+     "t": 36.917
+    },
+    {
+     "w": "comes",
+     "t": 37.123
+    },
+    {
+     "w": "with",
+     "t": 37.478
+    },
+    {
+     "w": "a",
+     "t": 37.685
+    },
+    {
+     "w": "report.",
+     "t": 37.833
+    }
+   ]
+  },
+  {
+   "key": "wifi",
+   "text": "Your neighbour's comes with proof he's been stealing your Wi-Fi.",
+   "start": 38.427,
+   "end": 41.248,
+   "words": [
+    {
+     "w": "Your",
+     "t": 38.427
+    },
+    {
+     "w": "neighbour's",
+     "t": 38.63
+    },
+    {
+     "w": "comes",
+     "t": 39.093
+    },
+    {
+     "w": "with",
+     "t": 39.441
+    },
+    {
+     "w": "proof",
+     "t": 39.644
+    },
+    {
+     "w": "he's",
+     "t": 39.866
+    },
+    {
+     "w": "been",
+     "t": 40.069
+    },
+    {
+     "w": "stealing",
+     "t": 40.271
+    },
+    {
+     "w": "your",
+     "t": 40.677
+    },
+    {
+     "w": "Wi-Fi.",
+     "t": 40.88
+    }
+   ]
+  },
+  {
+   "key": "famous",
+   "text": "But Watson didn't just follow him. He made him famous.",
+   "start": 41.698,
+   "end": 44.389,
+   "words": [
+    {
+     "w": "But",
+     "t": 41.698
+    },
+    {
+     "w": "Watson",
+     "t": 41.895
+    },
+    {
+     "w": "didn't",
+     "t": 42.29
+    },
+    {
+     "w": "just",
+     "t": 42.549
+    },
+    {
+     "w": "follow",
+     "t": 42.767
+    },
+    {
+     "w": "him.",
+     "t": 43.162
+    },
+    {
+     "w": "He",
+     "t": 43.38
+    },
+    {
+     "w": "made",
+     "t": 43.557
+    },
+    {
+     "w": "him",
+     "t": 43.775
+    },
+    {
+     "w": "famous.",
+     "t": 43.973
+    }
+   ]
+  },
+  {
+   "key": "magazine",
+   "text": "London read his cases in a magazine, every month.",
+   "start": 44.589,
+   "end": 47.233,
+   "words": [
+    {
+     "w": "London",
+     "t": 44.589
+    },
+    {
+     "w": "read",
+     "t": 44.941
+    },
+    {
+     "w": "his",
+     "t": 45.136
+    },
+    {
+     "w": "cases",
+     "t": 45.312
+    },
+    {
+     "w": "in",
+     "t": 45.646
+    },
+    {
+     "w": "a",
+     "t": 45.805
+    },
+    {
+     "w": "magazine,",
+     "t": 45.944
+    },
+    {
+     "w": "every",
+     "t": 46.546
+    },
+    {
+     "w": "month.",
+     "t": 47.002
+    }
+   ]
+  },
+  {
+   "key": "page",
+   "text": "So you start a page.",
+   "start": 47.483,
+   "end": 48.535,
+   "words": [
+    {
+     "w": "So",
+     "t": 47.483
+    },
+    {
+     "w": "you",
+     "t": 47.668
+    },
+    {
+     "w": "start",
+     "t": 47.874
+    },
+    {
+     "w": "a",
+     "t": 48.123
+    },
+    {
+     "w": "page.",
+     "t": 48.287
+    }
+   ]
+  },
+  {
+   "key": "blows",
+   "text": "It blows up.",
+   "start": 48.735,
+   "end": 49.422,
+   "words": [
+    {
+     "w": "It",
+     "t": 48.735
+    },
+    {
+     "w": "blows",
+     "t": 48.934
+    },
+    {
+     "w": "up.",
+     "t": 49.201
+    }
+   ]
+  },
+  {
+   "key": "comments",
+   "text": "He reads every comment.",
+   "start": 49.672,
+   "end": 50.939,
+   "words": [
+    {
+     "w": "He",
+     "t": 49.672
+    },
+    {
+     "w": "reads",
+     "t": 49.837
+    },
+    {
+     "w": "every",
+     "t": 50.059
+    },
+    {
+     "w": "comment.",
+     "t": 50.534
+    }
+   ]
+  },
+  {
+   "key": "haters",
+   "text": "He replies to every hater with what they had for breakfast.",
+   "start": 51.089,
+   "end": 54.039,
+   "words": [
+    {
+     "w": "He",
+     "t": 51.089
+    },
+    {
+     "w": "replies",
+     "t": 51.254
+    },
+    {
+     "w": "to",
+     "t": 51.639
+    },
+    {
+     "w": "every",
+     "t": 51.803
+    },
+    {
+     "w": "hater",
+     "t": 52.277
+    },
+    {
+     "w": "with",
+     "t": 52.624
+    },
+    {
+     "w": "what",
+     "t": 52.826
+    },
+    {
+     "w": "they",
+     "t": 53.028
+    },
+    {
+     "w": "had",
+     "t": 53.231
+    },
+    {
+     "w": "for",
+     "t": 53.414
+    },
+    {
+     "w": "breakfast.",
+     "t": 53.597
+    }
+   ]
+  },
+  {
+   "key": "logoff",
+   "text": "They log off.",
+   "start": 54.239,
+   "end": 54.947,
+   "words": [
+    {
+     "w": "They",
+     "t": 54.239
+    },
+    {
+     "w": "log",
+     "t": 54.483
+    },
+    {
+     "w": "off.",
+     "t": 54.703
+    }
+   ]
+  },
+  {
+   "key": "night",
+   "text": "Then one night, you find him reading the page by candlelight.",
+   "start": 55.447,
+   "end": 58.509,
+   "words": [
+    {
+     "w": "Then",
+     "t": 55.447
+    },
+    {
+     "w": "one",
+     "t": 55.667
+    },
+    {
+     "w": "night,",
+     "t": 55.867
+    },
+    {
+     "w": "you",
+     "t": 56.211
+    },
+    {
+     "w": "find",
+     "t": 56.41
+    },
+    {
+     "w": "him",
+     "t": 56.63
+    },
+    {
+     "w": "reading",
+     "t": 56.83
+    },
+    {
+     "w": "the",
+     "t": 57.25
+    },
+    {
+     "w": "page",
+     "t": 57.449
+    },
+    {
+     "w": "by",
+     "t": 57.669
+    },
+    {
+     "w": "candlelight.",
+     "t": 57.848
+    }
+   ]
+  },
+  {
+   "key": "notcomm",
+   "text": "Not the comments.",
+   "start": 58.759,
+   "end": 59.617,
+   "words": [
+    {
+     "w": "Not",
+     "t": 58.759
+    },
+    {
+     "w": "the",
+     "t": 58.958
+    },
+    {
+     "w": "comments.",
+     "t": 59.157
+    }
+   ]
+  },
+  {
+   "key": "wrote",
+   "text": "Just what you wrote.",
+   "start": 59.817,
+   "end": 60.728,
+   "words": [
+    {
+     "w": "Just",
+     "t": 59.817
+    },
+    {
+     "w": "what",
+     "t": 60.04
+    },
+    {
+     "w": "you",
+     "t": 60.262
+    },
+    {
+     "w": "wrote.",
+     "t": 60.463
+    }
+   ]
+  },
+  {
+   "key": "lost",
+   "text": "Back home, he told Watson he was lost without him.",
+   "start": 61.128,
+   "end": 63.736,
+   "words": [
+    {
+     "w": "Back",
+     "t": 61.128
+    },
+    {
+     "w": "home,",
+     "t": 61.35
+    },
+    {
+     "w": "he",
+     "t": 61.677
+    },
+    {
+     "w": "told",
+     "t": 61.858
+    },
+    {
+     "w": "Watson",
+     "t": 62.08
+    },
+    {
+     "w": "he",
+     "t": 62.484
+    },
+    {
+     "w": "was",
+     "t": 62.665
+    },
+    {
+     "w": "lost",
+     "t": 62.866
+    },
+    {
+     "w": "without",
+     "t": 63.089
+    },
+    {
+     "w": "him.",
+     "t": 63.513
+    }
+   ]
+  },
+  {
+   "key": "keep",
+   "text": "So you keep writing.",
+   "start": 64.036,
+   "end": 65.054,
+   "words": [
+    {
+     "w": "So",
+     "t": 64.036
+    },
+    {
+     "w": "you",
+     "t": 64.211
+    },
+    {
+     "w": "keep",
+     "t": 64.407
+    },
+    {
+     "w": "writing.",
+     "t": 64.623
+    }
+   ]
+  },
+  {
+   "key": "first",
+   "text": "And the first line is always the same.",
+   "start": 65.354,
+   "end": 67.237,
+   "words": [
+    {
+     "w": "And",
+     "t": 65.354
+    },
+    {
+     "w": "the",
+     "t": 65.554
+    },
+    {
+     "w": "first",
+     "t": 65.754
+    },
+    {
+     "w": "line",
+     "t": 65.996
+    },
+    {
+     "w": "is",
+     "t": 66.216
+    },
+    {
+     "w": "always",
+     "t": 66.396
+    },
+    {
+     "w": "the",
+     "t": 66.796
+    },
+    {
+     "w": "same.",
+     "t": 66.996
+    }
+   ]
+  }
+ ]
+}

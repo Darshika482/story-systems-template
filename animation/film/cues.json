@@ -1,0 +1,10 @@
+{
+  "_": "Shared cue times (seconds) read by film.js (animation) and audio/score.py (sound), so a cough or a key press is seen and heard together. Coughs are [time, strength 0..1].",
+  "holmesCough": [[4.45, 0.6], [4.64, 0.95], [4.83, 1.0], [5.03, 0.7], [5.62, 0.5], [6.08, 0.65], [6.3, 0.85], [6.49, 1.0], [7.55, 0.7], [7.73, 0.95], [8.47, 0.7], [8.66, 0.5], [9.75, 0.4], [10.65, 0.35]],
+  "youCough": [[104.88, 0.8], [105.07, 1.0], [105.5, 0.9], [105.97, 0.6]],
+  "youTaps": [57.6, 58.05, 58.5],
+  "holmesTaps": [59.93, 60.07, 60.21],
+  "unlock": 60.3,
+  "doorRoll": [60.33, 60.66],
+  "fridayWhip": [61.75, 62.66]
+}

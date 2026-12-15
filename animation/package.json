@@ -1,0 +1,16 @@
+{
+  "name": "wtfb-what-if-animation",
+  "version": "1.0.0",
+  "description": "Code-rendered 2.5D toon look for the Sherlock Holmes 'What If' shorts (Three.js, rendered locally in headless Chromium).",
+  "main": "render.cjs",
+  "scripts": {
+    "render": "node render.cjs",
+    "render:sheets": "node render.cjs holmes-sheet you-sheet",
+    "render:scene": "node render.cjs backyard"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "private": true
+}

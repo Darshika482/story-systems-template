@@ -15,7 +15,8 @@
     "jscottgraham",
     "GHSA",
     "winget",
-    "pacman"
+    "pacman",
+    "toon"
   ],
   "dictionaries": [
     "project-words"
