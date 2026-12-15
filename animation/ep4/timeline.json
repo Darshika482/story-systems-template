@@ -1,0 +1,1265 @@
+{
+ "duration": 73.0,
+ "chunks": [
+  {
+   "key": "hook",
+   "text": "If Sherlock Holmes lives in your backyard, things start to go missing.",
+   "start": 0.35,
+   "end": 3.689,
+   "words": [
+    {
+     "w": "If",
+     "t": 0.35
+    },
+    {
+     "w": "Sherlock",
+     "t": 0.514
+    },
+    {
+     "w": "Holmes",
+     "t": 0.918
+    },
+    {
+     "w": "lives",
+     "t": 1.284
+    },
+    {
+     "w": "in",
+     "t": 1.631
+    },
+    {
+     "w": "your",
+     "t": 1.795
+    },
+    {
+     "w": "backyard,",
+     "t": 1.997
+    },
+    {
+     "w": "things",
+     "t": 2.496
+    },
+    {
+     "w": "start",
+     "t": 2.736
+    },
+    {
+     "w": "to",
+     "t": 2.957
+    },
+    {
+     "w": "go",
+     "t": 3.121
+    },
+    {
+     "w": "missing.",
+     "t": 3.285
+    }
+   ]
+  },
+  {
+   "key": "mon",
+   "text": "Monday, your left slipper.",
+   "start": 4.039,
+   "end": 5.136,
+   "words": [
+    {
+     "w": "Monday,",
+     "t": 4.039
+    },
+    {
+     "w": "your",
+     "t": 4.437
+    },
+    {
+     "w": "left",
+     "t": 4.612
+    },
+    {
+     "w": "slipper.",
+     "t": 4.787
+    }
+   ]
+  },
+  {
+   "key": "tue",
+   "text": "Tuesday, the TV remote.",
+   "start": 5.336,
+   "end": 6.503,
+   "words": [
+    {
+     "w": "Tuesday,",
+     "t": 5.336
+    },
+    {
+     "w": "the",
+     "t": 5.798
+    },
+    {
+     "w": "TV",
+     "t": 5.974
+    },
+    {
+     "w": "remote.",
+     "t": 6.132
+    }
+   ]
+  },
+  {
+   "key": "wed",
+   "text": "Wednesday, the garden gnome.",
+   "start": 6.703,
+   "end": 7.847,
+   "words": [
+    {
+     "w": "Wednesday,",
+     "t": 6.703
+    },
+    {
+     "w": "the",
+     "t": 7.217
+    },
+    {
+     "w": "garden",
+     "t": 7.363
+    },
+    {
+     "w": "gnome.",
+     "t": 7.655
+    }
+   ]
+  },
+  {
+   "key": "clues",
+   "text": "No footprints. No broken locks.",
+   "start": 8.197,
+   "end": 9.745,
+   "words": [
+    {
+     "w": "No",
+     "t": 8.197
+    },
+    {
+     "w": "footprints.",
+     "t": 8.379
+    },
+    {
+     "w": "No",
+     "t": 8.89
+    },
+    {
+     "w": "broken",
+     "t": 9.072
+    },
+    {
+     "w": "locks.",
+     "t": 9.478
+    }
+   ]
+  },
+  {
+   "key": "happy",
+   "text": "He has never been happier.",
+   "start": 9.995,
+   "end": 11.121,
+   "words": [
+    {
+     "w": "He",
+     "t": 9.995
+    },
+    {
+     "w": "has",
+     "t": 10.137
+    },
+    {
+     "w": "never",
+     "t": 10.295
+    },
+    {
+     "w": "been",
+     "t": 10.596
+    },
+    {
+     "w": "happier.",
+     "t": 10.771
+    }
+   ]
+  },
+  {
+   "key": "flour",
+   "text": "He dusts the whole house for fingerprints, with your flour.",
+   "start": 11.571,
+   "end": 14.234,
+   "words": [
+    {
+     "w": "He",
+     "t": 11.571
+    },
+    {
+     "w": "dusts",
+     "t": 11.735
+    },
+    {
+     "w": "the",
+     "t": 11.956
+    },
+    {
+     "w": "whole",
+     "t": 12.139
+    },
+    {
+     "w": "house",
+     "t": 12.486
+    },
+    {
+     "w": "for",
+     "t": 12.707
+    },
+    {
+     "w": "fingerprints,",
+     "t": 12.89
+    },
+    {
+     "w": "with",
+     "t": 13.59
+    },
+    {
+     "w": "your",
+     "t": 13.792
+    },
+    {
+     "w": "flour.",
+     "t": 13.994
+    }
+   ]
+  },
+  {
+   "key": "mailman",
+   "text": "The mailman has an alibi.",
+   "start": 14.534,
+   "end": 15.7,
+   "words": [
+    {
+     "w": "The",
+     "t": 14.534
+    },
+    {
+     "w": "mailman",
+     "t": 14.685
+    },
+    {
+     "w": "has",
+     "t": 15.004
+    },
+    {
+     "w": "an",
+     "t": 15.156
+    },
+    {
+     "w": "alibi.",
+     "t": 15.292
+    }
+   ]
+  },
+  {
+   "key": "dog",
+   "text": "The dog has a motive, but no thumbs.",
+   "start": 15.9,
+   "end": 17.65,
+   "words": [
+    {
+     "w": "The",
+     "t": 15.9
+    },
+    {
+     "w": "dog",
+     "t": 16.082
+    },
+    {
+     "w": "has",
+     "t": 16.264
+    },
+    {
+     "w": "a",
+     "t": 16.446
+    },
+    {
+     "w": "motive,",
+     "t": 16.59
+    },
+    {
+     "w": "but",
+     "t": 17.048
+    },
+    {
+     "w": "no",
+     "t": 17.23
+    },
+    {
+     "w": "thumbs.",
+     "t": 17.393
+    }
+   ]
+  },
+  {
+   "key": "neighbour",
+   "text": "Your neighbour confesses, to three other things.",
+   "start": 17.9,
+   "end": 19.865,
+   "words": [
+    {
+     "w": "Your",
+     "t": 17.9
+    },
+    {
+     "w": "neighbour",
+     "t": 18.076
+    },
+    {
+     "w": "confesses,",
+     "t": 18.443
+    },
+    {
+     "w": "to",
+     "t": 19.003
+    },
+    {
+     "w": "three",
+     "t": 19.146
+    },
+    {
+     "w": "other",
+     "t": 19.338
+    },
+    {
+     "w": "things.",
+     "t": 19.64
+    }
+   ]
+  },
+  {
+   "key": "rule",
+   "text": "Back home, he had one rule. Rule out the impossible, and whatever is left is the truth.",
+   "start": 20.365,
+   "end": 24.98,
+   "words": [
+    {
+     "w": "Back",
+     "t": 20.365
+    },
+    {
+     "w": "home,",
+     "t": 20.571
+    },
+    {
+     "w": "he",
+     "t": 20.874
+    },
+    {
+     "w": "had",
+     "t": 21.041
+    },
+    {
+     "w": "one",
+     "t": 21.228
+    },
+    {
+     "w": "rule.",
+     "t": 21.414
+    },
+    {
+     "w": "Rule",
+     "t": 21.768
+    },
+    {
+     "w": "out",
+     "t": 22.103
+    },
+    {
+     "w": "the",
+     "t": 22.29
+    },
+    {
+     "w": "impossible,",
+     "t": 22.476
+    },
+    {
+     "w": "and",
+     "t": 23.281
+    },
+    {
+     "w": "whatever",
+     "t": 23.467
+    },
+    {
+     "w": "is",
+     "t": 24.008
+    },
+    {
+     "w": "left",
+     "t": 24.175
+    },
+    {
+     "w": "is",
+     "t": 24.381
+    },
+    {
+     "w": "the",
+     "t": 24.549
+    },
+    {
+     "w": "truth.",
+     "t": 24.735
+    }
+   ]
+  },
+  {
+   "key": "left",
+   "text": "What's left never leaves the house.",
+   "start": 25.28,
+   "end": 26.749,
+   "words": [
+    {
+     "w": "What's",
+     "t": 25.28
+    },
+    {
+     "w": "left",
+     "t": 25.503
+    },
+    {
+     "w": "never",
+     "t": 25.691
+    },
+    {
+     "w": "leaves",
+     "t": 26.014
+    },
+    {
+     "w": "the",
+     "t": 26.355
+    },
+    {
+     "w": "house.",
+     "t": 26.526
+    }
+   ]
+  },
+  {
+   "key": "rooms",
+   "text": "It knows every room.",
+   "start": 26.949,
+   "end": 27.883,
+   "words": [
+    {
+     "w": "It",
+     "t": 26.949
+    },
+    {
+     "w": "knows",
+     "t": 27.091
+    },
+    {
+     "w": "every",
+     "t": 27.282
+    },
+    {
+     "w": "room.",
+     "t": 27.692
+    }
+   ]
+  },
+  {
+   "key": "dark",
+   "text": "And it works in the dark.",
+   "start": 28.083,
+   "end": 28.986,
+   "words": [
+    {
+     "w": "And",
+     "t": 28.083
+    },
+    {
+     "w": "it",
+     "t": 28.229
+    },
+    {
+     "w": "works",
+     "t": 28.359
+    },
+    {
+     "w": "in",
+     "t": 28.535
+    },
+    {
+     "w": "the",
+     "t": 28.665
+    },
+    {
+     "w": "dark.",
+     "t": 28.811
+    }
+   ]
+  },
+  {
+   "key": "vacuum",
+   "text": "Your robot vacuum.",
+   "start": 29.436,
+   "end": 30.445,
+   "words": [
+    {
+     "w": "Your",
+     "t": 29.436
+    },
+    {
+     "w": "robot",
+     "t": 29.654
+    },
+    {
+     "w": "vacuum.",
+     "t": 30.029
+    }
+   ]
+  },
+  {
+   "key": "sofa",
+   "text": "Under the sofa: one slipper, one remote.",
+   "start": 30.845,
+   "end": 32.78,
+   "words": [
+    {
+     "w": "Under",
+     "t": 30.845
+    },
+    {
+     "w": "the",
+     "t": 31.163
+    },
+    {
+     "w": "sofa:",
+     "t": 31.331
+    },
+    {
+     "w": "one",
+     "t": 31.65
+    },
+    {
+     "w": "slipper,",
+     "t": 31.818
+    },
+    {
+     "w": "one",
+     "t": 32.258
+    },
+    {
+     "w": "remote.",
+     "t": 32.426
+    }
+   ]
+  },
+  {
+   "key": "spider",
+   "text": "Back home, his greatest enemy sat still, like a spider in its web.",
+   "start": 33.13,
+   "end": 36.851,
+   "words": [
+    {
+     "w": "Back",
+     "t": 33.13
+    },
+    {
+     "w": "home,",
+     "t": 33.356
+    },
+    {
+     "w": "his",
+     "t": 33.689
+    },
+    {
+     "w": "greatest",
+     "t": 33.894
+    },
+    {
+     "w": "enemy",
+     "t": 34.347
+    },
+    {
+     "w": "sat",
+     "t": 34.877
+    },
+    {
+     "w": "still,",
+     "t": 35.082
+    },
+    {
+     "w": "like",
+     "t": 35.436
+    },
+    {
+     "w": "a",
+     "t": 35.662
+    },
+    {
+     "w": "spider",
+     "t": 35.825
+    },
+    {
+     "w": "in",
+     "t": 36.235
+    },
+    {
+     "w": "its",
+     "t": 36.419
+    },
+    {
+     "w": "web.",
+     "t": 36.625
+    }
+   ]
+  },
+  {
+   "key": "moriarty",
+   "text": "So he names it Moriarty...",
+   "start": 37.101,
+   "end": 38.279,
+   "words": [
+    {
+     "w": "So",
+     "t": 37.101
+    },
+    {
+     "w": "he",
+     "t": 37.236
+    },
+    {
+     "w": "names",
+     "t": 37.372
+    },
+    {
+     "w": "it",
+     "t": 37.658
+    },
+    {
+     "w": "Moriarty...",
+     "t": 37.794
+    }
+   ]
+  },
+  {
+   "key": "basket",
+   "text": "and locks it under a laundry basket.",
+   "start": 38.379,
+   "end": 39.968,
+   "words": [
+    {
+     "w": "and",
+     "t": 38.379
+    },
+    {
+     "w": "locks",
+     "t": 38.538
+    },
+    {
+     "w": "it",
+     "t": 38.729
+    },
+    {
+     "w": "under",
+     "t": 38.872
+    },
+    {
+     "w": "a",
+     "t": 39.173
+    },
+    {
+     "w": "laundry",
+     "t": 39.299
+    },
+    {
+     "w": "basket.",
+     "t": 39.634
+    }
+   ]
+  },
+  {
+   "key": "closed",
+   "text": "Case closed.",
+   "start": 40.268,
+   "end": 40.985,
+   "words": [
+    {
+     "w": "Case",
+     "t": 40.268
+    },
+    {
+     "w": "closed.",
+     "t": 40.514
+    }
+   ]
+  },
+  {
+   "key": "garden",
+   "text": "But the gnome was in the garden.",
+   "start": 41.685,
+   "end": 42.887,
+   "words": [
+    {
+     "w": "But",
+     "t": 41.685
+    },
+    {
+     "w": "the",
+     "t": 41.831
+    },
+    {
+     "w": "gnome",
+     "t": 41.977
+    },
+    {
+     "w": "was",
+     "t": 42.154
+    },
+    {
+     "w": "in",
+     "t": 42.301
+    },
+    {
+     "w": "the",
+     "t": 42.432
+    },
+    {
+     "w": "garden.",
+     "t": 42.579
+    }
+   ]
+  },
+  {
+   "key": "doors",
+   "text": "And a vacuum can't open doors.",
+   "start": 43.137,
+   "end": 44.655,
+   "words": [
+    {
+     "w": "And",
+     "t": 43.137
+    },
+    {
+     "w": "a",
+     "t": 43.324
+    },
+    {
+     "w": "vacuum",
+     "t": 43.473
+    },
+    {
+     "w": "can't",
+     "t": 43.847
+    },
+    {
+     "w": "open",
+     "t": 44.074
+    },
+    {
+     "w": "doors.",
+     "t": 44.409
+    }
+   ]
+  },
+  {
+   "key": "night",
+   "text": "That night, at 3 AM, someone creeps into the kitchen.",
+   "start": 45.205,
+   "end": 48.221,
+   "words": [
+    {
+     "w": "That",
+     "t": 45.205
+    },
+    {
+     "w": "night,",
+     "t": 45.437
+    },
+    {
+     "w": "at",
+     "t": 45.799
+    },
+    {
+     "w": "3",
+     "t": 45.988
+    },
+    {
+     "w": "AM,",
+     "t": 46.155
+    },
+    {
+     "w": "someone",
+     "t": 46.452
+    },
+    {
+     "w": "creeps",
+     "t": 46.894
+    },
+    {
+     "w": "into",
+     "t": 47.169
+    },
+    {
+     "w": "the",
+     "t": 47.546
+    },
+    {
+     "w": "kitchen.",
+     "t": 47.757
+    }
+   ]
+  },
+  {
+   "key": "you",
+   "text": "It's you.",
+   "start": 48.671,
+   "end": 49.19,
+   "words": [
+    {
+     "w": "It's",
+     "t": 48.671
+    },
+    {
+     "w": "you.",
+     "t": 48.93
+    }
+   ]
+  },
+  {
+   "key": "took",
+   "text": "You took the slipper. You took the remote.",
+   "start": 49.79,
+   "end": 51.339,
+   "words": [
+    {
+     "w": "You",
+     "t": 49.79
+    },
+    {
+     "w": "took",
+     "t": 49.937
+    },
+    {
+     "w": "the",
+     "t": 50.099
+    },
+    {
+     "w": "slipper.",
+     "t": 50.247
+    },
+    {
+     "w": "You",
+     "t": 50.572
+    },
+    {
+     "w": "took",
+     "t": 50.719
+    },
+    {
+     "w": "the",
+     "t": 50.881
+    },
+    {
+     "w": "remote.",
+     "t": 51.029
+    }
+   ]
+  },
+  {
+   "key": "fed",
+   "text": "You fed them to the vacuum.",
+   "start": 51.539,
+   "end": 52.716,
+   "words": [
+    {
+     "w": "You",
+     "t": 51.539
+    },
+    {
+     "w": "fed",
+     "t": 51.704
+    },
+    {
+     "w": "them",
+     "t": 51.87
+    },
+    {
+     "w": "to",
+     "t": 52.053
+    },
+    {
+     "w": "the",
+     "t": 52.201
+    },
+    {
+     "w": "vacuum.",
+     "t": 52.367
+    }
+   ]
+  },
+  {
+   "key": "bored",
+   "text": "Because back home, when he had no case, he shot the Queen's initials into his wall.",
+   "start": 53.116,
+   "end": 57.33,
+   "words": [
+    {
+     "w": "Because",
+     "t": 53.116
+    },
+    {
+     "w": "back",
+     "t": 53.525
+    },
+    {
+     "w": "home,",
+     "t": 53.74
+    },
+    {
+     "w": "when",
+     "t": 54.055
+    },
+    {
+     "w": "he",
+     "t": 54.27
+    },
+    {
+     "w": "had",
+     "t": 54.444
+    },
+    {
+     "w": "no",
+     "t": 54.639
+    },
+    {
+     "w": "case,",
+     "t": 54.814
+    },
+    {
+     "w": "he",
+     "t": 55.129
+    },
+    {
+     "w": "shot",
+     "t": 55.303
+    },
+    {
+     "w": "the",
+     "t": 55.518
+    },
+    {
+     "w": "Queen's",
+     "t": 55.713
+    },
+    {
+     "w": "initials",
+     "t": 55.988
+    },
+    {
+     "w": "into",
+     "t": 56.552
+    },
+    {
+     "w": "his",
+     "t": 56.901
+    },
+    {
+     "w": "wall.",
+     "t": 57.095
+    }
+   ]
+  },
+  {
+   "key": "nailgun",
+   "text": "And last week, he found your nail gun.",
+   "start": 57.58,
+   "end": 59.297,
+   "words": [
+    {
+     "w": "And",
+     "t": 57.58
+    },
+    {
+     "w": "last",
+     "t": 57.768
+    },
+    {
+     "w": "week,",
+     "t": 57.976
+    },
+    {
+     "w": "he",
+     "t": 58.28
+    },
+    {
+     "w": "found",
+     "t": 58.448
+    },
+    {
+     "w": "your",
+     "t": 58.675
+    },
+    {
+     "w": "nail",
+     "t": 58.882
+    },
+    {
+     "w": "gun.",
+     "t": 59.09
+    }
+   ]
+  },
+  {
+   "key": "never",
+   "text": "But you never touched the gnome.",
+   "start": 59.897,
+   "end": 61.079,
+   "words": [
+    {
+     "w": "But",
+     "t": 59.897
+    },
+    {
+     "w": "you",
+     "t": 60.039
+    },
+    {
+     "w": "never",
+     "t": 60.182
+    },
+    {
+     "w": "touched",
+     "t": 60.451
+    },
+    {
+     "w": "the",
+     "t": 60.75
+    },
+    {
+     "w": "gnome.",
+     "t": 60.893
+    }
+   ]
+  },
+  {
+   "key": "light",
+   "text": "There's a light on in his tent.",
+   "start": 61.679,
+   "end": 62.887,
+   "words": [
+    {
+     "w": "There's",
+     "t": 61.679
+    },
+    {
+     "w": "a",
+     "t": 61.993
+    },
+    {
+     "w": "light",
+     "t": 62.111
+    },
+    {
+     "w": "on",
+     "t": 62.291
+    },
+    {
+     "w": "in",
+     "t": 62.425
+    },
+    {
+     "w": "his",
+     "t": 62.558
+    },
+    {
+     "w": "tent.",
+     "t": 62.707
+    }
+   ]
+  },
+  {
+   "key": "chess",
+   "text": "He's inside, playing chess with it.",
+   "start": 63.187,
+   "end": 64.626,
+   "words": [
+    {
+     "w": "He's",
+     "t": 63.187
+    },
+    {
+     "w": "inside,",
+     "t": 63.378
+    },
+    {
+     "w": "playing",
+     "t": 63.812
+    },
+    {
+     "w": "chess",
+     "t": 64.055
+    },
+    {
+     "w": "with",
+     "t": 64.263
+    },
+    {
+     "w": "it.",
+     "t": 64.454
+    }
+   ]
+  },
+  {
+   "key": "known",
+   "text": "He's known since Monday.",
+   "start": 65.126,
+   "end": 66.208,
+   "words": [
+    {
+     "w": "He's",
+     "t": 65.126
+    },
+    {
+     "w": "known",
+     "t": 65.338
+    },
+    {
+     "w": "since",
+     "t": 65.571
+    },
+    {
+     "w": "Monday.",
+     "t": 65.803
+    }
+   ]
+  },
+  {
+   "key": "yawn",
+   "text": "You yawned at breakfast.",
+   "start": 66.458,
+   "end": 67.445,
+   "words": [
+    {
+     "w": "You",
+     "t": 66.458
+    },
+    {
+     "w": "yawned",
+     "t": 66.614
+    },
+    {
+     "w": "at",
+     "t": 66.927
+    },
+    {
+     "w": "breakfast.",
+     "t": 67.068
+    }
+   ]
+  },
+  {
+   "key": "game",
+   "text": "He just didn't want the game to end.",
+   "start": 67.895,
+   "end": 69.423,
+   "words": [
+    {
+     "w": "He",
+     "t": 67.895
+    },
+    {
+     "w": "just",
+     "t": 68.056
+    },
+    {
+     "w": "didn't",
+     "t": 68.254
+    },
+    {
+     "w": "want",
+     "t": 68.489
+    },
+    {
+     "w": "the",
+     "t": 68.687
+    },
+    {
+     "w": "game",
+     "t": 68.867
+    },
+    {
+     "w": "to",
+     "t": 69.065
+    },
+    {
+     "w": "end.",
+     "t": 69.225
+    }
+   ]
+  },
+  {
+   "key": "silent",
+   "text": "So he says nothing. You say nothing.",
+   "start": 69.823,
+   "end": 71.435,
+   "words": [
+    {
+     "w": "So",
+     "t": 69.823
+    },
+    {
+     "w": "he",
+     "t": 69.979
+    },
+    {
+     "w": "says",
+     "t": 70.134
+    },
+    {
+     "w": "nothing.",
+     "t": 70.325
+    },
+    {
+     "w": "You",
+     "t": 70.707
+    },
+    {
+     "w": "say",
+     "t": 70.88
+    },
+    {
+     "w": "nothing.",
+     "t": 71.053
+    }
+   ]
+  },
+  {
+   "key": "loop",
+   "text": "And that is why...",
+   "start": 71.735,
+   "end": 72.472,
+   "words": [
+    {
+     "w": "And",
+     "t": 71.735
+    },
+    {
+     "w": "that",
+     "t": 71.906
+    },
+    {
+     "w": "is",
+     "t": 72.095
+    },
+    {
+     "w": "why...",
+     "t": 72.248
+    }
+   ]
+  }
+ ]
+}
