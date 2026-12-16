@@ -1,0 +1,97 @@
+{
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "lead_in": 0.25,
+ "tail": 0.5,
+ "align_fps": 30,
+ "chunks": [
+  [
+   "dare",
+   "Think you're smarter than Sherlock Holmes?",
+   0.5
+  ],
+  [
+   "look",
+   "He solved this case in one look. Every clue is on screen. Let's see how long you take.",
+   0.6
+  ],
+  [
+   "hot",
+   "Three o'clock. The hottest day of the year.",
+   0.45
+  ],
+  [
+   "gone",
+   "Someone opened the glass case in the library, and took the Ashby gold watch.",
+   0.45
+  ],
+  [
+   "gate",
+   "The gates were locked at noon. Nobody left.",
+   0.6
+  ],
+  [
+   "arrive",
+   "Holmes arrived at half past three. He asked three questions.",
+   0.3
+  ],
+  [
+   "knew",
+   "By the third answer, he knew. Will you?",
+   0.7
+  ],
+  [
+   "oliver",
+   "First, Oliver, the nephew.",
+   0.3
+  ],
+  [
+   "oliver2",
+   "He said: I've been by the pool since two. Just me and my lemonade. I haven't moved.",
+   0.7,
+   "He said: \"I've been by the pool since two. Just me and my lemonade. I haven't moved.\""
+  ],
+  [
+   "pike",
+   "Then Mrs. Pike, the gardener.",
+   0.3
+  ],
+  [
+   "pike2",
+   "She said: I've been clipping the front hedge all afternoon. Ask anyone. They heard me.",
+   0.7,
+   "She said: \"I've been clipping the front hedge all afternoon. Ask anyone. They heard me.\""
+  ],
+  [
+   "marco",
+   "Finally, Chef Marco.",
+   0.3
+  ],
+  [
+   "marco2",
+   "He said: I've been baking since lunch. With the ovens on, in this heat, I couldn't think about anything else.",
+   0.6,
+   "He said: \"I've been baking since lunch. With the ovens on, in this heat, I couldn't think about anything else.\""
+  ],
+  [
+   "turn",
+   "Holmes has already named the thief. Your turn. Who took the watch?",
+   8.6
+  ],
+  [
+   "drop",
+   "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   0.35
+  ],
+  [
+   "pinned",
+   "His answer is pinned. No peeking.",
+   0.6
+  ],
+  [
+   "follow",
+   "Follow, and keep score against Holmes. Tomorrow, he won't make it this easy.",
+   0.2
+  ]
+ ]
+}

@@ -1,0 +1,897 @@
+{
+ "duration": 66.2,
+ "chunks": [
+  {
+   "key": "dare",
+   "text": "Think you're smarter than Sherlock Holmes?",
+   "start": 0.25,
+   "end": 1.846,
+   "words": [
+    {
+     "w": "Think",
+     "t": 0.25
+    },
+    {
+     "w": "you're",
+     "t": 0.442
+    },
+    {
+     "w": "smarter",
+     "t": 0.65
+    },
+    {
+     "w": "than",
+     "t": 0.985
+    },
+    {
+     "w": "Sherlock",
+     "t": 1.16
+    },
+    {
+     "w": "Holmes?",
+     "t": 1.511
+    }
+   ]
+  },
+  {
+   "key": "look",
+   "text": "He solved this case in one look. Every clue is on screen. Let's see how long you take.",
+   "start": 2.346,
+   "end": 6.981,
+   "words": [
+    {
+     "w": "He",
+     "t": 2.346
+    },
+    {
+     "w": "solved",
+     "t": 2.538
+    },
+    {
+     "w": "this",
+     "t": 2.967
+    },
+    {
+     "w": "case",
+     "t": 3.203
+    },
+    {
+     "w": "in",
+     "t": 3.44
+    },
+    {
+     "w": "one",
+     "t": 3.632
+    },
+    {
+     "w": "look.",
+     "t": 3.846
+    },
+    {
+     "w": "Every",
+     "t": 4.105
+    },
+    {
+     "w": "clue",
+     "t": 4.659
+    },
+    {
+     "w": "is",
+     "t": 4.896
+    },
+    {
+     "w": "on",
+     "t": 5.088
+    },
+    {
+     "w": "screen.",
+     "t": 5.28
+    },
+    {
+     "w": "Let's",
+     "t": 5.583
+    },
+    {
+     "w": "see",
+     "t": 5.842
+    },
+    {
+     "w": "how",
+     "t": 6.057
+    },
+    {
+     "w": "long",
+     "t": 6.271
+    },
+    {
+     "w": "you",
+     "t": 6.508
+    },
+    {
+     "w": "take.",
+     "t": 6.722
+    }
+   ]
+  },
+  {
+   "key": "hot",
+   "text": "Three o'clock. The hottest day of the year.",
+   "start": 7.581,
+   "end": 9.34,
+   "words": [
+    {
+     "w": "Three",
+     "t": 7.581
+    },
+    {
+     "w": "o'clock.",
+     "t": 7.781
+    },
+    {
+     "w": "The",
+     "t": 8.146
+    },
+    {
+     "w": "hottest",
+     "t": 8.312
+    },
+    {
+     "w": "day",
+     "t": 8.66
+    },
+    {
+     "w": "of",
+     "t": 8.826
+    },
+    {
+     "w": "the",
+     "t": 8.974
+    },
+    {
+     "w": "year.",
+     "t": 9.14
+    }
+   ]
+  },
+  {
+   "key": "gone",
+   "text": "Someone opened the glass case in the library, and took the Ashby gold watch.",
+   "start": 9.79,
+   "end": 13.804,
+   "words": [
+    {
+     "w": "Someone",
+     "t": 9.79
+    },
+    {
+     "w": "opened",
+     "t": 10.197
+    },
+    {
+     "w": "the",
+     "t": 10.718
+    },
+    {
+     "w": "glass",
+     "t": 10.912
+    },
+    {
+     "w": "case",
+     "t": 11.146
+    },
+    {
+     "w": "in",
+     "t": 11.359
+    },
+    {
+     "w": "the",
+     "t": 11.533
+    },
+    {
+     "w": "library,",
+     "t": 11.727
+    },
+    {
+     "w": "and",
+     "t": 12.368
+    },
+    {
+     "w": "took",
+     "t": 12.562
+    },
+    {
+     "w": "the",
+     "t": 12.775
+    },
+    {
+     "w": "Ashby",
+     "t": 12.969
+    },
+    {
+     "w": "gold",
+     "t": 13.336
+    },
+    {
+     "w": "watch.",
+     "t": 13.55
+    }
+   ]
+  },
+  {
+   "key": "gate",
+   "text": "The gates were locked at noon. Nobody left.",
+   "start": 14.254,
+   "end": 16.226,
+   "words": [
+    {
+     "w": "The",
+     "t": 14.254
+    },
+    {
+     "w": "gates",
+     "t": 14.418
+    },
+    {
+     "w": "were",
+     "t": 14.73
+    },
+    {
+     "w": "locked",
+     "t": 14.911
+    },
+    {
+     "w": "at",
+     "t": 15.24
+    },
+    {
+     "w": "noon.",
+     "t": 15.387
+    },
+    {
+     "w": "Nobody",
+     "t": 15.586
+    },
+    {
+     "w": "left.",
+     "t": 16.028
+    }
+   ]
+  },
+  {
+   "key": "arrive",
+   "text": "Holmes arrived at half past three. He asked three questions.",
+   "start": 16.826,
+   "end": 19.828,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 16.826
+    },
+    {
+     "w": "arrived",
+     "t": 17.21
+    },
+    {
+     "w": "at",
+     "t": 17.747
+    },
+    {
+     "w": "half",
+     "t": 17.919
+    },
+    {
+     "w": "past",
+     "t": 18.131
+    },
+    {
+     "w": "three.",
+     "t": 18.343
+    },
+    {
+     "w": "He",
+     "t": 18.595
+    },
+    {
+     "w": "asked",
+     "t": 18.767
+    },
+    {
+     "w": "three",
+     "t": 19.132
+    },
+    {
+     "w": "questions.",
+     "t": 19.364
+    }
+   ]
+  },
+  {
+   "key": "knew",
+   "text": "By the third answer, he knew. Will you?",
+   "start": 20.128,
+   "end": 21.691,
+   "words": [
+    {
+     "w": "By",
+     "t": 20.128
+    },
+    {
+     "w": "the",
+     "t": 20.269
+    },
+    {
+     "w": "third",
+     "t": 20.426
+    },
+    {
+     "w": "answer,",
+     "t": 20.616
+    },
+    {
+     "w": "he",
+     "t": 21.012
+    },
+    {
+     "w": "knew.",
+     "t": 21.153
+    },
+    {
+     "w": "Will",
+     "t": 21.343
+    },
+    {
+     "w": "you?",
+     "t": 21.517
+    }
+   ]
+  },
+  {
+   "key": "oliver",
+   "text": "First, Oliver, the nephew.",
+   "start": 22.391,
+   "end": 23.516,
+   "words": [
+    {
+     "w": "First,",
+     "t": 22.391
+    },
+    {
+     "w": "Oliver,",
+     "t": 22.632
+    },
+    {
+     "w": "the",
+     "t": 23.081
+    },
+    {
+     "w": "nephew.",
+     "t": 23.221
+    }
+   ]
+  },
+  {
+   "key": "oliver2",
+   "text": "He said: \"I've been by the pool since two. Just me and my lemonade. I haven't moved.\"",
+   "start": 23.816,
+   "end": 27.915,
+   "words": [
+    {
+     "w": "He",
+     "t": 23.816
+    },
+    {
+     "w": "said:",
+     "t": 23.986
+    },
+    {
+     "w": "\"I've",
+     "t": 24.215
+    },
+    {
+     "w": "been",
+     "t": 24.443
+    },
+    {
+     "w": "by",
+     "t": 24.653
+    },
+    {
+     "w": "the",
+     "t": 24.822
+    },
+    {
+     "w": "pool",
+     "t": 25.012
+    },
+    {
+     "w": "since",
+     "t": 25.221
+    },
+    {
+     "w": "two.",
+     "t": 25.45
+    },
+    {
+     "w": "Just",
+     "t": 25.659
+    },
+    {
+     "w": "me",
+     "t": 25.868
+    },
+    {
+     "w": "and",
+     "t": 26.038
+    },
+    {
+     "w": "my",
+     "t": 26.228
+    },
+    {
+     "w": "lemonade.",
+     "t": 26.398
+    },
+    {
+     "w": "I",
+     "t": 26.967
+    },
+    {
+     "w": "haven't",
+     "t": 27.117
+    },
+    {
+     "w": "moved.\"",
+     "t": 27.516
+    }
+   ]
+  },
+  {
+   "key": "pike",
+   "text": "Then Mrs. Pike, the gardener.",
+   "start": 28.615,
+   "end": 29.891,
+   "words": [
+    {
+     "w": "Then",
+     "t": 28.615
+    },
+    {
+     "w": "Mrs.",
+     "t": 28.794
+    },
+    {
+     "w": "Pike,",
+     "t": 28.974
+    },
+    {
+     "w": "the",
+     "t": 29.239
+    },
+    {
+     "w": "gardener.",
+     "t": 29.402
+    }
+   ]
+  },
+  {
+   "key": "pike2",
+   "text": "She said: \"I've been clipping the front hedge all afternoon. Ask anyone. They heard me.\"",
+   "start": 30.191,
+   "end": 34.516,
+   "words": [
+    {
+     "w": "She",
+     "t": 30.191
+    },
+    {
+     "w": "said:",
+     "t": 30.399
+    },
+    {
+     "w": "\"I've",
+     "t": 30.65
+    },
+    {
+     "w": "been",
+     "t": 30.902
+    },
+    {
+     "w": "clipping",
+     "t": 31.132
+    },
+    {
+     "w": "the",
+     "t": 31.592
+    },
+    {
+     "w": "front",
+     "t": 31.8
+    },
+    {
+     "w": "hedge",
+     "t": 32.051
+    },
+    {
+     "w": "all",
+     "t": 32.303
+    },
+    {
+     "w": "afternoon.",
+     "t": 32.511
+    },
+    {
+     "w": "Ask",
+     "t": 33.158
+    },
+    {
+     "w": "anyone.",
+     "t": 33.366
+    },
+    {
+     "w": "They",
+     "t": 33.804
+    },
+    {
+     "w": "heard",
+     "t": 34.034
+    },
+    {
+     "w": "me.\"",
+     "t": 34.286
+    }
+   ]
+  },
+  {
+   "key": "marco",
+   "text": "Finally, Chef Marco.",
+   "start": 35.216,
+   "end": 36.313,
+   "words": [
+    {
+     "w": "Finally,",
+     "t": 35.216
+    },
+    {
+     "w": "Chef",
+     "t": 35.782
+    },
+    {
+     "w": "Marco.",
+     "t": 35.971
+    }
+   ]
+  },
+  {
+   "key": "marco2",
+   "text": "He said: \"I've been baking since lunch. With the ovens on, in this heat, I couldn't think about anything else.\"",
+   "start": 36.613,
+   "end": 41.891,
+   "words": [
+    {
+     "w": "He",
+     "t": 36.613
+    },
+    {
+     "w": "said:",
+     "t": 36.784
+    },
+    {
+     "w": "\"I've",
+     "t": 37.015
+    },
+    {
+     "w": "been",
+     "t": 37.246
+    },
+    {
+     "w": "baking",
+     "t": 37.457
+    },
+    {
+     "w": "since",
+     "t": 37.84
+    },
+    {
+     "w": "lunch.",
+     "t": 38.071
+    },
+    {
+     "w": "With",
+     "t": 38.322
+    },
+    {
+     "w": "the",
+     "t": 38.533
+    },
+    {
+     "w": "ovens",
+     "t": 38.724
+    },
+    {
+     "w": "on,",
+     "t": 39.087
+    },
+    {
+     "w": "in",
+     "t": 39.358
+    },
+    {
+     "w": "this",
+     "t": 39.529
+    },
+    {
+     "w": "heat,",
+     "t": 39.74
+    },
+    {
+     "w": "I",
+     "t": 40.05
+    },
+    {
+     "w": "couldn't",
+     "t": 40.202
+    },
+    {
+     "w": "think",
+     "t": 40.492
+    },
+    {
+     "w": "about",
+     "t": 40.723
+    },
+    {
+     "w": "anything",
+     "t": 41.086
+    },
+    {
+     "w": "else.\"",
+     "t": 41.641
+    }
+   ]
+  },
+  {
+   "key": "turn",
+   "text": "Holmes has already named the thief. Your turn. Who took the watch?",
+   "start": 42.491,
+   "end": 45.51,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 42.491
+    },
+    {
+     "w": "has",
+     "t": 42.852
+    },
+    {
+     "w": "already",
+     "t": 43.033
+    },
+    {
+     "w": "named",
+     "t": 43.537
+    },
+    {
+     "w": "the",
+     "t": 43.879
+    },
+    {
+     "w": "thief.",
+     "t": 44.06
+    },
+    {
+     "w": "Your",
+     "t": 44.296
+    },
+    {
+     "w": "turn.",
+     "t": 44.496
+    },
+    {
+     "w": "Who",
+     "t": 44.713
+    },
+    {
+     "w": "took",
+     "t": 44.894
+    },
+    {
+     "w": "the",
+     "t": 45.093
+    },
+    {
+     "w": "watch?",
+     "t": 45.274
+    }
+   ]
+  },
+  {
+   "key": "drop",
+   "text": "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   "start": 54.11,
+   "end": 59.374,
+   "words": [
+    {
+     "w": "Drop",
+     "t": 54.11
+    },
+    {
+     "w": "a",
+     "t": 54.317
+    },
+    {
+     "w": "name",
+     "t": 54.466
+    },
+    {
+     "w": "in",
+     "t": 54.673
+    },
+    {
+     "w": "the",
+     "t": 54.841
+    },
+    {
+     "w": "comments.",
+     "t": 55.028
+    },
+    {
+     "w": "Get",
+     "t": 55.462
+    },
+    {
+     "w": "it",
+     "t": 55.649
+    },
+    {
+     "w": "right,",
+     "t": 55.817
+    },
+    {
+     "w": "and",
+     "t": 56.141
+    },
+    {
+     "w": "you're",
+     "t": 56.328
+    },
+    {
+     "w": "as",
+     "t": 56.574
+    },
+    {
+     "w": "sharp",
+     "t": 56.742
+    },
+    {
+     "w": "as",
+     "t": 56.968
+    },
+    {
+     "w": "Holmes.",
+     "t": 57.136
+    },
+    {
+     "w": "Get",
+     "t": 57.531
+    },
+    {
+     "w": "it",
+     "t": 57.718
+    },
+    {
+     "w": "wrong,",
+     "t": 57.886
+    },
+    {
+     "w": "and",
+     "t": 58.21
+    },
+    {
+     "w": "everyone",
+     "t": 58.397
+    },
+    {
+     "w": "will",
+     "t": 58.94
+    },
+    {
+     "w": "know.",
+     "t": 59.147
+    }
+   ]
+  },
+  {
+   "key": "pinned",
+   "text": "His answer is pinned. No peeking.",
+   "start": 59.724,
+   "end": 61.337,
+   "words": [
+    {
+     "w": "His",
+     "t": 59.724
+    },
+    {
+     "w": "answer",
+     "t": 59.901
+    },
+    {
+     "w": "is",
+     "t": 60.255
+    },
+    {
+     "w": "pinned.",
+     "t": 60.414
+    },
+    {
+     "w": "No",
+     "t": 60.787
+    },
+    {
+     "w": "peeking.",
+     "t": 60.946
+    }
+   ]
+  },
+  {
+   "key": "follow",
+   "text": "Follow, and keep score against Holmes. Tomorrow, he won't make it this easy.",
+   "start": 61.937,
+   "end": 65.475,
+   "words": [
+    {
+     "w": "Follow,",
+     "t": 61.937
+    },
+    {
+     "w": "and",
+     "t": 62.37
+    },
+    {
+     "w": "keep",
+     "t": 62.542
+    },
+    {
+     "w": "score",
+     "t": 62.732
+    },
+    {
+     "w": "against",
+     "t": 62.94
+    },
+    {
+     "w": "Holmes.",
+     "t": 63.302
+    },
+    {
+     "w": "Tomorrow,",
+     "t": 63.664
+    },
+    {
+     "w": "he",
+     "t": 64.252
+    },
+    {
+     "w": "won't",
+     "t": 64.406
+    },
+    {
+     "w": "make",
+     "t": 64.614
+    },
+    {
+     "w": "it",
+     "t": 64.804
+    },
+    {
+     "w": "this",
+     "t": 64.958
+    },
+    {
+     "w": "easy.",
+     "t": 65.148
+    }
+   ]
+  }
+ ]
+}
