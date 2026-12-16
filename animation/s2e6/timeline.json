@@ -1,0 +1,1021 @@
+{
+ "duration": 76.833,
+ "chunks": [
+  {
+   "key": "dare",
+   "text": "Think you can beat Sherlock Holmes?",
+   "start": 1.0,
+   "end": 2.611,
+   "words": [
+    {
+     "w": "Think",
+     "t": 1.0
+    },
+    {
+     "w": "you",
+     "t": 1.226
+    },
+    {
+     "w": "can",
+     "t": 1.413
+    },
+    {
+     "w": "beat",
+     "t": 1.599
+    },
+    {
+     "w": "Sherlock",
+     "t": 1.806
+    },
+    {
+     "w": "Holmes?",
+     "t": 2.218
+    }
+   ]
+  },
+  {
+   "key": "two",
+   "text": "This one takes two clues. One is not enough.",
+   "start": 3.111,
+   "end": 5.377,
+   "words": [
+    {
+     "w": "This",
+     "t": 3.111
+    },
+    {
+     "w": "one",
+     "t": 3.333
+    },
+    {
+     "w": "takes",
+     "t": 3.533
+    },
+    {
+     "w": "two",
+     "t": 3.913
+    },
+    {
+     "w": "clues.",
+     "t": 4.113
+    },
+    {
+     "w": "One",
+     "t": 4.376
+    },
+    {
+     "w": "is",
+     "t": 4.576
+    },
+    {
+     "w": "not",
+     "t": 4.756
+    },
+    {
+     "w": "enough.",
+     "t": 4.956
+    }
+   ]
+  },
+  {
+   "key": "shop",
+   "text": "Noon, at Thorne's clock shop. Rain all morning.",
+   "start": 5.827,
+   "end": 8.444,
+   "words": [
+    {
+     "w": "Noon,",
+     "t": 5.827
+    },
+    {
+     "w": "at",
+     "t": 6.198
+    },
+    {
+     "w": "Thorne's",
+     "t": 6.403
+    },
+    {
+     "w": "clock",
+     "t": 6.907
+    },
+    {
+     "w": "shop.",
+     "t": 7.183
+    },
+    {
+     "w": "Rain",
+     "t": 7.459
+    },
+    {
+     "w": "all",
+     "t": 7.711
+    },
+    {
+     "w": "morning.",
+     "t": 7.94
+    }
+   ]
+  },
+  {
+   "key": "key",
+   "text": "Mr. Thorne locks the gold watch in its case. He hangs the key on a nail, high above the counter. No stool, no ladder.",
+   "start": 8.844,
+   "end": 15.805,
+   "words": [
+    {
+     "w": "Mr.",
+     "t": 8.844
+    },
+    {
+     "w": "Thorne",
+     "t": 9.083
+    },
+    {
+     "w": "locks",
+     "t": 9.396
+    },
+    {
+     "w": "the",
+     "t": 9.684
+    },
+    {
+     "w": "gold",
+     "t": 9.922
+    },
+    {
+     "w": "watch",
+     "t": 10.185
+    },
+    {
+     "w": "in",
+     "t": 10.473
+    },
+    {
+     "w": "its",
+     "t": 10.687
+    },
+    {
+     "w": "case.",
+     "t": 10.926
+    },
+    {
+     "w": "He",
+     "t": 11.214
+    },
+    {
+     "w": "hangs",
+     "t": 11.428
+    },
+    {
+     "w": "the",
+     "t": 11.716
+    },
+    {
+     "w": "key",
+     "t": 11.955
+    },
+    {
+     "w": "on",
+     "t": 12.193
+    },
+    {
+     "w": "a",
+     "t": 12.407
+    },
+    {
+     "w": "nail,",
+     "t": 12.596
+    },
+    {
+     "w": "high",
+     "t": 12.983
+    },
+    {
+     "w": "above",
+     "t": 13.246
+    },
+    {
+     "w": "the",
+     "t": 13.699
+    },
+    {
+     "w": "counter.",
+     "t": 13.938
+    },
+    {
+     "w": "No",
+     "t": 14.464
+    },
+    {
+     "w": "stool,",
+     "t": 14.678
+    },
+    {
+     "w": "no",
+     "t": 15.09
+    },
+    {
+     "w": "ladder.",
+     "t": 15.304
+    }
+   ]
+  },
+  {
+   "key": "noon",
+   "text": "Then forty clocks strike twelve. For a full minute, nobody hears a thing.",
+   "start": 16.255,
+   "end": 20.014,
+   "words": [
+    {
+     "w": "Then",
+     "t": 16.255
+    },
+    {
+     "w": "forty",
+     "t": 16.48
+    },
+    {
+     "w": "clocks",
+     "t": 16.867
+    },
+    {
+     "w": "strike",
+     "t": 17.134
+    },
+    {
+     "w": "twelve.",
+     "t": 17.401
+    },
+    {
+     "w": "For",
+     "t": 17.689
+    },
+    {
+     "w": "a",
+     "t": 17.893
+    },
+    {
+     "w": "full",
+     "t": 18.054
+    },
+    {
+     "w": "minute,",
+     "t": 18.279
+    },
+    {
+     "w": "nobody",
+     "t": 18.792
+    },
+    {
+     "w": "hears",
+     "t": 19.34
+    },
+    {
+     "w": "a",
+     "t": 19.586
+    },
+    {
+     "w": "thing.",
+     "t": 19.747
+    }
+   ]
+  },
+  {
+   "key": "gone",
+   "text": "When they stop, the case is open. The key is in the lock. The watch is gone.",
+   "start": 22.214,
+   "end": 26.181,
+   "words": [
+    {
+     "w": "When",
+     "t": 22.214
+    },
+    {
+     "w": "they",
+     "t": 22.444
+    },
+    {
+     "w": "stop,",
+     "t": 22.674
+    },
+    {
+     "w": "the",
+     "t": 23.012
+    },
+    {
+     "w": "case",
+     "t": 23.22
+    },
+    {
+     "w": "is",
+     "t": 23.45
+    },
+    {
+     "w": "open.",
+     "t": 23.637
+    },
+    {
+     "w": "The",
+     "t": 24.032
+    },
+    {
+     "w": "key",
+     "t": 24.241
+    },
+    {
+     "w": "is",
+     "t": 24.449
+    },
+    {
+     "w": "in",
+     "t": 24.636
+    },
+    {
+     "w": "the",
+     "t": 24.823
+    },
+    {
+     "w": "lock.",
+     "t": 25.031
+    },
+    {
+     "w": "The",
+     "t": 25.283
+    },
+    {
+     "w": "watch",
+     "t": 25.491
+    },
+    {
+     "w": "is",
+     "t": 25.742
+    },
+    {
+     "w": "gone.",
+     "t": 25.929
+    }
+   ]
+  },
+  {
+   "key": "three",
+   "text": "The door was bolted. Three customers inside.",
+   "start": 26.631,
+   "end": 29.078,
+   "words": [
+    {
+     "w": "The",
+     "t": 26.631
+    },
+    {
+     "w": "door",
+     "t": 26.843
+    },
+    {
+     "w": "was",
+     "t": 27.078
+    },
+    {
+     "w": "bolted.",
+     "t": 27.29
+    },
+    {
+     "w": "Three",
+     "t": 27.737
+    },
+    {
+     "w": "customers",
+     "t": 27.994
+    },
+    {
+     "w": "inside.",
+     "t": 28.631
+    }
+   ]
+  },
+  {
+   "key": "looks",
+   "text": "Holmes came in out of the rain. He looked at the counter, then up at the nail.",
+   "start": 29.478,
+   "end": 33.09,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 29.478
+    },
+    {
+     "w": "came",
+     "t": 29.829
+    },
+    {
+     "w": "in",
+     "t": 30.022
+    },
+    {
+     "w": "out",
+     "t": 30.179
+    },
+    {
+     "w": "of",
+     "t": 30.354
+    },
+    {
+     "w": "the",
+     "t": 30.511
+    },
+    {
+     "w": "rain.",
+     "t": 30.686
+    },
+    {
+     "w": "He",
+     "t": 30.898
+    },
+    {
+     "w": "looked",
+     "t": 31.055
+    },
+    {
+     "w": "at",
+     "t": 31.405
+    },
+    {
+     "w": "the",
+     "t": 31.562
+    },
+    {
+     "w": "counter,",
+     "t": 31.737
+    },
+    {
+     "w": "then",
+     "t": 32.196
+    },
+    {
+     "w": "up",
+     "t": 32.39
+    },
+    {
+     "w": "at",
+     "t": 32.547
+    },
+    {
+     "w": "the",
+     "t": 32.704
+    },
+    {
+     "w": "nail.",
+     "t": 32.879
+    }
+   ]
+  },
+  {
+   "key": "knew",
+   "text": "He knew. Will you?",
+   "start": 33.49,
+   "end": 34.317,
+   "words": [
+    {
+     "w": "He",
+     "t": 33.49
+    },
+    {
+     "w": "knew.",
+     "t": 33.662
+    },
+    {
+     "w": "Will",
+     "t": 33.894
+    },
+    {
+     "w": "you?",
+     "t": 34.105
+    }
+   ]
+  },
+  {
+   "key": "dove",
+   "text": "First, Mrs. Dove.",
+   "start": 34.867,
+   "end": 35.773,
+   "words": [
+    {
+     "w": "First,",
+     "t": 34.867
+    },
+    {
+     "w": "Mrs.",
+     "t": 35.254
+    },
+    {
+     "w": "Dove.",
+     "t": 35.502
+    }
+   ]
+  },
+  {
+   "key": "dove2",
+   "text": "She said: \"I was at the back with the cuckoo clocks. I wanted to see every bird come out.\"",
+   "start": 36.073,
+   "end": 40.544,
+   "words": [
+    {
+     "w": "She",
+     "t": 36.073
+    },
+    {
+     "w": "said:",
+     "t": 36.265
+    },
+    {
+     "w": "\"I",
+     "t": 36.497
+    },
+    {
+     "w": "was",
+     "t": 36.669
+    },
+    {
+     "w": "at",
+     "t": 36.86
+    },
+    {
+     "w": "the",
+     "t": 37.032
+    },
+    {
+     "w": "back",
+     "t": 37.224
+    },
+    {
+     "w": "with",
+     "t": 37.436
+    },
+    {
+     "w": "the",
+     "t": 37.647
+    },
+    {
+     "w": "cuckoo",
+     "t": 37.839
+    },
+    {
+     "w": "clocks.",
+     "t": 38.223
+    },
+    {
+     "w": "I",
+     "t": 38.494
+    },
+    {
+     "w": "wanted",
+     "t": 38.646
+    },
+    {
+     "w": "to",
+     "t": 39.03
+    },
+    {
+     "w": "see",
+     "t": 39.201
+    },
+    {
+     "w": "every",
+     "t": 39.393
+    },
+    {
+     "w": "bird",
+     "t": 39.889
+    },
+    {
+     "w": "come",
+     "t": 40.101
+    },
+    {
+     "w": "out.\"",
+     "t": 40.312
+    }
+   ]
+  },
+  {
+   "key": "hale",
+   "text": "Then Captain Hale.",
+   "start": 41.044,
+   "end": 42.011,
+   "words": [
+    {
+     "w": "Then",
+     "t": 41.044
+    },
+    {
+     "w": "Captain",
+     "t": 41.253
+    },
+    {
+     "w": "Hale.",
+     "t": 41.651
+    }
+   ]
+  },
+  {
+   "key": "hale2",
+   "text": "He said: \"I stood at the window. Yes, I wanted that watch. I'm not ashamed of it.\"",
+   "start": 42.311,
+   "end": 46.393,
+   "words": [
+    {
+     "w": "He",
+     "t": 42.311
+    },
+    {
+     "w": "said:",
+     "t": 42.479
+    },
+    {
+     "w": "\"I",
+     "t": 42.706
+    },
+    {
+     "w": "stood",
+     "t": 42.874
+    },
+    {
+     "w": "at",
+     "t": 43.101
+    },
+    {
+     "w": "the",
+     "t": 43.27
+    },
+    {
+     "w": "window.",
+     "t": 43.458
+    },
+    {
+     "w": "Yes,",
+     "t": 43.853
+    },
+    {
+     "w": "I",
+     "t": 44.138
+    },
+    {
+     "w": "wanted",
+     "t": 44.287
+    },
+    {
+     "w": "that",
+     "t": 44.663
+    },
+    {
+     "w": "watch.",
+     "t": 44.871
+    },
+    {
+     "w": "I'm",
+     "t": 45.117
+    },
+    {
+     "w": "not",
+     "t": 45.305
+    },
+    {
+     "w": "ashamed",
+     "t": 45.493
+    },
+    {
+     "w": "of",
+     "t": 46.018
+    },
+    {
+     "w": "it.\"",
+     "t": 46.186
+    }
+   ]
+  },
+  {
+   "key": "pike",
+   "text": "Finally, Mr. Pike.",
+   "start": 46.893,
+   "end": 47.859,
+   "words": [
+    {
+     "w": "Finally,",
+     "t": 46.893
+    },
+    {
+     "w": "Mr.",
+     "t": 47.473
+    },
+    {
+     "w": "Pike.",
+     "t": 47.648
+    }
+   ]
+  },
+  {
+   "key": "pike2",
+   "text": "He said: \"I went out to the yard for my pipe. Too much racket in here.\"",
+   "start": 48.159,
+   "end": 51.729,
+   "words": [
+    {
+     "w": "He",
+     "t": 48.159
+    },
+    {
+     "w": "said:",
+     "t": 48.342
+    },
+    {
+     "w": "\"I",
+     "t": 48.588
+    },
+    {
+     "w": "went",
+     "t": 48.77
+    },
+    {
+     "w": "out",
+     "t": 48.995
+    },
+    {
+     "w": "to",
+     "t": 49.199
+    },
+    {
+     "w": "the",
+     "t": 49.382
+    },
+    {
+     "w": "yard",
+     "t": 49.586
+    },
+    {
+     "w": "for",
+     "t": 49.811
+    },
+    {
+     "w": "my",
+     "t": 50.014
+    },
+    {
+     "w": "pipe.",
+     "t": 50.197
+    },
+    {
+     "w": "Too",
+     "t": 50.443
+    },
+    {
+     "w": "much",
+     "t": 50.647
+    },
+    {
+     "w": "racket",
+     "t": 50.872
+    },
+    {
+     "w": "in",
+     "t": 51.28
+    },
+    {
+     "w": "here.\"",
+     "t": 51.462
+    }
+   ]
+  },
+  {
+   "key": "turn",
+   "text": "Holmes has already named the thief. Your turn. Who took the watch?",
+   "start": 52.179,
+   "end": 55.811,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 52.179
+    },
+    {
+     "w": "has",
+     "t": 52.614
+    },
+    {
+     "w": "already",
+     "t": 52.831
+    },
+    {
+     "w": "named",
+     "t": 53.437
+    },
+    {
+     "w": "the",
+     "t": 53.849
+    },
+    {
+     "w": "thief.",
+     "t": 54.066
+    },
+    {
+     "w": "Your",
+     "t": 54.351
+    },
+    {
+     "w": "turn.",
+     "t": 54.59
+    },
+    {
+     "w": "Who",
+     "t": 54.852
+    },
+    {
+     "w": "took",
+     "t": 55.069
+    },
+    {
+     "w": "the",
+     "t": 55.309
+    },
+    {
+     "w": "watch?",
+     "t": 55.526
+    }
+   ]
+  },
+  {
+   "key": "drop",
+   "text": "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   "start": 64.411,
+   "end": 69.823,
+   "words": [
+    {
+     "w": "Drop",
+     "t": 64.411
+    },
+    {
+     "w": "a",
+     "t": 64.623
+    },
+    {
+     "w": "name",
+     "t": 64.776
+    },
+    {
+     "w": "in",
+     "t": 64.989
+    },
+    {
+     "w": "the",
+     "t": 65.162
+    },
+    {
+     "w": "comments.",
+     "t": 65.355
+    },
+    {
+     "w": "Get",
+     "t": 65.8
+    },
+    {
+     "w": "it",
+     "t": 65.993
+    },
+    {
+     "w": "right,",
+     "t": 66.166
+    },
+    {
+     "w": "and",
+     "t": 66.498
+    },
+    {
+     "w": "you're",
+     "t": 66.691
+    },
+    {
+     "w": "as",
+     "t": 66.944
+    },
+    {
+     "w": "sharp",
+     "t": 67.117
+    },
+    {
+     "w": "as",
+     "t": 67.35
+    },
+    {
+     "w": "Holmes.",
+     "t": 67.522
+    },
+    {
+     "w": "Get",
+     "t": 67.928
+    },
+    {
+     "w": "it",
+     "t": 68.121
+    },
+    {
+     "w": "wrong,",
+     "t": 68.294
+    },
+    {
+     "w": "and",
+     "t": 68.626
+    },
+    {
+     "w": "everyone",
+     "t": 68.819
+    },
+    {
+     "w": "will",
+     "t": 69.377
+    },
+    {
+     "w": "know.",
+     "t": 69.59
+    }
+   ]
+  },
+  {
+   "key": "pinned",
+   "text": "His answer is pinned. No peeking.",
+   "start": 70.173,
+   "end": 72.143,
+   "words": [
+    {
+     "w": "His",
+     "t": 70.173
+    },
+    {
+     "w": "answer",
+     "t": 70.389
+    },
+    {
+     "w": "is",
+     "t": 70.822
+    },
+    {
+     "w": "pinned.",
+     "t": 71.016
+    },
+    {
+     "w": "No",
+     "t": 71.472
+    },
+    {
+     "w": "peeking.",
+     "t": 71.666
+    }
+   ]
+  },
+  {
+   "key": "follow",
+   "text": "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   "start": 72.593,
+   "end": 76.108,
+   "words": [
+    {
+     "w": "Follow,",
+     "t": 72.593
+    },
+    {
+     "w": "and",
+     "t": 73.107
+    },
+    {
+     "w": "keep",
+     "t": 73.31
+    },
+    {
+     "w": "score",
+     "t": 73.535
+    },
+    {
+     "w": "against",
+     "t": 73.781
+    },
+    {
+     "w": "Holmes.",
+     "t": 74.21
+    },
+    {
+     "w": "Tomorrow's",
+     "t": 74.639
+    },
+    {
+     "w": "case",
+     "t": 75.271
+    },
+    {
+     "w": "is",
+     "t": 75.496
+    },
+    {
+     "w": "harder.",
+     "t": 75.679
+    }
+   ]
+  }
+ ]
+}

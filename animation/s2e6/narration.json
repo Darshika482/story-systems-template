@@ -1,0 +1,107 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.5,
+ "align_fps": 30,
+ "chunks": [
+  [
+   "dare",
+   "Think you can beat Sherlock Holmes?",
+   0.5
+  ],
+  [
+   "two",
+   "This one takes two clues. One is not enough.",
+   0.45
+  ],
+  [
+   "shop",
+   "Noon, at Thorne's clock shop. Rain all morning.",
+   0.4
+  ],
+  [
+   "key",
+   "Mr. Thorne locks the gold watch in its case. He hangs the key on a nail, high above the counter. No stool, no ladder.",
+   0.45
+  ],
+  [
+   "noon",
+   "Then forty clocks strike twelve. For a full minute, nobody hears a thing.",
+   2.2
+  ],
+  [
+   "gone",
+   "When they stop, the case is open. The key is in the lock. The watch is gone.",
+   0.45
+  ],
+  [
+   "three",
+   "The door was bolted. Three customers inside.",
+   0.4
+  ],
+  [
+   "looks",
+   "Holmes came in out of the rain. He looked at the counter, then up at the nail.",
+   0.4
+  ],
+  [
+   "knew",
+   "He knew. Will you?",
+   0.55
+  ],
+  [
+   "dove",
+   "First, Mrs. Dove.",
+   0.3
+  ],
+  [
+   "dove2",
+   "She said: I was at the back with the cuckoo clocks. I wanted to see every bird come out.",
+   0.5,
+   "She said: \"I was at the back with the cuckoo clocks. I wanted to see every bird come out.\""
+  ],
+  [
+   "hale",
+   "Then Captain Hale.",
+   0.3
+  ],
+  [
+   "hale2",
+   "He said: I stood at the window. Yes, I wanted that watch. I'm not ashamed of it.",
+   0.5,
+   "He said: \"I stood at the window. Yes, I wanted that watch. I'm not ashamed of it.\""
+  ],
+  [
+   "pike",
+   "Finally, Mr. Pike.",
+   0.3
+  ],
+  [
+   "pike2",
+   "He said: I went out to the yard for my pipe. Too much racket in here.",
+   0.45,
+   "He said: \"I went out to the yard for my pipe. Too much racket in here.\""
+  ],
+  [
+   "turn",
+   "Holmes has already named the thief. Your turn. Who took the watch?",
+   8.6
+  ],
+  [
+   "drop",
+   "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   0.35
+  ],
+  [
+   "pinned",
+   "His answer is pinned. No peeking.",
+   0.45
+  ],
+  [
+   "follow",
+   "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   0.2
+  ]
+ ]
+}
