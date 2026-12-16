@@ -65,3 +65,10 @@ Every episode keeps the viewer competing with Holmes: dare them in the hook,
 remind them he is ahead of them at the arrival and at the challenge, and make
 their guess public in the comments. Never use made-up statistics ("only 2%
 get this right"); the dare carries it without them.
+
+## Casebook
+
+Every case's answer, pinned comment and captions live in `casebook.html`,
+published as the "Beat Holmes casebook" artifact
+(slug `ec29842d-5c31-44ad-b594-66a9ef30de3d`). Add each new case there when its
+script is written, and republish.

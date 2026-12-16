@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Holmes casebook</title>
+<meta name="claude:search" content="A casebook for a short-video whodunit series: each case lists its answer, the clue that solves it, the red herrings, the pinned-comment text, the Instagram caption and the YouTube Shorts title, description and tags, each with a Copy button. Dark green case-file look with yellow highlights. Also a posting checklist and publishing schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2622;--bg2:#163530;--card:#f3f1ea;--ink:#13201d;--soft:#55625e;--pale:#cfe0da;--yel:#ffd23f;--line:#d9d5c8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--bg2)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+.lede{color:var(--pale);max-width:60ch;margin:14px 0 0}
+.when{display:grid;gap:10px}
+.slot{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:14px;padding:14px 18px}
+.slot b{font:800 30px/1 Poppins,sans-serif;color:var(--yel);white-space:nowrap}
+.slot span{color:var(--pale);font-size:15px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:clamp(24px,3vw,36px)}
+.file{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:6px 18px 6px 6px;padding:16px 18px 18px;position:relative}
+.file:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.file .n{font:800 44px/1 Poppins,sans-serif}
+.file .t{font:600 18px/1.2 Poppins,sans-serif;margin-top:6px}
+.file .who{margin-top:10px;font-size:15px;color:var(--soft)}
+.file .who mark{background:var(--yel);color:var(--ink);padding:1px 6px;border-radius:5px;font-weight:600}
+.st{position:absolute;top:14px;right:14px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#1f4a42;color:#fff}
+.st.done{background:#13201d}.st.wip{background:#8a6d00}.st.script{background:#55625e}
+.case{border-top:1px solid #24453f}
+.head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:18px}
+.head h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+.head .meta{color:var(--pale)}
+.answer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin-bottom:14px}
+.big{background:var(--yel);color:var(--ink);border-radius:14px;padding:18px 20px}
+.big small{display:block;font-weight:600;font-size:14px}
+.big strong{display:block;font:800 clamp(28px,4vw,40px)/1.05 Poppins,sans-serif;margin-top:4px}
+.big p{margin:10px 0 0;font-size:15px}
+.why{background:var(--bg2);border-radius:14px;padding:18px 20px}
+.why h3,.box h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.why ul{margin:0;padding-left:1.1em;color:var(--pale)}
+.why li+li{margin-top:6px}
+.why li b{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{background:var(--card);color:var(--ink);border-radius:14px;padding:16px 18px 18px;display:flex;flex-direction:column}
+.box.wide{grid-column:1/-1}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.bh h3{margin:0}
+.bh .note{font-size:13px;color:var(--soft)}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 Inter,system-ui,sans-serif;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;flex:1}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}
+button.ok{background:#2c6a5c}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{background:var(--bg2);border-radius:14px;padding:14px 16px;color:var(--pale)}
+.steps li b{display:block;color:#fff;font-family:Poppins,sans-serif;font-size:17px;margin-bottom:4px}
+footer{color:var(--pale);font-size:14px}
+@media(max-width:760px){.top,.answer,.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Beat Holmes casebook</h1>
+        <p class="lede">Every case in the series in one place: the answer, why it's right, the red herrings, the pinned comment, and the captions for Instagram and YouTube Shorts. Each text has a Copy button. A new case is added here when it's written.</p>
+      </div>
+      <div class="when" aria-label="Posting times, India Standard Time">
+        <div class="slot"><b>6:00 PM</b><span>YouTube Shorts, IST</span></div>
+        <div class="slot"><b>7:30 PM</b><span>Instagram Reels, same day, IST</span></div>
+      </div>
+    </div>
+    <nav class="board" id="board" aria-label="Cases"></nav>
+  </div>
+</header>
+
+<main id="cases"></main>
+
+<section class="band">
+  <div class="wrap">
+    <h2 style="font-size:28px;margin-bottom:14px">Posting checklist, every case</h2>
+    <ol class="steps">
+      <li><b>Upload the Short</b>At 6:00 PM IST, with the title, description and tags below.</li>
+      <li><b>Pin the answer</b>Post the pinned comment straight away and pin it.</li>
+      <li><b>Post the Reel</b>At 7:30 PM IST, with the Instagram caption.</li>
+      <li><b>Pin it there too</b>Same pinned comment on Instagram. Don't reply with the answer before people guess.</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Captions are written without emojis or symbols, on purpose. Holmes is public domain; nothing here uses another adaptation's names, look or wording.</div></footer>
+
+<script>
+{
+const TAGS_IG = '#beatholmes #sherlockholmes #whodunit #mysterypuzzle #detective #riddle #brainteaser #canyousolveit #puzzlereels #mysteryreels #logicpuzzle #3danimation #animatedshorts #reelsindia #trendingreels';
+const TAGS_YT = 'beat holmes, sherlock holmes, whodunit, mystery puzzle, detective riddle, can you solve it, brain teaser, logic puzzle, murder mystery short, 3d animation, animated shorts, puzzle shorts';
+
+const CASES = [
+{
+  id: 'case-01', n: '01', title: 'The Melting Alibi', status: ['done', 'Ready to post'],
+  meta: 'Ashby House · the hottest day of the year · a gold watch',
+  who: 'Oliver', whoRole: 'The nephew, by the pool',
+  clue: 'His lemonade is still packed with ice in 41 degrees.',
+  why: [
+    ['The rule', 'It is 41 degrees. Ice lasts minutes in that heat.'],
+    ['The break', 'Oliver says he has sat by the pool since two and not moved, yet his glass is full of big square cubes. He had just poured it, after coming back from the library.'],
+    ['Mrs. Pike', 'Red herring: the plaster on her hand is from the rose bush in the hedge.'],
+    ['Chef Marco', 'Red herring: his keys are for the pantry. None of them opens a glass case.']
+  ],
+  pinned: 'HOLMES: It was Oliver. He said he had sat by the pool since two o\'clock and hadn\'t moved. In 41 degrees, ice is gone in minutes, yet his lemonade was full of it. He had just poured a fresh glass, after coming back from the library. Mrs. Pike\'s plaster is from the rose bush in the hedge. Chef Marco\'s keys are for the pantry. Neither one opens a glass case.',
+  ig: 'Holmes solved this in one look. Your turn.\n\nThe hottest day of the year. A gold watch gone from a locked case. The gates shut since noon. Three suspects, three alibis, and one of them is lying.\n\nEvery clue is on screen. Watch it again if you have to.\n\nDrop your answer in the comments before you check the pinned one. Wrong answers stay public.\n\n' + TAGS_IG,
+  ytTitle: 'Holmes Solved It In One Look. Can You? #shorts',
+  ytDesc: 'Case 01: The Melting Alibi. A gold watch is stolen on the hottest day of the year, and nobody left the grounds. Holmes asked three questions and knew. Every clue is on screen. Comment your answer, then check the pinned comment. New case every day.\n\n#shorts #beatholmes #sherlockholmes #whodunit #mysterypuzzle',
+  ytTags: TAGS_YT
+},
+{
+  id: 'case-02', n: '02', title: 'The Long Candle', status: ['wip', 'Rendering'],
+  meta: 'The Crane Inn · a storm and a blackout · the cash box',
+  who: 'Miss Dove', whoRole: 'The schoolteacher, in room 3',
+  clue: 'Her candle is still full length. The other two burned down to stubs.',
+  why: [
+    ['The rule', 'Every candle was new, and Mrs. Crane lit them all at eight.'],
+    ['The break', 'Two hours later, Fenwick\'s and Rook\'s candles are stubs. Dove\'s is full length, so it wasn\'t burning while she "wrote letters". She blew it out, went down to the bar in the dark, and lit it again when she heard Holmes on the stairs.'],
+    ['Mr. Rook', 'Red herring: his key fits the cash box, but the box was forced. Nobody forces a lock he has the key to.'],
+    ['Mr. Fenwick', 'Red herring: his boots carry dry mud from walking in from the station, before the rain.']
+  ],
+  pinned: 'HOLMES: It was Miss Dove. Every candle was new and lit at eight. Two hours later, Mr. Fenwick\'s and Mr. Rook\'s had burned down to stubs, but hers was still full length, so it hadn\'t been burning while she "wrote letters". She blew it out, went down to the bar in the dark, and lit it again when she heard me on the stairs. Mr. Rook\'s key fits that cash box, but the box was forced, and nobody forces a lock he has the key to. Mr. Fenwick\'s boots carry dry mud: he walked in from the station before the rain.',
+  ig: 'Holmes solved this one in the dark. Can you?\n\nA storm. A blackout. Three new candles, all lit at eight. Two hours later the cash box behind the bar is forced open and empty, and the flood means nobody left. Three guests, three alibis, and one of them doesn\'t add up.\n\nEvery clue is on screen. Look closer the second time.\n\nDrop a name in the comments before you open the pinned answer. Wrong answers stay public.\n\n' + TAGS_IG,
+  ytTitle: 'He Solved It In The Dark. Can You? #shorts',
+  ytDesc: 'Case 02: The Long Candle. A storm traps three guests at the Crane Inn, the lights go out, and the cash box is emptied. Holmes knocked on three doors and knew. Every clue is on screen. Comment your answer, then check the pinned comment. New case every day.\n\n#shorts #beatholmes #sherlockholmes #whodunit #mysterypuzzle',
+  ytTags: TAGS_YT + ', candle mystery, blackout mystery'
+},
+{
+  id: 'case-03', n: '03', title: 'The Snow Fox', status: ['script', 'In production'],
+  meta: 'The Pine Lodge · fresh snow · a painting cut from its frame',
+  who: 'Colonel Hart', whoRole: 'By the fire, with the cane',
+  clue: 'Two clues together: cane holes beside the trail, and snow melting off his boots.',
+  why: [
+    ['The rule', 'The snow stopped at six. Every step since then is still in the snow.'],
+    ['Clue 1', 'The cabin trail has a small round hole beside every other step: the thief used a stick. That leaves the Colonel and Mr. Vane.'],
+    ['Clue 2', 'Melting snow on the boots means outside after six. That leaves the Colonel and Kit.'],
+    ['The break', 'Only the Colonel has both. He says he hasn\'t left the fire since six, but snow from before six would be long gone by that fire. The canvas is rolled up in his newspaper.'],
+    ['Mr. Vane', 'Red herring: the motive and a stick that fits, but his shoes and hems are dry.'],
+    ['Kit', 'Red herring: wet boots and a blade, but she admits going out, and her woodpile trail has no holes.']
+  ],
+  pinned: 'HOLMES: It was Colonel Hart. The cabin trail has a small round hole beside every other step: whoever walked it used a stick. Two men here carry one. Mr. Vane\'s shoes are dry and polished, so it wasn\'t him. The Colonel says he hasn\'t left the fire since six, yet his boots were still melting snow onto the rug. Snow from before six would have been gone hours ago by that fire. Kit\'s boots are wet too, but she told us she went out, and her trail to the woodpile has no holes. The canvas is rolled up inside his newspaper.',
+  ig: 'The last case took one clue. This one takes two.\n\nSnow fell all night and stopped at six. By eight, a painting has been cut from its frame in the cabin across the yard. Two trails in the snow. Three guests, three alibis. One clue gives you two names. The second one gives you the thief.\n\nEvery clue is on screen. You need both.\n\nDrop a name in the comments before you open the pinned answer. Wrong answers stay public.\n\n' + TAGS_IG,
+  ytTitle: 'One Clue Isn\'t Enough. Can You Find Both? #shorts',
+  ytDesc: 'Case 03: The Snow Fox. Fresh snow, two trails, and a painting cut from its frame. Holmes read the tracks, asked three questions and knew. This one needs two clues put together. Every clue is on screen. Comment your answer, then check the pinned comment. New case every day.\n\n#shorts #beatholmes #sherlockholmes #whodunit #mysterypuzzle',
+  ytTags: TAGS_YT + ', snow mystery, footprints puzzle'
+}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TEXTS = {};
+const box = (c, key, label, text, note, wide) => {
+  const k = c.id + '-' + key; TEXTS[k] = text;
+  return `<div class="box${wide ? ' wide' : ''}"><div class="bh"><div><h3>${esc(label)}</h3>${note ? `<div class="note">${esc(note)}</div>` : ''}</div><button type="button" id="copy-${k}" data-k="${k}">Copy</button></div><pre>${esc(text)}</pre></div>`;
+};
+
+document.getElementById('board').innerHTML = CASES.map(c =>
+  `<a class="file" href="#${c.id}"><span class="st ${c.status[0]}">${esc(c.status[1])}</span><div class="n">${c.n}</div><div class="t">${esc(c.title)}</div><div class="who">Answer: <mark>${esc(c.who)}</mark></div></a>`).join('');
+
+document.getElementById('cases').innerHTML = CASES.map(c => `
+<section class="band case" id="${c.id}"><div class="wrap">
+  <div class="head"><h2>Case ${c.n}: ${esc(c.title)}</h2><span class="meta">${esc(c.meta)}</span></div>
+  <div class="answer">
+    <div class="big"><small>The answer</small><strong>${esc(c.who)}</strong><p>${esc(c.whoRole)}. ${esc(c.clue)}</p></div>
+    <div class="why"><h3>Why it's right</h3><ul>${c.why.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul></div>
+  </div>
+  <div class="grid">
+    ${box(c, 'pinned', 'Pinned comment', c.pinned, 'Post and pin on both platforms right after uploading', true)}
+    ${box(c, 'ig', 'Instagram caption', c.ig, '7:30 PM IST')}
+    <div style="display:grid;gap:14px">
+      ${box(c, 'ytt', 'YouTube Shorts title', c.ytTitle, '6:00 PM IST')}
+      ${box(c, 'ytd', 'YouTube description', c.ytDesc)}
+      ${box(c, 'ytg', 'YouTube tags', c.ytTags)}
+    </div>
+  </div>
+</div></section>`).join('');
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  try { await navigator.clipboard.writeText(TEXTS[b.dataset.k]); b.textContent = 'Copied'; b.classList.add('ok'); }
+  catch (err) { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1800);
+});
+}
+</script>
+</body>
+</html>
