@@ -1,0 +1,102 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 0.25,
+ "tail": 0.5,
+ "align_fps": 30,
+ "chunks": [
+  [
+   "dare",
+   "Think you can beat Sherlock Holmes?",
+   0.5
+  ],
+  [
+   "dark",
+   "Yesterday was the warm-up. This one, he solved in the dark. Every clue is on screen.",
+   0.6
+  ],
+  [
+   "storm",
+   "Eight o'clock. A storm hits the Crane Inn.",
+   0.45
+  ],
+  [
+   "out",
+   "The lights go out. Mrs. Crane gives everyone a new candle, and lights it herself.",
+   0.45
+  ],
+  [
+   "bridge",
+   "The river floods the bridge. Nobody leaves.",
+   0.6
+  ],
+  [
+   "box",
+   "At ten, she finds the cash box behind the bar, forced open and empty.",
+   0.6
+  ],
+  [
+   "knock",
+   "Holmes was stranded here too. He knocked on three doors.",
+   0.3
+  ],
+  [
+   "knew",
+   "By the third door, he knew. Will you?",
+   0.7
+  ],
+  [
+   "fen",
+   "First, Mr. Fenwick, the salesman.",
+   0.3
+  ],
+  [
+   "fen2",
+   "He said: I've been in my room since the lights went out. Just me and a deck of cards.",
+   0.7,
+   "He said: \"I've been in my room since the lights went out. Just me and a deck of cards.\""
+  ],
+  [
+   "dove",
+   "Then Miss Dove, the schoolteacher.",
+   0.3
+  ],
+  [
+   "dove2",
+   "She said: I've been writing letters since eight. I didn't hear a thing.",
+   0.7,
+   "She said: \"I've been writing letters since eight. I didn't hear a thing.\""
+  ],
+  [
+   "rook",
+   "Finally, Mr. Rook, the porter.",
+   0.3
+  ],
+  [
+   "rook2",
+   "He said: I've been in the cellar since eight, trying to fix the fuses. Two hours, and nothing.",
+   0.6,
+   "He said: \"I've been in the cellar since eight, trying to fix the fuses. Two hours, and nothing.\""
+  ],
+  [
+   "turn",
+   "Holmes has already named the thief. Your turn. Who emptied the cash box?",
+   8.6
+  ],
+  [
+   "drop",
+   "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   0.35
+  ],
+  [
+   "pinned",
+   "His answer is pinned. No peeking.",
+   0.6
+  ],
+  [
+   "follow",
+   "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   0.2
+  ]
+ ]
+}

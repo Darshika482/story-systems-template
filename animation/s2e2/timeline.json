@@ -1,0 +1,949 @@
+{
+ "duration": 73.767,
+ "chunks": [
+  {
+   "key": "dare",
+   "text": "Think you can beat Sherlock Holmes?",
+   "start": 0.25,
+   "end": 1.861,
+   "words": [
+    {
+     "w": "Think",
+     "t": 0.25
+    },
+    {
+     "w": "you",
+     "t": 0.476
+    },
+    {
+     "w": "can",
+     "t": 0.663
+    },
+    {
+     "w": "beat",
+     "t": 0.849
+    },
+    {
+     "w": "Sherlock",
+     "t": 1.056
+    },
+    {
+     "w": "Holmes?",
+     "t": 1.468
+    }
+   ]
+  },
+  {
+   "key": "dark",
+   "text": "Yesterday was the warm-up. This one, he solved in the dark. Every clue is on screen.",
+   "start": 2.361,
+   "end": 7.263,
+   "words": [
+    {
+     "w": "Yesterday",
+     "t": 2.361
+    },
+    {
+     "w": "was",
+     "t": 3.009
+    },
+    {
+     "w": "the",
+     "t": 3.224
+    },
+    {
+     "w": "warm-up.",
+     "t": 3.44
+    },
+    {
+     "w": "This",
+     "t": 3.916
+    },
+    {
+     "w": "one,",
+     "t": 4.154
+    },
+    {
+     "w": "he",
+     "t": 4.481
+    },
+    {
+     "w": "solved",
+     "t": 4.674
+    },
+    {
+     "w": "in",
+     "t": 5.106
+    },
+    {
+     "w": "the",
+     "t": 5.299
+    },
+    {
+     "w": "dark.",
+     "t": 5.515
+    },
+    {
+     "w": "Every",
+     "t": 5.775
+    },
+    {
+     "w": "clue",
+     "t": 6.333
+    },
+    {
+     "w": "is",
+     "t": 6.571
+    },
+    {
+     "w": "on",
+     "t": 6.764
+    },
+    {
+     "w": "screen.",
+     "t": 6.958
+    }
+   ]
+  },
+  {
+   "key": "storm",
+   "text": "Eight o'clock. A storm hits the Crane Inn.",
+   "start": 7.863,
+   "end": 9.928,
+   "words": [
+    {
+     "w": "Eight",
+     "t": 7.863
+    },
+    {
+     "w": "o'clock.",
+     "t": 8.116
+    },
+    {
+     "w": "A",
+     "t": 8.58
+    },
+    {
+     "w": "storm",
+     "t": 8.747
+    },
+    {
+     "w": "hits",
+     "t": 9.0
+    },
+    {
+     "w": "the",
+     "t": 9.232
+    },
+    {
+     "w": "Crane",
+     "t": 9.443
+    },
+    {
+     "w": "Inn.",
+     "t": 9.696
+    }
+   ]
+  },
+  {
+   "key": "out",
+   "text": "The lights go out. Mrs. Crane gives everyone a new candle, and lights it herself.",
+   "start": 10.378,
+   "end": 14.5,
+   "words": [
+    {
+     "w": "The",
+     "t": 10.378
+    },
+    {
+     "w": "lights",
+     "t": 10.573
+    },
+    {
+     "w": "go",
+     "t": 10.829
+    },
+    {
+     "w": "out.",
+     "t": 11.004
+    },
+    {
+     "w": "Mrs.",
+     "t": 11.219
+    },
+    {
+     "w": "Crane",
+     "t": 11.434
+    },
+    {
+     "w": "gives",
+     "t": 11.669
+    },
+    {
+     "w": "everyone",
+     "t": 12.039
+    },
+    {
+     "w": "a",
+     "t": 12.604
+    },
+    {
+     "w": "new",
+     "t": 12.759
+    },
+    {
+     "w": "candle,",
+     "t": 12.954
+    },
+    {
+     "w": "and",
+     "t": 13.445
+    },
+    {
+     "w": "lights",
+     "t": 13.64
+    },
+    {
+     "w": "it",
+     "t": 13.895
+    },
+    {
+     "w": "herself.",
+     "t": 14.07
+    }
+   ]
+  },
+  {
+   "key": "bridge",
+   "text": "The river floods the bridge. Nobody leaves.",
+   "start": 14.95,
+   "end": 17.358,
+   "words": [
+    {
+     "w": "The",
+     "t": 14.95
+    },
+    {
+     "w": "river",
+     "t": 15.161
+    },
+    {
+     "w": "floods",
+     "t": 15.561
+    },
+    {
+     "w": "the",
+     "t": 15.838
+    },
+    {
+     "w": "bridge.",
+     "t": 16.049
+    },
+    {
+     "w": "Nobody",
+     "t": 16.347
+    },
+    {
+     "w": "leaves.",
+     "t": 16.914
+    }
+   ]
+  },
+  {
+   "key": "box",
+   "text": "At ten, she finds the cash box behind the bar, forced open and empty.",
+   "start": 17.958,
+   "end": 22.132,
+   "words": [
+    {
+     "w": "At",
+     "t": 17.958
+    },
+    {
+     "w": "ten,",
+     "t": 18.155
+    },
+    {
+     "w": "she",
+     "t": 18.487
+    },
+    {
+     "w": "finds",
+     "t": 18.707
+    },
+    {
+     "w": "the",
+     "t": 18.971
+    },
+    {
+     "w": "cash",
+     "t": 19.191
+    },
+    {
+     "w": "box",
+     "t": 19.432
+    },
+    {
+     "w": "behind",
+     "t": 19.652
+    },
+    {
+     "w": "the",
+     "t": 20.09
+    },
+    {
+     "w": "bar,",
+     "t": 20.31
+    },
+    {
+     "w": "forced",
+     "t": 20.642
+    },
+    {
+     "w": "open",
+     "t": 21.081
+    },
+    {
+     "w": "and",
+     "t": 21.474
+    },
+    {
+     "w": "empty.",
+     "t": 21.693
+    }
+   ]
+  },
+  {
+   "key": "knock",
+   "text": "Holmes was stranded here too. He knocked on three doors.",
+   "start": 22.732,
+   "end": 25.754,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 22.732
+    },
+    {
+     "w": "was",
+     "t": 23.169
+    },
+    {
+     "w": "stranded",
+     "t": 23.388
+    },
+    {
+     "w": "here",
+     "t": 23.87
+    },
+    {
+     "w": "too.",
+     "t": 24.111
+    },
+    {
+     "w": "He",
+     "t": 24.352
+    },
+    {
+     "w": "knocked",
+     "t": 24.548
+    },
+    {
+     "w": "on",
+     "t": 25.008
+    },
+    {
+     "w": "three",
+     "t": 25.204
+    },
+    {
+     "w": "doors.",
+     "t": 25.468
+    }
+   ]
+  },
+  {
+   "key": "knew",
+   "text": "By the third door, he knew. Will you?",
+   "start": 26.054,
+   "end": 27.777,
+   "words": [
+    {
+     "w": "By",
+     "t": 26.054
+    },
+    {
+     "w": "the",
+     "t": 26.225
+    },
+    {
+     "w": "third",
+     "t": 26.416
+    },
+    {
+     "w": "door,",
+     "t": 26.646
+    },
+    {
+     "w": "he",
+     "t": 26.955
+    },
+    {
+     "w": "knew.",
+     "t": 27.126
+    },
+    {
+     "w": "Will",
+     "t": 27.357
+    },
+    {
+     "w": "you?",
+     "t": 27.567
+    }
+   ]
+  },
+  {
+   "key": "fen",
+   "text": "First, Mr. Fenwick, the salesman.",
+   "start": 28.477,
+   "end": 30.211,
+   "words": [
+    {
+     "w": "First,",
+     "t": 28.477
+    },
+    {
+     "w": "Mr.",
+     "t": 28.797
+    },
+    {
+     "w": "Fenwick,",
+     "t": 28.983
+    },
+    {
+     "w": "the",
+     "t": 29.469
+    },
+    {
+     "w": "salesman.",
+     "t": 29.655
+    }
+   ]
+  },
+  {
+   "key": "fen2",
+   "text": "He said: \"I've been in my room since the lights went out. Just me and a deck of cards.\"",
+   "start": 30.511,
+   "end": 35.068,
+   "words": [
+    {
+     "w": "He",
+     "t": 30.511
+    },
+    {
+     "w": "said:",
+     "t": 30.713
+    },
+    {
+     "w": "\"I've",
+     "t": 30.985
+    },
+    {
+     "w": "been",
+     "t": 31.256
+    },
+    {
+     "w": "in",
+     "t": 31.505
+    },
+    {
+     "w": "my",
+     "t": 31.707
+    },
+    {
+     "w": "room",
+     "t": 31.908
+    },
+    {
+     "w": "since",
+     "t": 32.157
+    },
+    {
+     "w": "the",
+     "t": 32.428
+    },
+    {
+     "w": "lights",
+     "t": 32.654
+    },
+    {
+     "w": "went",
+     "t": 32.948
+    },
+    {
+     "w": "out.",
+     "t": 33.197
+    },
+    {
+     "w": "Just",
+     "t": 33.445
+    },
+    {
+     "w": "me",
+     "t": 33.694
+    },
+    {
+     "w": "and",
+     "t": 33.895
+    },
+    {
+     "w": "a",
+     "t": 34.121
+    },
+    {
+     "w": "deck",
+     "t": 34.299
+    },
+    {
+     "w": "of",
+     "t": 34.548
+    },
+    {
+     "w": "cards.\"",
+     "t": 34.749
+    }
+   ]
+  },
+  {
+   "key": "dove",
+   "text": "Then Miss Dove, the schoolteacher.",
+   "start": 35.768,
+   "end": 37.239,
+   "words": [
+    {
+     "w": "Then",
+     "t": 35.768
+    },
+    {
+     "w": "Miss",
+     "t": 35.962
+    },
+    {
+     "w": "Dove,",
+     "t": 36.157
+    },
+    {
+     "w": "the",
+     "t": 36.443
+    },
+    {
+     "w": "schoolteacher.",
+     "t": 36.619
+    }
+   ]
+  },
+  {
+   "key": "dove2",
+   "text": "She said: \"I've been writing letters since eight. I didn't hear a thing.\"",
+   "start": 37.539,
+   "end": 40.71,
+   "words": [
+    {
+     "w": "She",
+     "t": 37.539
+    },
+    {
+     "w": "said:",
+     "t": 37.73
+    },
+    {
+     "w": "\"I've",
+     "t": 37.96
+    },
+    {
+     "w": "been",
+     "t": 38.189
+    },
+    {
+     "w": "writing",
+     "t": 38.399
+    },
+    {
+     "w": "letters",
+     "t": 38.8
+    },
+    {
+     "w": "since",
+     "t": 39.2
+    },
+    {
+     "w": "eight.",
+     "t": 39.43
+    },
+    {
+     "w": "I",
+     "t": 39.679
+    },
+    {
+     "w": "didn't",
+     "t": 39.83
+    },
+    {
+     "w": "hear",
+     "t": 40.08
+    },
+    {
+     "w": "a",
+     "t": 40.29
+    },
+    {
+     "w": "thing.\"",
+     "t": 40.441
+    }
+   ]
+  },
+  {
+   "key": "rook",
+   "text": "Finally, Mr. Rook, the porter.",
+   "start": 41.41,
+   "end": 42.897,
+   "words": [
+    {
+     "w": "Finally,",
+     "t": 41.41
+    },
+    {
+     "w": "Mr.",
+     "t": 41.955
+    },
+    {
+     "w": "Rook,",
+     "t": 42.119
+    },
+    {
+     "w": "the",
+     "t": 42.386
+    },
+    {
+     "w": "porter.",
+     "t": 42.551
+    }
+   ]
+  },
+  {
+   "key": "rook2",
+   "text": "He said: \"I've been in the cellar since eight, trying to fix the fuses. Two hours, and nothing.\"",
+   "start": 43.197,
+   "end": 47.838,
+   "words": [
+    {
+     "w": "He",
+     "t": 43.197
+    },
+    {
+     "w": "said:",
+     "t": 43.374
+    },
+    {
+     "w": "\"I've",
+     "t": 43.613
+    },
+    {
+     "w": "been",
+     "t": 43.851
+    },
+    {
+     "w": "in",
+     "t": 44.069
+    },
+    {
+     "w": "the",
+     "t": 44.247
+    },
+    {
+     "w": "cellar",
+     "t": 44.444
+    },
+    {
+     "w": "since",
+     "t": 44.839
+    },
+    {
+     "w": "eight,",
+     "t": 45.078
+    },
+    {
+     "w": "trying",
+     "t": 45.419
+    },
+    {
+     "w": "to",
+     "t": 45.678
+    },
+    {
+     "w": "fix",
+     "t": 45.855
+    },
+    {
+     "w": "the",
+     "t": 46.053
+    },
+    {
+     "w": "fuses.",
+     "t": 46.25
+    },
+    {
+     "w": "Two",
+     "t": 46.646
+    },
+    {
+     "w": "hours,",
+     "t": 46.843
+    },
+    {
+     "w": "and",
+     "t": 47.184
+    },
+    {
+     "w": "nothing.\"",
+     "t": 47.382
+    }
+   ]
+  },
+  {
+   "key": "turn",
+   "text": "Holmes has already named the thief. Your turn. Who emptied the cash box?",
+   "start": 48.438,
+   "end": 52.591,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 48.438
+    },
+    {
+     "w": "has",
+     "t": 48.884
+    },
+    {
+     "w": "already",
+     "t": 49.107
+    },
+    {
+     "w": "named",
+     "t": 49.73
+    },
+    {
+     "w": "the",
+     "t": 50.153
+    },
+    {
+     "w": "thief.",
+     "t": 50.376
+    },
+    {
+     "w": "Your",
+     "t": 50.669
+    },
+    {
+     "w": "turn.",
+     "t": 50.915
+    },
+    {
+     "w": "Who",
+     "t": 51.184
+    },
+    {
+     "w": "emptied",
+     "t": 51.407
+    },
+    {
+     "w": "the",
+     "t": 51.876
+    },
+    {
+     "w": "cash",
+     "t": 52.099
+    },
+    {
+     "w": "box?",
+     "t": 52.345
+    }
+   ]
+  },
+  {
+   "key": "drop",
+   "text": "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   "start": 61.191,
+   "end": 66.604,
+   "words": [
+    {
+     "w": "Drop",
+     "t": 61.191
+    },
+    {
+     "w": "a",
+     "t": 61.404
+    },
+    {
+     "w": "name",
+     "t": 61.557
+    },
+    {
+     "w": "in",
+     "t": 61.77
+    },
+    {
+     "w": "the",
+     "t": 61.943
+    },
+    {
+     "w": "comments.",
+     "t": 62.136
+    },
+    {
+     "w": "Get",
+     "t": 62.581
+    },
+    {
+     "w": "it",
+     "t": 62.774
+    },
+    {
+     "w": "right,",
+     "t": 62.947
+    },
+    {
+     "w": "and",
+     "t": 63.279
+    },
+    {
+     "w": "you're",
+     "t": 63.472
+    },
+    {
+     "w": "as",
+     "t": 63.725
+    },
+    {
+     "w": "sharp",
+     "t": 63.898
+    },
+    {
+     "w": "as",
+     "t": 64.13
+    },
+    {
+     "w": "Holmes.",
+     "t": 64.303
+    },
+    {
+     "w": "Get",
+     "t": 64.709
+    },
+    {
+     "w": "it",
+     "t": 64.902
+    },
+    {
+     "w": "wrong,",
+     "t": 65.074
+    },
+    {
+     "w": "and",
+     "t": 65.407
+    },
+    {
+     "w": "everyone",
+     "t": 65.6
+    },
+    {
+     "w": "will",
+     "t": 66.158
+    },
+    {
+     "w": "know.",
+     "t": 66.371
+    }
+   ]
+  },
+  {
+   "key": "pinned",
+   "text": "His answer is pinned. No peeking.",
+   "start": 66.954,
+   "end": 68.924,
+   "words": [
+    {
+     "w": "His",
+     "t": 66.954
+    },
+    {
+     "w": "answer",
+     "t": 67.17
+    },
+    {
+     "w": "is",
+     "t": 67.603
+    },
+    {
+     "w": "pinned.",
+     "t": 67.797
+    },
+    {
+     "w": "No",
+     "t": 68.252
+    },
+    {
+     "w": "peeking.",
+     "t": 68.447
+    }
+   ]
+  },
+  {
+   "key": "follow",
+   "text": "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   "start": 69.524,
+   "end": 73.038,
+   "words": [
+    {
+     "w": "Follow,",
+     "t": 69.524
+    },
+    {
+     "w": "and",
+     "t": 70.037
+    },
+    {
+     "w": "keep",
+     "t": 70.241
+    },
+    {
+     "w": "score",
+     "t": 70.466
+    },
+    {
+     "w": "against",
+     "t": 70.712
+    },
+    {
+     "w": "Holmes.",
+     "t": 71.141
+    },
+    {
+     "w": "Tomorrow's",
+     "t": 71.569
+    },
+    {
+     "w": "case",
+     "t": 72.202
+    },
+    {
+     "w": "is",
+     "t": 72.427
+    },
+    {
+     "w": "harder.",
+     "t": 72.61
+    }
+   ]
+  }
+ ]
+}
