@@ -1,0 +1,60 @@
+# Series 2: Beat Holmes
+
+One whodunit per episode, about 70 to 75 seconds. Holmes works the case on
+screen, the viewer gets every clue, and the video stops before the answer.
+The answer goes in the pinned comment, so the comments do the work.
+
+The format is modelled on the shape of a popular whodunit short. Its name,
+characters, cases and wording are not reused.
+
+## Shape of every episode
+
+| Part | Time | What happens |
+| --- | --- | --- |
+| Hook | 0 to 5 s | "Holmes solved this in one look." A dare that the answer is on screen. |
+| Setup | 5 to 18 s | A time stamp, the place, the crime, and a rule that traps the suspects (gates locked, snowed in, power cut). |
+| Holmes arrives | 18 to 22 s | A time stamp. He asks three questions. |
+| Three suspects | 22 to 55 s | Each gets a title card (SUSPECT 1 · THE POOL), a close-up and a two-line alibi in their own words. One alibi breaks against something shown on screen. The other two each carry a red herring. |
+| Challenge | 55 to 66 s | The three suspects in a stacked grid with name tags. "Who did it?" An 8-second countdown ring: COMMENT YOUR ANSWER. |
+| Call to comment | 66 to 72 s | "Drop a name. Holmes's answer is pinned. Don't peek until you've guessed." |
+| End card | 72 to 75 s | "New case every day. Follow and keep score." |
+
+## Screen layout (1080 x 1920)
+
+- **Top band:** a small line with the series and case (BEAT HOLMES · CASE 01),
+  a smaller line with the place and time (ASHBY HOUSE · 3:00 PM), then a big
+  two- or three-word headline with one word in yellow (*the watch is* **gone**).
+  The headline changes on every beat.
+- **Middle:** the scene, in the same 3D toon style as series 1.
+- **Bottom:** word-by-word captions with the key words boxed in yellow.
+- Suspect shots carry a name tag over the head.
+- Time stamps (3:00 PM, 3:30 PM) appear under the series line.
+
+## Rules for a case
+
+1. **One clue breaks one alibi**, and it is a physical, visual thing a viewer
+   can check: ice that should have melted, a candle that hasn't burned down,
+   dry shoes in the rain, a shadow pointing the wrong way.
+2. **The clue is on screen twice:** once in the suspect's own shot and once in
+   the grid during the countdown.
+3. **The rule from the setup is what makes the clue work** (the heat, the
+   blackout, the snow). Say it out loud in the setup.
+4. **Every suspect looks a bit guilty.** Each innocent suspect has a red
+   herring that the pinned answer explains.
+5. **The answer is never in the video.** It goes in the pinned comment, in
+   Holmes's voice, in three or four sentences.
+6. **Narration stays short.** Lines are five to twelve words. The suspects
+   speak in quotes ("He said: ..."), read by the narrator voice (`am_fenrir`,
+   speed 1.1).
+7. **Escalate across the series:** "Tomorrow's case is harder" has to be true.
+   Start with one strong clue, and later add cases that need two clues put
+   together.
+
+## Production notes
+
+- Mostly held shots with slow push-ins: one set per suspect plus the setup set.
+  That is far less animation per episode than series 1, which makes a case
+  every day or two realistic.
+- New faces each case. Holmes is the only regular. The dog can cameo.
+- Music: a low pulse under the setup, a tick under the countdown, and a sting
+  on "Who did it?".
