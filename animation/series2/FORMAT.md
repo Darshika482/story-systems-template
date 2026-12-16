@@ -28,6 +28,11 @@ characters, cases and wording are not reused.
 - **Middle:** the scene, in the same 3D toon style as series 1.
 - **Bottom:** word-by-word captions with the key words boxed in yellow.
 - Suspect shots carry a name tag over the head.
+- **No text over a face, ever.** Headline, captions and name tags must never
+  cover any character's face (or the dog's). Frame faces between the top band
+  and the caption line; a name tag sits above the head, or below the chin if
+  that would run into the top band. `__dbg.faceCheck(t)` in film.js checks every
+  frame; run it over the whole film before rendering.
 - Time stamps (3:00 PM, 3:30 PM) appear under the series line.
 
 ## Rules for a case
@@ -52,12 +57,18 @@ characters, cases and wording are not reused.
 
 ## Production notes
 
+- **Calm camera:** no handheld float, no wandering. Locked-off frames and slow,
+  eased push-ins only, so the viewer can read every clue.
 - Mostly held shots with slow push-ins: one set per suspect plus the setup set.
   That is far less animation per episode than series 1, which makes a case
   every day or two realistic.
 - New faces each case. Holmes is the only regular. The dog can cameo.
 - Music: a low pulse under the setup, a tick under the countdown, and a sting
   on "Who did it?".
+- The voice sits well above the bed: the bed is sidechain-ducked under the
+  narration in encode.sh. No insect sounds, no hiss or buzz in the beds.
+- One second of silence before the first word, so the first caption reads.
+- Captions and headlines are in sentence case, with names capitalised.
 
 ## The ego line
 

@@ -41,7 +41,7 @@ green paint on his white cuff.
 | 4:00 PM · the pearls are **gone** | At four, the pearls are gone from the study desk. | The study: an open jewellery box on the desk, the velvet empty. Mrs. Willow, hand to her mouth. |
 | through the **window** | The door was locked. The thief came through the window, and the paint was still wet. | The open window from inside: **a smear in the wet green paint** on the sill, where someone climbed over. |
 | not a **sound** | And Rufus, tied right under it, never made a sound. | Outside, below the window: Rufus lying in the sun, chin on his paws, tail thumping. Quiet. |
-| 4:10 PM · holmes **listens** | Holmes looked at the dog, then asked three questions. | Holmes crouched beside Rufus under the window. Slow push in. |
+| 4:10 PM · holmes **looks** | Holmes looked at the dog, then asked three questions. | Holmes crouched beside Rufus under the window. Slow push in. |
 | he knew. will **you**? | By the third answer, he knew. Will you? | Holmes stands and looks into the lens. |
 | SUSPECT 1 · THE FENCE: since **three** | First, Mr. Moss, the painter. He said: "I finished that window at three. I've been on the back fence ever since." | The back fence, half white, half fresh green. Mr. Moss in white overalls and a cap, **green paint all over his hands and overalls**, brush in hand. |
 | SUSPECT 2 · THE KITCHEN: making **jam** | Then Nell, the housekeeper. She said: "I've been making jam since three. I never left the kitchen." | A sunny kitchen, a copper pan, jars of red jam. Nell in an apron, **the study key on a ring at her belt**, a red sticky spoon in her hand. No green on her anywhere. |
