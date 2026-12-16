@@ -1,0 +1,107 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.5,
+ "align_fps": 30,
+ "chunks": [
+  [
+   "dare",
+   "Think you can beat Sherlock Holmes?",
+   0.5
+  ],
+  [
+   "two",
+   "The last case took two clues. In this one, a clue is something that never happened.",
+   0.6
+  ],
+  [
+   "paint",
+   "Two o'clock. The painter gives the study window a fresh coat of green.",
+   0.4
+  ],
+  [
+   "bark",
+   "Rufus, the dog, barks at him the whole time. He barks at every stranger.",
+   0.6
+  ],
+  [
+   "gone",
+   "At four, the pearls are gone from the study desk.",
+   0.4
+  ],
+  [
+   "window",
+   "The door was locked. The thief came through the window, and the paint was still wet.",
+   0.5
+  ],
+  [
+   "quiet",
+   "And Rufus, tied right under it, never made a sound.",
+   0.6
+  ],
+  [
+   "read",
+   "Holmes looked at the dog, then asked three questions.",
+   0.3
+  ],
+  [
+   "knew",
+   "By the third answer, he knew. Will you?",
+   0.7
+  ],
+  [
+   "moss",
+   "First, Mr. Moss, the painter.",
+   0.3
+  ],
+  [
+   "moss2",
+   "He said: I finished that window at three. I've been on the back fence ever since.",
+   0.7,
+   "He said: \"I finished that window at three. I've been on the back fence ever since.\""
+  ],
+  [
+   "nell",
+   "Then Nell, the housekeeper.",
+   0.3
+  ],
+  [
+   "nell2",
+   "She said: I've been making jam since three. I never left the kitchen.",
+   0.7,
+   "She said: \"I've been making jam since three. I never left the kitchen.\""
+  ],
+  [
+   "toby",
+   "Finally, Toby, the son.",
+   0.3
+  ],
+  [
+   "toby2",
+   "He said: I've been playing tennis since lunch. Ask anyone.",
+   0.6,
+   "He said: \"I've been playing tennis since lunch. Ask anyone.\""
+  ],
+  [
+   "turn",
+   "Holmes has already named the thief. Your turn. Who took the pearls?",
+   8.6
+  ],
+  [
+   "drop",
+   "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   0.35
+  ],
+  [
+   "pinned",
+   "His answer is pinned. No peeking.",
+   0.6
+  ],
+  [
+   "follow",
+   "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   0.2
+  ]
+ ]
+}

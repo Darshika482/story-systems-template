@@ -1,0 +1,973 @@
+{
+ "duration": 74.7,
+ "chunks": [
+  {
+   "key": "dare",
+   "text": "Think you can beat Sherlock Holmes?",
+   "start": 1.0,
+   "end": 2.611,
+   "words": [
+    {
+     "w": "Think",
+     "t": 1.0
+    },
+    {
+     "w": "you",
+     "t": 1.226
+    },
+    {
+     "w": "can",
+     "t": 1.413
+    },
+    {
+     "w": "beat",
+     "t": 1.599
+    },
+    {
+     "w": "Sherlock",
+     "t": 1.806
+    },
+    {
+     "w": "Holmes?",
+     "t": 2.218
+    }
+   ]
+  },
+  {
+   "key": "two",
+   "text": "The last case took two clues. In this one, a clue is something that never happened.",
+   "start": 3.111,
+   "end": 7.614,
+   "words": [
+    {
+     "w": "The",
+     "t": 3.111
+    },
+    {
+     "w": "last",
+     "t": 3.317
+    },
+    {
+     "w": "case",
+     "t": 3.543
+    },
+    {
+     "w": "took",
+     "t": 3.77
+    },
+    {
+     "w": "two",
+     "t": 3.996
+    },
+    {
+     "w": "clues.",
+     "t": 4.202
+    },
+    {
+     "w": "In",
+     "t": 4.471
+    },
+    {
+     "w": "this",
+     "t": 4.655
+    },
+    {
+     "w": "one,",
+     "t": 4.881
+    },
+    {
+     "w": "a",
+     "t": 5.193
+    },
+    {
+     "w": "clue",
+     "t": 5.356
+    },
+    {
+     "w": "is",
+     "t": 5.582
+    },
+    {
+     "w": "something",
+     "t": 5.766
+    },
+    {
+     "w": "that",
+     "t": 6.382
+    },
+    {
+     "w": "never",
+     "t": 6.609
+    },
+    {
+     "w": "happened.",
+     "t": 6.998
+    }
+   ]
+  },
+  {
+   "key": "paint",
+   "text": "Two o'clock. The painter gives the study window a fresh coat of green.",
+   "start": 8.214,
+   "end": 11.99,
+   "words": [
+    {
+     "w": "Two",
+     "t": 8.214
+    },
+    {
+     "w": "o'clock.",
+     "t": 8.419
+    },
+    {
+     "w": "The",
+     "t": 8.872
+    },
+    {
+     "w": "painter",
+     "t": 9.077
+    },
+    {
+     "w": "gives",
+     "t": 9.508
+    },
+    {
+     "w": "the",
+     "t": 9.897
+    },
+    {
+     "w": "study",
+     "t": 10.102
+    },
+    {
+     "w": "window",
+     "t": 10.491
+    },
+    {
+     "w": "a",
+     "t": 10.901
+    },
+    {
+     "w": "fresh",
+     "t": 11.064
+    },
+    {
+     "w": "coat",
+     "t": 11.311
+    },
+    {
+     "w": "of",
+     "t": 11.538
+    },
+    {
+     "w": "green.",
+     "t": 11.722
+    }
+   ]
+  },
+  {
+   "key": "bark",
+   "text": "Rufus, the dog, barks at him the whole time. He barks at every stranger.",
+   "start": 12.39,
+   "end": 16.398,
+   "words": [
+    {
+     "w": "Rufus,",
+     "t": 12.39
+    },
+    {
+     "w": "the",
+     "t": 12.873
+    },
+    {
+     "w": "dog,",
+     "t": 13.073
+    },
+    {
+     "w": "barks",
+     "t": 13.377
+    },
+    {
+     "w": "at",
+     "t": 13.618
+    },
+    {
+     "w": "him",
+     "t": 13.798
+    },
+    {
+     "w": "the",
+     "t": 13.998
+    },
+    {
+     "w": "whole",
+     "t": 14.198
+    },
+    {
+     "w": "time.",
+     "t": 14.577
+    },
+    {
+     "w": "He",
+     "t": 14.818
+    },
+    {
+     "w": "barks",
+     "t": 14.998
+    },
+    {
+     "w": "at",
+     "t": 15.239
+    },
+    {
+     "w": "every",
+     "t": 15.418
+    },
+    {
+     "w": "stranger.",
+     "t": 15.936
+    }
+   ]
+  },
+  {
+   "key": "gone",
+   "text": "At four, the pearls are gone from the study desk.",
+   "start": 16.998,
+   "end": 19.288,
+   "words": [
+    {
+     "w": "At",
+     "t": 16.998
+    },
+    {
+     "w": "four,",
+     "t": 17.167
+    },
+    {
+     "w": "the",
+     "t": 17.473
+    },
+    {
+     "w": "pearls",
+     "t": 17.662
+    },
+    {
+     "w": "are",
+     "t": 17.909
+    },
+    {
+     "w": "gone",
+     "t": 18.098
+    },
+    {
+     "w": "from",
+     "t": 18.306
+    },
+    {
+     "w": "the",
+     "t": 18.514
+    },
+    {
+     "w": "study",
+     "t": 18.703
+    },
+    {
+     "w": "desk.",
+     "t": 19.061
+    }
+   ]
+  },
+  {
+   "key": "window",
+   "text": "The door was locked. The thief came through the window, and the paint was still wet.",
+   "start": 19.688,
+   "end": 23.648,
+   "words": [
+    {
+     "w": "The",
+     "t": 19.688
+    },
+    {
+     "w": "door",
+     "t": 19.887
+    },
+    {
+     "w": "was",
+     "t": 20.106
+    },
+    {
+     "w": "locked.",
+     "t": 20.304
+    },
+    {
+     "w": "The",
+     "t": 20.721
+    },
+    {
+     "w": "thief",
+     "t": 20.919
+    },
+    {
+     "w": "came",
+     "t": 21.159
+    },
+    {
+     "w": "through",
+     "t": 21.378
+    },
+    {
+     "w": "the",
+     "t": 21.658
+    },
+    {
+     "w": "window,",
+     "t": 21.856
+    },
+    {
+     "w": "and",
+     "t": 22.356
+    },
+    {
+     "w": "the",
+     "t": 22.554
+    },
+    {
+     "w": "paint",
+     "t": 22.752
+    },
+    {
+     "w": "was",
+     "t": 22.992
+    },
+    {
+     "w": "still",
+     "t": 23.19
+    },
+    {
+     "w": "wet.",
+     "t": 23.43
+    }
+   ]
+  },
+  {
+   "key": "quiet",
+   "text": "And Rufus, tied right under it, never made a sound.",
+   "start": 24.148,
+   "end": 26.476,
+   "words": [
+    {
+     "w": "And",
+     "t": 24.148
+    },
+    {
+     "w": "Rufus,",
+     "t": 24.313
+    },
+    {
+     "w": "tied",
+     "t": 24.71
+    },
+    {
+     "w": "right",
+     "t": 24.892
+    },
+    {
+     "w": "under",
+     "t": 25.091
+    },
+    {
+     "w": "it,",
+     "t": 25.403
+    },
+    {
+     "w": "never",
+     "t": 25.636
+    },
+    {
+     "w": "made",
+     "t": 25.948
+    },
+    {
+     "w": "a",
+     "t": 26.13
+    },
+    {
+     "w": "sound.",
+     "t": 26.26
+    }
+   ]
+  },
+  {
+   "key": "read",
+   "text": "Holmes looked at the dog, then asked three questions.",
+   "start": 27.076,
+   "end": 29.74,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 27.076
+    },
+    {
+     "w": "looked",
+     "t": 27.456
+    },
+    {
+     "w": "at",
+     "t": 27.836
+    },
+    {
+     "w": "the",
+     "t": 28.006
+    },
+    {
+     "w": "dog,",
+     "t": 28.196
+    },
+    {
+     "w": "then",
+     "t": 28.484
+    },
+    {
+     "w": "asked",
+     "t": 28.693
+    },
+    {
+     "w": "three",
+     "t": 29.053
+    },
+    {
+     "w": "questions.",
+     "t": 29.282
+    }
+   ]
+  },
+  {
+   "key": "knew",
+   "text": "By the third answer, he knew. Will you?",
+   "start": 30.04,
+   "end": 31.889,
+   "words": [
+    {
+     "w": "By",
+     "t": 30.04
+    },
+    {
+     "w": "the",
+     "t": 30.207
+    },
+    {
+     "w": "third",
+     "t": 30.393
+    },
+    {
+     "w": "answer,",
+     "t": 30.618
+    },
+    {
+     "w": "he",
+     "t": 31.087
+    },
+    {
+     "w": "knew.",
+     "t": 31.254
+    },
+    {
+     "w": "Will",
+     "t": 31.478
+    },
+    {
+     "w": "you?",
+     "t": 31.684
+    }
+   ]
+  },
+  {
+   "key": "moss",
+   "text": "First, Mr. Moss, the painter.",
+   "start": 32.589,
+   "end": 34.067,
+   "words": [
+    {
+     "w": "First,",
+     "t": 32.589
+    },
+    {
+     "w": "Mr.",
+     "t": 32.927
+    },
+    {
+     "w": "Moss,",
+     "t": 33.122
+    },
+    {
+     "w": "the",
+     "t": 33.439
+    },
+    {
+     "w": "painter.",
+     "t": 33.635
+    }
+   ]
+  },
+  {
+   "key": "moss2",
+   "text": "He said: \"I finished that window at three. I've been on the back fence ever since.\"",
+   "start": 34.367,
+   "end": 38.437,
+   "words": [
+    {
+     "w": "He",
+     "t": 34.367
+    },
+    {
+     "w": "said:",
+     "t": 34.542
+    },
+    {
+     "w": "\"I",
+     "t": 34.778
+    },
+    {
+     "w": "finished",
+     "t": 34.953
+    },
+    {
+     "w": "that",
+     "t": 35.519
+    },
+    {
+     "w": "window",
+     "t": 35.735
+    },
+    {
+     "w": "at",
+     "t": 36.126
+    },
+    {
+     "w": "three.",
+     "t": 36.301
+    },
+    {
+     "w": "I've",
+     "t": 36.557
+    },
+    {
+     "w": "been",
+     "t": 36.773
+    },
+    {
+     "w": "on",
+     "t": 36.988
+    },
+    {
+     "w": "the",
+     "t": 37.163
+    },
+    {
+     "w": "back",
+     "t": 37.359
+    },
+    {
+     "w": "fence",
+     "t": 37.574
+    },
+    {
+     "w": "ever",
+     "t": 37.81
+    },
+    {
+     "w": "since.\"",
+     "t": 38.161
+    }
+   ]
+  },
+  {
+   "key": "nell",
+   "text": "Then Nell, the housekeeper.",
+   "start": 39.137,
+   "end": 40.387,
+   "words": [
+    {
+     "w": "Then",
+     "t": 39.137
+    },
+    {
+     "w": "Nell,",
+     "t": 39.316
+    },
+    {
+     "w": "the",
+     "t": 39.578
+    },
+    {
+     "w": "housekeeper.",
+     "t": 39.74
+    }
+   ]
+  },
+  {
+   "key": "nell2",
+   "text": "She said: \"I've been making jam since three. I never left the kitchen.\"",
+   "start": 40.687,
+   "end": 44.154,
+   "words": [
+    {
+     "w": "She",
+     "t": 40.687
+    },
+    {
+     "w": "said:",
+     "t": 40.889
+    },
+    {
+     "w": "\"I've",
+     "t": 41.134
+    },
+    {
+     "w": "been",
+     "t": 41.378
+    },
+    {
+     "w": "making",
+     "t": 41.601
+    },
+    {
+     "w": "jam",
+     "t": 42.005
+    },
+    {
+     "w": "since",
+     "t": 42.208
+    },
+    {
+     "w": "three.",
+     "t": 42.452
+    },
+    {
+     "w": "I",
+     "t": 42.717
+    },
+    {
+     "w": "never",
+     "t": 42.877
+    },
+    {
+     "w": "left",
+     "t": 43.261
+    },
+    {
+     "w": "the",
+     "t": 43.484
+    },
+    {
+     "w": "kitchen.\"",
+     "t": 43.686
+    }
+   ]
+  },
+  {
+   "key": "toby",
+   "text": "Finally, Toby, the son.",
+   "start": 44.854,
+   "end": 45.983,
+   "words": [
+    {
+     "w": "Finally,",
+     "t": 44.854
+    },
+    {
+     "w": "Toby,",
+     "t": 45.338
+    },
+    {
+     "w": "the",
+     "t": 45.676
+    },
+    {
+     "w": "son.",
+     "t": 45.822
+    }
+   ]
+  },
+  {
+   "key": "toby2",
+   "text": "He said: \"I've been playing tennis since lunch. Ask anyone.\"",
+   "start": 46.283,
+   "end": 49.35,
+   "words": [
+    {
+     "w": "He",
+     "t": 46.283
+    },
+    {
+     "w": "said:",
+     "t": 46.486
+    },
+    {
+     "w": "\"I've",
+     "t": 46.759
+    },
+    {
+     "w": "been",
+     "t": 47.032
+    },
+    {
+     "w": "playing",
+     "t": 47.282
+    },
+    {
+     "w": "tennis",
+     "t": 47.602
+    },
+    {
+     "w": "since",
+     "t": 48.055
+    },
+    {
+     "w": "lunch.",
+     "t": 48.328
+    },
+    {
+     "w": "Ask",
+     "t": 48.624
+    },
+    {
+     "w": "anyone.\"",
+     "t": 48.85
+    }
+   ]
+  },
+  {
+   "key": "turn",
+   "text": "Holmes has already named the thief. Your turn. Who took the pearls?",
+   "start": 49.95,
+   "end": 53.548,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 49.95
+    },
+    {
+     "w": "has",
+     "t": 50.377
+    },
+    {
+     "w": "already",
+     "t": 50.591
+    },
+    {
+     "w": "named",
+     "t": 51.188
+    },
+    {
+     "w": "the",
+     "t": 51.594
+    },
+    {
+     "w": "thief.",
+     "t": 51.808
+    },
+    {
+     "w": "Your",
+     "t": 52.088
+    },
+    {
+     "w": "turn.",
+     "t": 52.324
+    },
+    {
+     "w": "Who",
+     "t": 52.582
+    },
+    {
+     "w": "took",
+     "t": 52.796
+    },
+    {
+     "w": "the",
+     "t": 53.032
+    },
+    {
+     "w": "pearls?",
+     "t": 53.245
+    }
+   ]
+  },
+  {
+   "key": "drop",
+   "text": "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   "start": 62.148,
+   "end": 67.56,
+   "words": [
+    {
+     "w": "Drop",
+     "t": 62.148
+    },
+    {
+     "w": "a",
+     "t": 62.36
+    },
+    {
+     "w": "name",
+     "t": 62.513
+    },
+    {
+     "w": "in",
+     "t": 62.726
+    },
+    {
+     "w": "the",
+     "t": 62.899
+    },
+    {
+     "w": "comments.",
+     "t": 63.092
+    },
+    {
+     "w": "Get",
+     "t": 63.537
+    },
+    {
+     "w": "it",
+     "t": 63.73
+    },
+    {
+     "w": "right,",
+     "t": 63.903
+    },
+    {
+     "w": "and",
+     "t": 64.235
+    },
+    {
+     "w": "you're",
+     "t": 64.428
+    },
+    {
+     "w": "as",
+     "t": 64.681
+    },
+    {
+     "w": "sharp",
+     "t": 64.854
+    },
+    {
+     "w": "as",
+     "t": 65.086
+    },
+    {
+     "w": "Holmes.",
+     "t": 65.259
+    },
+    {
+     "w": "Get",
+     "t": 65.665
+    },
+    {
+     "w": "it",
+     "t": 65.858
+    },
+    {
+     "w": "wrong,",
+     "t": 66.031
+    },
+    {
+     "w": "and",
+     "t": 66.363
+    },
+    {
+     "w": "everyone",
+     "t": 66.556
+    },
+    {
+     "w": "will",
+     "t": 67.114
+    },
+    {
+     "w": "know.",
+     "t": 67.327
+    }
+   ]
+  },
+  {
+   "key": "pinned",
+   "text": "His answer is pinned. No peeking.",
+   "start": 67.91,
+   "end": 69.88,
+   "words": [
+    {
+     "w": "His",
+     "t": 67.91
+    },
+    {
+     "w": "answer",
+     "t": 68.126
+    },
+    {
+     "w": "is",
+     "t": 68.559
+    },
+    {
+     "w": "pinned.",
+     "t": 68.753
+    },
+    {
+     "w": "No",
+     "t": 69.209
+    },
+    {
+     "w": "peeking.",
+     "t": 69.403
+    }
+   ]
+  },
+  {
+   "key": "follow",
+   "text": "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   "start": 70.48,
+   "end": 73.995,
+   "words": [
+    {
+     "w": "Follow,",
+     "t": 70.48
+    },
+    {
+     "w": "and",
+     "t": 70.993
+    },
+    {
+     "w": "keep",
+     "t": 71.197
+    },
+    {
+     "w": "score",
+     "t": 71.422
+    },
+    {
+     "w": "against",
+     "t": 71.668
+    },
+    {
+     "w": "Holmes.",
+     "t": 72.097
+    },
+    {
+     "w": "Tomorrow's",
+     "t": 72.526
+    },
+    {
+     "w": "case",
+     "t": 73.158
+    },
+    {
+     "w": "is",
+     "t": 73.383
+    },
+    {
+     "w": "harder.",
+     "t": 73.566
+    }
+   ]
+  }
+ ]
+}
