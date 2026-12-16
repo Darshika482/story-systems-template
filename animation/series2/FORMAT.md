@@ -11,12 +11,12 @@ characters, cases and wording are not reused.
 
 | Part | Time | What happens |
 | --- | --- | --- |
-| Hook | 0 to 5 s | "Holmes solved this in one look." A dare that the answer is on screen. |
+| Hook | 0 to 6 s | An ego dare: "Think you're smarter than Sherlock Holmes? He solved this in one look. Let's see how long you take." |
 | Setup | 5 to 18 s | A time stamp, the place, the crime, and a rule that traps the suspects (gates locked, snowed in, power cut). |
-| Holmes arrives | 18 to 22 s | A time stamp. He asks three questions. |
+| Holmes arrives | 18 to 24 s | A time stamp. He asks three questions. "By the third answer, he knew. Will you?" |
 | Three suspects | 22 to 55 s | Each gets a title card (SUSPECT 1 · THE POOL), a close-up and a two-line alibi in their own words. One alibi breaks against something shown on screen. The other two each carry a red herring. |
 | Challenge | 55 to 66 s | The three suspects in a stacked grid with name tags. "Who did it?" An 8-second countdown ring: COMMENT YOUR ANSWER. |
-| Call to comment | 66 to 72 s | "Drop a name. Holmes's answer is pinned. Don't peek until you've guessed." |
+| Call to comment | 66 to 74 s | Make it public: "Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know." Answer pinned. |
 | End card | 72 to 75 s | "New case every day. Follow and keep score." |
 
 ## Screen layout (1080 x 1920)
@@ -58,3 +58,10 @@ characters, cases and wording are not reused.
 - New faces each case. Holmes is the only regular. The dog can cameo.
 - Music: a low pulse under the setup, a tick under the countdown, and a sting
   on "Who did it?".
+
+## The ego line
+
+Every episode keeps the viewer competing with Holmes: dare them in the hook,
+remind them he is ahead of them at the arrival and at the challenge, and make
+their guess public in the comments. Never use made-up statistics ("only 2%
+get this right"); the dare carries it without them.
