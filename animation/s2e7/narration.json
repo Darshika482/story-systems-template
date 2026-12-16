@@ -1,0 +1,103 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.5,
+ "align_fps": 30,
+ "chunks": [
+  [
+   "dare",
+   "Think you can beat Sherlock Holmes?",
+   0.5
+  ],
+  [
+   "coat",
+   "He solved this one before he had his coat on.",
+   0.45
+  ],
+  [
+   "crash",
+   "Midnight. A crash of glass on a sleeping street.",
+   0.5
+  ],
+  [
+   "vane",
+   "Mr. Vane runs out of his antique shop. He shouts: Thieves! They smashed my window and took the ruby!",
+   0.45,
+   "Mr. Vane runs out of his antique shop. He shouts: \"Thieves! They smashed my window and took the ruby!\""
+  ],
+  [
+   "case",
+   "Inside, the ruby's glass case stands open. Empty.",
+   0.45
+  ],
+  [
+   "three",
+   "Within a minute, three people are there.",
+   0.45
+  ],
+  [
+   "looks",
+   "Holmes walked up the street. He looked at the pavement, and he knew.",
+   0.35
+  ],
+  [
+   "knew",
+   "He knew. Will you?",
+   0.55
+  ],
+  [
+   "coyle",
+   "First, Mr. Coyle, the night watchman.",
+   0.3
+  ],
+  [
+   "coyle2",
+   "He said: I was on my rounds. I heard the crash and ran. There was glass all over my boots.",
+   0.5,
+   "He said: \"I was on my rounds. I heard the crash and ran. There was glass all over my boots.\""
+  ],
+  [
+   "wren",
+   "Then Miss Wren, the lodger upstairs.",
+   0.3
+  ],
+  [
+   "wren2",
+   "She said: I came down the back stairs when I heard it. Yes, I owe him rent. That's no crime.",
+   0.5,
+   "She said: \"I came down the back stairs when I heard it. Yes, I owe him rent. That's no crime.\""
+  ],
+  [
+   "vane3",
+   "Finally, Mr. Vane.",
+   0.3
+  ],
+  [
+   "vane4",
+   "He said: I was fast asleep upstairs. They came from the street. Look at my window!",
+   0.45,
+   "He said: \"I was fast asleep upstairs. They came from the street. Look at my window!\""
+  ],
+  [
+   "turn",
+   "Holmes has already named the thief. Your turn. Who took the ruby?",
+   8.6
+  ],
+  [
+   "drop",
+   "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   0.35
+  ],
+  [
+   "pinned",
+   "His answer is pinned. No peeking.",
+   0.45
+  ],
+  [
+   "follow",
+   "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   0.2
+  ]
+ ]
+}

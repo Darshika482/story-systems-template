@@ -1,0 +1,937 @@
+{
+ "duration": 71.733,
+ "chunks": [
+  {
+   "key": "dare",
+   "text": "Think you can beat Sherlock Holmes?",
+   "start": 1.0,
+   "end": 2.611,
+   "words": [
+    {
+     "w": "Think",
+     "t": 1.0
+    },
+    {
+     "w": "you",
+     "t": 1.226
+    },
+    {
+     "w": "can",
+     "t": 1.413
+    },
+    {
+     "w": "beat",
+     "t": 1.599
+    },
+    {
+     "w": "Sherlock",
+     "t": 1.806
+    },
+    {
+     "w": "Holmes?",
+     "t": 2.218
+    }
+   ]
+  },
+  {
+   "key": "coat",
+   "text": "He solved this one before he had his coat on.",
+   "start": 3.111,
+   "end": 5.33,
+   "words": [
+    {
+     "w": "He",
+     "t": 3.111
+    },
+    {
+     "w": "solved",
+     "t": 3.277
+    },
+    {
+     "w": "this",
+     "t": 3.647
+    },
+    {
+     "w": "one",
+     "t": 3.851
+    },
+    {
+     "w": "before",
+     "t": 4.036
+    },
+    {
+     "w": "he",
+     "t": 4.406
+    },
+    {
+     "w": "had",
+     "t": 4.571
+    },
+    {
+     "w": "his",
+     "t": 4.756
+    },
+    {
+     "w": "coat",
+     "t": 4.941
+    },
+    {
+     "w": "on.",
+     "t": 5.145
+    }
+   ]
+  },
+  {
+   "key": "crash",
+   "text": "Midnight. A crash of glass on a sleeping street.",
+   "start": 5.78,
+   "end": 8.18,
+   "words": [
+    {
+     "w": "Midnight.",
+     "t": 5.78
+    },
+    {
+     "w": "A",
+     "t": 6.253
+    },
+    {
+     "w": "crash",
+     "t": 6.415
+    },
+    {
+     "w": "of",
+     "t": 6.662
+    },
+    {
+     "w": "glass",
+     "t": 6.846
+    },
+    {
+     "w": "on",
+     "t": 7.093
+    },
+    {
+     "w": "a",
+     "t": 7.277
+    },
+    {
+     "w": "sleeping",
+     "t": 7.439
+    },
+    {
+     "w": "street.",
+     "t": 7.891
+    }
+   ]
+  },
+  {
+   "key": "vane",
+   "text": "Mr. Vane runs out of his antique shop. He shouts: \"Thieves! They smashed my window and took the ruby!\"",
+   "start": 8.68,
+   "end": 14.685,
+   "words": [
+    {
+     "w": "Mr.",
+     "t": 8.68
+    },
+    {
+     "w": "Vane",
+     "t": 8.918
+    },
+    {
+     "w": "runs",
+     "t": 9.181
+    },
+    {
+     "w": "out",
+     "t": 9.443
+    },
+    {
+     "w": "of",
+     "t": 9.681
+    },
+    {
+     "w": "his",
+     "t": 9.894
+    },
+    {
+     "w": "antique",
+     "t": 10.132
+    },
+    {
+     "w": "shop.",
+     "t": 10.633
+    },
+    {
+     "w": "He",
+     "t": 10.92
+    },
+    {
+     "w": "shouts:",
+     "t": 11.133
+    },
+    {
+     "w": "\"Thieves!",
+     "t": 11.469
+    },
+    {
+     "w": "They",
+     "t": 12.019
+    },
+    {
+     "w": "smashed",
+     "t": 12.281
+    },
+    {
+     "w": "my",
+     "t": 12.782
+    },
+    {
+     "w": "window",
+     "t": 12.995
+    },
+    {
+     "w": "and",
+     "t": 13.471
+    },
+    {
+     "w": "took",
+     "t": 13.709
+    },
+    {
+     "w": "the",
+     "t": 13.971
+    },
+    {
+     "w": "ruby!\"",
+     "t": 14.209
+    }
+   ]
+  },
+  {
+   "key": "case",
+   "text": "Inside, the ruby's glass case stands open. Empty.",
+   "start": 15.135,
+   "end": 18.057,
+   "words": [
+    {
+     "w": "Inside,",
+     "t": 15.135
+    },
+    {
+     "w": "the",
+     "t": 15.699
+    },
+    {
+     "w": "ruby's",
+     "t": 15.923
+    },
+    {
+     "w": "glass",
+     "t": 16.372
+    },
+    {
+     "w": "case",
+     "t": 16.642
+    },
+    {
+     "w": "stands",
+     "t": 16.89
+    },
+    {
+     "w": "open.",
+     "t": 17.183
+    },
+    {
+     "w": "Empty.",
+     "t": 17.608
+    }
+   ]
+  },
+  {
+   "key": "three",
+   "text": "Within a minute, three people are there.",
+   "start": 18.507,
+   "end": 20.121,
+   "words": [
+    {
+     "w": "Within",
+     "t": 18.507
+    },
+    {
+     "w": "a",
+     "t": 18.805
+    },
+    {
+     "w": "minute,",
+     "t": 18.923
+    },
+    {
+     "w": "three",
+     "t": 19.298
+    },
+    {
+     "w": "people",
+     "t": 19.478
+    },
+    {
+     "w": "are",
+     "t": 19.776
+    },
+    {
+     "w": "there.",
+     "t": 19.925
+    }
+   ]
+  },
+  {
+   "key": "looks",
+   "text": "Holmes walked up the street. He looked at the pavement, and he knew.",
+   "start": 20.571,
+   "end": 23.636,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 20.571
+    },
+    {
+     "w": "walked",
+     "t": 20.9
+    },
+    {
+     "w": "up",
+     "t": 21.229
+    },
+    {
+     "w": "the",
+     "t": 21.377
+    },
+    {
+     "w": "street.",
+     "t": 21.541
+    },
+    {
+     "w": "He",
+     "t": 21.774
+    },
+    {
+     "w": "looked",
+     "t": 21.921
+    },
+    {
+     "w": "at",
+     "t": 22.251
+    },
+    {
+     "w": "the",
+     "t": 22.398
+    },
+    {
+     "w": "pavement,",
+     "t": 22.563
+    },
+    {
+     "w": "and",
+     "t": 23.125
+    },
+    {
+     "w": "he",
+     "t": 23.289
+    },
+    {
+     "w": "knew.",
+     "t": 23.437
+    }
+   ]
+  },
+  {
+   "key": "knew",
+   "text": "He knew. Will you?",
+   "start": 23.986,
+   "end": 24.812,
+   "words": [
+    {
+     "w": "He",
+     "t": 23.986
+    },
+    {
+     "w": "knew.",
+     "t": 24.157
+    },
+    {
+     "w": "Will",
+     "t": 24.389
+    },
+    {
+     "w": "you?",
+     "t": 24.6
+    }
+   ]
+  },
+  {
+   "key": "coyle",
+   "text": "First, Mr. Coyle, the night watchman.",
+   "start": 25.362,
+   "end": 27.301,
+   "words": [
+    {
+     "w": "First,",
+     "t": 25.362
+    },
+    {
+     "w": "Mr.",
+     "t": 25.708
+    },
+    {
+     "w": "Coyle,",
+     "t": 25.909
+    },
+    {
+     "w": "the",
+     "t": 26.394
+    },
+    {
+     "w": "night",
+     "t": 26.595
+    },
+    {
+     "w": "watchman.",
+     "t": 26.837
+    }
+   ]
+  },
+  {
+   "key": "coyle2",
+   "text": "He said: \"I was on my rounds. I heard the crash and ran. There was glass all over my boots.\"",
+   "start": 27.601,
+   "end": 32.754,
+   "words": [
+    {
+     "w": "He",
+     "t": 27.601
+    },
+    {
+     "w": "said:",
+     "t": 27.811
+    },
+    {
+     "w": "\"I",
+     "t": 28.093
+    },
+    {
+     "w": "was",
+     "t": 28.303
+    },
+    {
+     "w": "on",
+     "t": 28.537
+    },
+    {
+     "w": "my",
+     "t": 28.746
+    },
+    {
+     "w": "rounds.",
+     "t": 28.956
+    },
+    {
+     "w": "I",
+     "t": 29.287
+    },
+    {
+     "w": "heard",
+     "t": 29.472
+    },
+    {
+     "w": "the",
+     "t": 29.754
+    },
+    {
+     "w": "crash",
+     "t": 29.988
+    },
+    {
+     "w": "and",
+     "t": 30.27
+    },
+    {
+     "w": "ran.",
+     "t": 30.504
+    },
+    {
+     "w": "There",
+     "t": 30.762
+    },
+    {
+     "w": "was",
+     "t": 31.044
+    },
+    {
+     "w": "glass",
+     "t": 31.278
+    },
+    {
+     "w": "all",
+     "t": 31.56
+    },
+    {
+     "w": "over",
+     "t": 31.794
+    },
+    {
+     "w": "my",
+     "t": 32.214
+    },
+    {
+     "w": "boots.\"",
+     "t": 32.423
+    }
+   ]
+  },
+  {
+   "key": "wren",
+   "text": "Then Miss Wren, the lodger upstairs.",
+   "start": 33.254,
+   "end": 35.181,
+   "words": [
+    {
+     "w": "Then",
+     "t": 33.254
+    },
+    {
+     "w": "Miss",
+     "t": 33.487
+    },
+    {
+     "w": "Wren,",
+     "t": 33.719
+    },
+    {
+     "w": "the",
+     "t": 34.061
+    },
+    {
+     "w": "lodger",
+     "t": 34.272
+    },
+    {
+     "w": "upstairs.",
+     "t": 34.693
+    }
+   ]
+  },
+  {
+   "key": "wren2",
+   "text": "She said: \"I came down the back stairs when I heard it. Yes, I owe him rent. That's no crime.\"",
+   "start": 35.481,
+   "end": 40.46,
+   "words": [
+    {
+     "w": "She",
+     "t": 35.481
+    },
+    {
+     "w": "said:",
+     "t": 35.707
+    },
+    {
+     "w": "\"I",
+     "t": 35.981
+    },
+    {
+     "w": "came",
+     "t": 36.184
+    },
+    {
+     "w": "down",
+     "t": 36.434
+    },
+    {
+     "w": "the",
+     "t": 36.685
+    },
+    {
+     "w": "back",
+     "t": 36.911
+    },
+    {
+     "w": "stairs",
+     "t": 37.161
+    },
+    {
+     "w": "when",
+     "t": 37.458
+    },
+    {
+     "w": "I",
+     "t": 37.709
+    },
+    {
+     "w": "heard",
+     "t": 37.888
+    },
+    {
+     "w": "it.",
+     "t": 38.162
+    },
+    {
+     "w": "Yes,",
+     "t": 38.389
+    },
+    {
+     "w": "I",
+     "t": 38.733
+    },
+    {
+     "w": "owe",
+     "t": 38.913
+    },
+    {
+     "w": "him",
+     "t": 39.139
+    },
+    {
+     "w": "rent.",
+     "t": 39.366
+    },
+    {
+     "w": "That's",
+     "t": 39.64
+    },
+    {
+     "w": "no",
+     "t": 39.937
+    },
+    {
+     "w": "crime.\"",
+     "t": 40.14
+    }
+   ]
+  },
+  {
+   "key": "vane3",
+   "text": "Finally, Mr. Vane.",
+   "start": 40.96,
+   "end": 41.978,
+   "words": [
+    {
+     "w": "Finally,",
+     "t": 40.96
+    },
+    {
+     "w": "Mr.",
+     "t": 41.571
+    },
+    {
+     "w": "Vane.",
+     "t": 41.755
+    }
+   ]
+  },
+  {
+   "key": "vane4",
+   "text": "He said: \"I was fast asleep upstairs. They came from the street. Look at my window!\"",
+   "start": 42.278,
+   "end": 46.673,
+   "words": [
+    {
+     "w": "He",
+     "t": 42.278
+    },
+    {
+     "w": "said:",
+     "t": 42.473
+    },
+    {
+     "w": "\"I",
+     "t": 42.735
+    },
+    {
+     "w": "was",
+     "t": 42.929
+    },
+    {
+     "w": "fast",
+     "t": 43.147
+    },
+    {
+     "w": "asleep",
+     "t": 43.386
+    },
+    {
+     "w": "upstairs.",
+     "t": 43.82
+    },
+    {
+     "w": "They",
+     "t": 44.322
+    },
+    {
+     "w": "came",
+     "t": 44.562
+    },
+    {
+     "w": "from",
+     "t": 44.801
+    },
+    {
+     "w": "the",
+     "t": 45.041
+    },
+    {
+     "w": "street.",
+     "t": 45.258
+    },
+    {
+     "w": "Look",
+     "t": 45.565
+    },
+    {
+     "w": "at",
+     "t": 45.805
+    },
+    {
+     "w": "my",
+     "t": 45.999
+    },
+    {
+     "w": "window!\"",
+     "t": 46.194
+    }
+   ]
+  },
+  {
+   "key": "turn",
+   "text": "Holmes has already named the thief. Your turn. Who took the ruby?",
+   "start": 47.123,
+   "end": 50.717,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 47.123
+    },
+    {
+     "w": "has",
+     "t": 47.538
+    },
+    {
+     "w": "already",
+     "t": 47.746
+    },
+    {
+     "w": "named",
+     "t": 48.326
+    },
+    {
+     "w": "the",
+     "t": 48.72
+    },
+    {
+     "w": "thief.",
+     "t": 48.927
+    },
+    {
+     "w": "Your",
+     "t": 49.199
+    },
+    {
+     "w": "turn.",
+     "t": 49.428
+    },
+    {
+     "w": "Who",
+     "t": 49.679
+    },
+    {
+     "w": "took",
+     "t": 49.887
+    },
+    {
+     "w": "the",
+     "t": 50.116
+    },
+    {
+     "w": "ruby?",
+     "t": 50.323
+    }
+   ]
+  },
+  {
+   "key": "drop",
+   "text": "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   "start": 59.317,
+   "end": 64.729,
+   "words": [
+    {
+     "w": "Drop",
+     "t": 59.317
+    },
+    {
+     "w": "a",
+     "t": 59.53
+    },
+    {
+     "w": "name",
+     "t": 59.683
+    },
+    {
+     "w": "in",
+     "t": 59.896
+    },
+    {
+     "w": "the",
+     "t": 60.068
+    },
+    {
+     "w": "comments.",
+     "t": 60.261
+    },
+    {
+     "w": "Get",
+     "t": 60.707
+    },
+    {
+     "w": "it",
+     "t": 60.9
+    },
+    {
+     "w": "right,",
+     "t": 61.072
+    },
+    {
+     "w": "and",
+     "t": 61.405
+    },
+    {
+     "w": "you're",
+     "t": 61.598
+    },
+    {
+     "w": "as",
+     "t": 61.85
+    },
+    {
+     "w": "sharp",
+     "t": 62.023
+    },
+    {
+     "w": "as",
+     "t": 62.256
+    },
+    {
+     "w": "Holmes.",
+     "t": 62.429
+    },
+    {
+     "w": "Get",
+     "t": 62.834
+    },
+    {
+     "w": "it",
+     "t": 63.027
+    },
+    {
+     "w": "wrong,",
+     "t": 63.2
+    },
+    {
+     "w": "and",
+     "t": 63.533
+    },
+    {
+     "w": "everyone",
+     "t": 63.725
+    },
+    {
+     "w": "will",
+     "t": 64.284
+    },
+    {
+     "w": "know.",
+     "t": 64.497
+    }
+   ]
+  },
+  {
+   "key": "pinned",
+   "text": "His answer is pinned. No peeking.",
+   "start": 65.079,
+   "end": 67.05,
+   "words": [
+    {
+     "w": "His",
+     "t": 65.079
+    },
+    {
+     "w": "answer",
+     "t": 65.296
+    },
+    {
+     "w": "is",
+     "t": 65.729
+    },
+    {
+     "w": "pinned.",
+     "t": 65.923
+    },
+    {
+     "w": "No",
+     "t": 66.378
+    },
+    {
+     "w": "peeking.",
+     "t": 66.572
+    }
+   ]
+  },
+  {
+   "key": "follow",
+   "text": "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   "start": 67.5,
+   "end": 71.014,
+   "words": [
+    {
+     "w": "Follow,",
+     "t": 67.5
+    },
+    {
+     "w": "and",
+     "t": 68.013
+    },
+    {
+     "w": "keep",
+     "t": 68.217
+    },
+    {
+     "w": "score",
+     "t": 68.442
+    },
+    {
+     "w": "against",
+     "t": 68.688
+    },
+    {
+     "w": "Holmes.",
+     "t": 69.116
+    },
+    {
+     "w": "Tomorrow's",
+     "t": 69.545
+    },
+    {
+     "w": "case",
+     "t": 70.178
+    },
+    {
+     "w": "is",
+     "t": 70.403
+    },
+    {
+     "w": "harder.",
+     "t": 70.585
+    }
+   ]
+  }
+ ]
+}
