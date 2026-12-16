@@ -456,7 +456,7 @@ put(music, END - 0.1, pad([mtof(50), mtof(57), mtof(62), mtof(65)], DUR - END + 
 put(sfx, 0.05, whoosh(0.4, 300, 4000, 0.7), 0.12)
 put(sfx, WT('dare', 'holmes') + 0.05, sting((74, 77, 81), 38), 0.24)
 put(sfx, C['CUTS'][0] - 0.25, whoosh(0.35, 400, 5000, 0.8), 0.1)
-cicadas(0.0, C['CASECUT'], 0.035)
+# cicadas(0.0, C['CASECUT'], 0.035)   # cut: the insect buzz read as noise
 # 1. the hottest day
 put(sfx, C['THERMO0'] + 0.15, slide(0.9, True), 0.07, 0.3)
 put(sfx, C['THERMO0'] + 1.0, bell(mtof(93), 0.6), 0.06, 0.3)
@@ -465,7 +465,7 @@ pant(C['DOGSHOT'] + 0.1, C['CASECUT'], 0.08)
 put(sfx, C['CASECUT'], mix_(thump(60, 0.4), bell(mtof(62), 1.2) * 0.4), 0.3)
 put(sfx, C['LADYCUT'] + 0.05, sting((75, 79, 74), 39), 0.18)
 # 3. the gates
-cicadas(C['GATECUT'], C['IN0'] + 1.0, 0.03, -0.2)
+# cicadas(C['GATECUT'], C['IN0'] + 1.0, 0.03, -0.2)   # cut: the insect buzz read as noise
 chain(C['GATECUT'] + 0.1, 6, 0.14); put(sfx, C['GATECUT'] + 0.6, padlock(), 0.22, 0.2)
 # 4. Holmes arrives
 gravel(C['IN0'] + 0.05, C['IN1'] + 0.1, 0.42, 0.16)
@@ -479,19 +479,19 @@ for s0, st in ((C['S1'], C['S1T']), (C['S2'], C['S2T']), (C['S3'], C['S3T'])):
     put(sfx, s0 + 0.02, stamp(), 0.16)
     put(sfx, st - 0.15, whoosh(0.25, 600, 6000, 0.8), 0.08)
 # the pool: water, and the ice is loud enough to hear
-cicadas(C['S1'], C['S2'], 0.025, -0.3)
+# cicadas(C['S1'], C['S2'], 0.025, -0.3)   # cut: the insect buzz read as noise
 water(C['S1'], C['S2'], 0.035)
 for k in range(3): put(sfx, C['LEMW'] + 0.05 + k * 0.13, clink(rng.uniform(3600, 4400)), 0.13, -0.15)
 put(sfx, C['MOVED'] + 0.4, band(noise(0.3), 1500, 5000) * np.sin(np.pi * tt(0.3) / 0.3) ** 2, 0.04, -0.2)
 # the hedge: snip, snip
-cicadas(C['S2'], C['S3'], 0.025, 0.3)
+# cicadas(C['S2'], C['S3'], 0.025, 0.3)   # cut: the insect buzz read as noise
 for tb in np.arange(C['S2'] + 0.4, C['S3'] - 0.3, 0.55):
     if abs(tb - C['ASKY'] - 0.3) > 0.5: put(sfx, tb, snip(), 0.11, 0.2)
 for k in range(3): put(sfx, C['S2'] + 0.6 + k * 1.7, rustle(0.4), 0.04, 0.4)
 # the kitchen: the ovens, the keys
 oven(C['S3'], GRID + 0.2, 0.06)
 KJ = C['WIPE0'] + 0.1; keys_()
-put(sfx, C['S3T'] + 0.3, band(noise(1.2), 2500, 9000) * np.minimum(1, tt(1.2) / 0.2) * np.exp(-1.5 * tt(1.2)), 0.03, 0.4)   # sizzle
+# put(sfx, C['S3T'] + 0.3, band(noise(1.2), 2500, 9000) * np.minimum(1, tt(1.2) / 0.2) * np.exp(-1.5 * tt(1.2)), 0.03, 0.4)   # sizzle
 # 6. who took it? the grid, the countdown
 for i in range(3): put(sfx, GRID + i * 0.12, whoosh(0.35, 500, 7000, 0.6), 0.15, -0.3 + 0.3 * i)
 for i in range(3): put(sfx, GRID + i * 0.12 + 0.4, thump(120, 0.1), 0.12)
@@ -508,7 +508,7 @@ put(sfx, WT('drop', 'wrong') - 0.02, pop(420, 260, 0.1), 0.12)
 put(sfx, C['PIN'] + 0.05, pop(700, 1300, 0.07), 0.2); put(sfx, C['PIN'] + 0.1, sparkle(), 0.08)
 # 8. the walk away
 put(sfx, END - 0.25, whoosh(0.4, 400, 6000, 0.85), 0.18)
-cicadas(END, DUR + 1.5, 0.03)
+# cicadas(END, DUR + 1.5, 0.03)   # cut: the insect buzz read as noise
 gravel(C['HW0'] + 0.1, C['HW1'], 0.45, 0.09)
 put(sfx, C['TIP0'] + 0.1, sparkle(), 0.06)
 # ------------------------------------------------------------------ duck the music under the voice, write
