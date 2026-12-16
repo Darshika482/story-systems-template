@@ -44,8 +44,8 @@ characters, cases and wording are not reused.
 5. **The answer is never in the video.** It goes in the pinned comment, in
    Holmes's voice, in three or four sentences.
 6. **Narration stays short.** Lines are five to twelve words. The suspects
-   speak in quotes ("He said: ..."), read by the narrator voice (`am_fenrir`,
-   speed 1.1).
+   speak in quotes ("He said: ..."), read by the narrator voice (`am_michael`,
+   speed 1.15, the episode 1 narrator).
 7. **Escalate across the series:** "Tomorrow's case is harder" has to be true.
    Start with one strong clue, and later add cases that need two clues put
    together.
