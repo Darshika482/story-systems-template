@@ -1,0 +1,941 @@
+{
+ "duration": 71.0,
+ "chunks": [
+  {
+   "key": "dare",
+   "text": "Think you can beat Sherlock Holmes?",
+   "start": 0.25,
+   "end": 1.861,
+   "words": [
+    {
+     "w": "Think",
+     "t": 0.25
+    },
+    {
+     "w": "you",
+     "t": 0.476
+    },
+    {
+     "w": "can",
+     "t": 0.663
+    },
+    {
+     "w": "beat",
+     "t": 0.849
+    },
+    {
+     "w": "Sherlock",
+     "t": 1.056
+    },
+    {
+     "w": "Holmes?",
+     "t": 1.468
+    }
+   ]
+  },
+  {
+   "key": "two",
+   "text": "The last case took one clue. This one takes two.",
+   "start": 2.361,
+   "end": 5.059,
+   "words": [
+    {
+     "w": "The",
+     "t": 2.361
+    },
+    {
+     "w": "last",
+     "t": 2.594
+    },
+    {
+     "w": "case",
+     "t": 2.85
+    },
+    {
+     "w": "took",
+     "t": 3.106
+    },
+    {
+     "w": "one",
+     "t": 3.362
+    },
+    {
+     "w": "clue.",
+     "t": 3.594
+    },
+    {
+     "w": "This",
+     "t": 3.874
+    },
+    {
+     "w": "one",
+     "t": 4.13
+    },
+    {
+     "w": "takes",
+     "t": 4.362
+    },
+    {
+     "w": "two.",
+     "t": 4.803
+    }
+   ]
+  },
+  {
+   "key": "snow",
+   "text": "Snow fell all night on the Pine Lodge, and stopped at six.",
+   "start": 5.659,
+   "end": 8.74,
+   "words": [
+    {
+     "w": "Snow",
+     "t": 5.659
+    },
+    {
+     "w": "fell",
+     "t": 5.897
+    },
+    {
+     "w": "all",
+     "t": 6.136
+    },
+    {
+     "w": "night",
+     "t": 6.353
+    },
+    {
+     "w": "on",
+     "t": 6.614
+    },
+    {
+     "w": "the",
+     "t": 6.808
+    },
+    {
+     "w": "Pine",
+     "t": 7.024
+    },
+    {
+     "w": "Lodge,",
+     "t": 7.263
+    },
+    {
+     "w": "and",
+     "t": 7.636
+    },
+    {
+     "w": "stopped",
+     "t": 7.852
+    },
+    {
+     "w": "at",
+     "t": 8.308
+    },
+    {
+     "w": "six.",
+     "t": 8.502
+    }
+   ]
+  },
+  {
+   "key": "rule",
+   "text": "Every step since then is still in the snow.",
+   "start": 9.14,
+   "end": 11.122,
+   "words": [
+    {
+     "w": "Every",
+     "t": 9.14
+    },
+    {
+     "w": "step",
+     "t": 9.598
+    },
+    {
+     "w": "since",
+     "t": 9.793
+    },
+    {
+     "w": "then",
+     "t": 10.006
+    },
+    {
+     "w": "is",
+     "t": 10.202
+    },
+    {
+     "w": "still",
+     "t": 10.36
+    },
+    {
+     "w": "in",
+     "t": 10.574
+    },
+    {
+     "w": "the",
+     "t": 10.732
+    },
+    {
+     "w": "snow.",
+     "t": 10.909
+    }
+   ]
+  },
+  {
+   "key": "fox",
+   "text": "At seven, the Snow Fox hung in the cabin across the yard.",
+   "start": 11.722,
+   "end": 14.663,
+   "words": [
+    {
+     "w": "At",
+     "t": 11.722
+    },
+    {
+     "w": "seven,",
+     "t": 11.892
+    },
+    {
+     "w": "the",
+     "t": 12.35
+    },
+    {
+     "w": "Snow",
+     "t": 12.539
+    },
+    {
+     "w": "Fox",
+     "t": 12.749
+    },
+    {
+     "w": "hung",
+     "t": 12.938
+    },
+    {
+     "w": "in",
+     "t": 13.147
+    },
+    {
+     "w": "the",
+     "t": 13.317
+    },
+    {
+     "w": "cabin",
+     "t": 13.507
+    },
+    {
+     "w": "across",
+     "t": 13.866
+    },
+    {
+     "w": "the",
+     "t": 14.245
+    },
+    {
+     "w": "yard.",
+     "t": 14.435
+    }
+   ]
+  },
+  {
+   "key": "empty",
+   "text": "At eight, the frame was empty.",
+   "start": 15.013,
+   "end": 16.371,
+   "words": [
+    {
+     "w": "At",
+     "t": 15.013
+    },
+    {
+     "w": "eight,",
+     "t": 15.169
+    },
+    {
+     "w": "the",
+     "t": 15.468
+    },
+    {
+     "w": "frame",
+     "t": 15.641
+    },
+    {
+     "w": "was",
+     "t": 15.851
+    },
+    {
+     "w": "empty.",
+     "t": 16.024
+    }
+   ]
+  },
+  {
+   "key": "trails",
+   "text": "Two trails cross the yard. One to the woodpile. One to the cabin, and back.",
+   "start": 16.971,
+   "end": 21.134,
+   "words": [
+    {
+     "w": "Two",
+     "t": 16.971
+    },
+    {
+     "w": "trails",
+     "t": 17.189
+    },
+    {
+     "w": "cross",
+     "t": 17.474
+    },
+    {
+     "w": "the",
+     "t": 17.736
+    },
+    {
+     "w": "yard.",
+     "t": 17.954
+    },
+    {
+     "w": "One",
+     "t": 18.216
+    },
+    {
+     "w": "to",
+     "t": 18.434
+    },
+    {
+     "w": "the",
+     "t": 18.629
+    },
+    {
+     "w": "woodpile.",
+     "t": 18.846
+    },
+    {
+     "w": "One",
+     "t": 19.499
+    },
+    {
+     "w": "to",
+     "t": 19.716
+    },
+    {
+     "w": "the",
+     "t": 19.911
+    },
+    {
+     "w": "cabin,",
+     "t": 20.129
+    },
+    {
+     "w": "and",
+     "t": 20.654
+    },
+    {
+     "w": "back.",
+     "t": 20.871
+    }
+   ]
+  },
+  {
+   "key": "read",
+   "text": "Holmes read the tracks, then asked three questions.",
+   "start": 21.734,
+   "end": 24.127,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 21.734
+    },
+    {
+     "w": "read",
+     "t": 22.115
+    },
+    {
+     "w": "the",
+     "t": 22.326
+    },
+    {
+     "w": "tracks,",
+     "t": 22.516
+    },
+    {
+     "w": "then",
+     "t": 22.865
+    },
+    {
+     "w": "asked",
+     "t": 23.075
+    },
+    {
+     "w": "three",
+     "t": 23.437
+    },
+    {
+     "w": "questions.",
+     "t": 23.667
+    }
+   ]
+  },
+  {
+   "key": "knew",
+   "text": "By the third answer, he knew. Will you?",
+   "start": 24.427,
+   "end": 26.275,
+   "words": [
+    {
+     "w": "By",
+     "t": 24.427
+    },
+    {
+     "w": "the",
+     "t": 24.594
+    },
+    {
+     "w": "third",
+     "t": 24.78
+    },
+    {
+     "w": "answer,",
+     "t": 25.004
+    },
+    {
+     "w": "he",
+     "t": 25.473
+    },
+    {
+     "w": "knew.",
+     "t": 25.64
+    },
+    {
+     "w": "Will",
+     "t": 25.865
+    },
+    {
+     "w": "you?",
+     "t": 26.07
+    }
+   ]
+  },
+  {
+   "key": "hart",
+   "text": "First, Colonel Hart.",
+   "start": 26.975,
+   "end": 27.892,
+   "words": [
+    {
+     "w": "First,",
+     "t": 26.975
+    },
+    {
+     "w": "Colonel",
+     "t": 27.252
+    },
+    {
+     "w": "Hart.",
+     "t": 27.699
+    }
+   ]
+  },
+  {
+   "key": "hart2",
+   "text": "He said: \"I've been by the fire since six. With this leg, I don't go out in the snow.\"",
+   "start": 28.192,
+   "end": 32.488,
+   "words": [
+    {
+     "w": "He",
+     "t": 28.192
+    },
+    {
+     "w": "said:",
+     "t": 28.379
+    },
+    {
+     "w": "\"I've",
+     "t": 28.632
+    },
+    {
+     "w": "been",
+     "t": 28.884
+    },
+    {
+     "w": "by",
+     "t": 29.115
+    },
+    {
+     "w": "the",
+     "t": 29.302
+    },
+    {
+     "w": "fire",
+     "t": 29.511
+    },
+    {
+     "w": "since",
+     "t": 29.742
+    },
+    {
+     "w": "six.",
+     "t": 29.994
+    },
+    {
+     "w": "With",
+     "t": 30.225
+    },
+    {
+     "w": "this",
+     "t": 30.455
+    },
+    {
+     "w": "leg,",
+     "t": 30.686
+    },
+    {
+     "w": "I",
+     "t": 31.003
+    },
+    {
+     "w": "don't",
+     "t": 31.169
+    },
+    {
+     "w": "go",
+     "t": 31.421
+    },
+    {
+     "w": "out",
+     "t": 31.609
+    },
+    {
+     "w": "in",
+     "t": 31.818
+    },
+    {
+     "w": "the",
+     "t": 32.005
+    },
+    {
+     "w": "snow.\"",
+     "t": 32.214
+    }
+   ]
+  },
+  {
+   "key": "kit",
+   "text": "Then Kit, the ski instructor.",
+   "start": 33.188,
+   "end": 34.673,
+   "words": [
+    {
+     "w": "Then",
+     "t": 33.188
+    },
+    {
+     "w": "Kit,",
+     "t": 33.397
+    },
+    {
+     "w": "the",
+     "t": 33.685
+    },
+    {
+     "w": "ski",
+     "t": 33.875
+    },
+    {
+     "w": "instructor.",
+     "t": 34.065
+    }
+   ]
+  },
+  {
+   "key": "kit2",
+   "text": "She said: \"I fetched firewood at half six. Since then, I've been waxing skis.\"",
+   "start": 34.973,
+   "end": 39.024,
+   "words": [
+    {
+     "w": "She",
+     "t": 34.973
+    },
+    {
+     "w": "said:",
+     "t": 35.18
+    },
+    {
+     "w": "\"I",
+     "t": 35.43
+    },
+    {
+     "w": "fetched",
+     "t": 35.616
+    },
+    {
+     "w": "firewood",
+     "t": 36.052
+    },
+    {
+     "w": "at",
+     "t": 36.652
+    },
+    {
+     "w": "half",
+     "t": 36.838
+    },
+    {
+     "w": "six.",
+     "t": 37.066
+    },
+    {
+     "w": "Since",
+     "t": 37.295
+    },
+    {
+     "w": "then,",
+     "t": 37.545
+    },
+    {
+     "w": "I've",
+     "t": 37.881
+    },
+    {
+     "w": "been",
+     "t": 38.11
+    },
+    {
+     "w": "waxing",
+     "t": 38.338
+    },
+    {
+     "w": "skis.\"",
+     "t": 38.753
+    }
+   ]
+  },
+  {
+   "key": "vane",
+   "text": "Finally, Mr. Vane, the art dealer.",
+   "start": 39.724,
+   "end": 41.577,
+   "words": [
+    {
+     "w": "Finally,",
+     "t": 39.724
+    },
+    {
+     "w": "Mr.",
+     "t": 40.335
+    },
+    {
+     "w": "Vane,",
+     "t": 40.52
+    },
+    {
+     "w": "the",
+     "t": 40.819
+    },
+    {
+     "w": "art",
+     "t": 41.004
+    },
+    {
+     "w": "dealer.",
+     "t": 41.188
+    }
+   ]
+  },
+  {
+   "key": "vane2",
+   "text": "He said: \"I've been packing since six. I haven't set foot outside.\"",
+   "start": 41.877,
+   "end": 45.187,
+   "words": [
+    {
+     "w": "He",
+     "t": 41.877
+    },
+    {
+     "w": "said:",
+     "t": 42.06
+    },
+    {
+     "w": "\"I've",
+     "t": 42.308
+    },
+    {
+     "w": "been",
+     "t": 42.556
+    },
+    {
+     "w": "packing",
+     "t": 42.782
+    },
+    {
+     "w": "since",
+     "t": 43.213
+    },
+    {
+     "w": "six.",
+     "t": 43.461
+    },
+    {
+     "w": "I",
+     "t": 43.687
+    },
+    {
+     "w": "haven't",
+     "t": 43.85
+    },
+    {
+     "w": "set",
+     "t": 44.281
+    },
+    {
+     "w": "foot",
+     "t": 44.487
+    },
+    {
+     "w": "outside.\"",
+     "t": 44.713
+    }
+   ]
+  },
+  {
+   "key": "turn",
+   "text": "Holmes has already named the thief. Your turn. Who took the Snow Fox?",
+   "start": 45.787,
+   "end": 49.84,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 45.787
+    },
+    {
+     "w": "has",
+     "t": 46.247
+    },
+    {
+     "w": "already",
+     "t": 46.477
+    },
+    {
+     "w": "named",
+     "t": 47.119
+    },
+    {
+     "w": "the",
+     "t": 47.556
+    },
+    {
+     "w": "thief.",
+     "t": 47.786
+    },
+    {
+     "w": "Your",
+     "t": 48.087
+    },
+    {
+     "w": "turn.",
+     "t": 48.341
+    },
+    {
+     "w": "Who",
+     "t": 48.619
+    },
+    {
+     "w": "took",
+     "t": 48.849
+    },
+    {
+     "w": "the",
+     "t": 49.102
+    },
+    {
+     "w": "Snow",
+     "t": 49.332
+    },
+    {
+     "w": "Fox?",
+     "t": 49.586
+    }
+   ]
+  },
+  {
+   "key": "drop",
+   "text": "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   "start": 58.44,
+   "end": 63.852,
+   "words": [
+    {
+     "w": "Drop",
+     "t": 58.44
+    },
+    {
+     "w": "a",
+     "t": 58.653
+    },
+    {
+     "w": "name",
+     "t": 58.806
+    },
+    {
+     "w": "in",
+     "t": 59.019
+    },
+    {
+     "w": "the",
+     "t": 59.191
+    },
+    {
+     "w": "comments.",
+     "t": 59.384
+    },
+    {
+     "w": "Get",
+     "t": 59.83
+    },
+    {
+     "w": "it",
+     "t": 60.023
+    },
+    {
+     "w": "right,",
+     "t": 60.195
+    },
+    {
+     "w": "and",
+     "t": 60.528
+    },
+    {
+     "w": "you're",
+     "t": 60.721
+    },
+    {
+     "w": "as",
+     "t": 60.973
+    },
+    {
+     "w": "sharp",
+     "t": 61.146
+    },
+    {
+     "w": "as",
+     "t": 61.379
+    },
+    {
+     "w": "Holmes.",
+     "t": 61.552
+    },
+    {
+     "w": "Get",
+     "t": 61.957
+    },
+    {
+     "w": "it",
+     "t": 62.15
+    },
+    {
+     "w": "wrong,",
+     "t": 62.323
+    },
+    {
+     "w": "and",
+     "t": 62.656
+    },
+    {
+     "w": "everyone",
+     "t": 62.848
+    },
+    {
+     "w": "will",
+     "t": 63.407
+    },
+    {
+     "w": "know.",
+     "t": 63.62
+    }
+   ]
+  },
+  {
+   "key": "pinned",
+   "text": "His answer is pinned. No peeking.",
+   "start": 64.202,
+   "end": 66.173,
+   "words": [
+    {
+     "w": "His",
+     "t": 64.202
+    },
+    {
+     "w": "answer",
+     "t": 64.419
+    },
+    {
+     "w": "is",
+     "t": 64.852
+    },
+    {
+     "w": "pinned.",
+     "t": 65.046
+    },
+    {
+     "w": "No",
+     "t": 65.501
+    },
+    {
+     "w": "peeking.",
+     "t": 65.695
+    }
+   ]
+  },
+  {
+   "key": "follow",
+   "text": "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   "start": 66.773,
+   "end": 70.287,
+   "words": [
+    {
+     "w": "Follow,",
+     "t": 66.773
+    },
+    {
+     "w": "and",
+     "t": 67.286
+    },
+    {
+     "w": "keep",
+     "t": 67.49
+    },
+    {
+     "w": "score",
+     "t": 67.715
+    },
+    {
+     "w": "against",
+     "t": 67.961
+    },
+    {
+     "w": "Holmes.",
+     "t": 68.389
+    },
+    {
+     "w": "Tomorrow's",
+     "t": 68.818
+    },
+    {
+     "w": "case",
+     "t": 69.451
+    },
+    {
+     "w": "is",
+     "t": 69.676
+    },
+    {
+     "w": "harder.",
+     "t": 69.858
+    }
+   ]
+  }
+ ]
+}

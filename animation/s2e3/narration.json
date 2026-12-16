@@ -1,0 +1,107 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 0.25,
+ "tail": 0.5,
+ "align_fps": 30,
+ "chunks": [
+  [
+   "dare",
+   "Think you can beat Sherlock Holmes?",
+   0.5
+  ],
+  [
+   "two",
+   "The last case took one clue. This one takes two.",
+   0.6
+  ],
+  [
+   "snow",
+   "Snow fell all night on the Pine Lodge, and stopped at six.",
+   0.4
+  ],
+  [
+   "rule",
+   "Every step since then is still in the snow.",
+   0.6
+  ],
+  [
+   "fox",
+   "At seven, the Snow Fox hung in the cabin across the yard.",
+   0.35
+  ],
+  [
+   "empty",
+   "At eight, the frame was empty.",
+   0.6
+  ],
+  [
+   "trails",
+   "Two trails cross the yard. One to the woodpile. One to the cabin, and back.",
+   0.6
+  ],
+  [
+   "read",
+   "Holmes read the tracks, then asked three questions.",
+   0.3
+  ],
+  [
+   "knew",
+   "By the third answer, he knew. Will you?",
+   0.7
+  ],
+  [
+   "hart",
+   "First, Colonel Hart.",
+   0.3
+  ],
+  [
+   "hart2",
+   "He said: I've been by the fire since six. With this leg, I don't go out in the snow.",
+   0.7,
+   "He said: \"I've been by the fire since six. With this leg, I don't go out in the snow.\""
+  ],
+  [
+   "kit",
+   "Then Kit, the ski instructor.",
+   0.3
+  ],
+  [
+   "kit2",
+   "She said: I fetched firewood at half six. Since then, I've been waxing skis.",
+   0.7,
+   "She said: \"I fetched firewood at half six. Since then, I've been waxing skis.\""
+  ],
+  [
+   "vane",
+   "Finally, Mr. Vane, the art dealer.",
+   0.3
+  ],
+  [
+   "vane2",
+   "He said: I've been packing since six. I haven't set foot outside.",
+   0.6,
+   "He said: \"I've been packing since six. I haven't set foot outside.\""
+  ],
+  [
+   "turn",
+   "Holmes has already named the thief. Your turn. Who took the Snow Fox?",
+   8.6
+  ],
+  [
+   "drop",
+   "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   0.35
+  ],
+  [
+   "pinned",
+   "His answer is pinned. No peeking.",
+   0.6
+  ],
+  [
+   "follow",
+   "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   0.2
+  ]
+ ]
+}
