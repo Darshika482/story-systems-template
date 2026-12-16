@@ -69,7 +69,7 @@ const dCandle = buildCandle(scene, 0.2); dCandle.g.position.set(...add3_(D_DESK,
 // the cellar: Mr. Rook at the fuse box; his candle a stub on a barrel
 const rCandle = buildCandle(scene, 0.04); rCandle.g.position.set(...at(CEL, cellar.BARREL[0], cellar.BARREL[2], cellar.BARREL[1]));
 // the bar: three new candles in a row; Mrs. Crane's match and lamp; Holmes's own candle (a stub too: two hours)
-const BAR_C = [-0.42, 0, 0.42].map((x) => { const c = buildCandle(scene, 0.2); c.g.position.set(...at(BAR, x, 1.85, bar.BAR_TOP)); return c; });
+const BAR_C = [-0.28, 0, 0.28].map((x) => { const c = buildCandle(scene, 0.2); c.g.position.set(...at(BAR, x, 1.85, bar.BAR_TOP)); return c; });
 const match = buildMatch(scene); match.g.matrixAutoUpdate = false;
 const lamp = buildLamp(scene); lamp.g.matrixAutoUpdate = false;
 const hCandle = buildCandle(scene, 0.05); hCandle.g.matrixAutoUpdate = false;
@@ -201,7 +201,7 @@ const holmesSegs = [
     const up = ez(t, LIFT0, LIFT0 + 0.7, ease.cubicInOut);
     const lens = ez(t, LENS0, LENS0 + 0.5);
     return STAND(H_HOOK, 180, { expr: t > SMUG ? 'smug' : 'deducing', head: [lerp(10, -2, lens), lerp(-28, 0, lens), 0], chest: breathe(t), armL: { sh: [-6, 0, 10], el: -20 },
-      armR: { ik: [lerp(-0.2, -0.06, up), lerp(1.0, 1.42, up), lerp(0.3, 0.27, up)], pole: [-0.8, -0.6, -0.2] } });
+      armR: { ik: [lerp(-0.2, -0.12, up), lerp(1.0, 1.3, up), lerp(0.3, 0.22, up)], pole: [-0.8, -0.6, -0.2] } });
   }],
   [KNOCKW, (t) => {
     if (t < WALK1) return walk([xz(H_W0), xz(H_KN)], WALK0, WALK1, { expr: 'deducing', armR: candleLow, armL: noteHand }, { endYaw: 90 })(t);
@@ -212,7 +212,7 @@ const holmesSegs = [
   }, 0],
   [KNEW, (t) => {
     const lens = ez(t, LENS, LENS + 0.4);
-    return STAND(H_KNEW, lerp(90, 140, lens), { expr: t > LENS ? 'smug' : 'deducing', head: [lerp(4, 0, lens), lerp(-6, 34, lens), 0], chest: breathe(t), armL: noteHand,
+    return STAND(H_KNEW, lerp(90, 125, lens), { expr: t > LENS ? 'smug' : 'deducing', head: [lerp(4, 0, lens), lerp(-6, 30, lens), 0], chest: breathe(t), armL: noteHand,
       armR: { ik: [lerp(-0.2, -0.08, lens), lerp(1.02, 1.42, lens), lerp(0.3, 0.27, lens)], pole: [-0.8, -0.6, -0.2] } });
   }, 0],
   [S1, (t) => STAND(H_R2, yawTo(xz(H_R2), xz(F_SEAT)), { expr: 'deducing', armR: candleLow, armL: noteHand, head: [6, 0, 0], chest: breathe(t) }), 0],
@@ -228,7 +228,7 @@ const holmesSegs = [
 ];
 
 // Mrs. Crane: behind the bar; at ten, at the sideboard with her lamp, a hand to her cheek
-const CR_BAR = at(BAR, 0.0, 2.45), CR_BOX = at(BAR, 0.95, 3.85);
+const CR_BAR = at(BAR, 0.0, 2.45), CR_BOX = at(BAR, 0.6, 3.85);
 const wick = (i) => { const p = BAR_C[i].g.position; return [p[0], p[1] + BAR_C[i].top - 0.01, p[2]]; };
 const craneSegs = [
   [-9, (t) => {
@@ -266,7 +266,7 @@ const doveSegs = [[-9, (t) => {
     armR: { ik: [-0.08 + w, 0.81, 0.5], pole: [-0.8, -0.4, -0.4] }, armL: { ik: [0.22, 0.8, 0.42], pole: [0.8, -0.4, -0.4] } });
 }]];
 // Mr. Rook: at the fuse box, his left hand on the lever, turning to answer
-const RK = at(CEL, -1.72, 1.72);
+const RK = at(CEL, -1.78, 1.75);
 const rookSegs = [[-9, (t) => {
   const talk = talking(t, 'rook2');
   const turn = t > S3T - 0.3 ? 1 : 0.2;
@@ -280,38 +280,38 @@ const rookSegs = [[-9, (t) => {
 const S_ = ease.sineInOut;
 const SHOTS = [
   // think you can beat Sherlock Holmes? the corridor, his candle coming up to his face
-  [-9, { eye: at(COR, 0.06, 1.75, 1.5), look: at(COR, 0.08, H_HOOK[2] - COR[2], 1.45), fov: 36, ap: 2 }, { eye: at(COR, 0.06, 2.0, 1.52), look: at(COR, 0.08, H_HOOK[2] - COR[2], 1.5), fov: 33, ap: 2 }],
+  [-9, { eye: at(COR, 0.02, 1.2, 1.5), look: at(COR, 0.08, H_HOOK[2] - COR[2], 1.4), fov: 40, ap: 2 }, { eye: at(COR, 0.02, 1.45, 1.52), look: at(COR, 0.08, H_HOOK[2] - COR[2], 1.46), fov: 37, ap: 2 }],
   // yesterday was the warm-up: the inn on its hill, in the rain
   [EXTW, { eye: [-1.4, 1.2, -13], look: [0, 3.2, 6], fov: 46, ap: 0 }, { eye: [-1.1, 1.35, -10.5], look: [0, 3.3, 6], fov: 42, ap: 0 }],
   // a storm hits the Crane Inn: the sign
-  [SIGN, { eye: [1.55, 2.1, 1.6], look: [2.5, 2.35, 3.25], fov: 40, ap: 1.2 }, { eye: [1.65, 2.15, 1.85], look: [2.5, 2.38, 3.25], fov: 38, ap: 1.2 }],
+  [SIGN, { eye: [0.9, 1.75, 0.6], look: [2.5, 2.4, 3.25], fov: 42, ap: 1.2 }, { eye: [1.05, 1.8, 0.9], look: [2.5, 2.42, 3.25], fov: 40, ap: 1.2 }],
   // the lights go out: the bar
   [BARW, { eye: at(BAR, -0.4, -0.9, 1.6), look: at(BAR, 0.1, 2.3, 1.2), fov: 46, ap: 0 }, { eye: at(BAR, -0.32, -0.55, 1.58), look: at(BAR, 0.1, 2.3, 1.22), fov: 44, ap: 0 }],
   // a new candle for everyone, lit by her own hand
-  [LIGHT, { eye: at(BAR, 0.05, 0.72, 1.42), look: at(BAR, 0.0, 1.95, 1.22), fov: 40, ap: 1.2 }, { eye: at(BAR, 0.05, 0.88, 1.4), look: at(BAR, 0.0, 1.95, 1.22), fov: 38, ap: 1.2 }],
+  [LIGHT, { eye: at(BAR, 0.0, -0.05, 1.52), look: at(BAR, 0.0, 2.1, 1.36), fov: 42, ap: 1.2 }, { eye: at(BAR, 0.0, 0.12, 1.5), look: at(BAR, 0.0, 2.1, 1.37), fov: 40, ap: 1.2 }],
   // the river floods the bridge
   [BRIDGE, { eye: at(BR, -4.2, -6.2, 2.1), look: at(BR, 0.3, 1.0, 0.6), fov: 40, ap: 0 }, { eye: at(BR, -3.9, -5.7, 2.0), look: at(BR, 0.3, 1.0, 0.6), fov: 38, ap: 0 }],
   // at ten: Mrs. Crane with her lamp
-  [BOXW, { eye: at(BAR, 0.25, 2.55, 1.55), look: at(BAR, 1.15, 4.2, 1.28), fov: 42, ap: 1.2 }, { eye: at(BAR, 0.32, 2.72, 1.55), look: at(BAR, 1.15, 4.2, 1.28), fov: 40, ap: 1.2 }],
+  [BOXW, { eye: at(BAR, 0.84, 1.85, 1.66), look: at(BAR, 0.84, 4.2, 1.22), fov: 46, ap: 1.2 }, { eye: at(BAR, 0.84, 2.0, 1.65), look: at(BAR, 0.84, 4.2, 1.22), fov: 44, ap: 1.2 }],
   // forced open and empty: the box
-  [FORCED, { eye: at(BAR, 1.2, 3.75, 1.4), look: at(BAR, 1.5, 4.5, 1.06), fov: 36, ap: 1.5 }, { eye: at(BAR, 1.25, 3.88, 1.36), look: at(BAR, 1.52, 4.5, 1.06), fov: 34, ap: 1.5 }],
+  [FORCED, { eye: at(BAR, 1.38, 3.9, 1.78), look: at(BAR, 1.08, 4.5, 1.08), fov: 40, ap: 1.5 }, { eye: at(BAR, 1.36, 3.98, 1.74), look: at(BAR, 1.08, 4.5, 1.08), fov: 38, ap: 1.5 }],
   // Holmes was stranded here too: the corridor, the first door
-  [KNOCKW, { eye: at(COR, -0.55, 4.6, 1.55), look: at(COR, 0.1, 1.2, 1.3), fov: 46, ap: 0 }, { eye: at(COR, -0.5, 4.3, 1.55), look: at(COR, 0.25, 1.6, 1.35), fov: 42, ap: 0 }],
+  [KNOCKW, { eye: at(COR, -0.5, 4.7, 1.58), look: at(COR, 0.15, 1.2, 1.3), fov: 46, ap: 0 }, { eye: at(COR, -0.3, 4.45, 1.58), look: at(COR, 0.5, 1.9, 1.35), fov: 44, ap: 0 }],
   // by the third door, he knew. Will you?
-  [KNEW, { eye: at(COR, -0.5, 5.75, 1.65), look: at(COR, 0.3, 4.35, 1.58), fov: 38, ap: 2 }, { eye: at(COR, -0.52, 5.62, 1.66), look: at(COR, 0.3, 4.35, 1.6), fov: 35, ap: 2 }],
+  [KNEW, { eye: at(COR, 0.82, 3.15, 1.62), look: at(COR, 0.3, 4.35, 1.58), fov: 38, ap: 2 }, { eye: at(COR, 0.8, 3.3, 1.63), look: at(COR, 0.3, 4.35, 1.6), fov: 35, ap: 2 }],
   // suspect 1: room 2
   [S1, { eye: at(R2, 0.9, -0.9, 1.75), look: at(R2, -0.5, 2.1, 0.95), fov: 50, ap: 0 }, { eye: at(R2, 0.8, -0.7, 1.72), look: at(R2, -0.5, 2.1, 0.95), fov: 48, ap: 0 }],
-  [S1T, { eye: at(R2, -0.3, 0.55, 1.32), look: at(R2, -0.38, 2.3, 1.0), fov: 40, ap: 1.2 }, { eye: at(R2, -0.3, 0.75, 1.3), look: at(R2, -0.38, 2.3, 1.0), fov: 38, ap: 1.2 }],
+  [S1T, { eye: at(R2, -0.3, 0.45, 1.4), look: at(R2, -0.38, 2.3, 1.08), fov: 42, ap: 1.2 }, { eye: at(R2, -0.3, 0.65, 1.38), look: at(R2, -0.38, 2.3, 1.08), fov: 40, ap: 1.2 }],
   // suspect 2: room 3
   [S2, { eye: at(R3, 0.9, -0.9, 1.75), look: at(R3, -0.45, 2.1, 0.95), fov: 50, ap: 0 }, { eye: at(R3, 0.8, -0.7, 1.72), look: at(R3, -0.45, 2.1, 0.95), fov: 48, ap: 0 }],
   [S2T, { eye: at(R3, -0.3, 0.55, 1.32), look: at(R3, -0.33, 2.3, 1.0), fov: 40, ap: 1.2 }, { eye: at(R3, -0.3, 0.85, 1.3), look: at(R3, -0.33, 2.3, 1.0), fov: 37, ap: 1.2 }],
   // suspect 3: the cellar
   [S3, { eye: at(CEL, 1.1, -1.0, 1.75), look: at(CEL, -1.2, 1.8, 1.0), fov: 50, ap: 0 }, { eye: at(CEL, 1.0, -0.8, 1.72), look: at(CEL, -1.2, 1.8, 1.0), fov: 48, ap: 0 }],
-  [S3T, { eye: at(CEL, -1.2, 0.2, 1.48), look: at(CEL, -1.45, 1.9, 1.2), fov: 42, ap: 1.2 }, { eye: at(CEL, -1.22, 0.42, 1.46), look: at(CEL, -1.45, 1.9, 1.2), fov: 40, ap: 1.2 }],
+  [S3T, { eye: at(CEL, -1.45, -0.35, 1.62), look: at(CEL, -1.45, 1.75, 1.48), fov: 44, ap: 1.2 }, { eye: at(CEL, -1.45, -0.15, 1.62), look: at(CEL, -1.45, 1.75, 1.5), fov: 42, ap: 1.2 }],
   // the grid (the main camera rests; the panels have their own)
   [GRID, { eye: [0, 1.6, -12], look: [0, 1.6, 0], fov: 40 }, { eye: [0, 1.6, -12], look: [0, 1.6, 0], fov: 40 }],
   // tomorrow's case is harder: Holmes at the window, the storm outside; he blows out his candle
-  [END, { eye: at(COR, 0.45, 4.0, 1.55), look: at(COR, -0.55, 5.6, 1.5), fov: 40, ap: 1.5 }, { eye: at(COR, 0.4, 4.25, 1.56), look: at(COR, -0.55, 5.6, 1.52), fov: 36, ap: 1.5 }],
+  [END, { eye: at(COR, -0.1, 7.6, 1.6), look: at(COR, -0.6, 5.5, 1.45), fov: 42, ap: 1.5 }, { eye: at(COR, -0.14, 7.35, 1.6), look: at(COR, -0.6, 5.5, 1.47), fov: 39, ap: 1.5 }],
 ];
 const camKeys = [], CUTS = [];
 SHOTS.forEach(([t0, A, B], i) => {
@@ -328,9 +328,9 @@ const EXTERIOR = (t) => (t >= EXTW && t < BARW) || (t >= BRIDGE && t < BOXW);
 // the three panels: each its own camera, a slow drift; each candle sits in the same spot (left of the face)
 const PANEL_FOV = 23;
 const PANELS = [
-  { name: 'MR. FENWICK', a: { eye: at(R2, -0.62, 0.2, 1.22), look: at(R2, -0.62, 2.4, 1.02) }, b: { eye: at(R2, -0.62, 0.34, 1.22), look: at(R2, -0.62, 2.4, 1.02) }, focus: at(R2, -0.5, 2.2, 1.0) },
-  { name: 'MISS DOVE', a: { eye: at(R3, -0.57, 0.2, 1.22), look: at(R3, -0.57, 2.4, 1.02) }, b: { eye: at(R3, -0.57, 0.34, 1.22), look: at(R3, -0.57, 2.4, 1.02) }, focus: at(R3, -0.45, 2.2, 1.0) },
-  { name: 'MR. ROOK', a: { eye: at(CEL, -1.55, -0.2, 1.32), look: at(CEL, -1.55, 2.0, 1.12) }, b: { eye: at(CEL, -1.55, -0.06, 1.32), look: at(CEL, -1.55, 2.0, 1.12) }, focus: at(CEL, -1.5, 1.9, 1.1) },
+  { name: 'MR. FENWICK', a: { eye: at(R2, -0.62, 0.2, 1.3), look: at(R2, -0.62, 2.4, 1.1) }, b: { eye: at(R2, -0.62, 0.34, 1.3), look: at(R2, -0.62, 2.4, 1.1) }, focus: at(R2, -0.5, 2.2, 1.0) },
+  { name: 'MISS DOVE', a: { eye: at(R3, -0.57, 0.2, 1.3), look: at(R3, -0.57, 2.4, 1.1) }, b: { eye: at(R3, -0.57, 0.34, 1.3), look: at(R3, -0.57, 2.4, 1.1) }, focus: at(R3, -0.45, 2.2, 1.0) },
+  { name: 'MR. ROOK', a: { eye: at(CEL, -1.5, -0.75, 1.52), look: at(CEL, -1.5, 1.75, 1.4) }, b: { eye: at(CEL, -1.5, -0.6, 1.52), look: at(CEL, -1.5, 1.75, 1.4) }, focus: at(CEL, -1.6, 1.7, 1.4) },
 ];
 
 // ------------------------------------------------------------------ light & grade
@@ -364,7 +364,7 @@ function seek(t, panel = -1) {
   note.g.visible = t >= KNOCKW && t < GRID;
   if (note.g.visible) attach(note.g, holmes.parts.armL.hand, [0.0, -0.06, 0.05], [deg(-70), 0, deg(-10)], 1.25);
   else note.g.visible = false;
-  attach(hCandle.g, holmes.parts.armR.hand, [0.0, -0.085, 0.03], [0, 0, 0], 1);
+  attach(hCandle.g, holmes.parts.armR.hand, [0.0, -0.075, 0.03], [0, 0, 0], 0.78);
   hCandle.g.visible = t < GRID || t >= END;
   // the match: struck, carried candle to candle, shaken out
   match.g.visible = t >= STRIKE && t < LIT[2] + 0.4;
@@ -406,16 +406,16 @@ function seek(t, panel = -1) {
   const p = env.update(t, [[-1e6, pre], [1e6, pre]], { focus: cs.look, shadowSize: clamp(cs.dist * 0.9, 3.5, 14), sunDir: [0.35, 0.7, -0.62] });
   if (pre === 'storm') { env.hemi.intensity = p.hemiI * (1 + 2.6 * fl); env.sun.intensity = p.sunI * (1 + 3 * fl); }
   prac.begin();
-  const cl = (c, k, i, s) => { const f = c.set(t, k, s) ; prac.put(c.flameAt(), '#ffb866', 0.85 * k * (0.92 + 0.08 * f), 4.2, 1.3); };
+  const up = (p, k = 0.16) => [p[0], p[1] + k, p[2]];
   // the bar: the lamps before the power goes, then the three candles; at ten, her lamp
   if (barOn && t < BRIDGE) prac.put(at(BAR, 0, 1.9, 1.9), '#ffd9a0', 1.4, 7, 1.1);
-  if (t >= BOXW && t < KNOCKW) prac.put(lamp.flameAt(), '#ffb866', 1.1, 5, 1.2);
+  if (t >= BOXW && t < KNOCKW) prac.put(up(lamp.flameAt(), 0.2), '#ffb866', 0.8, 5, 1.2);
   if (match.g.visible) prac.put(wpos(match.flame), '#ffb060', 0.7 * (1 - ez(t, LIT[2] + 0.2, LIT[2] + 0.35)), 3, 1.3);
-  BAR_C.forEach((c, i) => { if (t >= BARW && t < BRIDGE && lit(i) > 0.01) prac.put(c.flameAt(), '#ffb866', 0.55 * Math.min(1, lit(i)), 3.5, 1.3); });
-  prac.put(fCandle.flameAt(), '#ffb866', 0.95, 4.2, 1.3);
-  prac.put(dCandle.flameAt(), '#ffb866', 0.95, 4.2, 1.3);
-  prac.put(rCandle.flameAt(), '#ffb866', 1.0, 4.4, 1.3);
-  if (hCandle.g.visible && out > 0.01) prac.put(hCandle.flameAt(), '#ffb866', 0.95 * out, 4.2, 1.3);
+  BAR_C.forEach((c, i) => { if (t >= BARW && t < BRIDGE && lit(i) > 0.01) prac.put(up(c.flameAt()), '#ffb866', 0.5 * Math.min(1, lit(i)), 3.5, 1.3); });
+  prac.put(up(fCandle.flameAt()), '#ffb866', 0.9, 4.2, 1.3);
+  prac.put(up(dCandle.flameAt()), '#ffb866', 0.9, 4.2, 1.3);
+  prac.put(up(rCandle.flameAt()), '#ffb866', 0.95, 4.4, 1.3);
+  if (hCandle.g.visible && out > 0.01) prac.put(up(hCandle.flameAt(), 0.2), '#ffb866', 0.7 * out, 4.2, 1.3);
   prac.put(at(COR, -0.9, 5.6, 1.6), '#a9c2ff', 2.4 * fl, 5, 1);                       // lightning through the corridor window
   prac.end();
   setRim(camera, [0.3, 0.6, 0.75], pre === 'storm' ? '#a9c2ff' : '#ffcf8a', pre === 'storm' ? 0.7 + fl : 0.5);

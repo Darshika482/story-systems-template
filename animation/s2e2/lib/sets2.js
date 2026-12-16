@@ -268,8 +268,8 @@ export function buildBar(parent, at) {
   const sb = group(g, [0.4, 0, D - 0.45]);
   add(sb, rbox(3.4, 0.95, 0.6, 0.03), wood, [0, 0.475, 0]);
   add(sb, rbox(3.5, 0.06, 0.66, 0.02), dark, [0, 0.98, 0]);
-  const box = group(g, [1.55, 1.01, D - 0.5], deg(-14));
-  const green = toon('#3d5a4a'), steel = toon('#b8bcc2');
+  const box = group(g, [1.15, 1.01, D - 0.5], deg(-14));
+  const green = toon('#4f7a5e'), steel = toon('#b8bcc2');
   add(box, rbox(0.36, 0.14, 0.26, 0.015), green, [0, 0.07, 0]);
   add(box, plane(0.33, 0.23), noOutline(toon('#151a18')), [0, 0.141, 0], { rot: [-Math.PI / 2, 0, 0], cast: false });
   add(box, rbox(0.06, 0.04, 0.02, 0.005), steel, [0, 0.09, -0.135]);
@@ -278,9 +278,11 @@ export function buildBar(parent, at) {
   add(lid, rbox(0.1, 0.03, 0.03, 0.006), steel, [0, -0.01, -0.27]);   // the hasp, bent
   lid.rotation.set(deg(-64), 0, deg(9));
   add(box, SPH, toon('#c9ced3'), [-0.1, 0.03, -0.17], { scale: [0.012, 0.012, 0.012] });                 // a scratch of bright metal at the lock
-  const sd = group(g, [1.05, 1.02, D - 0.62], deg(28));
+  const sd = group(g, [0.84, 1.02, D - 0.66], deg(28));
   add(sd, geo.cyl(0.022, 0.022, 0.12, 12), toon('#d8342c'), [0, 0.022, 0], { rot: [0, 0, Math.PI / 2] });
   add(sd, geo.cyl(0.006, 0.006, 0.16, 8), steel, [0.14, 0.022, 0], { rot: [0, 0, Math.PI / 2] });
+  // two coins left behind on the sideboard
+  for (const [x, z] of [[0.92, D - 0.36], [1.45, D - 0.62]]) add(g, geo.cyl(0.018, 0.018, 0.004, 16), toon('#e0b84a'), [x, 1.012, z]);
   // the lamps over the counter (their bulbs go dark when the power goes)
   const bulbM = noOutline(toon('#fff0c8', { emissive: '#ffd890', emissiveIntensity: 1.4 }));
   const bulbs = [];
@@ -291,7 +293,7 @@ export function buildBar(parent, at) {
   }
   windowOn(g, [-W / 2 + 0.02, 1.7, 3.3], Math.PI / 2);
   frameOn(g, [2.4, 2.1, D - 0.02], Math.PI, 0.6, 0.45, (x, w, h) => { x.fillStyle = '#4a5a6a'; x.fillRect(0, 0, w, h); x.fillStyle = '#e9e2cf'; x.beginPath(); x.ellipse(w * 0.5, h * 0.5, w * 0.2, h * 0.12, -0.3, 0, 7); x.fill(); x.strokeStyle = '#e9e2cf'; x.lineWidth = 6; x.beginPath(); x.moveTo(w * 0.6, h * 0.45); x.lineTo(w * 0.72, h * 0.2); x.stroke(); });
-  return { g, bulbM, bulbs, box, W, D, BAR_Z: 1.9, BAR_TOP: 1.07, BOX: [1.55, 1.01, D - 0.5] };
+  return { g, bulbM, bulbs, box, W, D, BAR_Z: 1.9, BAR_TOP: 1.07, BOX: [1.15, 1.01, D - 0.5] };
 }
 
 // The corridor upstairs at `at`: a long runner, doors on the right wall (ROOM 2, ROOM 3), CELLAR at the far end,
@@ -427,8 +429,10 @@ export function buildCellar(parent, at) {
   const staves = toon('#7a5236'), hoop = toon('#3a3a3e');
   const barrel = (p, s = 1) => { const b = group(g, p); b.scale.setScalar(s); add(b, barrelG, staves, [0, 0, 0]); for (const y of [0.12, 0.68]) add(b, geo.torus(0.3, 0.012), hoop, [0, y, 0], { rot: [Math.PI / 2, 0, 0] }); add(b, geo.torus(0.33, 0.012), hoop, [0, 0.4, 0], { rot: [Math.PI / 2, 0, 0] }); return b; };
   barrel([1.6, 0, 3.2]); barrel([0.95, 0, 3.4]); barrel([1.9, 0, 2.5], 0.95);
-  // the barrel by the fuse box, standing in for a table: the candle goes on it
-  barrel([-0.95, 0, 2.05], 1.0);
+  // a stack of crates by the fuse box, standing in for a table: the candle goes on top
+  add(g, rbox(0.5, 0.42, 0.45, 0.02), toon('#a8885a'), [-1.15, 0.21, 1.55], { rot: [0, 0.1, 0] });
+  add(g, rbox(0.46, 0.42, 0.42, 0.02), toon('#9a7a4e'), [-1.15, 0.63, 1.55], { rot: [0, -0.12, 0] });
+  add(g, rbox(0.36, 0.3, 0.34, 0.02), toon('#a8885a'), [-1.13, 0.99, 1.55], { rot: [0, 0.2, 0] });
   for (const [x, z, r] of [[-1.6, 3.4, 0.2], [-1.2, 3.45, -0.1]]) add(g, rbox(0.5, 0.42, 0.5, 0.02), toon('#a8885a'), [x, 0.21, z], { rot: [0, r, 0] });
   add(g, rbox(0.46, 0.38, 0.46, 0.02), toon('#a8885a'), [-1.45, 0.61, 3.4], { rot: [0, 0.3, 0] });
   // pipes along the back wall
@@ -450,7 +454,7 @@ export function buildCellar(parent, at) {
   const rack = group(g, [W / 2 - 0.25, 0, 1.3], -Math.PI / 2);
   add(rack, rbox(1.2, 1.4, 0.35, 0.02), toon('#5a3a26'), [0, 0.7, 0]);
   for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) add(rack, geo.cyl(0.035, 0.035, 0.3, 10), toon('#2f4a2f'), [-0.42 + i * 0.28, 0.2 + j * 0.32, -0.04], { rot: [Math.PI / 2, 0, 0] });
-  return { g, W, D, BARREL: [-0.95, 0.8, 2.05], FUSE: [-W / 2 + 0.02, 1.45, 1.55] };
+  return { g, W, D, BARREL: [-1.13, 1.14, 1.55], FUSE: [-W / 2 + 0.02, 1.45, 1.55] };
 }
 
 // ------------------------------------------------------------------ candles
@@ -458,7 +462,7 @@ export function buildCellar(parent, at) {
 // burned down, the wick and a flame. set(t, lit, seed) flickers the flame; flameAt() is its world position.
 export function buildCandle(parent, len = 0.2) {
   const g = group(parent);
-  const brass = toon('#c9a03c');
+  const brass = toon('#a8842e');
   add(g, geo.cyl(0.075, 0.085, 0.018, 24), brass, [0, 0.009, 0]);
   add(g, geo.cyl(0.03, 0.035, 0.03, 16), brass, [0, 0.03, 0]);
   add(g, geo.torus(0.025, 0.007), brass, [0.09, 0.02, 0], { rot: [Math.PI / 2, 0, 0] });
