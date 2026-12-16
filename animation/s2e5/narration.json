@@ -1,0 +1,109 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.5,
+ "align_fps": 30,
+ "chunks": [
+  [
+   "dare",
+   "Think you can beat Sherlock Holmes?",
+   0.5
+  ],
+  [
+   "words",
+   "Every case so far was in the picture. This one is in the words. Listen.",
+   0.45
+  ],
+  [
+   "train",
+   "Eleven at night. The sleeper train to the coast.",
+   0.4
+  ],
+  [
+   "hide",
+   "Mrs. Lennox hides her emerald brooch in her hat box. Alone, door shut.",
+   0.4
+  ],
+  [
+   "dark",
+   "Then the train enters a tunnel, and every light goes out.",
+   1.2
+  ],
+  [
+   "gone",
+   "A minute later, the lights come back. She runs out shouting: My brooch is gone! The whole carriage heard.",
+   0.5,
+   "A minute later, the lights come back. She runs out shouting: \"My brooch is gone!\" The whole carriage heard."
+  ],
+  [
+   "knew0",
+   "The doors were locked. Three people inside, and only she knew where it was hidden.",
+   0.45
+  ],
+  [
+   "read",
+   "Holmes, from the next carriage, asked three questions.",
+   0.3
+  ],
+  [
+   "knew",
+   "By the third answer, he knew. Will you?",
+   0.55
+  ],
+  [
+   "quill",
+   "First, Miss Quill, the singer.",
+   0.3
+  ],
+  [
+   "quill2",
+   "She said: I heard her shout about the brooch. I've never even seen it.",
+   0.5,
+   "She said: \"I heard her shout about the brooch. I've never even seen it.\""
+  ],
+  [
+   "lark",
+   "Then Doctor Lark.",
+   0.3,
+   "Then Dr. Lark."
+  ],
+  [
+   "lark2",
+   "He said: I sat in the dark and waited. Why would I go through a lady's hat box?",
+   0.5,
+   "He said: \"I sat in the dark and waited. Why would I go through a lady's hat box?\""
+  ],
+  [
+   "bell",
+   "Finally, Mr. Bell, the porter.",
+   0.3
+  ],
+  [
+   "bell2",
+   "He said: I lit my lantern and stood by the far door. Nobody got past me.",
+   0.45,
+   "He said: \"I lit my lantern and stood by the far door. Nobody got past me.\""
+  ],
+  [
+   "turn",
+   "Holmes has already named the thief. Your turn. Who took the brooch?",
+   8.6
+  ],
+  [
+   "drop",
+   "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   0.35
+  ],
+  [
+   "pinned",
+   "His answer is pinned. No peeking.",
+   0.45
+  ],
+  [
+   "follow",
+   "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   0.2
+  ]
+ ]
+}

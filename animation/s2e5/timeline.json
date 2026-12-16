@@ -1,0 +1,1017 @@
+{
+ "duration": 76.933,
+ "chunks": [
+  {
+   "key": "dare",
+   "text": "Think you can beat Sherlock Holmes?",
+   "start": 1.0,
+   "end": 2.611,
+   "words": [
+    {
+     "w": "Think",
+     "t": 1.0
+    },
+    {
+     "w": "you",
+     "t": 1.226
+    },
+    {
+     "w": "can",
+     "t": 1.413
+    },
+    {
+     "w": "beat",
+     "t": 1.599
+    },
+    {
+     "w": "Sherlock",
+     "t": 1.806
+    },
+    {
+     "w": "Holmes?",
+     "t": 2.218
+    }
+   ]
+  },
+  {
+   "key": "words",
+   "text": "Every case so far was in the picture. This one is in the words. Listen.",
+   "start": 3.111,
+   "end": 7.08,
+   "words": [
+    {
+     "w": "Every",
+     "t": 3.111
+    },
+    {
+     "w": "case",
+     "t": 3.652
+    },
+    {
+     "w": "so",
+     "t": 3.882
+    },
+    {
+     "w": "far",
+     "t": 4.07
+    },
+    {
+     "w": "was",
+     "t": 4.278
+    },
+    {
+     "w": "in",
+     "t": 4.487
+    },
+    {
+     "w": "the",
+     "t": 4.675
+    },
+    {
+     "w": "picture.",
+     "t": 4.883
+    },
+    {
+     "w": "This",
+     "t": 5.344
+    },
+    {
+     "w": "one",
+     "t": 5.575
+    },
+    {
+     "w": "is",
+     "t": 5.784
+    },
+    {
+     "w": "in",
+     "t": 5.971
+    },
+    {
+     "w": "the",
+     "t": 6.158
+    },
+    {
+     "w": "words.",
+     "t": 6.367
+    },
+    {
+     "w": "Listen.",
+     "t": 6.641
+    }
+   ]
+  },
+  {
+   "key": "train",
+   "text": "Eleven at night. The sleeper train to the coast.",
+   "start": 7.53,
+   "end": 10.131,
+   "words": [
+    {
+     "w": "Eleven",
+     "t": 7.53
+    },
+    {
+     "w": "at",
+     "t": 8.094
+    },
+    {
+     "w": "night.",
+     "t": 8.282
+    },
+    {
+     "w": "The",
+     "t": 8.556
+    },
+    {
+     "w": "sleeper",
+     "t": 8.766
+    },
+    {
+     "w": "train",
+     "t": 9.207
+    },
+    {
+     "w": "to",
+     "t": 9.459
+    },
+    {
+     "w": "the",
+     "t": 9.647
+    },
+    {
+     "w": "coast.",
+     "t": 9.857
+    }
+   ]
+  },
+  {
+   "key": "hide",
+   "text": "Mrs. Lennox hides her emerald brooch in her hat box. Alone, door shut.",
+   "start": 10.531,
+   "end": 14.77,
+   "words": [
+    {
+     "w": "Mrs.",
+     "t": 10.531
+    },
+    {
+     "w": "Lennox",
+     "t": 10.78
+    },
+    {
+     "w": "hides",
+     "t": 11.23
+    },
+    {
+     "w": "her",
+     "t": 11.657
+    },
+    {
+     "w": "emerald",
+     "t": 11.882
+    },
+    {
+     "w": "brooch",
+     "t": 12.511
+    },
+    {
+     "w": "in",
+     "t": 12.806
+    },
+    {
+     "w": "her",
+     "t": 13.008
+    },
+    {
+     "w": "hat",
+     "t": 13.233
+    },
+    {
+     "w": "box.",
+     "t": 13.458
+    },
+    {
+     "w": "Alone,",
+     "t": 13.706
+    },
+    {
+     "w": "door",
+     "t": 14.25
+    },
+    {
+     "w": "shut.",
+     "t": 14.498
+    }
+   ]
+  },
+  {
+   "key": "dark",
+   "text": "Then the train enters a tunnel, and every light goes out.",
+   "start": 15.17,
+   "end": 18.123,
+   "words": [
+    {
+     "w": "Then",
+     "t": 15.17
+    },
+    {
+     "w": "the",
+     "t": 15.378
+    },
+    {
+     "w": "train",
+     "t": 15.568
+    },
+    {
+     "w": "enters",
+     "t": 15.796
+    },
+    {
+     "w": "a",
+     "t": 16.174
+    },
+    {
+     "w": "tunnel,",
+     "t": 16.324
+    },
+    {
+     "w": "and",
+     "t": 16.8
+    },
+    {
+     "w": "every",
+     "t": 16.989
+    },
+    {
+     "w": "light",
+     "t": 17.478
+    },
+    {
+     "w": "goes",
+     "t": 17.706
+    },
+    {
+     "w": "out.",
+     "t": 17.914
+    }
+   ]
+  },
+  {
+   "key": "gone",
+   "text": "A minute later, the lights come back. She runs out shouting: \"My brooch is gone!\" The whole carriage heard.",
+   "start": 19.323,
+   "end": 24.646,
+   "words": [
+    {
+     "w": "A",
+     "t": 19.323
+    },
+    {
+     "w": "minute",
+     "t": 19.484
+    },
+    {
+     "w": "later,",
+     "t": 19.891
+    },
+    {
+     "w": "the",
+     "t": 20.382
+    },
+    {
+     "w": "lights",
+     "t": 20.586
+    },
+    {
+     "w": "come",
+     "t": 20.852
+    },
+    {
+     "w": "back.",
+     "t": 21.077
+    },
+    {
+     "w": "She",
+     "t": 21.322
+    },
+    {
+     "w": "runs",
+     "t": 21.525
+    },
+    {
+     "w": "out",
+     "t": 21.75
+    },
+    {
+     "w": "shouting:",
+     "t": 21.953
+    },
+    {
+     "w": "\"My",
+     "t": 22.423
+    },
+    {
+     "w": "brooch",
+     "t": 22.627
+    },
+    {
+     "w": "is",
+     "t": 22.893
+    },
+    {
+     "w": "gone!\"",
+     "t": 23.075
+    },
+    {
+     "w": "The",
+     "t": 23.342
+    },
+    {
+     "w": "whole",
+     "t": 23.545
+    },
+    {
+     "w": "carriage",
+     "t": 23.931
+    },
+    {
+     "w": "heard.",
+     "t": 24.38
+    }
+   ]
+  },
+  {
+   "key": "knew0",
+   "text": "The doors were locked. Three people inside, and only she knew where it was hidden.",
+   "start": 25.146,
+   "end": 29.111,
+   "words": [
+    {
+     "w": "The",
+     "t": 25.146
+    },
+    {
+     "w": "doors",
+     "t": 25.333
+    },
+    {
+     "w": "were",
+     "t": 25.558
+    },
+    {
+     "w": "locked.",
+     "t": 25.764
+    },
+    {
+     "w": "Three",
+     "t": 26.157
+    },
+    {
+     "w": "people",
+     "t": 26.382
+    },
+    {
+     "w": "inside,",
+     "t": 26.755
+    },
+    {
+     "w": "and",
+     "t": 27.225
+    },
+    {
+     "w": "only",
+     "t": 27.412
+    },
+    {
+     "w": "she",
+     "t": 27.746
+    },
+    {
+     "w": "knew",
+     "t": 27.933
+    },
+    {
+     "w": "where",
+     "t": 28.139
+    },
+    {
+     "w": "it",
+     "t": 28.364
+    },
+    {
+     "w": "was",
+     "t": 28.531
+    },
+    {
+     "w": "hidden.",
+     "t": 28.718
+    }
+   ]
+  },
+  {
+   "key": "read",
+   "text": "Holmes, from the next carriage, asked three questions.",
+   "start": 29.561,
+   "end": 31.981,
+   "words": [
+    {
+     "w": "Holmes,",
+     "t": 29.561
+    },
+    {
+     "w": "from",
+     "t": 29.997
+    },
+    {
+     "w": "the",
+     "t": 30.188
+    },
+    {
+     "w": "next",
+     "t": 30.361
+    },
+    {
+     "w": "carriage,",
+     "t": 30.553
+    },
+    {
+     "w": "asked",
+     "t": 31.025
+    },
+    {
+     "w": "three",
+     "t": 31.353
+    },
+    {
+     "w": "questions.",
+     "t": 31.563
+    }
+   ]
+  },
+  {
+   "key": "knew",
+   "text": "By the third answer, he knew. Will you?",
+   "start": 32.281,
+   "end": 34.13,
+   "words": [
+    {
+     "w": "By",
+     "t": 32.281
+    },
+    {
+     "w": "the",
+     "t": 32.448
+    },
+    {
+     "w": "third",
+     "t": 32.634
+    },
+    {
+     "w": "answer,",
+     "t": 32.859
+    },
+    {
+     "w": "he",
+     "t": 33.327
+    },
+    {
+     "w": "knew.",
+     "t": 33.494
+    },
+    {
+     "w": "Will",
+     "t": 33.719
+    },
+    {
+     "w": "you?",
+     "t": 33.924
+    }
+   ]
+  },
+  {
+   "key": "quill",
+   "text": "First, Miss Quill, the singer.",
+   "start": 34.68,
+   "end": 35.975,
+   "words": [
+    {
+     "w": "First,",
+     "t": 34.68
+    },
+    {
+     "w": "Miss",
+     "t": 34.972
+    },
+    {
+     "w": "Quill,",
+     "t": 35.158
+    },
+    {
+     "w": "the",
+     "t": 35.45
+    },
+    {
+     "w": "singer.",
+     "t": 35.619
+    }
+   ]
+  },
+  {
+   "key": "quill2",
+   "text": "She said: \"I heard her shout about the brooch. I've never even seen it.\"",
+   "start": 36.275,
+   "end": 39.491,
+   "words": [
+    {
+     "w": "She",
+     "t": 36.275
+    },
+    {
+     "w": "said:",
+     "t": 36.456
+    },
+    {
+     "w": "\"I",
+     "t": 36.674
+    },
+    {
+     "w": "heard",
+     "t": 36.835
+    },
+    {
+     "w": "her",
+     "t": 37.053
+    },
+    {
+     "w": "shout",
+     "t": 37.233
+    },
+    {
+     "w": "about",
+     "t": 37.451
+    },
+    {
+     "w": "the",
+     "t": 37.793
+    },
+    {
+     "w": "brooch.",
+     "t": 37.974
+    },
+    {
+     "w": "I've",
+     "t": 38.229
+    },
+    {
+     "w": "never",
+     "t": 38.428
+    },
+    {
+     "w": "even",
+     "t": 38.77
+    },
+    {
+     "w": "seen",
+     "t": 39.093
+    },
+    {
+     "w": "it.\"",
+     "t": 39.292
+    }
+   ]
+  },
+  {
+   "key": "lark",
+   "text": "Then Dr. Lark.",
+   "start": 39.991,
+   "end": 40.878,
+   "words": [
+    {
+     "w": "Then",
+     "t": 39.991
+    },
+    {
+     "w": "Dr.",
+     "t": 40.287
+    },
+    {
+     "w": "Lark.",
+     "t": 40.555
+    }
+   ]
+  },
+  {
+   "key": "lark2",
+   "text": "He said: \"I sat in the dark and waited. Why would I go through a lady's hat box?\"",
+   "start": 41.178,
+   "end": 45.532,
+   "words": [
+    {
+     "w": "He",
+     "t": 41.178
+    },
+    {
+     "w": "said:",
+     "t": 41.37
+    },
+    {
+     "w": "\"I",
+     "t": 41.627
+    },
+    {
+     "w": "sat",
+     "t": 41.818
+    },
+    {
+     "w": "in",
+     "t": 42.031
+    },
+    {
+     "w": "the",
+     "t": 42.223
+    },
+    {
+     "w": "dark",
+     "t": 42.436
+    },
+    {
+     "w": "and",
+     "t": 42.671
+    },
+    {
+     "w": "waited.",
+     "t": 42.884
+    },
+    {
+     "w": "Why",
+     "t": 43.333
+    },
+    {
+     "w": "would",
+     "t": 43.546
+    },
+    {
+     "w": "I",
+     "t": 43.804
+    },
+    {
+     "w": "go",
+     "t": 43.973
+    },
+    {
+     "w": "through",
+     "t": 44.164
+    },
+    {
+     "w": "a",
+     "t": 44.465
+    },
+    {
+     "w": "lady's",
+     "t": 44.635
+    },
+    {
+     "w": "hat",
+     "t": 45.061
+    },
+    {
+     "w": "box?\"",
+     "t": 45.274
+    }
+   ]
+  },
+  {
+   "key": "bell",
+   "text": "Finally, Mr. Bell, the porter.",
+   "start": 46.032,
+   "end": 47.519,
+   "words": [
+    {
+     "w": "Finally,",
+     "t": 46.032
+    },
+    {
+     "w": "Mr.",
+     "t": 46.577
+    },
+    {
+     "w": "Bell,",
+     "t": 46.741
+    },
+    {
+     "w": "the",
+     "t": 47.008
+    },
+    {
+     "w": "porter.",
+     "t": 47.173
+    }
+   ]
+  },
+  {
+   "key": "bell2",
+   "text": "He said: \"I lit my lantern and stood by the far door. Nobody got past me.\"",
+   "start": 47.819,
+   "end": 51.88,
+   "words": [
+    {
+     "w": "He",
+     "t": 47.819
+    },
+    {
+     "w": "said:",
+     "t": 48.008
+    },
+    {
+     "w": "\"I",
+     "t": 48.264
+    },
+    {
+     "w": "lit",
+     "t": 48.453
+    },
+    {
+     "w": "my",
+     "t": 48.665
+    },
+    {
+     "w": "lantern",
+     "t": 48.854
+    },
+    {
+     "w": "and",
+     "t": 49.299
+    },
+    {
+     "w": "stood",
+     "t": 49.51
+    },
+    {
+     "w": "by",
+     "t": 49.765
+    },
+    {
+     "w": "the",
+     "t": 49.955
+    },
+    {
+     "w": "far",
+     "t": 50.166
+    },
+    {
+     "w": "door.",
+     "t": 50.378
+    },
+    {
+     "w": "Nobody",
+     "t": 50.633
+    },
+    {
+     "w": "got",
+     "t": 51.202
+    },
+    {
+     "w": "past",
+     "t": 51.413
+    },
+    {
+     "w": "me.\"",
+     "t": 51.646
+    }
+   ]
+  },
+  {
+   "key": "turn",
+   "text": "Holmes has already named the thief. Your turn. Who took the brooch?",
+   "start": 52.33,
+   "end": 55.904,
+   "words": [
+    {
+     "w": "Holmes",
+     "t": 52.33
+    },
+    {
+     "w": "has",
+     "t": 52.755
+    },
+    {
+     "w": "already",
+     "t": 52.967
+    },
+    {
+     "w": "named",
+     "t": 53.56
+    },
+    {
+     "w": "the",
+     "t": 53.963
+    },
+    {
+     "w": "thief.",
+     "t": 54.176
+    },
+    {
+     "w": "Your",
+     "t": 54.454
+    },
+    {
+     "w": "turn.",
+     "t": 54.688
+    },
+    {
+     "w": "Who",
+     "t": 54.945
+    },
+    {
+     "w": "took",
+     "t": 55.157
+    },
+    {
+     "w": "the",
+     "t": 55.392
+    },
+    {
+     "w": "brooch?",
+     "t": 55.604
+    }
+   ]
+  },
+  {
+   "key": "drop",
+   "text": "Drop a name in the comments. Get it right, and you're as sharp as Holmes. Get it wrong, and everyone will know.",
+   "start": 64.504,
+   "end": 69.917,
+   "words": [
+    {
+     "w": "Drop",
+     "t": 64.504
+    },
+    {
+     "w": "a",
+     "t": 64.717
+    },
+    {
+     "w": "name",
+     "t": 64.87
+    },
+    {
+     "w": "in",
+     "t": 65.083
+    },
+    {
+     "w": "the",
+     "t": 65.256
+    },
+    {
+     "w": "comments.",
+     "t": 65.449
+    },
+    {
+     "w": "Get",
+     "t": 65.894
+    },
+    {
+     "w": "it",
+     "t": 66.087
+    },
+    {
+     "w": "right,",
+     "t": 66.26
+    },
+    {
+     "w": "and",
+     "t": 66.592
+    },
+    {
+     "w": "you're",
+     "t": 66.785
+    },
+    {
+     "w": "as",
+     "t": 67.038
+    },
+    {
+     "w": "sharp",
+     "t": 67.211
+    },
+    {
+     "w": "as",
+     "t": 67.443
+    },
+    {
+     "w": "Holmes.",
+     "t": 67.616
+    },
+    {
+     "w": "Get",
+     "t": 68.022
+    },
+    {
+     "w": "it",
+     "t": 68.215
+    },
+    {
+     "w": "wrong,",
+     "t": 68.387
+    },
+    {
+     "w": "and",
+     "t": 68.72
+    },
+    {
+     "w": "everyone",
+     "t": 68.913
+    },
+    {
+     "w": "will",
+     "t": 69.471
+    },
+    {
+     "w": "know.",
+     "t": 69.684
+    }
+   ]
+  },
+  {
+   "key": "pinned",
+   "text": "His answer is pinned. No peeking.",
+   "start": 70.267,
+   "end": 72.237,
+   "words": [
+    {
+     "w": "His",
+     "t": 70.267
+    },
+    {
+     "w": "answer",
+     "t": 70.483
+    },
+    {
+     "w": "is",
+     "t": 70.916
+    },
+    {
+     "w": "pinned.",
+     "t": 71.11
+    },
+    {
+     "w": "No",
+     "t": 71.565
+    },
+    {
+     "w": "peeking.",
+     "t": 71.76
+    }
+   ]
+  },
+  {
+   "key": "follow",
+   "text": "Follow, and keep score against Holmes. Tomorrow's case is harder.",
+   "start": 72.687,
+   "end": 76.201,
+   "words": [
+    {
+     "w": "Follow,",
+     "t": 72.687
+    },
+    {
+     "w": "and",
+     "t": 73.2
+    },
+    {
+     "w": "keep",
+     "t": 73.404
+    },
+    {
+     "w": "score",
+     "t": 73.629
+    },
+    {
+     "w": "against",
+     "t": 73.875
+    },
+    {
+     "w": "Holmes.",
+     "t": 74.304
+    },
+    {
+     "w": "Tomorrow's",
+     "t": 74.732
+    },
+    {
+     "w": "case",
+     "t": 75.365
+    },
+    {
+     "w": "is",
+     "t": 75.59
+    },
+    {
+     "w": "harder.",
+     "t": 75.773
+    }
+   ]
+  }
+ ]
+}
