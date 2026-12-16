@@ -1,7 +1,7 @@
 {
  "voice": "am_michael",
  "speed": 1.15,
- "lead_in": 0.25,
+ "lead_in": 1.0,
  "tail": 0.5,
  "align_fps": 30,
  "chunks": [

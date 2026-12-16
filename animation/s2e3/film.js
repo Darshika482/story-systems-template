@@ -441,12 +441,14 @@ function drawTop(t) {
     g.translate(W / 2, H * 0.112); g.scale(pop, pop);
     g.font = font(800, 84);
     const words = head.split(' ');
-    const widths = words.map((w) => g.measureText(w + ' ').width);
+    // sentence case: capital at the start of each sentence, and on names (Holmes, the Snow Fox)
+    const shown = words.map((w, k) => { const b = w.replace(/[^a-z']/g, ''); const cap = k === 0 || /[.?!]$/.test(words[k - 1]) || /^(holmes|sherlock)$/.test(b) || (/snow fox/.test(head) && /^(snow|fox)$/.test(b)); return cap ? w.charAt(0).toUpperCase() + w.slice(1) : w; });
+    const widths = shown.map((w) => g.measureText(w + ' ').width);
     const tw = widths.reduce((a, b) => a + b, 0) - g.measureText(' ').width;
     let x = -tw / 2;
     g.textAlign = 'left'; g.lineJoin = 'round';
     g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 16 * SCALE; g.shadowOffsetY = 5 * SCALE;
-    words.forEach((w, k) => { g.fillStyle = w === hot ? Y : '#ffffff'; g.fillText(w, x, 0); x += widths[k]; });
+    words.forEach((w, k) => { g.fillStyle = w === hot ? Y : '#ffffff'; g.fillText(shown[k], x, 0); x += widths[k]; });
   }
   g.restore();
 }
@@ -486,6 +488,7 @@ function drawCaption(t) {
   const y = inGrid(t) ? H * 0.845 : H * 0.8;
   g.save(); g.font = font(800, 66); g.textBaseline = 'middle'; g.textAlign = 'left'; g.lineJoin = 'round';
   const texts = L.words.map((w, k) => disp(w.raw, L.words[k - 1]?.raw, L.words[k + 1]?.raw));
+  if (texts[0]) texts[0] = texts[0].charAt(0).toUpperCase() + texts[0].slice(1);   // every caption line starts with a capital
   let hk = -1;
   L.words.forEach((w, k) => { if (hk < 0 && HOT.test(bare(w.raw))) hk = k; });
   const sp = g.measureText(' ').width, PAD = 16 * SCALE;
