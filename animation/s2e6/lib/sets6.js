@@ -113,13 +113,13 @@ function face(g, r, pos, roman = true, rim = brass, ofs = 0) {
   return f;
 }
 // a round wall clock; the face looks down local +z
-function wallClock(parent, pos, rotY, r = 0.18, { rim = brass, roman = true, ofs = 0 } = {}) {
+export function wallClock(parent, pos, rotY, r = 0.18, { rim = brass, roman = true, ofs = 0 } = {}) {
   const g = group(parent, pos, rotY);
   face(g, r, [0, 0, 0.02], roman, rim, ofs);
   return g;
 }
 // a regulator: a tall wooden case, the face at the top, a brass pendulum swinging behind the glass
-function regulator(parent, pos, rotY, { wood = midWood, ofs = 0, ph = 0 } = {}) {
+export function regulator(parent, pos, rotY, { wood = midWood, ofs = 0, ph = 0 } = {}) {
   const g = group(parent, pos, rotY);
   add(g, rbox(0.34, 0.95, 0.12, 0.02), wood, [0, 0, 0.06]);
   add(g, rbox(0.38, 0.06, 0.14, 0.01), darkWood, [0, 0.5, 0.07]);
@@ -133,7 +133,7 @@ function regulator(parent, pos, rotY, { wood = midWood, ofs = 0, ph = 0 } = {}) 
   return g;
 }
 // a grandfather clock standing on the floor
-function grandfather(parent, pos, rotY, { wood = darkWood, ofs = 0, ph = 0 } = {}) {
+export function grandfather(parent, pos, rotY, { wood = darkWood, ofs = 0, ph = 0 } = {}) {
   const g = group(parent, pos, rotY);
   add(g, rbox(0.56, 0.3, 0.4, 0.02), wood, [0, 0.15, 0.2]);
   add(g, rbox(0.46, 1.2, 0.32, 0.02), wood, [0, 0.9, 0.2]);
