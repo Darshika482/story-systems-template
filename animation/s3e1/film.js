@@ -25,6 +25,9 @@ const tl = makeTimeline(await (await fetch('./timeline.json')).json());
 const { T, TE } = tl;
 const WT = (k, word, n = 0) => { const c = tl.chunks.find((x) => x.key === k); const ws = c.words.filter((x) => x.w.toLowerCase().replace(/[^a-z']/g, '') === word); if (!ws[n]) throw new Error('no word ' + word + ' in ' + k); return ws[n].t; };
 const DUR = Math.round(tl.duration * 30) / 30;
+// lip sync: each voice's loudness, 60 a second (audio/mouth.py)
+const MOUTH = await (await fetch('./mouth.json')).json();
+const venv = (who, t) => { const a = MOUTH[who]; const f = t * MOUTH.fps, i = Math.floor(f), u = f - i; if (i < 0 || !a) return 0; return (a[i] ?? 0) * (1 - u) + (a[i + 1] ?? 0) * u; };
 await Promise.all(['700 100px Poppins', '600 100px Poppins', '800 100px Poppins'].map((f) => document.fonts.load(f)));
 
 // ------------------------------------------------------------------ world
@@ -38,6 +41,9 @@ const car = buildSaloon(scene);
 const holmes = buildHolmesCast(); scene.add(holmes.root);
 holmes.parts.pipe.visible = false; holmes.parts.magnifier.visible = false;
 const iris = addIris(holmes);
+const fingerJ = new THREE.Group(); holmes.parts.armL.hand.add(fingerJ); fingerJ.position.set(0.0, -0.118, 0.02);
+{ const fm = new THREE.Mesh(new THREE.CapsuleGeometry(0.0095, 0.05, 4, 10), holmes.parts.armL.hand.children[0].material); fm.position.y = -0.03; fm.castShadow = true; fingerJ.add(fm); }
+fingerJ.visible = false;
 const man = buildPerson({ name: 'man', style: 'coat', coat: '#6e727a', top: '#6e727a', pants: '#3a3c44', skin: '#e8c0a0', hair: '#3a2c24', hairStyle: 'short', mustache: true, h: 0.98, shoes: '#1a1614', browColor: '#2a2018' });
 const pinky = addPinkyRing(man); addTicket(man); scene.add(man.root);
 const lady = buildPerson({ name: 'lady', style: 'coat', coat: '#5a3a6a', top: '#5a3a6a', pants: '#4a3058', skin: '#f0cdb4', hair: '#dcd8d4', hairStyle: 'bun', h: 0.88, glasses: true, shoes: '#2a1a1a', browColor: '#b0aaa4' });
@@ -103,7 +109,7 @@ const holmesTalk = (t) => { const c = speaking(t, 'holmes'); return c && c.key !
 function irisLevel(t) {      // Iris's lens: brighter while she speaks, a flicker on each word
   const c = speaking(t, 'iris');
   if (!c) return 0;
-  return talking(t, c.key) ? 1 : 0.6;
+  return 0.45 + 0.55 * venv('iris', t);
 }
 function toRoot(c, p, pos, yaw) {
   const dx = p[0] - pos[0], dz = p[2] - pos[2], a = deg(yaw);
@@ -123,8 +129,10 @@ const WOMAN = T('woman') - 0.15, POINT = WT('woman', 'belongs') - 0.05, LOOK = W
 const RECALC = T('recalc') - 0.12, MADAM = T('madam') - 0.12, GASP = TE('madam') - 0.05;
 const BOLT = GASP + 0.35, STAND1 = BOLT + 0.3, TRIP = STAND1 + 0.5, LAND = TRIP + 0.42;
 const FLOOR = LAND + 0.12, RING_DOWN = FLOOR + 0.35;
-const PICK = RING_DOWN + 0.55, REMATCH = T('rematch') - 0.2, SCORE = TE('rematch') + 0.25;
-const NEXT = T('next');
+const PICK = RING_DOWN + 0.55;
+// the end: Iris concedes and asks to see it again; Holmes, to us: "Watch the ring." He flicks it at the lens; the film loops
+const POINTT = WT('point', 'point'), AGAIN = WT('point', 'show') - 0.12, WATCHR = T('watchr') - 0.14, TOSS = WT('watchr', 'ring') + 0.02;
+const REMATCH = POINTT - 0.2, SCORE = DUR + 100, NEXT = DUR + 100;     // (no scoreboard card: the score lives in the top bar)
 // the cold open: the chase in slow motion, a freeze on the ring in the air, a freeze on Iris, a rewind to the start
 const FREEZE = WT('cold', 'diamond') - 0.05, FRZ2 = WT('cold', 'ai') - 0.12, REWIND = TE('cold') + 0.12;
 const COLD_SLOW = 0.3, COLD_T0 = TRIP - 0.24, FROZEN = COLD_T0 + COLD_SLOW * FREEZE;
@@ -156,6 +164,35 @@ const HIDEP = () => ({ pos: AWAY, yaw: 0 });
 // goes out across the aisle without his looking. Leans for the ring; holds it up.
 const caneRest = { ik: [-0.2, 0.74, 0.42], pole: [-0.8, -0.4, -0.3] };
 const caneOut = { ik: [-0.3, 0.46, 0.46], pole: [-0.8, 0.2, -0.3] };
+// Holmes speaking: the mouth opens with his voice, the brows lift on stressed words, the head moves with the phrase,
+// and his free hand works: up into the space in front of him, a small beat down on each stressed word
+const HCHUNKS = tl.chunks.filter((c) => c.who === 'holmes');
+const holmesVoice = (t) => HCHUNKS.find((c) => t >= c.start - 0.05 && t <= c.end + 0.05);
+function talkExpr(base, open, lift, side = 0) {
+  const lv = Math.round(clamp(open, 0, 1) * 6), name = `${base}~${lv}~${lift}~${side}`;
+  if (!holmes.exprs[name]) {
+    const B = holmes.exprs[base];
+    holmes.exprs[name] = { ...B, mouth: 'talk', open: lv / 6, side, brow: B.brow.map(([e, tl_]) => [e + 3.5 * lift, tl_ - 1.5 * lift]) };
+  }
+  return name;
+}
+const stressNear = (t) => NODS.some((w) => t > w - 0.06 && t < w + 0.3);
+const speakW = (t) => HCHUNKS.reduce((m, c) => Math.max(m, bump(t, c.start - 0.3, c.end + 0.45, 0.3)), 0);
+const beat = (t) => NODS.reduce((s_, w) => s_ + (t > w - 0.05 ? Math.exp(-(t - w + 0.05) * 7) * Math.min(1, (t - w + 0.05) / 0.06) : 0), 0);
+function holmesFace(t, quiet) {      // quiet: the face when he isn't speaking
+  const c = holmesVoice(t);
+  if (!c) return quiet;
+  const base = quiet === 'hTalk' ? 'deducing' : quiet;
+  const o = Math.max(venv('holmes', t + 0.03), 0.85 * venv('holmes', t - 0.02));
+  return talkExpr(base, o, stressNear(t) ? 1 : 0, base === 'smug' || base === 'deducing' ? 1.2 : 0);
+}
+function talkHand(t, rest) {          // the left hand while he talks
+  const w = speakW(t); if (w <= 0) return rest;
+  const b = Math.min(beat(t), 1.2);
+  const g_ = [0.11 + 0.03 * Math.sin(t * 1.7), 0.86 - 0.045 * b + 0.015 * Math.sin(t * 2.9), 0.46 + 0.02 * b];
+  return [lerp(rest[0], g_[0], w), lerp(rest[1], g_[1], w), lerp(rest[2], g_[2], w)];
+}
+const lerp3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 const holmesSegs = [
   [-9, (t) => {
     const talk = holmesTalk(t);
@@ -167,17 +204,20 @@ const holmesSegs = [
     const gon = bump(t, GOON - 0.1, WINS + 0.4, 0.3);                                 // "Go on, then.": an open hand to the man
     const nerr = bump(t, T('dover') - 0.1, TE('dover') + 0.2, 0.35);                  // "No error.": back, head on one side, pleased
     const pt = bump(t, POINT, RECALC + 0.35, 0.4);                                   // "Look.": the cane goes out to the ring
-    const ex = turn > 0.5 ? (talk ? 'hTalk' : 'deducing') : brow ? 'hBrow' : talk ? 'hTalk' : t < CUTE ? 'bored' : t > DOVER && t < LIPS ? 'smug' : 'deducing';
-    const ny = 7 * nod(t);
-    const restL = [0.15, 0.66, 0.36], relL = [0.05, 1.06, 0.42], gonL = [0.24, 0.8, 0.5];
-    const armL = { ik: [lerp(lerp(restL[0], relL[0], rel), gonL[0], gon), lerp(lerp(restL[1], relL[1], rel), gonL[1], gon), lerp(lerp(restL[2], relL[2], rel), gonL[2], gon)], pole: [0.8, -0.2, -0.4] };
+    const quiet = turn > 0.5 ? 'deducing' : brow ? 'hBrow' : t < CUTE ? 'bored' : t > DOVER && t < LIPS ? 'smug' : 'deducing';
+    const ex = holmesFace(t, quiet);
+    const ny = 7 * nod(t) + 3 * venv('holmes', t);
+    const sway = speakW(t) * (2.5 * Math.sin(t * 2.2) + 1.5 * Math.sin(t * 3.7));
+    const restL = [0.15, 0.66, 0.36], relL = [0.05, 1.08, 0.42], gonL = [0.24, 0.8, 0.5];
+    const madL = [0.02, 0.86, 0.5], mad = bump(t, MADAM - 0.1, TE('madam') + 0.2, 0.35);     // "Madam.": an open hand toward her
+    const armL = { ik: lerp3(lerp3(lerp3(lerp3(restL, talkHand(t, restL), 1 - Math.max(rel, gon, mad)), relL, rel), gonL, gon), madL, mad), pole: [0.8, -0.2, -0.4] };
     let armR = caneRest;
     if (pt > 0) {
       const tip = pointTip(), u = sub3(H_SHOULDER, tip), d = Math.hypot(...u);
       const hw = add3(tip, u, GRIP / d), hl = toRoot(null, hw, H_SEAT, 0);
       armR = { ik: [lerp(caneRest.ik[0], hl[0], pt), lerp(caneRest.ik[1], hl[1], pt), lerp(caneRest.ik[2], hl[2], pt)], pole: [-0.8, -0.3, -0.3] };
     }
-    return SIT(H_SEAT, 0, SEATY, { expr: ex, head: [lerp(6, 2, look) + ny - 5 * rel + 4 * pt + 3 * gon, lerp(0, -16, turn) + 12 * shake - 6 * nerr, 9 * nerr + 6 * gon], chest: [4 + breathe(t)[0] + 12 * rel + 14 * pt - 6 * nerr, lerp(0, -8, turn), lerp(0, 6, turn)],
+    return SIT(H_SEAT, 0, SEATY, { expr: ex, head: [lerp(6, 2, look) + ny - 5 * rel + 4 * pt + 3 * gon, lerp(0, -16, turn) + 12 * shake - 6 * nerr + sway, 9 * nerr + 6 * gon + 0.6 * sway], chest: [4 + breathe(t)[0] + 12 * rel + 14 * pt - 6 * nerr, lerp(0, -8, turn), lerp(0, 6, turn)],
       armR, armL });
   }],
   [BOLT + 0.25, (t) => {
@@ -185,15 +225,22 @@ const holmesSegs = [
     return SIT(H_SEAT, 0, SEATY, { expr: 'smug', head: [2, -16, 0], chest: [4, -8, 6],
       armR: { ik: [lerp(caneRest.ik[0], caneOut.ik[0], out), lerp(caneRest.ik[1], caneOut.ik[1], out), lerp(caneRest.ik[2], caneOut.ik[2], out)], pole: caneOut.pole },
       armL: { ik: [0.15, 0.66, 0.36], pole: [0.8, -0.2, -0.4] } });
-  }, 0],
+  }, 0.25],
   [FLOOR + 0.2, (t) => {
     // back to the cane, then down for the ring by his right shoe, up to the light
     const back = ez(t, FLOOR + 0.2, FLOOR + 0.6);
     const down = 0, up = ez(t, PICK - 0.05, PICK + 0.45, ease.cubicOut);     // he has it by the cut: the hand comes up into the light
     const k = down * (1 - up);
     const tgtDown = [-0.3, 0.07, 0.6], tgtUp = [-0.02, 1.1, 0.44];
-    const hand = [lerp(0.15, tgtUp[0], up), lerp(0.66, tgtUp[1], up), lerp(0.36, tgtUp[2], up)];
-    return SIT(H_SEAT, 0, SEATY, { expr: t > REMATCH ? 'smug' : 'deducing', head: [lerp(2, 30, k) - 6 * up, lerp(-16, 0, back), 0], chest: [4 + 44 * k, lerp(-8, -14 * k, back), lerp(6, 0, back)],
+    // "Watch the ring.": he turns to us, the ring up by his face; on "ring" a flick of the wrist sends it at the lens
+    const tous = ez(t, WATCHR - 0.1, WATCHR + 0.3, ease.cubicInOut);
+    const lift = ez(t, WATCHR, TOSS - 0.08, ease.cubicOut), flick = ez(t, TOSS - 0.08, TOSS + 0.06, ease.quadIn), drop = ez(t, TOSS + 0.1, TOSS + 0.5);
+    let hand = [lerp(0.15, tgtUp[0], up), lerp(0.66, tgtUp[1], up), lerp(0.36, tgtUp[2], up)];
+    const low = bump(t, AGAIN - 0.35, WATCHR + 0.05, 0.35);                     // the ring hand down while Iris talks
+    hand = lerp3(hand, [0.2, 0.8, 0.42], low);
+    hand = lerp3(hand, [-0.06, 1.16, 0.5], lift); hand = lerp3(hand, [-0.1, 1.24, 0.6], flick); hand = lerp3(hand, [0.12, 0.9, 0.45], drop);
+    const quiet = t > REMATCH ? 'smug' : 'deducing';
+    return SIT(H_SEAT, 0, SEATY, { expr: holmesFace(t, quiet), head: [lerp(2, 30, k) - 6 * up + 7 * nod(t) + 2 * venv('holmes', t) - 3 * tous, lerp(-16, 0, back) - 4 * tous, 4 * tous], chest: [4 + 44 * k + 5 * tous, lerp(-8, -14 * k, back), lerp(6, 0, back)],
       armR: { ik: [lerp(caneOut.ik[0], caneRest.ik[0], back), lerp(caneOut.ik[1], caneRest.ik[1], back), lerp(caneOut.ik[2], caneRest.ik[2], back)], pole: caneOut.pole },
       armL: { ik: hand, pole: [0.8, -0.3, -0.4] } });
   }, 0],
@@ -203,16 +250,19 @@ const holmesSegs = [
 const watchUp = { ik: [-0.06, 0.92, 0.36], pole: [-0.8, -0.4, -0.3] };
 const ringTug = { ik: [0.02, 0.74, 0.38], pole: [-0.8, -0.4, -0.3] };
 const ringHand = { ik: [0.08, 0.72, 0.36], pole: [0.8, -0.3, -0.3] };
-const watchShow = (t) => (t >= CHECK && t < CHECK + 1.15) || (t >= WATCHI && t < REL) || (t >= C1 - 0.25 && t < C2);
+const watchW = (t) => Math.max(bump(t, CHECK - 0.2, CHECK + 1.3, 0.32), bump(t, WATCHI - 0.3, REL + 0.15, 0.3), bump(t, C1 - 0.45, C2 + 0.1, 0.3));
+const tugW = (t) => bump(t, LOOK - 0.5, RECALC + 0.15, 0.32), fidgetW = (t) => bump(t, C2 - 0.5, C3 + 0.1, 0.3);
+const watchShow = (t) => watchW(t) > 0.55;
+const ikMix = (A, B, k) => ({ ik: lerp3(A.ik, B.ik, k), pole: lerp3(A.pole, B.pole, k) });
 const manSegs = [
   [-9, (t) => {
-    const w = watchShow(t);
-    const tug = t >= LOOK - 0.3 && t < RECALC, fidget = t >= C2 - 0.3 && t < C3;
+    const ww = watchW(t), tg = tugW(t), fd = fidgetW(t), down = Math.max(ww, tg);
+    const w = ww > 0.5, tug = tg > 0.5;
     const mouth = t >= LIPS && t < WOMAN && (talking(t, 'lips', 1) && t < WT('lips', 'running'));
     const glance = t > LIPS ? Math.sin((t - LIPS) * 1.3) * 18 : 0;
     const ex = t > MADAM + 1.2 ? 'caught' : mouth ? 'nervT' : w || tug ? 'nervDown' : 'nerv';
-    return SIT(M_SEAT, 180, SEATY, { expr: ex, head: [w || tug ? 24 : 4, w || tug ? 0 : glance - 10 * ez(t, MADAM, MADAM + 0.5), 0], chest: [6 + breathe(t, 1.3)[0], 0, 0],
-      armR: w ? watchUp : tug ? ringTug : lapR, armL: tug || fidget ? ringHand : lapL, wristL: [0, -90, 0], kneeR: 90 + 4 * Math.sin(t * 9) * (t < MADAM ? 1 : 0) });
+    return SIT(M_SEAT, 180, SEATY, { expr: ex, head: [4 + 20 * down, lerp(glance - 10 * ez(t, MADAM, MADAM + 0.5), 0, down), 0], chest: [6 + breathe(t, 1.3)[0] + 4 * down, 0, 0],
+      armR: ikMix(ikMix(lapR, watchUp, ww), ringTug, tg), armL: ikMix(lapL, ringHand, Math.max(tg, fd)), wristL: [0, -90, 0], kneeR: 90 + 4 * Math.sin(t * 9) * (t < MADAM ? 1 : 0) });
   }],
   [BOLT, (t) => {
     // up off the seat and into the aisle, running for the end door
@@ -324,7 +374,10 @@ const SHOTS = [
   // rematch: Holmes holds it up to the lamp
   [PICK, { eye: [0.12, 1.32, 0.5], look: [0.62, 1.24, -0.86], fov: 33, ap: 1.0 }, { eye: [0.13, 1.32, 0.45], look: [0.62, 1.25, -0.86], fov: 32, ap: 1.0 }],
   // the scoreboard (the main camera rests; the cards have their own)
-  [SCORE, { eye: [0, 1.6, -30], look: [0, 1.6, -20], fov: 40 }, { eye: [0, 1.6, -30], look: [0, 1.6, -20], fov: 40 }],
+  // "Show me that again. Slowly.": Iris
+  [AGAIN, { eye: near(LENS, [-0.14, -0.06, 0.6]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: near(LENS, [-0.13, -0.06, 0.52]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
+  // "Watch the ring.": Holmes, straight down the lens
+  [WATCHR, { eye: [0.5, 1.33, 0.42], look: [0.6, 1.26, -0.86], fov: 36, ap: 1.0 }, { eye: [0.5, 1.33, 0.32], look: [0.6, 1.26, -0.86], fov: 34, ap: 1.0 }],
 ];
 const camKeys = [], CUTS = [];
 SHOTS.forEach(([t0, A, B], i) => {
@@ -355,6 +408,7 @@ function gradeFor(t) {
     g = { ...g, sat: 0.55, con: 1.18, vig: 0.55, fade: 0.85 * Math.max(f, f2 * 0.7), fadeCol: [1, 1, 1] };
   } else if (t < INTRO) g = { ...g, sat: 0.25, con: 1.2, vig: 0.6, lift: [0.03, 0.03, 0.05] };     // rewind: tape
   else if (t < INTRO + 0.25) g = { ...g, fade: 0.8 * (1 - ez(t, INTRO, INTRO + 0.25)), fadeCol: [1, 1, 1] };
+  else if (t > DUR - 0.14) g = { ...g, fade: 0.9 * ez(t, DUR - 0.14, DUR - 0.01), fadeCol: [1, 1, 1] };     // the ring hits the lens: white, and round again
   return g;
 }
 
@@ -370,6 +424,7 @@ function seek(t, card = -1) {
   poseSeq(man, tt, manSegs);
   RINGW = wpos(pinky.ring);
   poseSeq(holmes, tt, holmesSegs);
+  fingerJ.visible = bump(tt, REL - 0.05, C1 + 0.3, 0.25) > 0.45 && tt < BOLT;
   poseSeq(lady, tt, ladySegs);
   if (card >= 0) applyPose(man, HIDEP());
   // ---- the train
@@ -400,8 +455,17 @@ function seek(t, card = -1) {
   else {
     pinky.ring.visible = false;
     if (!ringFrom || tt < TRIP + 0.1) { const saved = tt; poseSeq(man, TRIP + 0.08, manSegs); ringFrom = wpos(pinky.ring); poseSeq(man, saved, manSegs); if (card >= 0) applyPose(man, HIDEP()); }
-    const held = tt >= PICK;
-    if (held) placeAt(loose, add3(wpos(holmes.parts.armL.hand, [0.0, -0.11, 0.0]), [-0.01, 0.03, 0.05]), [0, 0, 0]);
+    const held = tt >= PICK && tt < TOSS;
+    if (tt >= TOSS && card < 0) {     // flicked at us: from his fingers to an inch from the lens, spinning
+      const saved = tt; poseSeq(holmes, TOSS, holmesSegs); const from = add3(wpos(holmes.parts.armL.hand, [0.0, -0.11, 0.0]), [-0.01, 0.03, 0.05]); poseSeq(holmes, saved, holmesSegs);
+      const cs0 = rig.at(t), eye = cs0.eye, u = ease.quadIn(ramp(tt, TOSS, DUR - 0.03));
+      const fw = sub3(cs0.look, eye), fl = Math.hypot(...fw), to = add3(eye, fw, 0.045 / fl);     // dead centre, an inch from the glass
+      // depth closes linearly; the sideways offset closes faster, so it arrives dead centre rather than sliding off the edge
+      const fn = [fw[0] / fl, fw[1] / fl, fw[2] / fl], d = sub3(from, to), dd = d[0] * fn[0] + d[1] * fn[1] + d[2] * fn[2];
+      const lat = sub3(d, [fn[0] * dd, fn[1] * dd, fn[2] * dd]), v = 1 - u;
+      const p = add3(add3(to, fn, dd * v), lat, v * v * v); p[1] += 0.04 * Math.sin(Math.PI * u) * v;
+      placeAt(loose, p, [tt * 17, tt * 11, 0]);
+    } else if (held || tt >= TOSS) placeAt(loose, add3(wpos(holmes.parts.armL.hand, [0.0, -0.11, 0.0]), [-0.01, 0.03, 0.05]), [0, 0, 0]);
     else { const R = ringPath(tt, ringFrom); placeAt(loose, R.p, R.rot); }
   }
   iris.at(0.5 + 0.5 * irisLevel(t), card === 1 ? 1 : 0.5 + 0.5 * irisLevel(t), t >= RECALC && t < MADAM ? 1 : 0);
@@ -492,7 +556,7 @@ function drawTop(t) {
     g.fillStyle = col; g.beginPath(); g.roundRect(-BOX / 2, -BOX / 2, BOX, BOX, 10 * SCALE); g.fill();
     g.fillStyle = NAVY; g.letterSpacing = '0px'; g.textAlign = 'center'; g.fillText(n, 0, 2 * SCALE); g.restore();
   };
-  const W0 = WT('wins', 'wins') - 0.05, HPT = PICK + 0.4;
+  const W0 = WT('wins', 'wins') - 0.05, HPT = POINTT;
   if (live) digit(t >= HPT ? '1' : '0', Y, x, Math.min(spring(t, t >= HPT ? HPT : W0, { freq: 3.4, damp: 0.45 }), 1.25)), x += BOX + GAP;
   g.letterSpacing = `${4 * SCALE}px`; g.textAlign = 'left';
   g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillText(v, x, H * 0.04); x += wv;
@@ -1010,7 +1074,7 @@ window.__film = {
   thumb,
   probe(t) { seek(t); const r = (v) => v.map((x) => +x.toFixed(2)); return { holmes: r(wpos(holmes.root)), eye: r(camera.position.toArray()) }; },
   chunks: tl.chunks.map((c) => [c.key, c.start, c.end, c.who]),
-  cues: { FREEZE, FRZ2, REWIND, INTRO, IRISON, HOLMESUP, GOON, WINS, SCAN, REL, C1, C2, C3, POINT, KNUCK, STAMPS: CLUES.map((c) => c[1]), PICK, CUTE, PULSE, HURRY, CHECK, WATCHI, RING, DIAMOND, TICKET, DOVER, LIPS, WOMAN, LOOK, RECALC, MADAM, GASP, BOLT, STAND1, TRIP, LAND, FLOOR, RING_DOWN, REMATCH, SCORE, NEXT, DUR, CUTS,
+  cues: { POINTT, AGAIN, WATCHR, TOSS, FREEZE, FRZ2, REWIND, INTRO, IRISON, HOLMESUP, GOON, WINS, SCAN, REL, C1, C2, C3, POINT, KNUCK, STAMPS: CLUES.map((c) => c[1]), PICK, CUTE, PULSE, HURRY, CHECK, WATCHI, RING, DIAMOND, TICKET, DOVER, LIPS, WOMAN, LOOK, RECALC, MADAM, GASP, BOLT, STAND1, TRIP, LAND, FLOOR, RING_DOWN, REMATCH, SCORE, NEXT, DUR, CUTS,
     IRIS: tl.chunks.filter((c) => c.who === 'iris').map((c) => [c.start, c.end, c.words.map((w) => w.t)]),
     HUDITEMS: HUDS.flatMap((h) => [h.t0, ...h.items.map((x) => x[1])]) },
 };

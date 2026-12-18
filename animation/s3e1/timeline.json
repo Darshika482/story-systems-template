@@ -1,5 +1,5 @@
 {
- "duration": 60.433,
+ "duration": 59.267,
  "chunks": [
   {
    "key": "cold",
@@ -738,68 +738,68 @@
    ]
   },
   {
-   "key": "rematch",
+   "key": "point",
    "who": "iris",
-   "text": "Rematch.",
+   "text": "Point to you, Sherlock. Show me that again. Slowly.",
    "start": 54.981,
-   "end": 55.514,
+   "end": 57.484,
    "words": [
     {
-     "w": "Rematch.",
+     "w": "Point",
      "t": 54.981
+    },
+    {
+     "w": "to",
+     "t": 55.211
+    },
+    {
+     "w": "you,",
+     "t": 55.381
+    },
+    {
+     "w": "Sherlock.",
+     "t": 55.671
+    },
+    {
+     "w": "Show",
+     "t": 56.111
+    },
+    {
+     "w": "me",
+     "t": 56.321
+    },
+    {
+     "w": "that",
+     "t": 56.492
+    },
+    {
+     "w": "again.",
+     "t": 56.702
+    },
+    {
+     "w": "Slowly.",
+     "t": 57.083
     }
    ]
   },
   {
-   "key": "next",
-   "who": "narrator",
-   "text": "Round two: the machine gets a phone. Holmes or machine? Comment.",
-   "start": 56.414,
-   "end": 59.521,
+   "key": "watchr",
+   "who": "holmes",
+   "text": "Watch the ring.",
+   "start": 57.934,
+   "end": 58.7,
    "words": [
     {
-     "w": "Round",
-     "t": 56.414
-    },
-    {
-     "w": "two:",
-     "t": 56.649
+     "w": "Watch",
+     "t": 57.934
     },
     {
      "w": "the",
-     "t": 56.864
+     "t": 58.205
     },
     {
-     "w": "machine",
-     "t": 57.059
-    },
-    {
-     "w": "gets",
-     "t": 57.47
-    },
-    {
-     "w": "a",
-     "t": 57.685
-    },
-    {
-     "w": "phone.",
-     "t": 57.84
-    },
-    {
-     "w": "Holmes",
-     "t": 58.095
-    },
-    {
-     "w": "or",
-     "t": 58.485
-    },
-    {
-     "w": "machine?",
-     "t": 58.66
-    },
-    {
-     "w": "Comment.",
-     "t": 59.091
+     "w": "ring.",
+     "t": 58.429
     }
    ]
   }

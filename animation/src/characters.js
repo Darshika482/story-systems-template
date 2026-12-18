@@ -389,6 +389,16 @@ export function buildHolmes() {
     if (x.mouth === 'flat') line(ctx, P, [[-6, m], [6, m]], 1.3);
     if (x.mouth === 'smirk') curve(ctx, P, [-7, m - 0.5], [1, m - 2.2], [8, m + 2.4], 1.4);
     if (x.mouth === 'o') { ellipse(ctx, P, 0, m - 1, 2.6, 3.2, ink); ellipse(ctx, P, 0, m - 1, 1.7, 2.3, '#6e2e25'); }
+    if (x.mouth === 'talk') {     // speech: x.open 0..1 (lip sync), x.side shifts it toward a smirk
+      const o = x.open ?? 0.5, sx = x.side ?? 0;
+      if (o < 0.12) curve(ctx, P, [-6.5 + sx, m + 0.3], [sx, m - 0.8], [6.5 + sx, m + 0.3 - sx * 0.3], 1.3);
+      else {
+        const w = 3.4 + 1.8 * o, h = 0.9 + 4.4 * o;
+        ellipse(ctx, P, sx, m - 1 - h * 0.25, w, h, ink); ellipse(ctx, P, sx, m - 1 - h * 0.25, w - 1, h - 0.9, '#6e2e25');
+        if (o > 0.45) shape(ctx, P, [[sx - w + 1.6, m - 1 + h * 0.55], [sx + w - 1.6, m - 1 + h * 0.55], [sx + w - 2.0, m - 1 + h * 0.2], [sx - w + 2.0, m - 1 + h * 0.2]], '#ffffff');
+        if (o > 0.3) ellipse(ctx, P, sx, m - 1 - h * 0.85, w * 0.5, h * 0.22, '#c4605a');
+      }
+    }
     if (x.mouth === 'smile') curve(ctx, P, [-9, m + 1.5], [0, m - 4.5], [9, m + 1.5], 1.5);
     if (x.mouth === 'laugh') {
       shape(ctx, P, [[-8.5, m + 1.5], [8.5, m + 1.5], [6, m - 4], [0, m - 6.5], [-6, m - 4]], '#6e2e25', ink, 1.3);

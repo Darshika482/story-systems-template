@@ -1,6 +1,6 @@
 # Holmes vs. The Machine, Round 1: The Stranger on the Train
 
-About 60 seconds. Three voices:
+About 59 seconds, built to loop. Three voices:
 
 - **The narrator and Holmes:** the series voice (am_michael, 1.15).
 - **Iris, the machine:** a crisp synthetic female voice (af_heart, 1.12, a faint machine sheen with no change of pitch).
@@ -38,6 +38,26 @@ The first cut opened cold on Iris's scan, with no hook and no context. This cut:
 - **Makes the three clues land.** A hard cut to each thing as he names it, with a counter (CLUE 1 OF 3) and a stamp:
   FAKE, REAL, WRONG TRAIN.
 
+## v3: the ending, and Holmes speaking
+
+The second cut ended on a scoreboard card and "Round two: the machine gets a phone. Holmes or machine? Comment." That
+felt flat. This cut:
+
+- **Ends on a loop.**
+  - Iris concedes: "Point to you, Sherlock. Show me that again. Slowly."
+  - Holmes, straight down the lens: "Watch the ring."
+  - He flicks the ring at the camera; it hits the glass in a flash.
+  - The film starts again on the slow-motion chase, which is Iris's replay.
+  - The score flips to HOLMES 1 in the top bar on "Point to you". There is no scoreboard card and no next-round line.
+- **Lip-syncs Holmes to his voice.** His mouth opens with the loudness of his line, syllable by syllable
+  (`s3e1/audio/mouth.py` writes `s3e1/mouth.json`). His brows lift on stressed words, and his head moves with the
+  phrase. Iris's lens pulses with her voice the same way.
+- **Gives Holmes hands.**
+  - His free hand comes up and beats on stressed words while he talks.
+  - A real index finger goes up on "Very relevant".
+  - An open hand goes toward the lady on "Madam".
+  - The man's hands ease between his lap, the watch and the ring instead of snapping.
+
 ## Script
 
 | Time | Who | Line | Picture |
@@ -66,14 +86,17 @@ The first cut opened cold on Iris's scan, with no hook and no context. This cut:
 | 49 s | Iris | Recalculating... | Iris's lens goes red; the HUD glitches. Holmes turns to the aisle. |
 | 50–52 s | Holmes | Madam. I believe he has your ring. | The old lady. She gasps. |
 | 52–54 s | | | He bolts down the aisle. Holmes's cane goes out without his looking. He goes flat. The ring bounces and spins down by Holmes's shoe. |
-| 55 s | Iris | Rematch. | Holmes holds the ring up to the lamp. The top bar: HOLMES 1. |
-| 56–60 s | Narrator | Round two: the machine gets a phone. Holmes or machine? Comment. | Smash to the scoreboard: HOLMES 1 · THE MACHINE 0. |
+| 55–56 s | Iris | Point to you, Sherlock. | Holmes holds the ring up to the lamp. The top bar flips: HOLMES 1. |
+| 56–57 s | Iris | Show me that again. Slowly. | The lens on his lapel. |
+| 58–59 s | Holmes | Watch the ring. | Holmes, straight down the lens, the ring up by his face. A flick: the ring flies at the camera and hits the glass. White. The film loops to the slow-motion open. |
 
 ## Notes
 
 - **The hook is the first two seconds:** a man flying through a train carriage in slow motion, then a freeze on the
   ring. The question it plants is "how did the AI miss that?", and the rewind promises the answer.
-- **The comment bait is built in:** "Holmes or machine?" Every round ends on the running score.
+- **The loop:** the last line, "Watch the ring.", runs straight into the first: "This man stole a diamond ring." The
+  bed's tail is folded onto its start, so the sound has no seam either.
+- **The score** lives in the top bar and flips when Holmes takes the point. Every round keeps that running count.
 - **Iris is fictional.** She is not ChatGPT or any real product, and the film makes no claims about real AI tools.
 - **On screen:**
   - No text over a face; `faceCheck` in `s3e1/film.js` passes for the whole film.
@@ -82,6 +105,8 @@ The first cut opened cold on Iris's scan, with no hook and no context. This cut:
   - The cold open has a slowed heartbeat, a shutter and bass hit on each freeze, a scratch and a tape spin-back on
     the rewind, and a hit on "two minutes earlier".
   - After that: a ticking duel groove in D minor with the train underneath, and a stamp on each clue.
+  - The end: the groove returns as he holds the ring up, a riser under "Watch the ring", and the ring's hit on the
+    lens rings on into the open.
   - No insects or hiss. The voices sit clearly above the bed.
 - **Thumbnail:** `__film.thumb()` renders it (1080x1920): HOLMES vs. THE AI, the scanned stranger, and Holmes with the
   ring.

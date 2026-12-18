@@ -557,7 +557,9 @@ def coin_spin(d=0.9):
 # ------------------------------------------------------------------ the score: a duel in D minor, a ticking pulse
 BEAT = 0.5
 HURRY, RECALC, MADAM, GASP, BOLT, TRIP, LAND = C['HURRY'], C['RECALC'], C['MADAM'], C['GASP'], C['BOLT'], C['TRIP'], C['LAND']
-FLOOR, RING_DOWN, PICK, REMATCH, SCORE = C['FLOOR'], C['RING_DOWN'], C['PICK'], C['REMATCH'], C['SCORE']
+FLOOR, RING_DOWN, PICK, REMATCH = C['FLOOR'], C['RING_DOWN'], C['PICK'], C['REMATCH']
+POINTT, AGAIN, WATCHR, TOSS = C['POINTT'], C['AGAIN'], C['WATCHR'], C['TOSS']
+SCORE = PICK + 0.2           # the groove comes back as he holds the ring up, and runs to the loop
 PROG = [(38, 45, 41), (34, 41, 38), (36, 43, 40), (33, 40, 37)]      # Dm - Bb - C - A
 MOTIF = [[(0, 74), (1, 77), (1.5, 76), (2, 74)], [(0, 70), (1, 74), (2, 72)], [(0, 72), (0.5, 76), (1, 79), (2, 76)], [(0, 73), (1, 76), (2, 69)]]
 
@@ -566,7 +568,7 @@ def section(t):
     if t < INTRO: return None              # the cold open: its own sound, below
     if t < HURRY - 0.1: return 'hook'
     if t < RECALC - 0.1: return 'groove'
-    if t < SCORE - 0.05: return None          # the glitch, the lady, the chase: effects only
+    if t < SCORE - 0.05 or t > DUR - 0.3: return None          # the glitch, the lady, the chase: effects only; and silence into the loop
     return 'out'
 
 for n in range(int(DUR / BEAT) + 1):
@@ -594,11 +596,11 @@ for n in range(int(DUR / BEAT) + 1):
 
 put(music, INTRO, pad([mtof(50), mtof(57), mtof(62), mtof(65)], HURRY - INTRO, 0.3, 0.6), 0.12)
 put(music, MADAM - 0.05, pad([mtof(49), mtof(56), mtof(61), mtof(64)], BOLT - MADAM + 0.3, 0.6, 0.3), 0.16)    # A: held breath
-put(music, SCORE, pad([mtof(50), mtof(57), mtof(62), mtof(65), mtof(69)], DUR - SCORE + 0.4, 0.05, 0.8), 0.14)
+put(music, SCORE, pad([mtof(50), mtof(57), mtof(62), mtof(65), mtof(69)], DUR - SCORE, 0.05, 0.3), 0.14)
 
 # ------------------------------------------------------------------ effects
 # the train under everything: the wheels over the joints, low; a whistle far ahead at the open
-rails(INTRO, SCORE, 0.05, 1.0)
+rails(INTRO, DUR - 0.2, 0.05, 1.0)
 put(sfx, INTRO + 0.4, train_whistle(1.1), 0.035, -0.5)
 
 # ---- the cold open. slow motion: a low drone, a heartbeat, the wheels slowed to thuds; the cane; he flies
@@ -635,7 +637,7 @@ put(sfx, C['IRISON'] + 0.4, scan_sweep(0.7), 0.05, 0.2)
 put(sfx, WT('wins', 'wins') - 0.05, pop(700, 1300, 0.07), 0.12, -0.2); put(sfx, WT('wins', 'wins') + 0.03, pop(800, 1500, 0.07), 0.12, 0.2)
 put(sfx, WT('wins', 'wins'), sting((74, 81, 77), 50), 0.1)
 # Holmes's point: his digit flips to 1
-put(sfx, PICK + 0.4, pop(800, 1600, 0.07), 0.12)
+put(sfx, POINTT - 0.02, pop(800, 1600, 0.07), 0.12); put(sfx, POINTT, sting((74, 81, 86), 50), 0.12)     # his point lands
 # the three clues: a hard cut on each (a whoosh), a stamp as he names it
 for c, ts, notes in zip((C['C1'], C['C2'], C['C3']), C['STAMPS'], ((62, 65, 69), (74, 78, 81), (62, 65, 68))):
     put(sfx, c - 0.06, whoosh(0.22, 600, 6000, 0.8), 0.07)
@@ -673,15 +675,14 @@ put(sfx, FLOOR, clink(3900), 0.12, 0.2); put(sfx, FLOOR + 0.2, clink(3900), 0.06
 put(sfx, FLOOR + 0.25, coin_spin(RING_DOWN + 0.6 - FLOOR - 0.2), 0.07, 0.2)
 # Holmes holds it up; Iris concedes
 put(sfx, PICK + 0.1, sparkle(), 0.08)
-put(sfx, REMATCH + 0.12, sad_chirp(), 0.05, 0.25)
-# the scoreboard: a smash, the cards, the score lands, the next round
-put(sfx, SCORE - 0.25, whoosh(0.3, 400, 7000, 0.9), 0.16)
-put(sfx, SCORE, impact(0.8), 0.24); put(sfx, SCORE, stamp(), 0.16)
-for i in range(2): put(sfx, SCORE + i * 0.1 + 0.3, thump(120, 0.1), 0.1, -0.3 + 0.6 * i)
-put(sfx, SCORE + 0.55, sting((74, 81, 86), 50), 0.2)
-put(sfx, C['NEXT'] - 0.1, pop(700, 1300, 0.07), 0.12)
-put(sfx, WT('next', 'holmes') - 0.1, pop(700, 1300, 0.07), 0.12)
-put(sfx, WT('next', 'comment') + 0.05, sparkle(), 0.06)
+put(sfx, POINTT - 0.12, sad_chirp(), 0.05, 0.25)
+# the end: "Watch the ring." a riser; the flick; the ring comes at the lens and hits it on the last frame. The bed's tail
+# folds onto its start, so the hit rings on into the slow-motion open: the loop has no seam.
+put(sfx, AGAIN - 0.05, chirp(1300, 2100, 0.1), 0.04, 0.25)
+put(sfx, WATCHR, whoosh(TOSS - WATCHR + 0.1, 200, 2500, 0.9), 0.06)
+put(sfx, TOSS - 0.02, click(3000, 0.03), 0.08, 0.1); put(sfx, TOSS, clink(4200), 0.07, 0.1)
+put(sfx, TOSS, whoosh(DUR - TOSS, 400, 8000, 0.95), 0.14)
+put(sfx, DUR - 0.06, impact(0.9), 0.26); put(sfx, DUR - 0.05, clink(3600), 0.12); put(sfx, DUR - 0.05, shutter(), 0.2)
 
 # ------------------------------------------------------------------ duck the music under the voice, write
 vo = np.zeros(int(DUR * 100) + 1)

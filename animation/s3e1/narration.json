@@ -2,7 +2,7 @@
  "voice": "am_michael",
  "speed": 1.15,
  "lead_in": 1.0,
- "tail": 0.6,
+ "tail": 0.55,
  "align_fps": 30,
  "speakers": {
   "iris": {
@@ -158,18 +158,18 @@
    "holmes"
   ],
   [
-   "rematch",
-   "Rematch.",
-   0.9,
+   "point",
+   "Point to you, Sherlock. Show me that again. Slowly.",
+   0.45,
    null,
    "iris"
   ],
   [
-   "next",
-   "Round two: the machine gets a phone. Holmes or machine? Comment.",
-   0.3,
+   "watchr",
+   "Watch the ring.",
+   0.0,
    null,
-   "narrator"
+   "holmes"
   ]
  ]
 }
