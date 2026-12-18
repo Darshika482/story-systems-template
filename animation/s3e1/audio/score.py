@@ -561,8 +561,9 @@ FLOOR, RING_DOWN, PICK, REMATCH, SCORE = C['FLOOR'], C['RING_DOWN'], C['PICK'], 
 PROG = [(38, 45, 41), (34, 41, 38), (36, 43, 40), (33, 40, 37)]      # Dm - Bb - C - A
 MOTIF = [[(0, 74), (1, 77), (1.5, 76), (2, 74)], [(0, 70), (1, 74), (2, 72)], [(0, 72), (0.5, 76), (1, 79), (2, 76)], [(0, 73), (1, 76), (2, 69)]]
 
+INTRO, FREEZE, FRZ2, REWIND = C['INTRO'], C['FREEZE'], C['FRZ2'], C['REWIND']
 def section(t):
-    if t < 0.9: return None
+    if t < INTRO: return None              # the cold open: its own sound, below
     if t < HURRY - 0.1: return 'hook'
     if t < RECALC - 0.1: return 'groove'
     if t < SCORE - 0.05: return None          # the glitch, the lady, the chase: effects only
@@ -591,21 +592,61 @@ for n in range(int(DUR / BEAT) + 1):
         if bt in (1, 3): put(music, tb, snap_(), 0.1, 0.3)
         for b, m in on_motif: put(music, tb + b * BEAT, marimba(mtof(m + 12), 0.45), 0.12, 0.35)
 
-put(music, 0.9, pad([mtof(50), mtof(57), mtof(62), mtof(65)], HURRY - 0.6, 0.8, 0.6), 0.12)
+put(music, INTRO, pad([mtof(50), mtof(57), mtof(62), mtof(65)], HURRY - INTRO, 0.3, 0.6), 0.12)
 put(music, MADAM - 0.05, pad([mtof(49), mtof(56), mtof(61), mtof(64)], BOLT - MADAM + 0.3, 0.6, 0.3), 0.16)    # A: held breath
 put(music, SCORE, pad([mtof(50), mtof(57), mtof(62), mtof(65), mtof(69)], DUR - SCORE + 0.4, 0.05, 0.8), 0.14)
 
 # ------------------------------------------------------------------ effects
 # the train under everything: the wheels over the joints, low; a whistle far ahead at the open
-rails(0.0, SCORE, 0.05, 1.0)
-put(sfx, 0.15, train_whistle(1.1), 0.035, -0.5)
-# Iris: the lens wakes and sweeps; a chirp before each line; a blip as each readout types
-put(sfx, 0.3, scan_sweep(0.7), 0.06, 0.2)
+rails(INTRO, SCORE, 0.05, 1.0)
+put(sfx, INTRO + 0.4, train_whistle(1.1), 0.035, -0.5)
+
+# ---- the cold open. slow motion: a low drone, a heartbeat, the wheels slowed to thuds; the cane; he flies
+def backspin(d):
+    """a tape spun backwards: a wobbling tone that dives, then climbs, no hiss"""
+    t = tt(d); u = t / d
+    f = 900 * (0.25 + 0.75 * (1 - 4 * u * (1 - u))) * (1 + 0.12 * np.sin(2 * np.pi * 17 * t))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, np.minimum(t, d - t) / 0.03)
+put(music, 0.0, pad([mtof(38), mtof(45), mtof(50)], FREEZE + 0.3, 0.05, 0.3), 0.2)
+for k, tb in enumerate(np.arange(0.05, FREEZE, 0.62)):
+    put(sfx, tb, thump(52, 0.32), 0.3); put(sfx, tb + 0.17, thump(48, 0.25), 0.18)          # a slow heart
+for tb in (0.12, 0.5):
+    put(sfx, tb, thump(70, 0.3), 0.14, 0.1)                                                     # his slowed footfalls
+T_TRIP = 0.8
+put(sfx, 0.0, whoosh(1.4, 150, 1200, 0.6), 0.1)
+put(sfx, T_TRIP, thwack(), 0.16, 0.1); put(sfx, T_TRIP + 0.02, thump(55, 0.5), 0.2)
+put(sfx, T_TRIP + 0.1, whoosh(1.0, 150, 1500, 0.5), 0.12)
+# the freeze: a shutter, a bass hit; again on Iris; a stamp on "never"
+put(sfx, FREEZE, shutter(), 0.3); put(sfx, FREEZE, thump(42, 0.9), 0.42); put(sfx, FREEZE + 0.02, impact(0.7), 0.16)
+put(sfx, FREEZE + 0.35, sting((74, 81, 86), 50), 0.12)
+put(sfx, FRZ2, shutter(), 0.26); put(sfx, FRZ2, thump(46, 0.7), 0.3)
+put(sfx, FRZ2 + 0.38, chirp(1800, 2600, 0.08), 0.05, 0.2)
+put(sfx, WT('cold', 'never') - 0.04, stamp(), 0.32)
+put(music, FREEZE, pad([mtof(49), mtof(56), mtof(61), mtof(64)], REWIND - FREEZE + 0.2, 0.2, 0.2), 0.12)   # held breath
+# rewind: a scratch, the tape spinning back; then a hit as we land two minutes earlier
+put(sfx, REWIND - 0.02, scratch(), 0.3, -0.1)
+put(sfx, REWIND + 0.05, backspin(INTRO - REWIND - 0.05), 0.1)
+put(sfx, INTRO, impact(0.8), 0.22); put(sfx, INTRO, sting((74, 77, 81), 50), 0.14); put(sfx, INTRO + 0.08, pop(700, 1300, 0.07), 0.1)
+# Iris wakes: a stutter, a rising chirp, the sweep
+for k in range(3): put(sfx, C['IRISON'] + 0.1 + 0.07 * k, blip(1400 + 500 * k), 0.04, 0.2)
+put(sfx, C['IRISON'] + 0.32, chirp(900, 2600, 0.25), 0.06, 0.2)
+put(sfx, C['IRISON'] + 0.4, scan_sweep(0.7), 0.05, 0.2)
+# the bet: the two scores pop up
+put(sfx, WT('wins', 'wins') - 0.05, pop(700, 1300, 0.07), 0.12, -0.2); put(sfx, WT('wins', 'wins') + 0.03, pop(800, 1500, 0.07), 0.12, 0.2)
+put(sfx, WT('wins', 'wins'), sting((74, 81, 77), 50), 0.1)
+# Holmes's point: his digit flips to 1
+put(sfx, PICK + 0.4, pop(800, 1600, 0.07), 0.12)
+# the three clues: a hard cut on each (a whoosh), a stamp as he names it
+for c, ts, notes in zip((C['C1'], C['C2'], C['C3']), C['STAMPS'], ((62, 65, 69), (74, 78, 81), (62, 65, 68))):
+    put(sfx, c - 0.06, whoosh(0.22, 600, 6000, 0.8), 0.07)
+    put(sfx, ts - 0.03, stamp(), 0.3); put(sfx, ts, sting(notes, 50), 0.1)
+put(sfx, C['POINT'] + 0.1, whoosh(0.35, 300, 3000, 0.7), 0.06, 0.2)            # the cane goes out to the ring
+
+# Iris: a chirp before each line; a blip as each readout types
 for c in TL['chunks']:
     if c.get('who') == 'iris': put(sfx, c['start'] - 0.1, chirp(), 0.05, 0.25)
 for ti in C['HUDITEMS'][1:]:
     for k in range(5): put(sfx, ti + k * 0.055, blip(2300 + 120 * (k % 2)), 0.018, 0.3)
-put(sfx, C['TICKET'] - 0.05, whoosh(0.3, 600, 6000, 0.8), 0.06)
 put(sfx, WT('ticket', 'error') + 0.02, beep(520, 0.09), 0.05, 0.3); put(sfx, WT('ticket', 'error') + 0.14, beep(420, 0.12), 0.05, 0.3)
 # Holmes's hits: a little sting on the clues that land
 put(sfx, WT('hurry', 'fake') + 0.05, sting((74, 77, 81), 50), 0.12)
@@ -613,7 +654,7 @@ put(sfx, C['WATCHI'] + 0.05, click(2600, 0.03), 0.06, 0.2)                 # the
 put(sfx, C['CHECK'] + 0.35, click(2600, 0.03), 0.05, 0.2)
 put(sfx, C['DIAMOND'] + 0.3, sparkle(), 0.06)
 put(sfx, WT('dover', 'running') + 0.05, sting((74, 81, 77), 50), 0.12)
-put(sfx, C['LOOK'] + 0.1, sparkle(), 0.05)
+put(sfx, C['KNUCK'] + 0.1, sparkle(), 0.05)
 # recalculating: the lens goes red and stutters
 put(sfx, RECALC + 0.05, glitch(0.9), 0.09, 0.2)
 put(sfx, RECALC + 0.02, sad_chirp(), 0.04, 0.2)

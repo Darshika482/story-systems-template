@@ -52,7 +52,8 @@ Object.assign(man.exprs, {
   gasp: { eye: [5.0, 6.8], brow: [23, -2, 23, -2], mouth: 'o', sclera: true },
 });
 Object.assign(lady.exprs, man.exprs);
-Object.assign(holmes.exprs, { hTalk: { eye: [4.0, 2.4], brow: [[19, 5], [23, 0]], mouth: 'o', tilt: 5 } });
+Object.assign(holmes.exprs, { hTalk: { eye: [4.0, 2.4], brow: [[19, 5], [23, 0]], mouth: 'o', tilt: 5 },
+  hBrow: { eye: [4.0, 3.2], brow: [[15, 4], [26, -4]], mouth: 'flat', tilt: -3 } });
 patchRim(scene);
 const prac = new Practicals(scene, 6);
 
@@ -98,7 +99,7 @@ function talking(t, key, skip = 0) {
   return false;
 }
 const speaking = (t, who) => tl.chunks.find((c) => c.who === who && t >= c.start && t <= c.end);
-const holmesTalk = (t) => { const c = speaking(t, 'narrator'); return c && c.key !== 'next' && c.key !== 'cute' ? talking(t, c.key) : false; };
+const holmesTalk = (t) => { const c = speaking(t, 'holmes'); return c && c.key !== 'cute' ? talking(t, c.key) : false; };
 function irisLevel(t) {      // Iris's lens: brighter while she speaks, a flicker on each word
   const c = speaking(t, 'iris');
   if (!c) return 0;
@@ -110,16 +111,37 @@ function toRoot(c, p, pos, yaw) {
 }
 
 // ------------------------------------------------------------------ beat times
-const SCAN = 0, CUTE = T('cute') - 0.12, PULSE = T('pulse') - 0.15;
-const HURRY = T('hurry') - 0.15, CHECK = WT('hurry', 'checked') - 0.1, WATCHI = WT('hurry', 'watch', 1) - 0.12;
-const RING = T('ring') - 0.15, DIAMOND = WT('ring', 'diamond') - 0.15, TICKET = WT('ring', 'ticket') - 0.12;
+// the intro: who Iris is, and the bet
+const INTRO = T('intro') - 0.15, IRISON = WT('intro', 'her') - 0.12, HOLMESUP = WT('hello', 'four') - 0.12, GOON = T('goon') - 0.12, WINS = T('wins') - 0.15;
+const SCAN = T('scan') - 0.15, CUTE = T('cute') - 0.12, PULSE = T('pulse') - 0.15;
+const HURRY = T('hurry') - 0.15, HURRY2 = WT('hurry', "he's") - 0.12, CHECK = WT('hurry', 'checked') - 0.1, WATCHI = WT('hurry', 'watch', 1) - 0.12;
+// the three clues: Holmes leans in ("Very relevant."), then a hard cut to each thing as he names it
+const REL = T('rel') - 0.15, C1 = T('c1') - 0.12, C2 = T('c2') - 0.12, C3 = T('c3') - 0.12;
+const RING = REL, DIAMOND = C2, TICKET = C3;
 const DOVER = T('dover') - 0.15, LIPS = T('lips') - 0.15;
-const WOMAN = T('woman') - 0.15, LOOK = WT('woman', 'look') - 0.1;
+const WOMAN = T('woman') - 0.15, POINT = WT('woman', 'belongs') - 0.05, LOOK = WT('woman', 'look') - 0.1, KNUCK = WT('woman', 'past') - 0.1;
 const RECALC = T('recalc') - 0.12, MADAM = T('madam') - 0.12, GASP = TE('madam') - 0.05;
 const BOLT = GASP + 0.35, STAND1 = BOLT + 0.3, TRIP = STAND1 + 0.5, LAND = TRIP + 0.42;
 const FLOOR = LAND + 0.12, RING_DOWN = FLOOR + 0.35;
 const PICK = RING_DOWN + 0.55, REMATCH = T('rematch') - 0.2, SCORE = TE('rematch') + 0.25;
 const NEXT = T('next');
+// the cold open: the chase in slow motion, a freeze on the ring in the air, a freeze on Iris, a rewind to the start
+const FREEZE = WT('cold', 'diamond') - 0.05, FRZ2 = WT('cold', 'ai') - 0.12, REWIND = TE('cold') + 0.12;
+const COLD_SLOW = 0.3, COLD_T0 = TRIP - 0.24, FROZEN = COLD_T0 + COLD_SLOW * FREEZE;
+function storyT(t) {
+  if (t < FREEZE) return COLD_T0 + COLD_SLOW * t;
+  if (t < REWIND) return FROZEN;
+  if (t < INTRO) return lerp(FROZEN, BOLT - 0.45, ease.quadIn(ramp(t, REWIND, INTRO - 0.05)));
+  return t;
+}
+// Holmes's head: a nod on each stressed word, and a gesture for each line that needs one
+const NODS = tl.chunks.filter((c) => c.who === 'holmes' && c.key !== 'cute').flatMap((c) => c.words.filter((w) => w.w.replace(/[^A-Za-z]/g, '').length >= 4).map((w) => w.t));
+const nod = (t) => NODS.reduce((s, w) => s + Math.exp(-(((t - w - 0.1) / 0.11) ** 2)), 0);
+const bump = (t, a, b, r = 0.2) => ez(t, a, a + r) * (1 - ez(t, b - r, b));
+const SHAKE0 = T('hurry'), SHAKE1 = WT('hurry', 'in');
+let RINGW = [0.5, 0.72, 0.5];     // where the ring is this frame (the man is posed first): the cane points at it
+const H_SHOULDER = [0.45, 1.0, -0.78], GRIP = 0.75;
+const pointTip = () => add3(RINGW, [0.0, 0.05, -0.08]);
 
 // ------------------------------------------------------------------ poses and places
 const SIT = (pos, yaw, seat, x = {}) => ({ pos, yaw, seat, hipL: [-88, 0, 6], hipR: [-88, 0, -6], kneeL: 86, kneeR: 90, ankleL: -4, ankleR: -4, chest: [4, 0, 0], ...x });
@@ -139,9 +161,24 @@ const holmesSegs = [
     const talk = holmesTalk(t);
     const turn = ez(t, RECALC + 0.25, RECALC + 0.75, ease.cubicInOut);
     const look = t < CUTE ? 0 : 1;
-    const ex = turn > 0.5 ? (talk ? 'hTalk' : 'deducing') : talk ? 'hTalk' : t < CUTE ? 'bored' : t > DOVER && t < LIPS ? 'smug' : 'deducing';
-    return SIT(H_SEAT, 0, SEATY, { expr: ex, head: [lerp(6, 2, look), lerp(0, -16, turn), 0], chest: [4 + breathe(t)[0], lerp(0, -8, turn), lerp(0, 6, turn)],
-      armR: caneRest, armL: { ik: [0.15, 0.66, 0.36], pole: [0.8, -0.2, -0.4] } });
+    const brow = t >= HOLMESUP - 0.2 && t < GOON;                                     // one eyebrow up at "four seconds"
+    const shake = bump(t, SHAKE0 - 0.05, SHAKE1, 0.1) * Math.sin((t - SHAKE0) * Math.PI * 2 * 3.0);    // "Not nervous."
+    const rel = bump(t, REL - 0.05, C1 + 0.3, 0.25);                                  // "Very relevant.": leans in, a finger up
+    const gon = bump(t, GOON - 0.1, WINS + 0.4, 0.3);                                 // "Go on, then.": an open hand to the man
+    const nerr = bump(t, T('dover') - 0.1, TE('dover') + 0.2, 0.35);                  // "No error.": back, head on one side, pleased
+    const pt = bump(t, POINT, RECALC + 0.35, 0.4);                                   // "Look.": the cane goes out to the ring
+    const ex = turn > 0.5 ? (talk ? 'hTalk' : 'deducing') : brow ? 'hBrow' : talk ? 'hTalk' : t < CUTE ? 'bored' : t > DOVER && t < LIPS ? 'smug' : 'deducing';
+    const ny = 7 * nod(t);
+    const restL = [0.15, 0.66, 0.36], relL = [0.05, 1.06, 0.42], gonL = [0.24, 0.8, 0.5];
+    const armL = { ik: [lerp(lerp(restL[0], relL[0], rel), gonL[0], gon), lerp(lerp(restL[1], relL[1], rel), gonL[1], gon), lerp(lerp(restL[2], relL[2], rel), gonL[2], gon)], pole: [0.8, -0.2, -0.4] };
+    let armR = caneRest;
+    if (pt > 0) {
+      const tip = pointTip(), u = sub3(H_SHOULDER, tip), d = Math.hypot(...u);
+      const hw = add3(tip, u, GRIP / d), hl = toRoot(null, hw, H_SEAT, 0);
+      armR = { ik: [lerp(caneRest.ik[0], hl[0], pt), lerp(caneRest.ik[1], hl[1], pt), lerp(caneRest.ik[2], hl[2], pt)], pole: [-0.8, -0.3, -0.3] };
+    }
+    return SIT(H_SEAT, 0, SEATY, { expr: ex, head: [lerp(6, 2, look) + ny - 5 * rel + 4 * pt + 3 * gon, lerp(0, -16, turn) + 12 * shake - 6 * nerr, 9 * nerr + 6 * gon], chest: [4 + breathe(t)[0] + 12 * rel + 14 * pt - 6 * nerr, lerp(0, -8, turn), lerp(0, 6, turn)],
+      armR, armL });
   }],
   [BOLT + 0.25, (t) => {
     const out = ez(t, BOLT + 0.25, TRIP - 0.08, ease.cubicOut);
@@ -166,11 +203,11 @@ const holmesSegs = [
 const watchUp = { ik: [-0.06, 0.92, 0.36], pole: [-0.8, -0.4, -0.3] };
 const ringTug = { ik: [0.02, 0.74, 0.38], pole: [-0.8, -0.4, -0.3] };
 const ringHand = { ik: [0.08, 0.72, 0.36], pole: [0.8, -0.3, -0.3] };
-const watchShow = (t) => (t >= CHECK && t < CHECK + 1.15) || (t >= WATCHI && t < RING);
+const watchShow = (t) => (t >= CHECK && t < CHECK + 1.15) || (t >= WATCHI && t < REL) || (t >= C1 - 0.25 && t < C2);
 const manSegs = [
   [-9, (t) => {
     const w = watchShow(t);
-    const tug = t >= LOOK - 0.3 && t < RECALC, fidget = t >= DIAMOND - 0.3 && t < TICKET;
+    const tug = t >= LOOK - 0.3 && t < RECALC, fidget = t >= C2 - 0.3 && t < C3;
     const mouth = t >= LIPS && t < WOMAN && (talking(t, 'lips', 1) && t < WT('lips', 'running'));
     const glance = t > LIPS ? Math.sin((t - LIPS) * 1.3) * 18 : 0;
     const ex = t > MADAM + 1.2 ? 'caught' : mouth ? 'nervT' : w || tug ? 'nervDown' : 'nerv';
@@ -226,31 +263,54 @@ const ev = (v) => (typeof v === 'function' ? v() : v);
 const S_ = ease.sineInOut;
 const RINGP = () => wpos(pinky.ring), TICKP = () => wpos(man.parts.chest, [0.075, 0.42, 0.16]);
 const near = (p, o) => () => add3(ev(p), o);
+const LOOSEP = () => wpos(loose), LENS = () => iris.world();
 const SHOTS = [
+  // COLD OPEN. low in the aisle beyond Holmes: the man comes at us in slow motion, the cane takes him, he flies
+  [0, { eye: [0.06, 0.86, -3.4], look: [0.12, 1.0, -0.4], fov: 47, ap: 0 }, { eye: [0.06, 0.85, -3.25], look: [0.12, 0.98, -0.4], fov: 46, ap: 0 }],
+  // freeze: punch in on the ring in the air
+  [FREEZE, { eye: near(LOOSEP, [-0.32, 0.28, 1.05]), look: LOOSEP, fov: 46, ap: 0.4 }, { eye: near(LOOSEP, [-0.3, 0.27, 0.93]), look: LOOSEP, fov: 44, ap: 0.4 }],
+  // still frozen: the AI on Holmes's lapel, a foot from it all
+  [FRZ2, { eye: [0.15, 1.36, 0.45], look: [0.6, 1.22, -0.86], fov: 46, ap: 0.8 }, { eye: [0.16, 1.36, 0.37], look: [0.6, 1.22, -0.86], fov: 44, ap: 0.8 }],
+  // rewind: back on the wide, everything runs backwards
+  [REWIND, { eye: [0.06, 0.85, -3.25], look: [0.12, 0.98, -0.4], fov: 46, ap: 0 }, { eye: [0.06, 0.86, -3.4], look: [0.12, 1.0, -0.4], fov: 47, ap: 0 }],
+  // INTRO. two minutes earlier: Holmes, bored
+  [INTRO, { eye: [0.1, 1.36, 0.55], look: [0.62, 1.31, -0.86], fov: 36, ap: 1.0 }, { eye: [0.11, 1.36, 0.47], look: [0.62, 1.31, -0.86], fov: 35, ap: 1.0 }],
+  // "Her name is Iris.": the lens wakes
+  [IRISON, { eye: near(LENS, [-0.14, -0.06, 0.6]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: near(LENS, [-0.13, -0.06, 0.52]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
+  // "...in four seconds." one eyebrow. "Go on, then."
+  [HOLMESUP, { eye: [0.14, 1.37, 0.42], look: [0.62, 1.32, -0.86], fov: 35, ap: 1.0 }, { eye: [0.15, 1.37, 0.36], look: [0.62, 1.32, -0.86], fov: 34, ap: 1.0 }],
+  // "First one to read him wins.": over Holmes's shoulder onto the man
+  [WINS, { eye: [0.2, 1.5, -1.5], look: [0.6, 1.08, 0.7], fov: 39, ap: 0.6 }, { eye: [0.21, 1.5, -1.4], look: [0.6, 1.08, 0.7], fov: 38, ap: 0.6 }],
   // scanning: the man, chest-up, from the aisle beside Holmes's knees
   [SCAN, { eye: [0.06, 1.32, -0.62], look: [0.6, 1.2, 0.83], fov: 40, ap: 1.0 }, { eye: [0.08, 1.32, -0.52], look: [0.6, 1.21, 0.83], fov: 39, ap: 1.0 }],
   // cute: Holmes, bored, Iris on his lapel
   [CUTE, { eye: [0.1, 1.3, 0.55], look: [0.62, 1.24, -0.86], fov: 33, ap: 1.0 }, { eye: [0.11, 1.3, 0.5], look: [0.62, 1.25, -0.86], fov: 32, ap: 1.0 }],
   // heart rate: the man again
   [PULSE, { eye: [0.14, 1.3, -0.5], look: [0.6, 1.21, 0.83], fov: 40, ap: 1.0 }, { eye: [0.15, 1.3, -0.42], look: [0.6, 1.22, 0.83], fov: 39, ap: 1.0 }],
-  // not nervous: in a hurry. over Holmes's shoulder onto the man; he checks his watch
-  [HURRY, { eye: [0.12, 1.55, -1.55], look: [0.58, 1.0, 0.6], fov: 40, ap: 0.6 }, { eye: [0.13, 1.55, -1.45], look: [0.58, 1.0, 0.6], fov: 39, ap: 0.6 }],
+  // "Not nervous. In a hurry.": Holmes, shaking his head
+  [HURRY, { eye: [0.1, 1.36, 0.55], look: [0.62, 1.3, -0.86], fov: 37, ap: 1.0 }, { eye: [0.11, 1.36, 0.48], look: [0.62, 1.3, -0.86], fov: 36, ap: 1.0 }],
+  // "He's checked his watch four times.": over Holmes's shoulder onto the man; he checks it
+  [HURRY2, { eye: [0.12, 1.55, -1.55], look: [0.58, 1.0, 0.6], fov: 40, ap: 0.6 }, { eye: [0.13, 1.55, -1.45], look: [0.58, 1.0, 0.6], fov: 39, ap: 0.6 }],
   // the watch: close on it in his hand
   [WATCHI, { eye: near(() => wpos(watch), [-0.38, 0.2, -0.42]), look: () => wpos(watch), fov: 30, ap: 1.6 }, { eye: near(() => wpos(watch), [-0.36, 0.19, -0.39]), look: () => wpos(watch), fov: 29, ap: 1.6 }],
-  // very relevant: Holmes
-  [RING, { eye: [0.12, 1.31, 0.5], look: [0.62, 1.29, -0.86], fov: 34, ap: 1.0 }, { eye: [0.13, 1.31, 0.45], look: [0.62, 1.3, -0.86], fov: 33, ap: 1.0 }],
-  // a real diamond ring: his left hand on his knee
-  [DIAMOND, { eye: near(RINGP, [-0.5, 0.26, -0.22]), look: RINGP, fov: 30, ap: 1.6 }, { eye: near(RINGP, [-0.47, 0.25, -0.2]), look: RINGP, fov: 29, ap: 1.6 }],
-  // a ticket for the wrong train: his breast pocket
-  [TICKET, { eye: near(TICKP, [-0.4, 0.1, -0.55]), look: TICKP, fov: 30, ap: 1.6 }, { eye: near(TICKP, [-0.38, 0.1, -0.5]), look: TICKP, fov: 29, ap: 1.6 }],
+  // "Very relevant.": Holmes leans in, a finger up
+  [REL, { eye: [0.12, 1.28, 0.55], look: [0.64, 1.16, -0.78], fov: 43, ap: 1.0 }, { eye: [0.13, 1.28, 0.5], look: [0.64, 1.16, -0.78], fov: 42, ap: 1.0 }],
+  // clue 1, a fake watch: in his hand
+  [C1, { eye: near(() => wpos(watch), [-0.36, 0.19, -0.4]), look: () => wpos(watch), fov: 30, ap: 1.6 }, { eye: near(() => wpos(watch), [-0.33, 0.18, -0.36]), look: () => wpos(watch), fov: 28, ap: 1.6 }],
+  // clue 2, a real diamond ring: his left hand on his knee
+  [C2, { eye: near(RINGP, [-0.5, 0.26, -0.22]), look: RINGP, fov: 30, ap: 1.6 }, { eye: near(RINGP, [-0.46, 0.25, -0.2]), look: RINGP, fov: 28, ap: 1.6 }],
+  // clue 3, a ticket for the wrong train: his breast pocket
+  [C3, { eye: near(TICKP, [-0.4, 0.1, -0.55]), look: TICKP, fov: 30, ap: 1.6 }, { eye: near(TICKP, [-0.38, 0.1, -0.5]), look: TICKP, fov: 29, ap: 1.6 }],
   // no error: over the man's shoulder onto Holmes, pleased with himself
   [DOVER, { eye: [0.1, 1.55, 1.55], look: [0.6, 1.05, -0.6], fov: 38, ap: 0.6 }, { eye: [0.11, 1.55, 1.45], look: [0.6, 1.05, -0.6], fov: 37, ap: 0.6 }],
   // lip-reading: the man, closer
   [LIPS, { eye: [0.12, 1.31, -0.42], look: [0.6, 1.25, 0.83], fov: 38, ap: 1.2 }, { eye: [0.13, 1.31, -0.35], look: [0.6, 1.26, 0.83], fov: 37, ap: 1.2 }],
   // from the woman that ring belongs to: down the aisle over Holmes's shoulder, the lady beyond
   [WOMAN, { eye: [0.12, 1.62, -1.6], look: [0.2, 1.02, 2.2], fov: 47, ap: 0 }, { eye: [0.12, 1.62, -1.5], look: [0.2, 1.02, 2.2], fov: 46, ap: 0 }],
-  // look: the ring at his knuckle, his other hand working at it
-  [LOOK, { eye: near(RINGP, [-0.5, 0.28, -0.22]), look: RINGP, fov: 30, ap: 1.6 }, { eye: near(RINGP, [-0.47, 0.27, -0.2]), look: RINGP, fov: 29, ap: 1.6 }],
+  // "Look.": over Holmes's shoulder, his cane out across the gap to the man's hand
+  [LOOK, { eye: [0.08, 1.42, 1.62], look: [0.52, 0.9, -0.3], fov: 47, ap: 0.6 }, { eye: [0.09, 1.42, 1.54], look: [0.52, 0.9, -0.3], fov: 46, ap: 0.6 }],
+  // the ring at his knuckle, his other hand working at it, the cane's tip beside it
+  [KNUCK, { eye: near(RINGP, [-0.5, 0.28, -0.22]), look: RINGP, fov: 30, ap: 1.6 }, { eye: near(RINGP, [-0.47, 0.27, -0.2]), look: RINGP, fov: 29, ap: 1.6 }],
   // recalculating: Holmes turns to the aisle
   [RECALC, { eye: [0.12, 1.3, 0.5], look: [0.58, 1.23, -0.86], fov: 34, ap: 1.0 }, { eye: [0.12, 1.3, 0.46], look: [0.58, 1.24, -0.86], fov: 33, ap: 1.0 }],
   // madam: over Holmes's shoulder, down the aisle to the lady
@@ -289,7 +349,12 @@ const G = {
 };
 function gradeFor(t) {
   let g = G.lamp;
-  if (t < 0.35) g = { ...g, fade: 1 - ez(t, 0, 0.35) };
+  if (t < FREEZE) g = { ...g, sat: 0.92, con: 1.12, vig: 0.46 };                                  // slow motion
+  else if (t < REWIND) {                                                                           // the freeze: a flash, then drained
+    const f = 1 - ez(t, FREEZE, FREEZE + 0.22), f2 = t >= FRZ2 ? 1 - ez(t, FRZ2, FRZ2 + 0.16) : 0;
+    g = { ...g, sat: 0.55, con: 1.18, vig: 0.55, fade: 0.85 * Math.max(f, f2 * 0.7), fadeCol: [1, 1, 1] };
+  } else if (t < INTRO) g = { ...g, sat: 0.25, con: 1.2, vig: 0.6, lift: [0.03, 0.03, 0.05] };     // rewind: tape
+  else if (t < INTRO + 0.25) g = { ...g, fade: 0.8 * (1 - ez(t, INTRO, INTRO + 0.25)), fadeCol: [1, 1, 1] };
   return g;
 }
 
@@ -300,10 +365,11 @@ function setCam(eye, look, fov) {
   env.dome.position.copy(camera.position); env.clouds.position.copy(camera.position);
 }
 function seek(t, card = -1) {
-  const tt = card >= 0 ? REMATCH + 0.9 : t;      // the cards hold the rematch moment, Holmes with the ring up
-  // ---- characters
-  poseSeq(holmes, tt, holmesSegs);
+  const tt = card >= 0 ? REMATCH + 0.9 : storyT(t);      // the cards hold the rematch moment; the cold open bends time
+  // ---- characters (the man first: Holmes's cane finds his ring)
   poseSeq(man, tt, manSegs);
+  RINGW = wpos(pinky.ring);
+  poseSeq(holmes, tt, holmesSegs);
   poseSeq(lady, tt, ladySegs);
   if (card >= 0) applyPose(man, HIDEP());
   // ---- the train
@@ -314,7 +380,12 @@ function seek(t, card = -1) {
   if (watchShow(tt) && card < 0) { const h = wpos(man.parts.armR.hand, [0.0, -0.075, 0.03]); placeAt(watch, h, [deg(-60), deg(180), 0]); } else watch.visible = false;
   const hh = wpos(holmes.parts.armR.hand, [0, -0.05, 0.0]);
   let tip;
-  if (tt < BOLT + 0.25) tip = [0.42, 0.0, -0.36];
+  const pt = bump(tt, POINT, RECALC + 0.35, 0.4);
+  if (pt > 0) {     // the pointer: the tip a grip's length past his hand, toward the ring
+    const want = pointTip(), u = sub3(want, hh), d = Math.hypot(...u);
+    const ptip = add3(hh, u, GRIP / d);
+    tip = [lerp(0.42, ptip[0], pt), lerp(0.0, ptip[1], pt), lerp(-0.36, ptip[2], pt)];
+  } else if (tt < BOLT + 0.25) tip = [0.42, 0.0, -0.36];
   else {
     const out = ez(tt, BOLT + 0.25, TRIP - 0.08, ease.cubicOut), back = ez(tt, FLOOR + 0.2, FLOOR + 0.6);
     const o = [-0.3, 0.1, -0.33];
@@ -334,6 +405,11 @@ function seek(t, card = -1) {
     else { const R = ringPath(tt, ringFrom); placeAt(loose, R.p, R.rot); }
   }
   iris.at(0.5 + 0.5 * irisLevel(t), card === 1 ? 1 : 0.5 + 0.5 * irisLevel(t), t >= RECALC && t < MADAM ? 1 : 0);
+  if (card < 0 && t >= INTRO && t < IRISON + 0.45) {     // off until her name; then she wakes, with a stutter
+    const on = t < IRISON + 0.1 ? 0 : (Math.floor((t - IRISON) * 22) % 3 === 0 && t < IRISON + 0.4) ? 0.15 : ez(t, IRISON + 0.1, IRISON + 0.45);
+    iris.at(0.4 + 0.6 * on, on);
+    if (on < 0.05) iris.glowM.color.setRGB(0.03, 0.05, 0.06);
+  }
   // ---- camera
   let cs;
   if (card >= 0) {
@@ -351,7 +427,7 @@ function seek(t, card = -1) {
   for (const L of car.LAMPS) prac.put(L, '#ffd49a', 1.3, 4.5, 1.3);
   prac.put([1.1, 1.3, 0], '#8aa8e0', 0.45, 3, 1.5);
   prac.put([0.2, 1.5, 0.0], '#ffe2bc', 0.45, 2.2, 1.5);
-  prac.put(iris.world(), '#6ff4ff', 0.12 + 0.25 * irisLevel(t), 0.6, 2);
+  prac.put(iris.world(), '#6ff4ff', (t >= INTRO && t < IRISON + 0.1 ? 0 : 1) * (0.12 + 0.25 * irisLevel(t)), 0.6, 2);
   prac.end();
   setRim(camera, [0.3, 0.6, 0.75], '#ffe2b8', 0.5);
   return { ...cs, focus: cs.focus ?? cs.dist, ap: cs.ap ?? 0, t };
@@ -370,22 +446,28 @@ document.body.appendChild(out);
 const g = out.getContext('2d');
 
 // ---- type
-const Y = '#ffd23f', CY = '#5ef0ff', RED = '#ff4a5a', NAVY = '#0e1424';
+const Y = '#ffd23f', CY = '#5ef0ff', RED = '#ff4a5a', GREEN = '#3ee07a', NAVY = '#0e1424';
 function font(wt, px) { return `${wt} ${Math.round(px * SCALE)}px Poppins`; }
 function spaced(txt, x, y, sp) { g.letterSpacing = `${sp * SCALE}px`; g.fillText(txt, x, y); g.letterSpacing = '0px'; }
 
 const SERIES = 'HOLMES vs. THE MACHINE';
 const SUB = 'ROUND 1  ·  THE NIGHT TRAIN TO DOVER';
 const BEATS = [
-  [-9, 'can AI beat Sherlock?', 'AI'],
+  [-9, null, null],
+  [FREEZE, 'watch the ring', 'ring'],
+  [FRZ2, 'the AI missed it', 'missed'],
+  [REWIND, null, null],
+  [INTRO, 'Sherlock got an AI', 'AI'],
+  [WINS, 'first to read him wins', 'wins'],
   [HURRY, 'he reads the story', 'story'],
-  [RING, 'three clues', 'three'],
+  [REL, 'three clues', 'three'],
   [LIPS, 'running from what?', 'what?'],
+  [WOMAN, null, null],
   [RECALC, null, null],
   [BOLT, null, null],
   [SCORE, null, null],
 ];
-const topHidden = (t) => t >= BOLT && t < PICK;      // the chase: the frame is all his
+const topHidden = (t) => t < FREEZE || (t >= BOLT && t < PICK);      // the slow-motion open and the chase: the frame is all his      // the chase: the frame is all his
 function drawTop(t) {
   if (topHidden(t)) return;
   let i = 0; while (i < BEATS.length - 1 && t >= BEATS[i + 1][0]) i++;
@@ -396,14 +478,26 @@ function drawTop(t) {
     g.fillStyle = gr; g.fillRect(0, 0, W, H * 0.2);
   }
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
-  // the series tag: HOLMES in yellow, THE MACHINE in cyan
+  // the series tag: HOLMES in yellow, THE MACHINE in cyan; from "wins" on, a live score between them
   g.font = font(800, 34);
-  const a = 'HOLMES', v = '  vs.  ', b = 'THE MACHINE';
+  const live = t >= WT('wins', 'wins') - 0.05 && !inScore(t);
+  const a = 'HOLMES', v = live ? '  vs.  ' : '  vs.  ', b = 'THE MACHINE';
   g.letterSpacing = `${4 * SCALE}px`;
+  const BOX = live ? 52 * SCALE : 0, GAP = live ? 16 * SCALE : 0;
   const wa = g.measureText(a).width, wv = g.measureText(v).width, wb = g.measureText(b).width;
-  let x = W / 2 - (wa + wv + wb) / 2; g.textAlign = 'left';
+  let x = W / 2 - (wa + wv + wb + 2 * (BOX + GAP)) / 2; g.textAlign = 'left';
   g.fillStyle = Y; g.fillText(a, x, H * 0.04); x += wa;
+  const digit = (n, col, x0, k) => {
+    g.save(); g.translate(x0 + GAP / 2 + BOX / 2, H * 0.04); g.scale(k, k);
+    g.fillStyle = col; g.beginPath(); g.roundRect(-BOX / 2, -BOX / 2, BOX, BOX, 10 * SCALE); g.fill();
+    g.fillStyle = NAVY; g.letterSpacing = '0px'; g.textAlign = 'center'; g.fillText(n, 0, 2 * SCALE); g.restore();
+  };
+  const W0 = WT('wins', 'wins') - 0.05, HPT = PICK + 0.4;
+  if (live) digit(t >= HPT ? '1' : '0', Y, x, Math.min(spring(t, t >= HPT ? HPT : W0, { freq: 3.4, damp: 0.45 }), 1.25)), x += BOX + GAP;
+  g.letterSpacing = `${4 * SCALE}px`; g.textAlign = 'left';
   g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillText(v, x, H * 0.04); x += wv;
+  if (live) digit('0', CY, x - GAP, Math.min(spring(t, W0 + 0.08, { freq: 3.4, damp: 0.45 }), 1.25)), x += BOX + GAP;
+  g.letterSpacing = `${4 * SCALE}px`; g.textAlign = 'left';
   g.fillStyle = CY; g.fillText(b, x, H * 0.04);
   g.letterSpacing = '0px'; g.textAlign = 'center';
   g.fillStyle = 'rgba(255,255,255,0.82)'; g.font = font(600, 24); spaced(SUB, W / 2, H * 0.064, 4);
@@ -418,14 +512,14 @@ function drawTop(t) {
     let xx = -tw / 2;
     g.textAlign = 'left'; g.lineJoin = 'round';
     g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 16 * SCALE; g.shadowOffsetY = 5 * SCALE;
-    words.forEach((w, k) => { g.fillStyle = w === hot ? (hot === 'AI' ? CY : Y) : '#ffffff'; g.fillText(shown[k], xx, 0); xx += widths[k]; });
+    words.forEach((w, k) => { g.fillStyle = w === hot ? (hot === 'AI' ? CY : hot === 'missed' ? RED : Y) : '#ffffff'; g.fillText(shown[k], xx, 0); xx += widths[k]; });
   }
   g.restore();
 }
 
 // captions: who is talking (a little pill: HOLMES in yellow, IRIS in cyan), then a line of up to four words
-const HOT = /^(scanning|accountant|cats|cute|nervous|hurry|fake|counterfeit|irrelevant|relevant|diamond|ring|ticket|wrong|brighton|dover|error|ferry|running|yet|woman|knuckle|recalculating|madam|rematch|two|phone|comment)$/;
-const PROPER = { sherlock: 'Sherlock', holmes: 'Holmes', dover: 'Dover', brighton: 'Brighton', i: 'I', "he's": "he's", "won't": "won't" };
+const HOT = /^(stole|noticed|iris|stranger|wins|real|scanning|accountant|cats|cute|nervous|hurry|fake|counterfeit|irrelevant|relevant|diamond|ring|ticket|wrong|brighton|dover|error|ferry|running|yet|woman|knuckle|recalculating|madam|rematch|two|phone|comment)$/;
+const PROPER = { sherlock: 'Sherlock', holmes: 'Holmes', dover: 'Dover', brighton: 'Brighton', iris: 'Iris', ai: 'AI', i: 'I', "he's": "he's", "won't": "won't" };
 const lines = [];
 for (const c of tl.chunks) {
   const ws = c.words.map((w) => ({ t: w.t, raw: w.w.replace(/["“”]/g, '') }));
@@ -448,8 +542,8 @@ function drawCaption(t) {
   if (!L || (L.key === 'next' && /^holmes/i.test(L.words[0].raw))) return;
   const isIris = L.who === 'iris';
   const y = inScore(t) ? H * 0.86 : CAP_Y();
-  // the speaker pill
-  if (L.key !== 'next') {
+  // the speaker pill (the narrator has none)
+  if (L.who !== 'narrator') {
     g.save(); g.font = font(800, 26); g.textAlign = 'center'; g.textBaseline = 'middle';
     const nm = isIris ? 'IRIS' : 'HOLMES', w = g.measureText(nm).width + 44 * SCALE;
     g.fillStyle = isIris ? 'rgba(8,30,38,0.9)' : 'rgba(30,24,8,0.9)';
@@ -475,7 +569,7 @@ function drawCaption(t) {
     const tx = -ws[k] / 2 + (k === hk ? PAD : 0);
     if (k === hk && said) {
       g.shadowColor = 'rgba(0,0,0,0.4)'; g.shadowBlur = 14 * SCALE; g.shadowOffsetY = 5 * SCALE;
-      g.fillStyle = isIris ? CY : Y; g.beginPath(); g.roundRect(-ws[k] / 2, -44 * SCALE, ws[k], 88 * SCALE, 18 * SCALE); g.fill();
+      g.fillStyle = isIris || /^(ai|iris)$/.test(bare(L.words[k].raw)) ? CY : Y; g.beginPath(); g.roundRect(-ws[k] / 2, -44 * SCALE, ws[k], 88 * SCALE, 18 * SCALE); g.fill();
       g.shadowColor = 'transparent'; g.fillStyle = isIris ? '#06222a' : '#1a1410'; g.fillText(texts[k], tx, 4 * SCALE);
     } else {
       g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 16 * SCALE; g.shadowOffsetY = 5 * SCALE;
@@ -499,7 +593,7 @@ function faceBox(c, cam = camera) {
   const sc = c.parts.body ? c.parts.body.scale.x : 1;
   _r.setFromMatrixColumn(cam.matrixWorld, 0).multiplyScalar(0.13 * sc).add(new THREE.Vector3(...ctr)).project(cam);
   const r = Math.abs((_r.x + 1) * W / 2 - x);
-  if (x + r < 0 || x - r > W || y + r < 0 || y - r > H) return null;
+  if (x + r < 0 || x - r > W || y + 0.3 * r < 0 || y - r > H) return null;     // (a head above the top edge: nothing of the face shows)
   return [x - r * 1.1, y - r * 1.35, x + r * 1.1, y + r * 1.6];
 }
 function pointBox(p, rad) {
@@ -512,9 +606,10 @@ function pointBox(p, rad) {
 }
 const ITEM = (k, w, n = 0) => WT(k, w, n) - 0.05;
 const HUDS = [
-  { t0: 0.35, t1: CUTE, title: 'SCANNING', box: () => faceBox(man), items: [['MALE', ITEM('scan', 'male')], ['AGE  41', ITEM('scan', 'fortyone')], ['ACCOUNTANT', ITEM('scan', 'accountant')], ['LIVES ALONE', ITEM('scan', 'lives')], ['ALLERGIC: CATS', ITEM('scan', 'allergic')]] },
+  { t0: IRISON + 0.4, t1: HOLMESUP, title: 'ONLINE', box: () => pointBox(iris.world(), 0.045), items: [['SYSTEM READY', IRISON + 0.6], ['TARGET: STRANGER', ITEM('hello', 'stranger')], ['READ TIME: 4 SEC', ITEM('hello', 'four')]] },
+  { t0: SCAN + 0.15, t1: CUTE, title: 'SCANNING', box: () => faceBox(man), items: [['MALE', ITEM('scan', 'male')], ['AGE  41', ITEM('scan', 'fortyone')], ['ACCOUNTANT', ITEM('scan', 'accountant')], ['LIVES ALONE', ITEM('scan', 'lives')], ['ALLERGIC: CATS', ITEM('scan', 'allergic')]] },
   { t0: PULSE + 0.1, t1: HURRY, title: 'VITALS', ecg: true, box: () => faceBox(man), items: [['HEART RATE  120', ITEM('pulse', 'heart')], ['STATUS: NERVOUS', ITEM('pulse', 'nervous')]] },
-  { t0: T('fake') - 0.1, t1: RING, title: 'OBJECT: WATCH', box: () => pointBox(wpos(watch), 0.06), items: [['COUNTERFEIT', ITEM('fake', 'counterfeit')], ['CONFIRMED', ITEM('fake', 'confirmed')], ['RELEVANCE: LOW', ITEM('fake', 'irrelevant')]] },
+  { t0: T('fake') - 0.1, t1: REL, title: 'OBJECT: WATCH', box: () => pointBox(wpos(watch), 0.06), items: [['COUNTERFEIT', ITEM('fake', 'counterfeit')], ['CONFIRMED', ITEM('fake', 'confirmed')], ['RELEVANCE: LOW', ITEM('fake', 'irrelevant')]] },
   { t0: T('ticket') - 0.1, t1: DOVER, title: 'OBJECT: TICKET', box: () => pointBox(TICKP(), 0.06), items: [['TICKET: BRIGHTON', ITEM('ticket', 'brighton')], ['THIS TRAIN: DOVER', ITEM('ticket', 'dover')], ['ERROR?', ITEM('ticket', 'error'), RED]] },
   { t0: LIPS + 0.1, t1: WOMAN, title: 'LIP-READING', box: () => faceBox(man), items: [['"NOT YET."', ITEM('lips', 'not')], ['"NOT YET."', ITEM('lips', 'not', 1)], ['RUNNING FROM WHAT?', ITEM('lips', 'running')]] },
 ];
@@ -619,6 +714,95 @@ function drawRecalc(t) {
 }
 const RECALC_RECT = () => [0, H * 0.705 - 46 * SCALE, W, H * 0.705 + 46 * SCALE];
 
+// ---- the cold open's marks: a circle drawn round the ring in the air, one round Iris, a label on each; the rewind; the tag
+function pill(txt, x, y, bg, fg, px = 34, measure = false, rot = 0, k = 1) {
+  g.save(); g.font = font(800, px);
+  g.letterSpacing = `${2 * SCALE}px`;
+  const w = g.measureText(txt).width + 44 * SCALE, h = (px + 26) * SCALE;
+  const r = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
+  if (!measure) {
+    g.translate(x, y); g.rotate(rot); g.scale(k, k);
+    g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 16 * SCALE; g.shadowOffsetY = 5 * SCALE;
+    g.fillStyle = bg; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill();
+    g.shadowColor = 'transparent'; g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, 2 * SCALE);
+  }
+  g.restore();
+  return r;
+}
+function circleMark(b, k, col) {
+  const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, r = Math.max(46 * SCALE, (b[2] - b[0]) / 2 + 22 * SCALE);
+  g.save(); g.strokeStyle = col; g.lineWidth = 7 * SCALE; g.lineCap = 'round'; g.shadowColor = col; g.shadowBlur = 14 * SCALE;
+  g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); g.stroke(); g.restore();
+  return [cx, cy, r];
+}
+function drawCold(t, measure = false) {
+  const R_ = [];
+  if (t >= FREEZE && t < FRZ2) {           // the ring in the air
+    const b = pointBox(wpos(loose), 0.03); if (b) {
+      const k = ease.cubicOut(ramp(t, FREEZE + 0.08, FREEZE + 0.4));
+      const [cx, cy, r] = measure ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.max(46 * SCALE, (b[2] - b[0]) / 2 + 22 * SCALE)] : circleMark(b, k, Y);
+      if (t >= FREEZE + 0.3) R_.push(pill('DIAMOND RING', cx, cy + r + 58 * SCALE, Y, NAVY, 38, measure, 0, Math.min(spring(t, FREEZE + 0.3, { freq: 3.2, damp: 0.5 }), 1.1)));
+    }
+  }
+  if (t >= FRZ2 && t < REWIND) {           // Iris, on his lapel
+    const b = pointBox(iris.world(), 0.03); if (b) {
+      const k = ease.cubicOut(ramp(t, FRZ2 + 0.12, FRZ2 + 0.45));
+      const [cx, cy, r] = measure ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.max(46 * SCALE, (b[2] - b[0]) / 2 + 22 * SCALE)] : circleMark(b, k, CY);
+      if (t >= FRZ2 + 0.35) R_.push(pill('THE AI', cx, cy + r + 58 * SCALE, CY, NAVY, 38, measure, 0, Math.min(spring(t, FRZ2 + 0.35, { freq: 3.2, damp: 0.5 }), 1.1)));
+      const tn = WT('cold', 'never') - 0.04;
+      if (t >= tn) R_.push(pill('NEVER NOTICED', cx, cy + r + 150 * SCALE, RED, '#ffffff', 44, measure, deg(-5), lerp(1.7, 1, ease.cubicOut(ramp(t, tn, tn + 0.14)))));
+    }
+  }
+  if (t >= REWIND && t < INTRO) {          // tape: scan lines, a rolling bar, the rewind mark
+    if (!measure) {
+      g.save(); g.fillStyle = 'rgba(0,0,0,0.18)';
+      for (let y = 0; y < H; y += 6 * SCALE) g.fillRect(0, y, W, 2 * SCALE);
+      const by = ((t - REWIND) * 2.6 % 1) * H; g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(0, by, W, 70 * SCALE);
+      g.restore();
+      g.save(); g.fillStyle = '#ffffff'; g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 10 * SCALE;
+      const x0 = 70 * SCALE, y0 = H * 0.68, s_ = 34 * SCALE;
+      for (const dx of [0, s_ * 1.05]) { g.beginPath(); g.moveTo(x0 + dx + s_, y0 - s_ / 2); g.lineTo(x0 + dx, y0); g.lineTo(x0 + dx + s_, y0 + s_ / 2); g.closePath(); g.fill(); }
+      g.font = font(800, 40); g.textBaseline = 'middle'; g.textAlign = 'left'; spaced('REWIND', x0 + s_ * 2.4, y0 + 2 * SCALE, 4);
+      g.restore();
+    }
+    R_.push([40 * SCALE, H * 0.68 - 30 * SCALE, 380 * SCALE, H * 0.68 + 30 * SCALE]);
+  }
+  if (t >= INTRO && t < INTRO + 1.9) {     // the tag
+    const k = Math.min(spring(t, INTRO + 0.05, { freq: 3, damp: 0.55 }), 1.08) * (1 - ez(t, INTRO + 1.6, INTRO + 1.9));
+    R_.push(pill('TWO MINUTES EARLIER', W / 2, H * 0.72, 'rgba(10,12,18,0.88)', Y, 40, measure, 0, Math.max(k, 0.001)));
+  }
+  return R_;
+}
+
+// ---- the three clues: a counter, then a stamp slammed onto each thing as he names it
+const CLUES = [
+  [C1, WT('c1', 'fake'), C2, 'FAKE', RED],
+  [C2, WT('c2', 'real'), C3, 'REAL', GREEN],
+  [C3, WT('c3', 'wrong'), T('ticket') - 0.15, 'WRONG TRAIN', RED],
+];
+function drawClues(t, measure = false) {
+  const R_ = [];
+  CLUES.forEach(([t0, ts, t1, word, col], i) => {
+    if (t < t0 || t >= t1) return;
+    R_.push(pill(`CLUE ${i + 1} OF 3`, W / 2, H * 0.19, 'rgba(10,12,18,0.85)', '#ffffff', 32, measure, 0, Math.min(spring(t, t0, { freq: 3.4, damp: 0.55 }), 1.08)));
+    if (t >= ts - 0.03) {
+      const k = lerp(1.9, 1, ease.cubicOut(ramp(t, ts - 0.03, ts + 0.1)));
+      g.save(); g.font = font(800, 104); g.letterSpacing = `${6 * SCALE}px`;
+      const w = g.measureText(word).width + 70 * SCALE, h = 150 * SCALE, x = W / 2, y = H * 0.685;
+      R_.push([x - w / 2 - 20 * SCALE, y - h / 2 - 30 * SCALE, x + w / 2 + 20 * SCALE, y + h / 2 + 30 * SCALE]);
+      if (!measure) {
+        g.translate(x, y); g.rotate(deg(i === 1 ? 6 : -7)); g.scale(k, k);
+        g.globalAlpha = clamp((t - ts + 0.03) / 0.06, 0, 1);
+        g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 16 * SCALE); g.fill();
+        g.strokeStyle = col; g.lineWidth = 10 * SCALE; g.stroke();
+        g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word, 3 * SCALE, 6 * SCALE);
+      }
+      g.restore();
+    }
+  });
+  return R_;
+}
+
 // ---- the scoreboard: two cards (Holmes, Iris), the score under each, the next round, the question
 const DOTS = Array.from({ length: 160 }, (_, i) => { const h = (k) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); }; return { x: h(1), y: h(2), r: 2 + 4 * h(4) }; });
 function scoreBg(t) {
@@ -722,6 +906,8 @@ function renderAt(t, n) {
   }
   renderView(t, n);
   g.drawImage(renderer.domElement, 0, 0, W, H);
+  seek(t);
+  drawCold(t); drawClues(t);
   drawHud(t); drawRecalc(t); drawTop(t); drawCaption(t);
 }
 
@@ -730,7 +916,7 @@ function textRects(t) {
   const R = [];
   let i = 0; while (i < BEATS.length - 1 && t >= BEATS[i + 1][0]) i++;
   const [, head] = BEATS[i];
-  g.font = font(800, 34); let w = g.measureText(SERIES).width + 120 * SCALE;
+  g.font = font(800, 34); let w = g.measureText(SERIES).width + 120 * SCALE + (t >= WT('wins', 'wins') - 0.05 ? 150 * SCALE : 0);
   if (!topHidden(t)) R.push(['series', [W / 2 - w / 2, H * 0.04 - 26 * SCALE, W / 2 + w / 2, H * 0.04 + 24 * SCALE]]);
   g.font = font(600, 24); w = g.measureText(SUB).width + 120 * SCALE;
   if (!topHidden(t)) R.push(['sub', [W / 2 - w / 2, H * 0.064 - 20 * SCALE, W / 2 + w / 2, H * 0.064 + 20 * SCALE]]);
@@ -739,6 +925,7 @@ function textRects(t) {
   if (L) { g.font = font(800, 64); const tw = g.measureText(L.words.map((x) => x.raw).join(' ')).width + 40 * SCALE; const y = inScore(t) ? H * 0.86 : CAP_Y(); R.push(['caption', [W / 2 - tw / 2, y - 100 * SCALE, W / 2 + tw / 2, y + 50 * SCALE]]); }
   if (!inScore(t)) { seek(t); for (const h of hudLayout(t)) R.push(['hud ' + h.h.title, h.rect]); }
   if (t >= T('recalc') - 0.05 && t < MADAM + 0.15) R.push(['recalc', RECALC_RECT()]);
+  if (!inScore(t)) { seek(t); drawCold(t, true).forEach((r) => R.push(['cold', r])); drawClues(t, true).forEach((r) => R.push(['clue', r])); }
   return R;
 }
 function faceCheck(t) {
@@ -823,10 +1010,10 @@ window.__film = {
   thumb,
   probe(t) { seek(t); const r = (v) => v.map((x) => +x.toFixed(2)); return { holmes: r(wpos(holmes.root)), eye: r(camera.position.toArray()) }; },
   chunks: tl.chunks.map((c) => [c.key, c.start, c.end, c.who]),
-  cues: { PICK, CUTE, PULSE, HURRY, CHECK, WATCHI, RING, DIAMOND, TICKET, DOVER, LIPS, WOMAN, LOOK, RECALC, MADAM, GASP, BOLT, STAND1, TRIP, LAND, FLOOR, RING_DOWN, REMATCH, SCORE, NEXT, DUR, CUTS,
+  cues: { FREEZE, FRZ2, REWIND, INTRO, IRISON, HOLMESUP, GOON, WINS, SCAN, REL, C1, C2, C3, POINT, KNUCK, STAMPS: CLUES.map((c) => c[1]), PICK, CUTE, PULSE, HURRY, CHECK, WATCHI, RING, DIAMOND, TICKET, DOVER, LIPS, WOMAN, LOOK, RECALC, MADAM, GASP, BOLT, STAND1, TRIP, LAND, FLOOR, RING_DOWN, REMATCH, SCORE, NEXT, DUR, CUTS,
     IRIS: tl.chunks.filter((c) => c.who === 'iris').map((c) => [c.start, c.end, c.words.map((w) => w.t)]),
     HUDITEMS: HUDS.flatMap((h) => [h.t0, ...h.items.map((x) => x[1])]) },
 };
-window.__dbg = { holmesSegs, manSegs, SIT, M_SEAT, lapL, ringHand, lines, seek, holmes, man, lady, wpos, headOf, T, TE, WT, rig, camera, applyPose, THREE, scene, faceCheck, faceBox, hudLayout, iris, pinky, loose, cane };
+window.__dbg = { storyT, holmesSegs, manSegs, SIT, M_SEAT, lapL, ringHand, lines, seek, holmes, man, lady, wpos, headOf, T, TE, WT, rig, camera, applyPose, THREE, scene, faceCheck, faceBox, hudLayout, iris, pinky, loose, cane };
 if (q.has('t')) renderAt(+q.get('t'), 1);
 window.__ready = true;

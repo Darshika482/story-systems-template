@@ -1,61 +1,278 @@
 {
- "duration": 44.633,
+ "duration": 60.433,
  "chunks": [
+  {
+   "key": "cold",
+   "who": "narrator",
+   "text": "This man stole a diamond ring. The AI sitting across from him never noticed.",
+   "start": 1.0,
+   "end": 5.633,
+   "words": [
+    {
+     "w": "This",
+     "t": 1.0
+    },
+    {
+     "w": "man",
+     "t": 1.243
+    },
+    {
+     "w": "stole",
+     "t": 1.464
+    },
+    {
+     "w": "a",
+     "t": 1.883
+    },
+    {
+     "w": "diamond",
+     "t": 2.058
+    },
+    {
+     "w": "ring.",
+     "t": 2.522
+    },
+    {
+     "w": "The",
+     "t": 2.788
+    },
+    {
+     "w": "AI",
+     "t": 3.009
+    },
+    {
+     "w": "sitting",
+     "t": 3.206
+    },
+    {
+     "w": "across",
+     "t": 3.671
+    },
+    {
+     "w": "from",
+     "t": 4.112
+    },
+    {
+     "w": "him",
+     "t": 4.355
+    },
+    {
+     "w": "never",
+     "t": 4.576
+    },
+    {
+     "w": "noticed.",
+     "t": 4.994
+    }
+   ]
+  },
+  {
+   "key": "intro",
+   "who": "narrator",
+   "text": "Someone gave Sherlock Holmes an AI. Her name is Iris.",
+   "start": 6.733,
+   "end": 10.065,
+   "words": [
+    {
+     "w": "Someone",
+     "t": 6.733
+    },
+    {
+     "w": "gave",
+     "t": 7.227
+    },
+    {
+     "w": "Sherlock",
+     "t": 7.486
+    },
+    {
+     "w": "Holmes",
+     "t": 8.003
+    },
+    {
+     "w": "an",
+     "t": 8.472
+    },
+    {
+     "w": "AI.",
+     "t": 8.682
+    },
+    {
+     "w": "Her",
+     "t": 8.917
+    },
+    {
+     "w": "name",
+     "t": 9.151
+    },
+    {
+     "w": "is",
+     "t": 9.41
+    },
+    {
+     "w": "Iris.",
+     "t": 9.62
+    }
+   ]
+  },
+  {
+   "key": "hello",
+   "who": "iris",
+   "text": "Hello, Sherlock. I can read a stranger in four seconds.",
+   "start": 10.365,
+   "end": 13.216,
+   "words": [
+    {
+     "w": "Hello,",
+     "t": 10.365
+    },
+    {
+     "w": "Sherlock.",
+     "t": 10.829
+    },
+    {
+     "w": "I",
+     "t": 11.273
+    },
+    {
+     "w": "can",
+     "t": 11.426
+    },
+    {
+     "w": "read",
+     "t": 11.618
+    },
+    {
+     "w": "a",
+     "t": 11.83
+    },
+    {
+     "w": "stranger",
+     "t": 11.983
+    },
+    {
+     "w": "in",
+     "t": 12.407
+    },
+    {
+     "w": "four",
+     "t": 12.58
+    },
+    {
+     "w": "seconds.",
+     "t": 12.792
+    }
+   ]
+  },
+  {
+   "key": "goon",
+   "who": "holmes",
+   "text": "Go on, then.",
+   "start": 13.516,
+   "end": 14.249,
+   "words": [
+    {
+     "w": "Go",
+     "t": 13.516
+    },
+    {
+     "w": "on,",
+     "t": 13.703
+    },
+    {
+     "w": "then.",
+     "t": 13.997
+    }
+   ]
+  },
+  {
+   "key": "wins",
+   "who": "narrator",
+   "text": "First one to read him wins.",
+   "start": 14.599,
+   "end": 16.061,
+   "words": [
+    {
+     "w": "First",
+     "t": 14.599
+    },
+    {
+     "w": "one",
+     "t": 14.874
+    },
+    {
+     "w": "to",
+     "t": 15.102
+    },
+    {
+     "w": "read",
+     "t": 15.306
+    },
+    {
+     "w": "him",
+     "t": 15.558
+    },
+    {
+     "w": "wins.",
+     "t": 15.786
+    }
+   ]
+  },
   {
    "key": "scan",
    "who": "iris",
    "text": "Scanning. Male. Forty-one. Accountant. Lives alone. Allergic to cats.",
-   "start": 1.0,
-   "end": 4.996,
+   "start": 16.461,
+   "end": 20.456,
    "words": [
     {
      "w": "Scanning.",
-     "t": 1.0
+     "t": 16.461
     },
     {
      "w": "Male.",
-     "t": 1.493
+     "t": 16.954
     },
     {
      "w": "Forty-one.",
-     "t": 1.898
+     "t": 17.358
     },
     {
      "w": "Accountant.",
-     "t": 2.413
+     "t": 17.874
     },
     {
      "w": "Lives",
-     "t": 3.097
+     "t": 18.558
     },
     {
      "w": "alone.",
-     "t": 3.502
+     "t": 18.963
     },
     {
      "w": "Allergic",
-     "t": 3.929
+     "t": 19.389
     },
     {
      "w": "to",
-     "t": 4.547
+     "t": 20.007
     },
     {
      "w": "cats.",
-     "t": 4.738
+     "t": 20.199
     }
    ]
   },
   {
    "key": "cute",
-   "who": "narrator",
+   "who": "holmes",
    "text": "Cute.",
-   "start": 5.296,
-   "end": 5.76,
+   "start": 20.756,
+   "end": 21.221,
    "words": [
     {
      "w": "Cute.",
-     "t": 5.296
+     "t": 20.756
     }
    ]
   },
@@ -63,105 +280,105 @@
    "key": "pulse",
    "who": "iris",
    "text": "Heart rate 120. He is nervous.",
-   "start": 6.21,
-   "end": 8.296,
+   "start": 21.671,
+   "end": 23.757,
    "words": [
     {
      "w": "Heart",
-     "t": 6.21
+     "t": 21.671
     },
     {
      "w": "rate",
-     "t": 6.55
+     "t": 22.011
     },
     {
      "w": "120.",
-     "t": 6.86
+     "t": 22.321
     },
     {
      "w": "He",
-     "t": 7.171
+     "t": 22.632
     },
     {
      "w": "is",
-     "t": 7.423
+     "t": 22.884
     },
     {
      "w": "nervous.",
-     "t": 7.675
+     "t": 23.136
     }
    ]
   },
   {
    "key": "hurry",
-   "who": "narrator",
+   "who": "holmes",
    "text": "Not nervous. In a hurry. He's checked his watch four times. And the watch is fake.",
-   "start": 8.546,
-   "end": 12.746,
+   "start": 24.007,
+   "end": 28.206,
    "words": [
     {
      "w": "Not",
-     "t": 8.546
+     "t": 24.007
     },
     {
      "w": "nervous.",
-     "t": 8.749
+     "t": 24.21
     },
     {
      "w": "In",
-     "t": 9.196
+     "t": 24.657
     },
     {
      "w": "a",
-     "t": 9.378
+     "t": 24.839
     },
     {
      "w": "hurry.",
-     "t": 9.539
+     "t": 24.999
     },
     {
      "w": "He's",
-     "t": 9.944
+     "t": 25.405
     },
     {
      "w": "checked",
-     "t": 10.167
+     "t": 25.628
     },
     {
      "w": "his",
-     "t": 10.594
+     "t": 26.054
     },
     {
      "w": "watch",
-     "t": 10.796
+     "t": 26.257
     },
     {
      "w": "four",
-     "t": 11.041
+     "t": 26.502
     },
     {
      "w": "times.",
-     "t": 11.264
+     "t": 26.725
     },
     {
      "w": "And",
-     "t": 11.67
+     "t": 27.13
     },
     {
      "w": "the",
-     "t": 11.872
+     "t": 27.333
     },
     {
      "w": "watch",
-     "t": 12.075
+     "t": 27.536
     },
     {
      "w": "is",
-     "t": 12.319
+     "t": 27.78
     },
     {
      "w": "fake.",
-     "t": 12.501
+     "t": 27.962
     }
    ]
   },
@@ -169,97 +386,124 @@
    "key": "fake",
    "who": "iris",
    "text": "Watch: counterfeit. Confirmed. Irrelevant.",
-   "start": 13.046,
-   "end": 15.355,
+   "start": 28.506,
+   "end": 30.816,
    "words": [
     {
      "w": "Watch:",
-     "t": 13.046
+     "t": 28.506
     },
     {
      "w": "counterfeit.",
-     "t": 13.306
+     "t": 28.767
     },
     {
      "w": "Confirmed.",
-     "t": 13.964
+     "t": 29.425
     },
     {
      "w": "Irrelevant.",
-     "t": 14.581
+     "t": 30.042
     }
    ]
   },
   {
-   "key": "ring",
-   "who": "narrator",
-   "text": "Very relevant. A fake watch. A real diamond ring. And a ticket for the wrong train.",
-   "start": 15.605,
-   "end": 20.442,
+   "key": "rel",
+   "who": "holmes",
+   "text": "Very relevant.",
+   "start": 31.066,
+   "end": 31.971,
    "words": [
     {
      "w": "Very",
-     "t": 15.605
+     "t": 31.066
     },
     {
      "w": "relevant.",
-     "t": 16.008
-    },
+     "t": 31.405
+    }
+   ]
+  },
+  {
+   "key": "c1",
+   "who": "holmes",
+   "text": "A fake watch.",
+   "start": 32.221,
+   "end": 33.018,
+   "words": [
     {
      "w": "A",
-     "t": 16.683
+     "t": 32.221
     },
     {
      "w": "fake",
-     "t": 16.861
+     "t": 32.418
     },
     {
      "w": "watch.",
-     "t": 17.109
-    },
+     "t": 32.693
+    }
+   ]
+  },
+  {
+   "key": "c2",
+   "who": "holmes",
+   "text": "A real diamond ring.",
+   "start": 33.318,
+   "end": 34.449,
+   "words": [
     {
      "w": "A",
-     "t": 17.404
+     "t": 33.318
     },
     {
      "w": "real",
-     "t": 17.582
+     "t": 33.491
     },
     {
      "w": "diamond",
-     "t": 17.83
+     "t": 33.73
     },
     {
      "w": "ring.",
-     "t": 18.303
-    },
+     "t": 34.187
+    }
+   ]
+  },
+  {
+   "key": "c3",
+   "who": "holmes",
+   "text": "And a ticket for the wrong train.",
+   "start": 34.749,
+   "end": 36.18,
+   "words": [
     {
      "w": "And",
-     "t": 18.574
+     "t": 34.749
     },
     {
      "w": "a",
-     "t": 18.799
+     "t": 34.921
     },
     {
      "w": "ticket",
-     "t": 18.977
+     "t": 35.058
     },
     {
      "w": "for",
-     "t": 19.426
+     "t": 35.402
     },
     {
      "w": "the",
-     "t": 19.651
+     "t": 35.575
     },
     {
      "w": "wrong",
-     "t": 19.876
+     "t": 35.747
     },
     {
      "w": "train.",
-     "t": 20.147
+     "t": 35.955
     }
    ]
   },
@@ -267,73 +511,73 @@
    "key": "ticket",
    "who": "iris",
    "text": "Ticket: Brighton. This train: Dover. Error?",
-   "start": 20.742,
-   "end": 23.002,
+   "start": 36.53,
+   "end": 38.791,
    "words": [
     {
      "w": "Ticket:",
-     "t": 20.742
+     "t": 36.53
     },
     {
      "w": "Brighton.",
-     "t": 21.181
+     "t": 36.97
     },
     {
      "w": "This",
-     "t": 21.663
+     "t": 37.452
     },
     {
      "w": "train:",
-     "t": 21.893
+     "t": 37.682
     },
     {
      "w": "Dover.",
-     "t": 22.167
+     "t": 37.956
     },
     {
      "w": "Error?",
-     "t": 22.585
+     "t": 38.373
     }
    ]
   },
   {
    "key": "dover",
-   "who": "narrator",
+   "who": "holmes",
    "text": "No error. Dover has the ferry. He's running.",
-   "start": 23.252,
-   "end": 25.642,
+   "start": 39.041,
+   "end": 41.431,
    "words": [
     {
      "w": "No",
-     "t": 23.252
+     "t": 39.041
     },
     {
      "w": "error.",
-     "t": 23.429
+     "t": 39.218
     },
     {
      "w": "Dover",
-     "t": 23.824
+     "t": 39.613
     },
     {
      "w": "has",
-     "t": 24.198
+     "t": 39.987
     },
     {
      "w": "the",
-     "t": 24.396
+     "t": 40.185
     },
     {
      "w": "ferry.",
-     "t": 24.593
+     "t": 40.382
     },
     {
      "w": "He's",
-     "t": 24.988
+     "t": 40.777
     },
     {
      "w": "running.",
-     "t": 25.206
+     "t": 40.995
     }
    ]
   },
@@ -341,105 +585,105 @@
    "key": "lips",
    "who": "iris",
    "text": "Lip-reading: \"Not yet. Not yet.\" Running from what?",
-   "start": 25.942,
-   "end": 28.442,
+   "start": 41.731,
+   "end": 44.231,
    "words": [
     {
      "w": "Lip-reading:",
-     "t": 25.942
+     "t": 41.731
     },
     {
      "w": "\"Not",
-     "t": 26.624
+     "t": 42.412
     },
     {
      "w": "yet.",
-     "t": 26.851
+     "t": 42.64
     },
     {
      "w": "Not",
-     "t": 27.078
+     "t": 42.867
     },
     {
      "w": "yet.\"",
-     "t": 27.284
+     "t": 43.073
     },
     {
      "w": "Running",
-     "t": 27.533
+     "t": 43.321
     },
     {
      "w": "from",
-     "t": 27.966
+     "t": 43.755
     },
     {
      "w": "what?",
-     "t": 28.193
+     "t": 43.982
     }
    ]
   },
   {
    "key": "woman",
-   "who": "narrator",
+   "who": "holmes",
    "text": "From the woman that ring belongs to. Look. It won't go past his knuckle.",
-   "start": 28.692,
-   "end": 32.75,
+   "start": 44.481,
+   "end": 48.539,
    "words": [
     {
      "w": "From",
-     "t": 28.692
+     "t": 44.481
     },
     {
      "w": "the",
-     "t": 28.943
+     "t": 44.732
     },
     {
      "w": "woman",
-     "t": 29.171
+     "t": 44.959
     },
     {
      "w": "that",
-     "t": 29.602
+     "t": 45.391
     },
     {
      "w": "ring",
-     "t": 29.854
+     "t": 45.642
     },
     {
      "w": "belongs",
-     "t": 30.105
+     "t": 45.894
     },
     {
      "w": "to.",
-     "t": 30.584
+     "t": 46.372
     },
     {
      "w": "Look.",
-     "t": 30.811
+     "t": 46.6
     },
     {
      "w": "It",
-     "t": 31.086
+     "t": 46.875
     },
     {
      "w": "won't",
-     "t": 31.29
+     "t": 47.079
     },
     {
      "w": "go",
-     "t": 31.565
+     "t": 47.354
     },
     {
      "w": "past",
-     "t": 31.769
+     "t": 47.558
     },
     {
      "w": "his",
-     "t": 32.02
+     "t": 47.809
     },
     {
      "w": "knuckle.",
-     "t": 32.248
+     "t": 48.037
     }
    ]
   },
@@ -447,49 +691,49 @@
    "key": "recalc",
    "who": "iris",
    "text": "Recalculating...",
-   "start": 33.1,
-   "end": 33.958,
+   "start": 48.889,
+   "end": 49.747,
    "words": [
     {
      "w": "Recalculating...",
-     "t": 33.1
+     "t": 48.889
     }
    ]
   },
   {
    "key": "madam",
-   "who": "narrator",
+   "who": "holmes",
    "text": "Madam. I believe he has your ring.",
-   "start": 34.258,
-   "end": 35.892,
+   "start": 50.047,
+   "end": 51.681,
    "words": [
     {
      "w": "Madam.",
-     "t": 34.258
+     "t": 50.047
     },
     {
      "w": "I",
-     "t": 34.617
+     "t": 50.406
     },
     {
      "w": "believe",
-     "t": 34.759
+     "t": 50.548
     },
     {
      "w": "he",
-     "t": 35.137
+     "t": 50.926
     },
     {
      "w": "has",
-     "t": 35.298
+     "t": 51.086
     },
     {
      "w": "your",
-     "t": 35.477
+     "t": 51.266
     },
     {
      "w": "ring.",
-     "t": 35.675
+     "t": 51.464
     }
    ]
   },
@@ -497,12 +741,12 @@
    "key": "rematch",
    "who": "iris",
    "text": "Rematch.",
-   "start": 39.192,
-   "end": 39.725,
+   "start": 54.981,
+   "end": 55.514,
    "words": [
     {
      "w": "Rematch.",
-     "t": 39.192
+     "t": 54.981
     }
    ]
   },
@@ -510,52 +754,52 @@
    "key": "next",
    "who": "narrator",
    "text": "Round two: the machine gets a phone. Holmes or machine? Comment.",
-   "start": 40.625,
-   "end": 43.732,
+   "start": 56.414,
+   "end": 59.521,
    "words": [
     {
      "w": "Round",
-     "t": 40.625
+     "t": 56.414
     },
     {
      "w": "two:",
-     "t": 40.86
+     "t": 56.649
     },
     {
      "w": "the",
-     "t": 41.075
+     "t": 56.864
     },
     {
      "w": "machine",
-     "t": 41.271
+     "t": 57.059
     },
     {
      "w": "gets",
-     "t": 41.681
+     "t": 57.47
     },
     {
      "w": "a",
-     "t": 41.896
+     "t": 57.685
     },
     {
      "w": "phone.",
-     "t": 42.051
+     "t": 57.84
     },
     {
      "w": "Holmes",
-     "t": 42.306
+     "t": 58.095
     },
     {
      "w": "or",
-     "t": 42.696
+     "t": 58.485
     },
     {
      "w": "machine?",
-     "t": 42.871
+     "t": 58.66
     },
     {
      "w": "Comment.",
-     "t": 43.302
+     "t": 59.091
     }
    ]
   }

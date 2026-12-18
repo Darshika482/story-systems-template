@@ -5,22 +5,171 @@
  "tail": 0.6,
  "align_fps": 30,
  "speakers": {
-  "iris": {"voice": "af_heart", "speed": 1.12, "gain": 1.15, "fx": "sheen"}
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.12,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  }
  },
  "chunks": [
-  ["scan", "Scanning. Male. Forty-one. Accountant. Lives alone. Allergic to cats.", 0.3, null, "iris"],
-  ["cute", "Cute.", 0.45],
-  ["pulse", "Heart rate, one twenty. He is nervous.", 0.25, "Heart rate 120. He is nervous.", "iris"],
-  ["hurry", "Not nervous. In a hurry. He's checked his watch four times. And the watch is fake.", 0.3],
-  ["fake", "Watch: counterfeit. Confirmed. Irrelevant.", 0.25, null, "iris"],
-  ["ring", "Very relevant. A fake watch. A real diamond ring. And a ticket for the wrong train.", 0.3],
-  ["ticket", "Ticket: Brighton. This train: Dover. Error?", 0.25, null, "iris"],
-  ["dover", "No error. Dover has the ferry. He's running.", 0.3],
-  ["lips", "Lip reading: not yet. Not yet. Running from what?", 0.25, "Lip-reading: \"Not yet. Not yet.\" Running from what?", "iris"],
-  ["woman", "From the woman that ring belongs to. Look. It won't go past his knuckle.", 0.35],
-  ["recalc", "Recalculating.", 0.3, "Recalculating...", "iris"],
-  ["madam", "Madam. I believe he has your ring.", 3.3],
-  ["rematch", "Rematch.", 0.9, null, "iris"],
-  ["next", "Round two: the machine gets a phone. Holmes or machine? Comment.", 0.3]
+  [
+   "cold",
+   "This man stole a diamond ring. The AI sitting across from him never noticed.",
+   1.1,
+   null,
+   "narrator"
+  ],
+  [
+   "intro",
+   "Someone gave Sherlock Holmes an AI. Her name is Iris.",
+   0.3,
+   null,
+   "narrator"
+  ],
+  [
+   "hello",
+   "Hello, Sherlock. I can read a stranger in four seconds.",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "goon",
+   "Go on, then.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "wins",
+   "First one to read him wins.",
+   0.4,
+   null,
+   "narrator"
+  ],
+  [
+   "scan",
+   "Scanning. Male. Forty-one. Accountant. Lives alone. Allergic to cats.",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "cute",
+   "Cute.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "pulse",
+   "Heart rate, one twenty. He is nervous.",
+   0.25,
+   "Heart rate 120. He is nervous.",
+   "iris"
+  ],
+  [
+   "hurry",
+   "Not nervous. In a hurry. He's checked his watch four times. And the watch is fake.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "fake",
+   "Watch: counterfeit. Confirmed. Irrelevant.",
+   0.25,
+   null,
+   "iris"
+  ],
+  [
+   "rel",
+   "Very relevant.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "c1",
+   "A fake watch.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "c2",
+   "A real diamond ring.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "c3",
+   "And a ticket for the wrong train.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "ticket",
+   "Ticket: Brighton. This train: Dover. Error?",
+   0.25,
+   null,
+   "iris"
+  ],
+  [
+   "dover",
+   "No error. Dover has the ferry. He's running.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "lips",
+   "Lip reading: not yet. Not yet. Running from what?",
+   0.25,
+   "Lip-reading: \"Not yet. Not yet.\" Running from what?",
+   "iris"
+  ],
+  [
+   "woman",
+   "From the woman that ring belongs to. Look. It won't go past his knuckle.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "recalc",
+   "Recalculating.",
+   0.3,
+   "Recalculating...",
+   "iris"
+  ],
+  [
+   "madam",
+   "Madam. I believe he has your ring.",
+   3.3,
+   null,
+   "holmes"
+  ],
+  [
+   "rematch",
+   "Rematch.",
+   0.9,
+   null,
+   "iris"
+  ],
+  [
+   "next",
+   "Round two: the machine gets a phone. Holmes or machine? Comment.",
+   0.3,
+   null,
+   "narrator"
+  ]
  ]
 }
