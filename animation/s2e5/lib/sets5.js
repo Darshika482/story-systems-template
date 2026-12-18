@@ -23,21 +23,21 @@ const brass = toon('#d2a640');
 const darkWood = toon('#5a3420');
 
 // ------------------------------------------------------------------ textures
-function panelTexture(a = '#8a5232', b = '#7a4628') {     // varnished panelling: tall panels with a darker frame
+export function panelTexture(a = '#8a5232', b = '#7a4628') {     // varnished panelling: tall panels with a darker frame
   const c = makeCanvas(256, 256), x = c.getContext('2d');
   x.fillStyle = b; x.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 2; i++) { x.fillStyle = a; x.fillRect(i * 128 + 14, 14, 100, 228); x.fillStyle = 'rgba(255,230,190,0.08)'; x.fillRect(i * 128 + 14, 14, 100, 8); x.fillStyle = 'rgba(0,0,0,0.12)'; x.fillRect(i * 128 + 14, 234, 100, 8); }
   for (let i = 0; i < 30; i++) { x.fillStyle = 'rgba(60,30,10,0.08)'; x.fillRect((i * 53) % 256, 0, 2, 256); }
   return c;
 }
-function carpetTexture(a = '#7a1e2a', b = '#6a1824') {
+export function carpetTexture(a = '#7a1e2a', b = '#6a1824') {
   const c = makeCanvas(128, 128), x = c.getContext('2d');
   x.fillStyle = a; x.fillRect(0, 0, 128, 128);
   x.fillStyle = b; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.beginPath(); x.moveTo(i * 32 + 16, j * 32 + 4); x.lineTo(i * 32 + 28, j * 32 + 16); x.lineTo(i * 32 + 16, j * 32 + 28); x.lineTo(i * 32 + 4, j * 32 + 16); x.fill(); }
   x.fillStyle = '#c8a050'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) x.fillRect(i * 32 + 15, j * 32 + 15, 2, 2);
   return c;
 }
-function plushTexture(a, b) {     // seat plush: soft vertical stripes
+export function plushTexture(a, b) {     // seat plush: soft vertical stripes
   const c = makeCanvas(128, 128), x = c.getContext('2d');
   x.fillStyle = a; x.fillRect(0, 0, 128, 128);
   x.fillStyle = b; for (let i = 0; i < 8; i++) x.fillRect(i * 16, 0, 6, 128);
@@ -61,7 +61,7 @@ function stoneTexture(a = '#7a7468', b = '#6a645a') {
   for (let row = 0; row < 8; row++) for (let col = 0; col < 5; col++) { x.fillStyle = (row + col) % 3 ? a : '#837d70'; x.fillRect(col * 52 - (row % 2) * 26 + 2, row * 32 + 2, 48, 28); }
   return c;
 }
-function signTexture(text, bg = '#1e2a4a', fg = '#f4efe0', w = 512, h = 128, size = 70) {
+export function signTexture(text, bg = '#1e2a4a', fg = '#f4efe0', w = 512, h = 128, size = 70) {
   const c = makeCanvas(w, h), x = c.getContext('2d');
   x.fillStyle = bg; x.fillRect(0, 0, w, h);
   x.strokeStyle = fg; x.lineWidth = 6; x.strokeRect(8, 8, w - 16, h - 16);
@@ -78,7 +78,7 @@ const VIEWS = [];      // every scrolling night-view texture, so film.js can mov
 function viewMat(seed) { const t = tex(nightViewTexture(seed), [1, 1]); t.wrapS = THREE.RepeatWrapping; VIEWS.push(t); return noOutline(toon('#ffffff', { map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.55 })); }
 export function scrollViews(t, speed = 0.09, dark = false) { for (const v of VIEWS) { v.offset.x = (t * speed) % 1; } VIEW_DIM.forEach((m) => { m.visible = dark; }); }
 const VIEW_DIM = [];   // black cards in front of the views for the tunnel
-function viewPane(g, pos, rotY, w, h, seed) {
+export function viewPane(g, pos, rotY, w, h, seed) {
   const p = group(g, pos, rotY);
   add(p, plane(w, h), viewMat(seed), [0, 0, 0], { cast: false, receive: false });
   const blk = add(p, plane(w, h), noOutline(toon('#050608')), [0, 0, 0.004], { cast: false, receive: false }); blk.visible = false; VIEW_DIM.push(blk);
@@ -89,7 +89,7 @@ function viewPane(g, pos, rotY, w, h, seed) {
 // A brass ceiling lamp with a frosted globe. Lamps register their globe material so film.js can switch them off.
 const LAMP_MATS = [];
 export function setLamps(on) { for (const m of LAMP_MATS) { m.emissiveIntensity = on ? 1.6 : 0; m.color.set(on ? '#fff2d0' : '#3a3630'); } }
-function ceilingLamp(g, pos) {
+export function ceilingLamp(g, pos) {
   const l = group(g, pos);
   add(l, geo.cyl(0.07, 0.09, 0.03, 18), brass, [0, -0.015, 0]);
   const m = noOutline(toon('#fff2d0', { emissive: '#ffd890', emissiveIntensity: 1.6 })); LAMP_MATS.push(m);

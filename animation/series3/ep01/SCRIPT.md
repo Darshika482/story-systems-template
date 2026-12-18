@@ -1,40 +1,55 @@
-# Holmes vs. The Machine, Round 1: The Shredded Letter
+# Holmes vs. The Machine, Round 1: The Stranger on the Train
 
-About 36 seconds. Narrator: the series voice (am_michael, 1.15). The AI, Iris,
-never speaks: she "talks" in on-screen machine text with soft typing blips, so
-the episode reads on mute.
+About 45 seconds. Two voices:
 
-**The idea.** Holmes has a new partner, a machine called Iris, and she thinks
-he's out of a job. Each round, both get the same clue. The scoreboard at the
-end keeps count across the series.
+- **Holmes and the narrator:** the series voice (am_michael, 1.15).
+- **Iris, the machine:** a crisp synthetic female voice (af_heart, 1.12, a faint machine sheen with no change of pitch).
 
-**This round.** Iris rebuilds a shredded blackmail letter in seconds, but it's
-typed and unsigned, so she can't say who wrote it. Holmes doesn't read the
-letter. He reads the typewriter ribbon, which kept every letter it typed,
-backwards.
+Every Iris line is also typed on screen in her HUD. The film lives in `s3e1/`.
+
+**The idea.** Holmes has a new partner: Iris, a small glowing brass lens on his lapel. Iris reads facts. Holmes reads
+the story. Each round is a live deduction duel, and the scoreboard at the end keeps count across the series.
+
+**This round.** The night train to Dover. Iris scans the nervous man opposite them and gets every fact right. She
+also misses the point. Holmes connects three things:
+
+- a fake watch;
+- a real diamond ring stuck at his little finger's knuckle;
+- a Brighton ticket on the Dover train, because Dover has the ferry.
+
+The ring belongs to the old lady two seats back. The man bolts. Holmes's cane goes out. The ring rolls to Holmes's
+shoe.
 
 ## Script
 
-| Time | On screen | Narration | Picture |
+| Time | Who | Line | Picture |
 | --- | --- | --- | --- |
-| 0–3 s | IRIS: `RECONSTRUCTED · 214 STRIPS · 3.1 s` | A machine just put a shredded letter back together. In three seconds. | Cold open, no title. A pile of paper strips bursts up off a desk and snaps together into one page; a thin blue scan line sweeps across it. |
-| 3–8 s | IRIS: `PROBABILITY HOLMES IS NEEDED: 4%` | Holmes has a new partner. It's called Iris. And it thinks he's out of a job. | Baker Street. Iris is a glowing blue lens on a brass stand on Holmes's desk. Holmes reads the readout, one eyebrow up. |
-| 8–14 s | The letter: `PAY £500 OR THE WHOLE TOWN KNOWS. A FRIEND.` IRIS: `TYPED · NO NAME · NO PRINTS · AUTHOR: UNKNOWN` | The letter was typed. No name. No fingerprints. Even the machine was stuck. | Push in on the rebuilt letter, the shred lines still visible across it. |
-| 14–18 s | | There were three typewriters in the house. | Three typewriters in a row: the butler's, the secretary's, the son's. |
-| 18–26 s | The ribbon: `DNEIRF A ... SWONK NWOT` | Holmes didn't read the letter. He read the ribbon. Some typewriter ribbons kept every letter they ever typed. Backwards. | Holmes lifts the ribbon out of the third machine and holds it to the lamp. The letter's words show through, reversed. |
-| 26–30 s | IRIS: `RECALCULATING...` | It was the son's typewriter. | The son, Edmund, in the doorway, going pale. Iris's lens flickers. |
-| 30–36 s | Scoreboard: `HOLMES 1 · MACHINE 0` | The machine read the paper. Holmes read the machine. Next round, the machine gets your phone. Team Holmes, or team machine? | Holmes drops the ribbon on the desk next to Iris. Smash to the scoreboard. |
+| 1–5 s | Iris | Scanning. Male. Forty-one. Accountant. Lives alone. Allergic to cats. | Close on the stranger. Brackets snap round his face; the readout types beside it. |
+| 5 s | Holmes | Cute. | Holmes, bored, Iris on his lapel. |
+| 6–8 s | Iris | Heart rate 120. He is nervous. | The stranger, a heart trace in the HUD. |
+| 8–13 s | Holmes | Not nervous. In a hurry. He's checked his watch four times. And the watch is fake. | Over Holmes's shoulder: the man checks his pocket watch. Insert on the watch. |
+| 13–15 s | Iris | Watch: counterfeit. Confirmed. Irrelevant. | The watch, bracketed: COUNTERFEIT · CONFIRMED · RELEVANCE: LOW. |
+| 15–20 s | Holmes | Very relevant. A fake watch. A real diamond ring. And a ticket for the wrong train. | Holmes; insert on the ring at his little finger; insert on the BRIGHTON ticket in his breast pocket. |
+| 20–23 s | Iris | Ticket: Brighton. This train: Dover. Error? | The ticket, bracketed. ERROR? in red. |
+| 23–26 s | Holmes | No error. Dover has the ferry. He's running. | Over the man's shoulder onto Holmes, pleased with himself. |
+| 26–28 s | Iris | Lip-reading: "Not yet. Not yet." Running from what? | The man mouthing it. |
+| 28–33 s | Holmes | From the woman that ring belongs to. Look. It won't go past his knuckle. | Down the aisle: the man, and the old lady two seats back. Insert: the ring stuck at the knuckle. |
+| 33 s | Iris | Recalculating... | Iris's lens goes red; the HUD glitches. Holmes turns to the aisle. |
+| 34–36 s | Holmes | Madam. I believe he has your ring. | The old lady. She gasps. |
+| 36–38 s | | | He bolts down the aisle. Holmes's cane goes out without his looking. He goes flat. The ring bounces and spins down by Holmes's shoe. |
+| 38–39 s | Iris | Rematch. | Holmes holds the ring up to the lamp. |
+| 39–45 s | Narrator | Round two: the machine gets a phone. Holmes or machine? Comment. | Smash to the scoreboard: HOLMES 1 · THE MACHINE 0. |
 
 ## Notes
 
-- **The hook is the first second:** the shreds flying back together, with no
-  intro and no series card.
-- **Iris's numbers are jokes inside the story,** not claims about real AI. If
-  you'd rather have no numbers on screen at all, the 4% line becomes
-  `HOLMES: NO LONGER REQUIRED`.
-- **The ribbon is real history:** single-use carbon typewriter ribbons did keep
-  a readable copy of everything typed.
-- **The answer is in the video.** No pinned comment needed; the comment bait is
-  the last line.
-- **House rules carry over:** no text over faces, calm camera, sentence-case
-  captions, no insect sounds or hiss, voice well above the bed.
+- **The hook is the first second:** Iris's scan brackets on a stranger's face under the headline "Can AI beat
+  Sherlock?". There is no title card.
+- **The comment bait is built in:** "Holmes or machine?" Every round ends on the running score.
+- **Iris is fictional.** She is not ChatGPT or any real product, and the film makes no claims about real AI tools.
+- **On screen:**
+  - No text over a face; `faceCheck` in `s3e1/film.js` passes for the whole film.
+  - A calm camera: held frames and slow push-ins.
+- **Sound:** a ticking duel groove in D minor and the train under everything. No insects or hiss. The voices sit
+  clearly above the bed.
+- **Thumbnail:** `__film.thumb()` renders it (1080x1920): HOLMES vs. THE AI, the scanned stranger, and Holmes with the
+  ring.

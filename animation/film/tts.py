@@ -72,24 +72,37 @@ def main(model, voices, base=HERE):
     pieces = [np.zeros(int(cfg["lead_in"] * SR), np.float32)]
     t = cfg["lead_in"]
     chunks = []
+    # optional cast: {"iris": {"voice": "af_heart", "speed": 1.1, "gain": 1.0, "fx": "sheen"}}; a row's 5th element names
+    # its speaker (default: the narrator, cfg["voice"] at cfg["speed"])
+    cast = cfg.get("speakers", {})
     for row in cfg["chunks"]:
         key, say, pause = row[0], row[1], row[2]
-        show = row[3] if len(row) > 3 else say
+        show = row[3] if len(row) > 3 and row[3] else say
+        who = row[4] if len(row) > 4 else "narrator"
+        sp = cast.get(who, {})
+        vc, spd = sp.get("voice", cfg["voice"]), sp.get("speed", cfg["speed"])
         if G2P:
-            audio, sr = tts.create(G2P(say)[0], voice=cfg["voice"], speed=cfg["speed"], lang="en-us", is_phonemes=True)
+            audio, sr = tts.create(G2P(say)[0], voice=vc, speed=spd, lang="en-us", is_phonemes=True)
         else:
-            audio, sr = tts.create(say, voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
+            audio, sr = tts.create(say, voice=vc, speed=spd, lang="en-us")
         assert sr == SR, sr
         audio = trim(audio.astype(np.float32))
+        if sp.get("fx") == "sheen":
+            # a machine voice without changing its pitch: a faint 7 ms double (a comb shimmer) and a lighter low end
+            d = int(0.007 * SR)
+            audio = audio + 0.32 * np.concatenate([np.zeros(d, np.float32), audio[:-d]])
+            hp = np.convolve(audio, np.ones(24) / 24, mode="same")
+            audio = (audio - 0.35 * hp).astype(np.float32)
+        audio = audio * sp.get("gain", 1.0)
         dur = len(audio) / SR
         words = show.split()
         chunks.append({
-            "key": key, "text": show, "start": round(t, 3), "end": round(t + dur, 3),
+            "key": key, "who": who, "text": show, "start": round(t, 3), "end": round(t + dur, 3),
             "words": [{"w": w, "t": s} for w, s in zip(words, word_times(words, t, dur))],
         })
         pieces += [audio, np.zeros(int(pause * SR), np.float32)]
         t += dur + pause
-        print(f"{key:11s} {chunks[-1]['start']:7.2f} {dur:5.2f}s  {show}")
+        print(f"{key:11s} {who:8s} {chunks[-1]['start']:7.2f} {dur:5.2f}s  {show}")
     pieces.append(np.zeros(int(cfg["tail"] * SR), np.float32))
     voice = np.concatenate(pieces)
     # a whole number of video frames, so the film loops with the picture and the sound in step

@@ -1,0 +1,563 @@
+{
+ "duration": 44.633,
+ "chunks": [
+  {
+   "key": "scan",
+   "who": "iris",
+   "text": "Scanning. Male. Forty-one. Accountant. Lives alone. Allergic to cats.",
+   "start": 1.0,
+   "end": 4.996,
+   "words": [
+    {
+     "w": "Scanning.",
+     "t": 1.0
+    },
+    {
+     "w": "Male.",
+     "t": 1.493
+    },
+    {
+     "w": "Forty-one.",
+     "t": 1.898
+    },
+    {
+     "w": "Accountant.",
+     "t": 2.413
+    },
+    {
+     "w": "Lives",
+     "t": 3.097
+    },
+    {
+     "w": "alone.",
+     "t": 3.502
+    },
+    {
+     "w": "Allergic",
+     "t": 3.929
+    },
+    {
+     "w": "to",
+     "t": 4.547
+    },
+    {
+     "w": "cats.",
+     "t": 4.738
+    }
+   ]
+  },
+  {
+   "key": "cute",
+   "who": "narrator",
+   "text": "Cute.",
+   "start": 5.296,
+   "end": 5.76,
+   "words": [
+    {
+     "w": "Cute.",
+     "t": 5.296
+    }
+   ]
+  },
+  {
+   "key": "pulse",
+   "who": "iris",
+   "text": "Heart rate 120. He is nervous.",
+   "start": 6.21,
+   "end": 8.296,
+   "words": [
+    {
+     "w": "Heart",
+     "t": 6.21
+    },
+    {
+     "w": "rate",
+     "t": 6.55
+    },
+    {
+     "w": "120.",
+     "t": 6.86
+    },
+    {
+     "w": "He",
+     "t": 7.171
+    },
+    {
+     "w": "is",
+     "t": 7.423
+    },
+    {
+     "w": "nervous.",
+     "t": 7.675
+    }
+   ]
+  },
+  {
+   "key": "hurry",
+   "who": "narrator",
+   "text": "Not nervous. In a hurry. He's checked his watch four times. And the watch is fake.",
+   "start": 8.546,
+   "end": 12.746,
+   "words": [
+    {
+     "w": "Not",
+     "t": 8.546
+    },
+    {
+     "w": "nervous.",
+     "t": 8.749
+    },
+    {
+     "w": "In",
+     "t": 9.196
+    },
+    {
+     "w": "a",
+     "t": 9.378
+    },
+    {
+     "w": "hurry.",
+     "t": 9.539
+    },
+    {
+     "w": "He's",
+     "t": 9.944
+    },
+    {
+     "w": "checked",
+     "t": 10.167
+    },
+    {
+     "w": "his",
+     "t": 10.594
+    },
+    {
+     "w": "watch",
+     "t": 10.796
+    },
+    {
+     "w": "four",
+     "t": 11.041
+    },
+    {
+     "w": "times.",
+     "t": 11.264
+    },
+    {
+     "w": "And",
+     "t": 11.67
+    },
+    {
+     "w": "the",
+     "t": 11.872
+    },
+    {
+     "w": "watch",
+     "t": 12.075
+    },
+    {
+     "w": "is",
+     "t": 12.319
+    },
+    {
+     "w": "fake.",
+     "t": 12.501
+    }
+   ]
+  },
+  {
+   "key": "fake",
+   "who": "iris",
+   "text": "Watch: counterfeit. Confirmed. Irrelevant.",
+   "start": 13.046,
+   "end": 15.355,
+   "words": [
+    {
+     "w": "Watch:",
+     "t": 13.046
+    },
+    {
+     "w": "counterfeit.",
+     "t": 13.306
+    },
+    {
+     "w": "Confirmed.",
+     "t": 13.964
+    },
+    {
+     "w": "Irrelevant.",
+     "t": 14.581
+    }
+   ]
+  },
+  {
+   "key": "ring",
+   "who": "narrator",
+   "text": "Very relevant. A fake watch. A real diamond ring. And a ticket for the wrong train.",
+   "start": 15.605,
+   "end": 20.442,
+   "words": [
+    {
+     "w": "Very",
+     "t": 15.605
+    },
+    {
+     "w": "relevant.",
+     "t": 16.008
+    },
+    {
+     "w": "A",
+     "t": 16.683
+    },
+    {
+     "w": "fake",
+     "t": 16.861
+    },
+    {
+     "w": "watch.",
+     "t": 17.109
+    },
+    {
+     "w": "A",
+     "t": 17.404
+    },
+    {
+     "w": "real",
+     "t": 17.582
+    },
+    {
+     "w": "diamond",
+     "t": 17.83
+    },
+    {
+     "w": "ring.",
+     "t": 18.303
+    },
+    {
+     "w": "And",
+     "t": 18.574
+    },
+    {
+     "w": "a",
+     "t": 18.799
+    },
+    {
+     "w": "ticket",
+     "t": 18.977
+    },
+    {
+     "w": "for",
+     "t": 19.426
+    },
+    {
+     "w": "the",
+     "t": 19.651
+    },
+    {
+     "w": "wrong",
+     "t": 19.876
+    },
+    {
+     "w": "train.",
+     "t": 20.147
+    }
+   ]
+  },
+  {
+   "key": "ticket",
+   "who": "iris",
+   "text": "Ticket: Brighton. This train: Dover. Error?",
+   "start": 20.742,
+   "end": 23.002,
+   "words": [
+    {
+     "w": "Ticket:",
+     "t": 20.742
+    },
+    {
+     "w": "Brighton.",
+     "t": 21.181
+    },
+    {
+     "w": "This",
+     "t": 21.663
+    },
+    {
+     "w": "train:",
+     "t": 21.893
+    },
+    {
+     "w": "Dover.",
+     "t": 22.167
+    },
+    {
+     "w": "Error?",
+     "t": 22.585
+    }
+   ]
+  },
+  {
+   "key": "dover",
+   "who": "narrator",
+   "text": "No error. Dover has the ferry. He's running.",
+   "start": 23.252,
+   "end": 25.642,
+   "words": [
+    {
+     "w": "No",
+     "t": 23.252
+    },
+    {
+     "w": "error.",
+     "t": 23.429
+    },
+    {
+     "w": "Dover",
+     "t": 23.824
+    },
+    {
+     "w": "has",
+     "t": 24.198
+    },
+    {
+     "w": "the",
+     "t": 24.396
+    },
+    {
+     "w": "ferry.",
+     "t": 24.593
+    },
+    {
+     "w": "He's",
+     "t": 24.988
+    },
+    {
+     "w": "running.",
+     "t": 25.206
+    }
+   ]
+  },
+  {
+   "key": "lips",
+   "who": "iris",
+   "text": "Lip-reading: \"Not yet. Not yet.\" Running from what?",
+   "start": 25.942,
+   "end": 28.442,
+   "words": [
+    {
+     "w": "Lip-reading:",
+     "t": 25.942
+    },
+    {
+     "w": "\"Not",
+     "t": 26.624
+    },
+    {
+     "w": "yet.",
+     "t": 26.851
+    },
+    {
+     "w": "Not",
+     "t": 27.078
+    },
+    {
+     "w": "yet.\"",
+     "t": 27.284
+    },
+    {
+     "w": "Running",
+     "t": 27.533
+    },
+    {
+     "w": "from",
+     "t": 27.966
+    },
+    {
+     "w": "what?",
+     "t": 28.193
+    }
+   ]
+  },
+  {
+   "key": "woman",
+   "who": "narrator",
+   "text": "From the woman that ring belongs to. Look. It won't go past his knuckle.",
+   "start": 28.692,
+   "end": 32.75,
+   "words": [
+    {
+     "w": "From",
+     "t": 28.692
+    },
+    {
+     "w": "the",
+     "t": 28.943
+    },
+    {
+     "w": "woman",
+     "t": 29.171
+    },
+    {
+     "w": "that",
+     "t": 29.602
+    },
+    {
+     "w": "ring",
+     "t": 29.854
+    },
+    {
+     "w": "belongs",
+     "t": 30.105
+    },
+    {
+     "w": "to.",
+     "t": 30.584
+    },
+    {
+     "w": "Look.",
+     "t": 30.811
+    },
+    {
+     "w": "It",
+     "t": 31.086
+    },
+    {
+     "w": "won't",
+     "t": 31.29
+    },
+    {
+     "w": "go",
+     "t": 31.565
+    },
+    {
+     "w": "past",
+     "t": 31.769
+    },
+    {
+     "w": "his",
+     "t": 32.02
+    },
+    {
+     "w": "knuckle.",
+     "t": 32.248
+    }
+   ]
+  },
+  {
+   "key": "recalc",
+   "who": "iris",
+   "text": "Recalculating...",
+   "start": 33.1,
+   "end": 33.958,
+   "words": [
+    {
+     "w": "Recalculating...",
+     "t": 33.1
+    }
+   ]
+  },
+  {
+   "key": "madam",
+   "who": "narrator",
+   "text": "Madam. I believe he has your ring.",
+   "start": 34.258,
+   "end": 35.892,
+   "words": [
+    {
+     "w": "Madam.",
+     "t": 34.258
+    },
+    {
+     "w": "I",
+     "t": 34.617
+    },
+    {
+     "w": "believe",
+     "t": 34.759
+    },
+    {
+     "w": "he",
+     "t": 35.137
+    },
+    {
+     "w": "has",
+     "t": 35.298
+    },
+    {
+     "w": "your",
+     "t": 35.477
+    },
+    {
+     "w": "ring.",
+     "t": 35.675
+    }
+   ]
+  },
+  {
+   "key": "rematch",
+   "who": "iris",
+   "text": "Rematch.",
+   "start": 39.192,
+   "end": 39.725,
+   "words": [
+    {
+     "w": "Rematch.",
+     "t": 39.192
+    }
+   ]
+  },
+  {
+   "key": "next",
+   "who": "narrator",
+   "text": "Round two: the machine gets a phone. Holmes or machine? Comment.",
+   "start": 40.625,
+   "end": 43.732,
+   "words": [
+    {
+     "w": "Round",
+     "t": 40.625
+    },
+    {
+     "w": "two:",
+     "t": 40.86
+    },
+    {
+     "w": "the",
+     "t": 41.075
+    },
+    {
+     "w": "machine",
+     "t": 41.271
+    },
+    {
+     "w": "gets",
+     "t": 41.681
+    },
+    {
+     "w": "a",
+     "t": 41.896
+    },
+    {
+     "w": "phone.",
+     "t": 42.051
+    },
+    {
+     "w": "Holmes",
+     "t": 42.306
+    },
+    {
+     "w": "or",
+     "t": 42.696
+    },
+    {
+     "w": "machine?",
+     "t": 42.871
+    },
+    {
+     "w": "Comment.",
+     "t": 43.302
+    }
+   ]
+  }
+ ]
+}
