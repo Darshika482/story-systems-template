@@ -188,10 +188,17 @@ export function buildYou() {
     for (const s of [-1, 1]) {
       const az = s * 19, el = 4;
       if (x.circles) curve(ctx, P, [az - 5, el - 6.5], [az, el - 10], [az + 5, el - 6.5], 2.2, 'rgba(110,70,95,0.55)');
+      if (x.blush) ellipse(ctx, P, s * 25, -13, 6, 3.4, `rgba(240,105,125,${x.blush})`);
+      if (x.happyEyes && !x.closed) { curve(ctx, P, [az - 5.2, el - 1.5], [az, el + 4.2], [az + 5.2, el - 1.5], 1.9); const bE = s < 0 ? x.brow[0] : (x.brow[2] || x.brow[0]), bT = s < 0 ? x.brow[1] : (x.brow[2] ? x.brow[3] : x.brow[1]); brow(ctx, P, s, 19, bE, 8, bT, 2.3, 1.4, brown); continue; }
       if (x.closed) { curve(ctx, P, [az - 5, el], [az, el - 3.5], [az + 5, el], 1.8); const bEl0 = x.brow[0], bT0 = x.brow[1]; brow(ctx, P, s, 19, bEl0, 8, bT0, 2.3, 1.4, brown); continue; }
       if (x.sclera) ellipse(ctx, P, az, el, x.eye[0] + 2.2, x.eye[1] + 2.2, '#ffffff');
       ellipse(ctx, P, az, el, x.eye[0], x.eye[1], INK_CSS);
       ellipse(ctx, P, az - 1.3, el + 2, 1.1, 1.3, '#ffffff');
+      if (x.star) { // starry eyes: a big four-point sparkle and a second glint
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); const cx = az - 1.2, cy = el + 1.6, R = x.eye[0] * 0.75, r = R * 0.28;
+        for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + Math.PI / 2, rr = k % 2 ? r : R; ctx[k ? 'lineTo' : 'moveTo'](P.x(cx + Math.cos(a) * rr), P.y(cy + Math.sin(a) * rr)); }
+        ctx.closePath(); ctx.fill(); ellipse(ctx, P, az + 1.8, el - 2.4, 0.9, 0.9, '#ffffff');
+      }
       if (x.lid) { // heavy lids
         const top = el + x.eye[1] + 0.3, cut = el + x.eye[1] - x.eye[1] * 2 * x.lid;
         shape(ctx, P, [[az - x.eye[0] - 1.2, top], [az + x.eye[0] + 1.2, top], [az + x.eye[0] + 1.2, cut], [az - x.eye[0] - 1.2, cut]], '#e9b994');

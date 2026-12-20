@@ -315,9 +315,9 @@ export function buildKitchen(parent, at = [100, 0, 0]) {
   const chairYou = chair([TB[0] - 0.2, 0, TB[2] - 0.72], 0);
   chair([TB[0] + 0.75, 0, TB[2] + 0.72], Math.PI);
   // pendant lamp over the table
-  add(g, geo.cyl(0.006, 0.006, 0.9, 6), toon('#2b2d33'), [0, HH - 0.45, TB[2]]);
-  const shade = add(g, new THREE.ConeGeometry(0.26, 0.24, 28, 1, true), toon('#f2c94c', { side: THREE.DoubleSide, emissive: '#ffcf8a', emissiveIntensity: 0 }), [0, HH - 0.98, TB[2]]);
-  const bulb = add(g, SPH, toon('#fff3c4', { emissive: '#ffd27a', emissiveIntensity: 0 }), [0, HH - 1.06, TB[2]], { scale: [0.05, 0.05, 0.05], cast: false });
+  add(g, geo.cyl(0.006, 0.006, 0.55, 6), toon('#2b2d33'), [0, HH - 0.275, TB[2]]);   // hung high enough to clear a tall man's hat
+  const shade = add(g, new THREE.ConeGeometry(0.26, 0.24, 28, 1, true), toon('#f2c94c', { side: THREE.DoubleSide, emissive: '#ffcf8a', emissiveIntensity: 0 }), [0, HH - 0.63, TB[2]]);
+  const bulb = add(g, SPH, toon('#fff3c4', { emissive: '#ffd27a', emissiveIntensity: 0 }), [0, HH - 0.71, TB[2]], { scale: [0.05, 0.05, 0.05], cast: false });
   // a framed print on the side wall
   const pc = makeCanvas(256, 200), px = pc.getContext('2d');
   px.fillStyle = '#ffd6a5'; px.fillRect(0, 0, 256, 200); px.fillStyle = '#e07a5f'; px.beginPath(); px.arc(128, 120, 60, 0, 7); px.fill(); px.fillStyle = '#2a1d17'; px.font = '800 30px Poppins'; px.textAlign = 'center'; px.fillText('HOME', 128, 40);
