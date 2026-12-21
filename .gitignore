@@ -38,3 +38,4 @@ sourcematerials/*.docx
 
 # Test coverage
 coverage/
+animation/*/stills/
