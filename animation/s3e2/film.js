@@ -416,7 +416,7 @@ const CHAINP = () => wpos(v1.parts.chest, [-0.02, 1.13 - 0.93, 0.13]);
 const PURSEP = () => wpos(purse, [0.02, 0.08, 0.03]);
 const COINP = () => COIN_W;
 const WIDE = [{ eye: [-1.3, 3.45, 2.45], look: [-1.82, 0.95, -1.75], fov: 55, ap: 0 }, { eye: [-1.3, 3.43, 2.36], look: [-1.82, 0.95, -1.75], fov: 54, ap: 0 }];
-const HMCU = (dy = 0) => [{ eye: [-0.76, 1.38 + dy, 0.12], look: [-0.92, 1.2 + dy, -0.96], fov: 38, ap: 1.0 }, { eye: [-0.77, 1.38 + dy, 0.05], look: [-0.92, 1.2 + dy, -0.96], fov: 37, ap: 1.0 }];
+const HMCU = (dy = 0) => [{ eye: [-0.76, 1.445 + dy, 0.12], look: [-0.92, 1.265 + dy, -0.96], fov: 38, ap: 1.0 }, { eye: [-0.77, 1.445 + dy, 0.05], look: [-0.92, 1.265 + dy, -0.96], fov: 37, ap: 1.0 }];
 const BELL = [{ eye: [-0.45, 1.6, -2.1], look: [0.0, 2.1, 1.6], fov: 27, ap: 0.6 }, { eye: [-0.45, 1.6, -2.0], look: [0.0, 2.11, 1.6], fov: 26, ap: 0.6 }];
 const SHOTS = [
   // COLD OPEN. the magician from the front row, looking up: the coin drops into his glove; "Watch the coin!"; the flip
@@ -428,15 +428,15 @@ const SHOTS = [
   // rewind: back on the magician
   [REWIND, { eye: [0.3, 1.5, -0.45], look: [-0.08, 2.22, 1.6], fov: 34, ap: 0.4 }, { eye: [0.3, 1.5, -0.55], look: [-0.08, 2.2, 1.6], fov: 35, ap: 0.4 }],
   // INTRO. a minute earlier: Holmes in the front stalls, bored
-  [INTRO, ...HMCU()],
+  [INTRO, { eye: [-0.76, 1.47, 0.12], look: [-0.92, 1.3, -0.96], fov: 46, ap: 1.0 }, { eye: [-0.77, 1.47, 0.05], look: [-0.92, 1.3, -0.96], fov: 44, ap: 1.0 }],
   // "I've been upgraded": the lens on his lapel
-  [UPG, { eye: near(LENS, [-0.14, -0.06, 0.6]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: near(LENS, [-0.13, -0.06, 0.52]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
+  [UPG, { eye: near(LENS, [-0.12, 0.1, 0.56]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: near(LENS, [-0.11, 0.09, 0.5]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
   // "Lucky you."
   [LUCKY, ...HMCU(0.01)],
   // the vanish: the magician from the stalls
   [GONE, ...BELL],
   // Iris's replay: close on his left hand and cuff
-  [REPLAY0, { eye: near(BLH, [0.3, -0.3, -0.95]), look: near(BLH, [0.0, 0.0, 0]), fov: 20, ap: 1.2 }, { eye: near(BLH, [0.28, -0.28, -0.88]), look: near(BLH, [0.0, 0.0, 0]), fov: 19.5, ap: 1.2 }],
+  [REPLAY0, { eye: near(BLH, [0.3, -0.3, -0.95]), look: near(BLH, [0.0, -0.03, 0]), fov: 16, ap: 1.2 }, { eye: near(BLH, [0.28, -0.28, -0.88]), look: near(BLH, [0.0, -0.03, 0]), fov: 15.5, ap: 1.2 }],
   // "Correct. You watched the coin.": Holmes; his head turns away from the stage
   [CORRECT, ...HMCU()],
   // "Once more!"
@@ -444,7 +444,7 @@ const SHOTS = [
   // "repeated the trick three times": wider, room for her readout
   [REPEAT, { eye: [-0.5, 1.65, -2.5], look: [0.0, 2.0, 1.6], fov: 36, ap: 0.6 }, { eye: [-0.5, 1.65, -2.4], look: [0.0, 2.0, 1.6], fov: 35, ap: 0.6 }],
   // "Stalling.": Holmes leans in, a finger up; "Three things."
-  [STALL, ...HMCU(-0.02)],
+  [STALL, ...HMCU(0.008)],
   // clue 1: the empty chain
   [C1, { eye: near(CHAINP, [0.22, 0.12, 0.85]), look: near(CHAINP, [0, 0.02, 0]), fov: 30, ap: 1.4 }, { eye: near(CHAINP, [0.21, 0.11, 0.78]), look: near(CHAINP, [0, 0.02, 0]), fov: 29, ap: 1.4 }],
   // clue 2: the cut purse string
@@ -452,7 +452,7 @@ const SHOTS = [
   // clue 3: the hall from the stage: one face not looking up
   [C3, ...WIDE],
   // "The assistant? She is smiling.": her, bent over the gentleman
-  [SMILE, { eye: [-1.9, 1.62, -0.88], look: [-2.6, 1.42, -1.93], fov: 32, ap: 1.0 }, { eye: [-1.92, 1.62, -0.94], look: [-2.6, 1.42, -1.93], fov: 30, ap: 1.0 }],
+  [SMILE, { eye: [-1.9, 1.71, -0.88], look: [-2.6, 1.51, -1.93], fov: 32, ap: 1.0 }, { eye: [-1.92, 1.71, -0.94], look: [-2.6, 1.51, -1.93], fov: 30, ap: 1.0 }],
   // "That's her job."
   [JOB, ...HMCU()],
   // the final trick: the magician, the flip
@@ -462,17 +462,17 @@ const SHOTS = [
   // every head turns to him; then his cane turns them on to her
   [CATCH + 0.3, ...WIDE],
   // her, caught
-  [GASP, { eye: [-1.84, 1.62, -0.92], look: [-2.58, 1.42, -1.93], fov: 32, ap: 1.0 }, { eye: [-1.86, 1.62, -0.97], look: [-2.58, 1.42, -1.93], fov: 30, ap: 1.0 }],
+  [GASP, { eye: [-1.84, 1.7, -0.92], look: [-2.58, 1.5, -1.93], fov: 32, ap: 1.0 }, { eye: [-1.86, 1.7, -0.97], look: [-2.58, 1.5, -1.93], fov: 30, ap: 1.0 }],
   // "You used his own trick."
-  [USED, { eye: nearLens([-0.14, -0.06, 0.6]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: nearLens([-0.13, -0.06, 0.53]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
+  [USED, { eye: nearLens([-0.12, 0.1, 0.56]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: nearLens([-0.11, 0.09, 0.5]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
   // "He was using it on you.": back in his seat, the coin over his knuckles
   [USING, ...HMCU(-0.04)],
   // "But I found the coin."
-  [FOUND, { eye: near(LENS, [-0.14, -0.06, 0.6]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: near(LENS, [-0.13, -0.06, 0.53]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
+  [FOUND, { eye: near(LENS, [-0.12, 0.1, 0.56]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: near(LENS, [-0.11, 0.09, 0.5]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
   // "So did I."
   [SODID, ...HMCU()],
   // "Now. Don't watch the coin.": straight down the lens
-  [DONT, { eye: [-0.93, 1.3, -0.02], look: [-0.93, 1.2, -0.98], fov: 42, ap: 1.0 }, { eye: [-0.93, 1.3, -0.12], look: [-0.93, 1.2, -0.98], fov: 39, ap: 1.0 }],
+  [DONT, { eye: [-0.93, 1.36, -0.02], look: [-0.93, 1.26, -0.98], fov: 42, ap: 1.0 }, { eye: [-0.93, 1.36, -0.12], look: [-0.93, 1.26, -0.98], fov: 39, ap: 1.0 }],
 ];
 const camKeys = [], CUTS = [];
 SHOTS.forEach(([t0, A, B], i) => {
@@ -614,7 +614,7 @@ const BEATS = [
   [STALL, 'three clues', 'three'],
   [SMILE, null, null],
 ];
-const topHidden = (t) => t < FREEZE || (t >= FLIP + 0.22 && t < CATCH + 0.3);
+const topHidden = (t) => t < FREEZE || (t >= FLIP + 0.22 && t < CATCH + 0.3) || (t >= USED && t < USING);      // the lens close-up over the crowd
 function drawTop(t) {
   if (topHidden(t)) return;
   let i = 0; while (i < BEATS.length - 1 && t >= BEATS[i + 1][0]) i++;
@@ -907,7 +907,7 @@ function drawCold(t, measure = false) {
   }
   if (t >= INTRO && t < INTRO + 1.9) {
     const k = Math.min(spring(t, INTRO + 0.05, { freq: 3, damp: 0.55 }), 1.08) * (1 - ez(t, INTRO + 1.6, INTRO + 1.9));
-    R_.push(pill('ONE MINUTE EARLIER', W / 2, H * 0.6, 'rgba(10,12,18,0.88)', Y, 40, measure, 0, Math.max(k, 0.001)));
+    R_.push(pill('ONE MINUTE EARLIER', W / 2, H * 0.7, 'rgba(10,12,18,0.88)', Y, 40, measure, 0, Math.max(k, 0.001)));
   }
   return R_;
 }
