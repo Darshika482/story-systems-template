@@ -1,11 +1,13 @@
-// HOLMES vs. THE MACHINE, round 2: Watch the Coin.
-// Every frame is seek(t), a pure function of time. A music hall. The Great Bellamy makes a gold coin vanish; Iris,
-// upgraded to slow motion, replays it and finds it up his left sleeve: her first point. But while the whole hall
-// watches the coin, his assistant is working the stalls: an empty watch chain, a purse string cut clean, and the only
-// face in the room not looking at the stage. On the final trick Holmes stands and snatches the coin out of the air;
-// every head turns to him, and his cane turns them on to her, her hand in a gentleman's pocket. Point to Holmes.
-// "Now. Don't watch the coin." He flicks it up into the light; the film loops to the coin dropping into the
-// magician's palm.
+// HOLMES vs. THE MACHINE, round 2: Watch the Coin (v2).
+// Every frame is seek(t), a pure function of time. A music hall. "Watch the coin!" Everyone in the hall is watching
+// it. Except one: Holmes vaults up and snatches it out of the air. Freeze: why did Sherlock just ruin the magic show?
+// Rewind. Iris, upgraded to slow motion, bets she cracks the magician's trick first, and does. But behind the front
+// row, in the background of every shot of the trick, the magician's assistant is robbing it: a watch off a chain, a
+// purse off a chair, a necklace off a neck. On the final trick Holmes takes the coin out of the air, the spotlight
+// follows his cane onto her, and he tugs her sleeve: three watches, a purse, a cigarette case, the pearls and a dove.
+// The magician tiptoes for the wings; the coin, flicked without a look, knocks his hat over his eyes and he walks into
+// the curtain. "Now. Don't watch the coin." The coin goes up into the light; the film loops to it dropping into the
+// magician's glove.
 // House rules: no text over a face (faceCheck below), a calm camera (held frames, slow push-ins only).
 import * as THREE from 'three';
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
@@ -17,8 +19,8 @@ import { buildHolmesCast, buildPerson, applyPose, poseBlend, walkParts } from '.
 import { Rig } from '../ep2/lib/rig.js';
 import { patchRim, setRim, Practicals, Post, makeShaft } from '../ep2/lib/look.js';
 import { addPearls } from '../s2e1/lib/sets1.js';
-import { buildHall, buildCoin, addEmptyChain, buildPurse, buildCordEnd, addGloves, addTailcoat, addTopHat, addGown, addPlume,
-  buildWatch, buildCane, addIris, addMoustache, ROWS, AISLE_X, SEAT_H, STAGE_Y } from './lib/sets_hall.js';
+import { buildHall, buildCoin, addEmptyChain, buildPurse, addGloves, addTailcoat, addTopHat, addGown, addPlume,
+  buildWatch, buildCane, addIris, addMoustache, buildPearlStrand, buildCase, buildDove, buildCord, ROWS, AISLE_X, SEAT_H, STAGE_Y } from './lib/sets_hall.js';
 
 const q = new URLSearchParams(location.search);
 const SCALE = +(q.get('scale') || 1);
@@ -45,57 +47,53 @@ const beam = makeShaft(scene);
 const holmes = buildHolmesCast(); scene.add(holmes.root);
 holmes.parts.pipe.visible = false; holmes.parts.magnifier.visible = false;
 const iris = addIris(holmes);
-// fingers for the hand gestures: one up for "Stalling", three for "Three things"
-const fingers = [];
-for (const [dx, rz] of [[0, 0], [-0.017, 14], [0.017, -14]]) {
-  const fj = new THREE.Group(); holmes.parts.armL.hand.add(fj); fj.position.set(dx, -0.118, 0.02); fj.rotation.z = deg(rz);
-  const fm = new THREE.Mesh(new THREE.CapsuleGeometry(0.0095, 0.05, 4, 10), holmes.parts.armL.hand.children[0].material); fm.position.y = -0.03; fm.castShadow = true; fj.add(fm);
-  fj.visible = false; fingers.push(fj);
-}
 const P = (o) => { const c = buildPerson(o); scene.add(c.root); return c; };
 const bellamy = P({ name: 'bellamy', style: 'suit', top: '#15151b', tie: '#f6f4ee', pants: '#15151b', skin: '#eec4a2', hair: '#1a1414', hairStyle: 'short', h: 1.02, shoes: '#0e0e10', browColor: '#1a1414' });
-addTailcoat(bellamy); addTopHat(bellamy); addMoustache(bellamy, '#1a1414'); addGloves(bellamy);
+addTailcoat(bellamy); const hat = addTopHat(bellamy); addMoustache(bellamy, '#1a1414'); addGloves(bellamy);
+const HAT0 = { p: hat.position.toArray(), rx: hat.rotation.x };
 const asst = P({ name: 'assistant', style: 'shirt', top: '#c41e2c', top2: '#c41e2c', pants: '#c41e2c', skin: '#f2cdb0', hair: '#8a2c1a', hairStyle: 'bun', h: 0.95, lipstick: true, shoes: '#2a0a10', browColor: '#6a2010' });
 addGown(asst); addPlume(asst); addGloves(asst, '#f6f4ee');
+// the victims, front row: a gentleman with a gold watch on a chain; a lady in pearls, her purse hung on her chair
 const v1 = P({ name: 'v1', style: 'suit', top: '#3a3a46', tie: '#7a1a2a', pants: '#2a2a34', skin: '#e8c0a0', hair: '#9a9490', hairStyle: 'short', mustache: true, h: 1.0, browColor: '#7a746e' });
-const chain = addEmptyChain(v1);
+addEmptyChain(v1);
 const v2 = P({ name: 'v2', style: 'shirt', top: '#5a3a74', top2: '#e8dcc8', pants: '#4a2e62', skin: '#f0cdb4', hair: '#d8c8a8', hairStyle: 'bun', h: 0.92, browColor: '#a89878' });
-addPearls(v2);
-const v3 = P({ name: 'v3', style: 'coat', coat: '#4a4a3a', top: '#4a4a3a', pants: '#2e2e26', skin: '#e2b896', hair: '#3a2a1a', hairStyle: 'short', h: 1.0, browColor: '#2a1a10' });
-const purse = buildPurse(v2.parts.pelvis); purse.position.set(0, 0.06, 0.26); purse.rotation.y = deg(15);
-const cordEnd = buildCordEnd(v2.parts.armL.wrist); cordEnd.position.set(0, -0.01, 0.02);
-// the audience: plain folk in their Sunday best, row by row
+const pearlsOn = addPearls(v2);
+// the audience: plain folk in their Sunday best, row by row (the two seats behind the victims are empty: she stands there)
 const EXTRA_COLS = [['#5a4a3a', '#2a3a5a'], ['#3a5a4a', '#6a2a3a'], ['#7a6a5a', '#3a3a3a'], ['#2a3a4a', '#8a6a3a'], ['#6a3a2a', '#2a2a2a'], ['#4a5a6a', '#5a4a6a']];
 const HAIRS = ['#2a1a10', '#5a3a20', '#9a8a70', '#1a1414', '#7a4a2a', '#c8b898'];
-const EXTRA_SEATS = [[2.17, 0], [1.55, 0], [0.93, 0], [0.31, 0], [-0.31, 0], [1.55, 1], [0.93, 1], [0.31, 1], [-0.31, 1], [-0.93, 1], [-1.55, 1], [-2.17, 2], [-0.93, 2], [0.31, 2], [1.55, 2], [-1.55, 3], [0.93, 3]];
+const EXTRA_SEATS = [[2.17, 0], [1.55, 0], [0.93, 0], [0.31, 0], [-0.31, 0], [1.55, 1], [0.93, 1], [0.31, 1], [-0.31, 1], [-0.93, 1], [0.93, 2], [-2.17, 2], [-0.93, 2], [0.31, 2], [1.55, 2], [-1.55, 3], [0.93, 3]];
 const extras = EXTRA_SEATS.map(([x, r], i) => {
   const lady = i % 3 === 1;
   const [a, b] = EXTRA_COLS[i % EXTRA_COLS.length];
   const c = P({ name: 'x' + i, style: lady ? 'shirt' : (i % 2 ? 'coat' : 'suit'), coat: a, top: a, top2: '#e8dcc8', tie: b, pants: lady ? a : '#2a2a30', skin: ['#f0cdb4', '#e2b08c', '#c89070', '#f2d4bc'][i % 4], hair: HAIRS[i % HAIRS.length], hairStyle: lady ? 'bun' : (i % 4 === 0 ? 'bald' : 'short'), mustache: !lady && i % 3 === 0, h: lady ? 0.92 : 0.98 + 0.04 * ((i * 7) % 3) / 2, glasses: i % 5 === 3 });
   return { c, seat: [x, 0, ROWS[r] - 0.06], row: r, stagger: ((i * 0.37) % 1) * 0.35, clap: i % 2 === 0 };
 });
-const PEOPLE = [holmes, bellamy, asst, v1, v2, v3, ...extras.map((e) => e.c)];
-const FACES = [holmes, bellamy, asst, v1, v2, v3, ...extras.map((e) => e.c)];
+const PEOPLE = [holmes, bellamy, asst, v1, v2, ...extras.map((e) => e.c)];
+const FACES = PEOPLE;
 
 const BASEX = {
   show: { eye: [4.0, 5.6], brow: [21, -3, 21, -3], mouth: 'grin' },
   showT: { eye: [4.0, 5.6], brow: [22, -3, 22, -3], mouth: 'open' },
   slyB: { eye: [4.0, 3.4], brow: [15, 6, 20, -2], mouth: 'smirk' },
-  watch: { eye: [4.0, 5.2], brow: [17, 0, 17, 0], mouth: 'smile' },
   rapt: { eye: [4.2, 5.6], brow: [19, -2, 19, -2], mouth: 'smile' },
   sweet: { eye: [4.0, 3.6], brow: [17, 2, 17, 2], mouth: 'smile' },
+  sly: { eye: [4.0, 3.0], brow: [14, 4, 18, -2], mouth: 'smirk' },
   caught: { eye: [5.0, 6.8], brow: [23, -2, 23, -2], mouth: 'open', sclera: true },
   gasp: { eye: [5.0, 6.8], brow: [23, -2, 23, -2], mouth: 'open', sclera: true },
-  clapX: { eye: [4.0, 3.0], brow: [18, -1, 18, -1], mouth: 'grin' },
+  laugh: { eye: [4.0, 2.2], brow: [18, -1, 18, -1], mouth: 'grin' },
 };
 for (const c of PEOPLE) if (c !== holmes) Object.assign(c.exprs, BASEX);
 Object.assign(holmes.exprs, { hBrow: { eye: [4.0, 3.2], brow: [[15, 4], [26, -4]], mouth: 'flat', tilt: -3 } });
 patchRim(scene);
-const prac = new Practicals(scene, 6);
+const prac = new Practicals(scene, 7);
 
 const coin = buildCoin(scene); coin.matrixAutoUpdate = false;
-const watch = buildWatch(scene); watch.matrixAutoUpdate = false;
 const cane = buildCane(scene); cane.matrixAutoUpdate = false;
+// the haul: the gentleman's watch (on his chain until she lifts it), two more watches, the purse (on the lady's chair),
+// a cigarette case, the pearls (on the lady until she lifts them), and a dove
+const watch1 = buildWatch(scene), watch2 = buildWatch(scene), watch3 = buildWatch(scene);
+const purse = buildPurse(scene), cord = buildCord(scene), ccase = buildCase(scene), strand = buildPearlStrand(scene), dove = buildDove(scene);
+for (const o of [watch1, watch2, watch3, purse, cord, ccase, strand, dove]) o.matrixAutoUpdate = false;
 
 // ------------------------------------------------------------------ helpers
 const _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(1, 1, 1);
@@ -104,11 +102,12 @@ const headOf = (c, up = 0.1) => wpos(c.parts.headJ, [0, up, 0]);
 const add3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const lerp3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+const len3 = (a) => Math.hypot(a[0], a[1], a[2]);
 function placeAt(obj, pos, rot = [0, 0, 0], sc = 1) { _e.set(...rot); _q.setFromEuler(_e); obj.matrix.compose(_v.set(...pos), _q, _s.set(sc, sc, sc)); obj.matrixWorldNeedsUpdate = true; obj.visible = true; obj.updateMatrixWorld(true); }
 const _up = new THREE.Vector3(0, 1, 0), _d = new THREE.Vector3();
-function placeAlong(obj, from, to) {     // the object's +y from `from` toward `to`
+function placeAlong(obj, from, to, sy = 1) {     // the object's +y from `from` toward `to`
   _d.set(...sub3(to, from)).normalize(); _q.setFromUnitVectors(_up, _d);
-  obj.matrix.compose(_v.set(...from), _q, _s.set(1, 1, 1)); obj.matrixWorldNeedsUpdate = true; obj.visible = true; obj.updateMatrixWorld(true);
+  obj.matrix.compose(_v.set(...from), _q, _s.set(1, sy, 1)); obj.matrixWorldNeedsUpdate = true; obj.visible = true; obj.updateMatrixWorld(true);
 }
 function applyAny(c, P_) { if (P_._blend) { const [A, B, k] = P_._blend; poseBlend(c, A, B, k); } else applyPose(c, P_); }
 function poseSeq(c, t, segs, bl = 0.3) {
@@ -131,6 +130,10 @@ function toRoot(p, pos, yaw) {
   const dx = p[0] - pos[0], dz = p[2] - pos[2], a = deg(yaw);
   return [dx * Math.cos(a) - dz * Math.sin(a), p[1] - (pos[1] ?? 0), dx * Math.sin(a) + dz * Math.cos(a)];
 }
+function toWorld(l, pos, yaw) {
+  const a = deg(yaw);
+  return [pos[0] + l[0] * Math.cos(a) + l[2] * Math.sin(a), (pos[1] ?? 0) + l[1], pos[2] - l[0] * Math.sin(a) + l[2] * Math.cos(a)];
+}
 // a head turned to look at a point: [pitch, yaw] in degrees for a character at `from` (its head), facing `yaw`
 function lookAngles(from, to, yaw) {
   const d = sub3(to, from), h = Math.hypot(d[0], d[2]);
@@ -138,47 +141,63 @@ function lookAngles(from, to, yaw) {
   while (y > 180) y -= 360; while (y < -180) y += 360;
   return [Math.atan2(-d[1], h) * 180 / Math.PI, y];
 }
+// a parabola from a to b over u in [0, 1], rising `h` above the straight line at the middle
+const arc = (a, b, u, h) => add3(lerp3(a, b, u), [0, h * 4 * u * (1 - u), 0]);
 
-// ------------------------------------------------------------------ beat times
-// the final trick (story time): the coin goes up; Holmes stands and catches it; every head turns to him, then to her
-const FLIP = TE('final') + 0.12, CATCH = FLIP + 0.9, RISE = FLIP + 0.22;
-const PNT = WT('everyone', 'watching') - 0.3, GASP = TE('everyone') + 0.1;
-// the cold open: the final trick in slow motion, a freeze on the coin, a freeze on the hall, a rewind
-const CO1 = WT('watch', 'coin') + 0.28, FREEZE = WT('cold1', 'watching') - 0.05, FRZ2 = T('cold2') - 0.12;
-const REWIND = TE('dare') + 0.12, INTRO = T('intro') - 0.15;
-const COLD_SLOW = 0.05, FROZEN = FLIP + COLD_SLOW * (FREEZE - CO1);
-// the vanish, and Iris's replay of it
-const UPG = T('upg') - 0.15, LUCKY = T('lucky') - 0.12, GONE = T('gone') - 0.15;
-const INHAND = WT('gone', 'hand') - 0.55, VAN = WT('gone', 'now') + 0.05, SPREAD = WT('gone', "it's") - 0.12;
-const REPLAY0 = T('replay') - 0.12, SLEEVE0 = T('sleeve') - 0.12, CORRECT = T('correct') - 0.12;
+// ------------------------------------------------------------------ beat times (story time = the hall's own clock)
+// the trick, the bet
+const INTRO = T('keep') - 0.15, BET = T('bet') - 0.15, ON = T('on') - 0.12;
+const GONE = T('gone') - 0.15, INHAND = WT('gone', 'hand') - 0.55, VAN = WT('gone', 'now') + 0.05, SPREAD = WT('gone', "it's") - 0.12;
+const REPLAY0 = T('replay') - 0.12, REPLAY1 = TE('replay') + 0.15, SLEEVE0 = WT('replay', 'up') - 0.1, POINTM = WT('replay', 'point');
 const RP0 = VAN - 0.55, RP1 = VAN + 0.26;
-const POINTM = WT('sleeve', 'point'), TURN = WT('correct', 'you') - 0.1;
-const ONCE = T('once') - 0.15, PRODUCE = WT('once', 'more') - 0.05;
-const REPEAT = T('repeat') - 0.15, STALL = T('stall') - 0.15, THREEF = T('three') - 0.12;
-const C1 = T('c1') - 0.12, C2 = T('c2') - 0.12, C3 = T('c3') - 0.12;
-const SMILE = T('smile') - 0.15, JOB = T('job') - 0.12, FINAL = T('final') - 0.15;
-const USED = T('used') - 0.15, USING = T('using') - 0.12, POINTT = WT('point', 'point');
-const FOUND = T('found') - 0.12, SODID = T('sodid') - 0.12, DONT = T('dont') - 0.14, FLICK = WT('dont', 'coin') + 0.04;
-// the assistant moves from the front row's end to the second row's while Holmes says "Correct"
-const WALK0 = T('correct') + 0.6, WALK1 = WALK0 + 1.6;
+const SLOW = T('slow') - 0.12, MM = T('mm') - 0.15;
+const ONCE = T('once') - 0.15, PRODUCE = WT('once', 'more') - 0.05, INHAND2 = PRODUCE + 0.6, VAN2 = TE('once') + 0.25, SPREAD2 = VAN2 + 0.15;
+const AGAIN = T('again') - 0.12, STILL = T('still') - 0.12;
+const FINAL = T('final') - 0.15, PROD3 = FINAL - 0.3, TOSS0 = FINAL + 0.35, TOSS1 = FINAL + 0.85;
+const FLIP = TE('final') + 0.12, RISE = FLIP + 0.22, CATCH = FLIP + 0.9;
+const PNT = T('madam') - 0.3, MADAM = T('madam') - 0.12;
+// the payoff: the hook, the tug, the haul, the hat
+const HOOK = TE('madam') + 0.35, TUG = HOOK + 0.4, SPILL0 = TUG + 0.12, SPILL_DT = 0.17;
+const DOVE0 = SPILL0 + 6 * SPILL_DT;
+const TIPTOE0 = PNT + 0.9, HATFLICK = DOVE0 + 0.45, HATHIT = HATFLICK + 0.5, RETURN = HATHIT + 0.55, BONK = HATHIT + 0.75;
+const SIT0 = RETURN + 0.12;
+const DOES = T('does') - 0.12, POINTT = WT('does', 'stealing'), WAS = T('was') - 0.12, EVERY = T('everyone') - 0.12;
+const DONT = T('dont') - 0.14, FLICK = WT('dont', 'coin') + 0.04;
+// the assistant's three lifts
+const LIFT1 = VAN - 0.25, TUCK1 = SPREAD + 0.75;           // the watch, during the vanish
+const SNIP = VAN2 - 0.1, TUCK2 = VAN2 + 0.75;               // the purse, during the second vanish
+const LIFT3 = FLIP - 0.25;                                   // the pearls, while the coin is in the air
+const STEP0 = SLOW + 0.1, STEP1 = STEP0 + 1.4;               // she sidles from behind him to behind her
+// the cold open: the final trick from "Watch the coin!" in real time, slow motion from the flip, the snatch at speed,
+// a freeze on Holmes pointing, a rewind to the top of the act
+const CO1 = WT('watch', 'coin') + 0.28, COLD_SLOW = 0.05, SNATCH0 = TE('except') + 0.12;
+const SN_STORY = FLIP + COLD_SLOW * (SNATCH0 - CO1), FROZEN = PNT + 0.15;
+const FREEZE = SNATCH0 + (FROZEN - SN_STORY);
+const REWIND = TE('stare') + 0.1;
 function storyT(t) {
   if (t < CO1) return FLIP - CO1 + t;
-  if (t < FREEZE) return FLIP + COLD_SLOW * (t - CO1);
+  if (t < SNATCH0) return FLIP + COLD_SLOW * (t - CO1);
+  if (t < FREEZE) return SN_STORY + (t - SNATCH0);
   if (t < REWIND) return FROZEN;
-  if (t < INTRO) return lerp(FROZEN, FLIP - 2.6, ease.quadIn(ramp(t, REWIND, INTRO - 0.04)));
-  if (t >= REPLAY0 && t < CORRECT) return t < SLEEVE0 ? lerp(RP0, RP1, ease.sineInOut(ramp(t, REPLAY0 + 0.1, SLEEVE0 - 0.1))) : RP1;
+  if (t < INTRO) return lerp(FROZEN, INTRO, ease.quadIn(ramp(t, REWIND, INTRO - 0.04)));
+  if (t >= REPLAY0 && t < REPLAY1) return lerp(RP0, RP1, ease.sineInOut(ramp(t, REPLAY0 + 0.1, WT('replay', 'sleeve'))));
   return t;
 }
-const inReplay = (t) => t >= REPLAY0 && t < CORRECT;
+const inReplay = (t) => t >= REPLAY0 && t < REPLAY1;
 
 // ------------------------------------------------------------------ places
 const SIT = (pos, yaw, seat, x = {}) => ({ pos, yaw, seat, hipL: [-88, 0, 6], hipR: [-88, 0, -6], kneeL: 86, kneeR: 90, ankleL: -4, ankleR: -4, chest: [4, 0, 0], ...x });
 const lapL = { ik: [0.13, 0.62, 0.34], pole: [0.8, -0.2, -0.4] }, lapR = { ik: [-0.13, 0.62, 0.34], pole: [-0.8, -0.2, -0.4] };
-const H_SEAT = [-0.93, 0, ROWS[0] - 0.06], V1_SEAT = [-2.17, 0, ROWS[0] - 0.06], V2_SEAT = [-1.55, 0, ROWS[0] - 0.06], V3_SEAT = [-2.17, 0, ROWS[1] - 0.06];
-const B_POS = [0, STAGE_Y, 1.6];
-const A_POS0 = [AISLE_X + 0.05, 0, ROWS[0] - 0.05], A_POS1 = [AISLE_X - 0.02, 0, ROWS[1] + 0.02];
-// fixed points the eyes go to (so no pose depends on another's pose this frame): Holmes standing, the assistant caught
-const H_HEAD_UP = [-0.93, 1.72, -0.84], A_HEAD = [A_POS1[0] + 0.12, 1.32, A_POS1[2]];
+const H_SEAT = [-0.93, 0, ROWS[0] - 0.06], V1_SEAT = [-2.17, 0, ROWS[0] - 0.06], V2_SEAT = [-1.55, 0, ROWS[0] - 0.06];
+const B_POS = [0, STAGE_Y, 1.6], BONK_POS = [2.12, STAGE_Y, 1.34];
+// she works from behind the front row: at the aisle end behind him, then behind her
+const A_POS1 = [-2.56, 0, -1.6], A_POS2 = [-1.8, 0, -1.62];
+// fixed points the eyes go to (so no pose depends on another's pose this frame)
+const H_STAND = [-0.93, 0, -0.84], H_HEAD_UP = [-0.93, 1.72, -0.84];
+const A_HEAD = [A_POS2[0], 1.42, A_POS2[2] + 0.12];
+const STAGE_EYE = [0, 2.3, 1.5];
+const PURSE_HOOK = [V2_SEAT[0] + 0.06, SEAT_H + 0.52, ROWS[0] - 0.31];
+let STAND_YAW = -95;      // standing, he turns side-on to the stage, toward her
 
 // ------------------------------------------------------------------ Holmes
 const HCHUNKS = tl.chunks.filter((c) => c.who === 'holmes');
@@ -210,198 +229,268 @@ function talkHand(t, rest) {
   return lerp3(rest, g_, w);
 }
 const caneRest = { ik: [-0.2, 0.74, 0.42], pole: [-0.8, -0.4, -0.3] };
-const STAGE_EYE = [0, 2.3, 1.5];
-const H_STAND = [-0.93, 0, -0.84];
-let STAND_YAW = -120;     // turned to the aisle behind him, at the cane point
+// the hook: her left wrist where his cane catches it, and where the tug takes it (filled in at init, from her pose)
+const HOOKP = [0, 0, 0], TUGP = [0, 0, 0];
 const holmesSegs = [
   [-99, (t) => {
-    // seated, the cane upright between his knees. Watching the stage, bored; from "Correct" on, watching the room
+    // seated, the cane between his knees, slumped and bored; from "Hmm." his eyes go along the row; at "still
+    // watching" back to the stage; on the final trick, on her again
     const hd = [-0.93, 1.25, -0.98];
     const [sp, sy] = lookAngles(hd, STAGE_EYE, 0);
-    const room = Math.max(bump(t, TURN, STALL + 0.1, 0.6), bump(t, C3 - 0.3, JOB - 0.05, 0.5));
-    const wave = bump(t, LUCKY - 0.05, TE('lucky') + 0.35, 0.25);
-    const fin = bump(t, STALL - 0.05, THREEF - 0.02, 0.22), thr = bump(t, THREEF - 0.02, C1 + 0.4, 0.22);
-    const brow = t >= JOB - 0.25 && t < FINAL;
-    const quiet = brow ? 'hBrow' : t < CORRECT ? 'bored' : t < FINAL ? 'deducing' : 'smug';
+    const side = Math.max(bump(t, MM - 0.05, STILL + 0.3, 0.35), bump(t, FINAL - 0.3, RISE + 0.1, 0.3));
+    const slump = 1 - ez(t, MM - 0.3, MM + 0.3);
+    const quiet = t < MM - 0.1 ? 'bored' : t < FINAL - 0.3 ? 'deducing' : 'smug';
     const ex = holmesFace(t, quiet);
     const ny = 7 * nod(t) + 3 * venv('holmes', t);
     const sway = speakW(t) * (2.5 * Math.sin(t * 2.2) + 1.5 * Math.sin(t * 3.7));
-    const restL = [0.15, 0.66, 0.36];
-    const waveL = [0.18 + 0.03 * Math.sin((t - LUCKY) * 9), 0.92, 0.4];
-    const finL = [0.17, 1.08, 0.36], thrL = [0.17, 1.06, 0.38];
-    const armL = { ik: lerp3(lerp3(lerp3(talkHand(t, restL), waveL, wave), finL, fin), thrL, thr), pole: [0.8, -0.2, -0.4] };
-    const pitch = lerp(sp + 4, 10, room) + ny - 5 * Math.max(fin, thr);
-    const yaw = lerp(sy, -42, room) + sway;
-    return SIT(H_SEAT, 0, SEAT_H, { expr: ex, head: [pitch, yaw, 0.6 * sway - 4 * room], chest: [4 + breathe(t) + 4 * Math.max(fin, thr), lerp(0, -10, room), 0],
-      armR: caneRest, armL, wristL: [0, -70 * thr, 0] });
+    const armL = { ik: talkHand(t, [0.15, 0.66, 0.36]), pole: [0.8, -0.2, -0.4] };
+    const pitch = lerp(sp + 4 + 7 * slump, 10, side) + ny;
+    const yaw = lerp(sy, -64, side) + sway;
+    return SIT(H_SEAT, 0, SEAT_H, { expr: ex, head: [pitch, yaw, 0.6 * sway + 5 * slump], chest: [4 + breathe(t) + 7 * slump, lerp(0, -18, side), 0],
+      armR: caneRest, armL });
   }],
   [RISE, (t) => {
-    // up out of his seat, the left hand up for the coin; then turned to the aisle, the cane out at her
+    // up out of his seat, the left hand up for the coin; turned side-on, the cane out at her; the hook and the tug;
+    // a flick of the coin to the stage without a look; it comes back; he sits
     const up = ez(t, RISE, RISE + 0.45, ease.cubicOut);
     const reach = ez(t, RISE + 0.1, CATCH - 0.06, ease.cubicOut), down = ez(t, CATCH + 0.12, CATCH + 0.6, ease.cubicInOut);
     const turn = ez(t, PNT - 0.5, PNT + 0.1, ease.cubicInOut);
-    const pt = ez(t, PNT - 0.25, PNT + 0.2, ease.cubicOut);
     const yaw = lerp(0, STAND_YAW, turn);
-    const handUp = [0.16, 1.92, 0.3], fist = [0.14, 1.12, 0.3];
-    const L = lerp3(lerp3([0.15, 0.95, 0.3], handUp, reach), fist, down);
-    // the cane: the right hand out at shoulder height toward her
-    const tgt = add3(A_HEAD, [0, -0.2, 0]);
-    const hr = toRoot(tgt, H_STAND, yaw), dl = Math.hypot(...sub3(hr, [-0.18, 1.42, 0]));
-    const outR = add3([-0.18, 1.42, 0], sub3(hr, [-0.18, 1.42, 0]), 0.5 / dl);
-    const R = lerp3([-0.2, 1.0, 0.25], outR, pt);
-    const watchH = lookAngles([-0.93, 1.62, -0.84], tgt, yaw);
+    const flk = bump(t, HATFLICK - 0.3, HATFLICK + 0.22, 0.18), ret = bump(t, RETURN - 0.3, RETURN + 0.3, 0.22);
+    let L = lerp3(lerp3([0.15, 0.95, 0.3], [0.16, 1.92, 0.3], reach), [0.16, 1.1, 0.26], down);
+    L = lerp3(L, [0.44, 1.32, 0.1], flk); L = lerp3(L, [0.4, 1.42, 0.12], ret);
+    // the cane: out at her face, then down on her wrist, then the tug
+    const pt = ez(t, PNT - 0.25, PNT + 0.2, ease.cubicOut);
+    const hook = ez(t, HOOK - 0.4, HOOK, ease.cubicInOut), tug = ez(t, TUG - 0.05, TUG + 0.22, ease.cubicOut);
+    const sh = [-0.18, 1.42, 0];
+    const at = (w) => { const r = toRoot(w, H_STAND, yaw), d = sub3(r, sh), dl = len3(d); return add3(sh, d, Math.min(0.5, dl - 0.82) / dl); };
+    const R0 = [-0.2, 1.0, 0.25];
+    const Rpt = at(add3(A_HEAD, [0, -0.15, 0]));
+    const Rhk = at(lerp3(HOOKP, TUGP, tug));
+    const R = lerp3(lerp3(R0, Rpt, pt), add3(Rhk, [0.06 * tug, 0, 0.06 * tug]), hook);
+    const watchH = lookAngles([-0.93, 1.62, -0.84], A_HEAD, yaw);
     const ex = holmesFace(t, t < PNT ? 'deducing' : 'smug');
     return { _blend: [SIT(H_SEAT, 0, SEAT_H, { expr: ex, armR: caneRest, armL: { ik: L, pole: [0.8, -0.2, -0.4] }, head: [-20, 10, 0] }),
-      { pos: H_STAND, yaw, expr: ex, chest: [2 - 4 * reach * (1 - down), 0, 0], head: [lerp(-35 * reach * (1 - down), watchH[0], pt), lerp(18 * reach * (1 - down), clamp(watchH[1], -40, 40), pt), 0], kneeL: 4, kneeR: 4,
+      { pos: H_STAND, yaw, expr: ex, chest: [2 - 4 * reach * (1 - down) + 6 * hook, -8 * hook, 0], head: [lerp(-35 * reach * (1 - down), watchH[0], turn), lerp(18 * reach * (1 - down), clamp(watchH[1], -45, 45), turn), 0], kneeL: 4, kneeR: 4,
         armL: { ik: L, pole: [0.9, -0.1, -0.3] }, armR: { ik: R, pole: [-0.8, -0.3, -0.4] } }, up] };
   }, 0],
-  [USING - 0.5, (t) => {
-    // back in his seat; the coin walked across his knuckles; held up; then to us, and flicked up into the light
-    const walkC = bump(t, USING, POINTT + 0.2, 0.25);
-    const hold = bump(t, SODID - 0.15, DONT + 0.1, 0.25);
+  [SIT0, (t) => {
+    // back in his seat; "Everyone was": the coin walked across his knuckles; then to us, and flicked up into the light
+    const walkC = bump(t, EVERY, TE('everyone') + 0.25, 0.25);
     const tous = ez(t, DONT - 0.1, DONT + 0.35, ease.cubicInOut);
     const lift = ez(t, DONT + 0.1, FLICK - 0.08, ease.cubicOut), flick = ez(t, FLICK - 0.08, FLICK + 0.1, ease.quadIn), drop = ez(t, FLICK + 0.15, FLICK + 0.6);
     let hand = talkHand(t, [0.15, 0.7, 0.36]);
     hand = lerp3(hand, [0.1, 0.92, 0.42], walkC);
-    hand = lerp3(hand, [0.04, 1.2, 0.42], hold);
     hand = lerp3(hand, [0.06, 1.04, 0.42], lift); hand = lerp3(hand, [0.08, 1.12, 0.44], flick); hand = lerp3(hand, [0.14, 0.86, 0.4], drop);
     const [sp] = lookAngles([-0.93, 1.25, -0.98], STAGE_EYE, 0);
-    const look = Math.max(walkC, 0.6 * hold);
-    const quiet = t > FOUND ? 'smug' : 'deducing';
-    return SIT(H_SEAT, 0, SEAT_H, { expr: holmesFace(t, quiet), head: [lerp(sp + 6, 14, look) * (1 - tous) + 7 * nod(t) + 2 * venv('holmes', t) - 3 * tous - 6 * hold, lerp(-6, 6, look) * (1 - tous) - 3 * tous, 3 * tous], chest: [4 + breathe(t) + 4 * tous, 0, 0],
-      armR: caneRest, armL: { ik: hand, pole: [0.8, -0.3, -0.4] }, wristL: [0, deg(0), walkC * 25 * Math.sin((t - USING) * 7)] });
-  }, 0.5],
+    const fix = bump(t, SIT0, DOES + 1.2, 0.4);         // straightening his coat
+    const R = { ik: lerp3(caneRest.ik, [-0.06, 1.18, 0.2], fix * bump(t, SIT0 + 0.5, DOES + 0.6, 0.3)), pole: [-0.8, -0.4, -0.3] };
+    return SIT(H_SEAT, 0, SEAT_H, { expr: holmesFace(t, 'smug'), head: [lerp(sp + 6, 14, walkC) * (1 - tous) + 7 * nod(t) + 2 * venv('holmes', t) - 3 * tous, lerp(-6, 6, walkC) * (1 - tous) - 3 * tous, 3 * tous], chest: [4 + breathe(t) + 4 * tous, 0, 0],
+      armR: R, armL: { ik: hand, pole: [0.8, -0.3, -0.4] }, wristL: [0, deg(0), walkC * 25 * Math.sin((t - EVERY) * 7)] });
+  }, 0.7],
 ];
 
-// ------------------------------------------------------------------ the Great Bellamy (standing on stage, facing us)
+// ------------------------------------------------------------------ the Great Bellamy (on stage, facing us)
 const BCHUNKS = tl.chunks.filter((c) => c.who === 'bellamy');
 const bTalk = (t) => BCHUNKS.some((c) => t >= c.start && t <= c.end + 0.05);
+const B_DIR = Math.atan2(BONK_POS[0] - B_POS[0], BONK_POS[2] - B_POS[2]) * 180 / Math.PI;
 const bellSegs = [
   [-99, (t, real) => {
-    // the coin in his right hand; "the coin is in my hand": into the left; "and now...": the left closes, the coin
-    // slides up the sleeve; "it's gone!": both arms wide. "Once more!": the coin back in his right. The final trick:
+    // "Keep your eyes on the coin!": the coin over his knuckles. "The coin is in my hand": into the left; "and
+    // now...": up the sleeve; "it's gone!": arms wide. "Once more!": from behind his ear, and again. The final trick:
     // a little toss, then the flip
-    const show = 1 - bump(t, INHAND - 0.3, ONCE + 0.6, 0.3);
-    const leftUp = bump(t, INHAND - 0.3, SPREAD + 0.05, 0.3);
-    const spread = bump(t, SPREAD, ONCE + 0.45, 0.22), spread2 = bump(t, ONCE - 0.05, PRODUCE + 0.1, 0.15);
-    const wide = Math.max(spread, spread2 * 0.8);
-    const toss = bump(t, FLIP - 2.0, FLIP - 1.45, 0.2);
+    const leftUp = Math.max(bump(t, INHAND - 0.3, SPREAD + 0.05, 0.3), bump(t, INHAND2 - 0.3, SPREAD2 + 0.05, 0.3));
+    const spread = Math.max(bump(t, SPREAD, PRODUCE - 0.35, 0.22), 0.85 * bump(t, SPREAD2, PROD3 - 0.35, 0.25));
+    const ear = Math.max(bump(t, PRODUCE - 0.45, PRODUCE + 0.2, 0.2), bump(t, PROD3 - 0.45, PROD3 + 0.2, 0.2));
+    const toss = bump(t, TOSS0, TOSS1, 0.2);
     const flip = ez(t, FLIP - 0.28, FLIP, ease.cubicIn) * (1 - ez(t, FLIP + 0.1, FLIP + 0.7));
     const after = ez(t, CATCH, CATCH + 0.4);
-    const roll = Math.sin(t * 2.2) * bump(t, REPEAT, FINAL, 0.5);
-    // the right hand, palm up with the coin, out in front at chest height
-    let R = [-0.2 + 0.05 * roll, 1.34 + 0.04 * Math.sin(t * 1.6) - 0.06 * toss, 0.36];
-    R = lerp3(R, [-0.3, 1.2, 0.3], 1 - show);
-    R = lerp3(R, [-0.5, 1.58, 0.18], wide);
+    let R = [-0.2, 1.34 + 0.04 * Math.sin(t * 1.6) - 0.06 * toss, 0.36];
+    R = lerp3(R, [-0.17, 1.74, 0.06], ear);
+    R = lerp3(R, [-0.5, 1.58, 0.18], spread);
     R = lerp3(R, [-0.16, 1.66, 0.42], flip);
     R = lerp3(R, [-0.25, 1.05, 0.25], after);
     let L = [0.28, 1.08, 0.24];
     L = lerp3(L, [0.14, 1.36, 0.38], leftUp);
-    L = lerp3(L, [0.5, 1.58, 0.18], wide);
+    L = lerp3(L, [0.5, 1.58, 0.18], spread);
     L = lerp3(L, [0.3, 1.25, 0.3], bump(t, FINAL - 0.1, FLIP, 0.3));
-    const glance = bump(t, STALL - 0.3, STALL + 1.0, 0.3) + bump(t, C2, C3 + 1.0, 0.3);
-    const ex = after > 0.3 ? 'caught' : glance > 0.5 ? 'slyB' : bTalk(real) && venv('bellamy', real) > 0.25 ? 'showT' : 'show';
-    const look = after > 0 ? lookAngles(add3(B_POS, [0, 1.75, 0]), H_HEAD_UP, 180) : [8 - 10 * flip, 0];
-    return { pos: B_POS, yaw: 180, expr: ex, head: [look[0] * (after > 0 ? after : 1) + (after > 0 ? 0 : 0) + 3 * Math.sin(t * 1.3), (after > 0 ? look[1] * after : 0) + 28 * glance, 0],
-      chest: [-4 * wide - 3 * flip, 6 * roll, 0], kneeL: 4, kneeR: 6, hipL: [-2, 0, 3], hipR: [2, 0, -3],
+    const ex = after > 0.3 ? 'caught' : bTalk(real) && venv('bellamy', real) > 0.25 ? 'showT' : 'show';
+    const look = after > 0 ? lookAngles(add3(B_POS, [0, 1.75, 0]), t < PNT + 0.1 ? H_HEAD_UP : A_HEAD, 180) : [8 - 10 * flip, 0];
+    return { pos: B_POS, yaw: 180, expr: ex, head: [look[0] * (after > 0 ? after : 1) + 3 * Math.sin(t * 1.3), after > 0 ? look[1] * after : 0, 0],
+      chest: [-4 * spread - 3 * flip, 0, 0], kneeL: 4, kneeR: 6, hipL: [-2, 0, 3], hipR: [2, 0, -3],
       armR: { ik: R, pole: [-0.8, -0.6, -0.3] }, armL: { ik: L, pole: [0.8, -0.6, -0.3] }, wristR: [deg(0), 0, 0] };
   }],
+  [TIPTOE0, (t) => {
+    // the act is over: he tiptoes for the wings, hands up like a burglar; the coin knocks his hat over his eyes; he
+    // walks on, blind, into the curtain, and bounces off it
+    const turn = ez(t, TIPTOE0, TIPTOE0 + 0.4);
+    const u = ramp(t, TIPTOE0 + 0.25, BONK);
+    const back = 0.14 * ease.cubicOut(ramp(t, BONK, BONK + 0.35));
+    const pos = add3(lerp3(B_POS, BONK_POS, ease.sineIn(u) * 0.3 + u * 0.7), [Math.sin(deg(B_DIR)) * -back, 0, Math.cos(deg(B_DIR)) * -back]);
+    const moving = t < BONK;
+    const wp = walkParts(u * 9 * Math.PI, 'tiptoe', moving ? 1.3 : 0);
+    const blind = ez(t, HATHIT, HATHIT + 0.15);
+    const wob = t > BONK ? 6 * Math.sin((t - BONK) * 11) * Math.exp(-(t - BONK) * 2.5) : 0;
+    const sneakL = [0.16, 1.32, 0.26], sneakR = [-0.16, 1.32, 0.26];
+    const flail = blind * (t < BONK ? 1 : 0.4);
+    return { pos, yaw: lerp(180, B_DIR, turn), expr: blind > 0.5 ? 'gasp' : 'slyB', ...wp,
+      head: [lerp(6, 18, blind) - 14 * ez(t, BONK, BONK + 0.12) * (1 - ez(t, BONK + 0.3, BONK + 0.8)), lerp(-30, 0, blind) * turn, wob],
+      chest: [10 - 6 * blind, 0, wob * 0.5],
+      armR: { ik: add3(sneakR, [-0.18 * flail, 0.22 * flail + 0.04 * Math.sin(t * 13) * flail, 0.06 * flail]), pole: [-0.8, -0.6, -0.3] },
+      armL: { ik: add3(sneakL, [0.18 * flail, 0.22 * flail + 0.04 * Math.cos(t * 13) * flail, 0.06 * flail]), pole: [0.8, -0.6, -0.3] } };
+  }, 0.35],
 ];
+function hatAt(t) {      // his top hat: on his head; knocked down over his eyes
+  const k = ease.cubicOut(ramp(t, HATHIT, HATHIT + 0.14));
+  hat.position.set(HAT0.p[0], HAT0.p[1] - 0.12 * k, HAT0.p[2] + 0.025 * k);
+  hat.rotation.x = HAT0.rx + deg(14) * k;
+}
 
-// ------------------------------------------------------------------ the assistant
+// ------------------------------------------------------------------ the assistant (behind the front row, facing the stage)
+const CHAIN_W = [0, 0, 0], NECK_W = [0, 0, 0];      // the watch on his chain, the clasp at her neck (filled in at init)
 const aSegs = [
   [-99, (t) => {
-    // in the aisle by the front row's end: hands folded, a sweet smile up at the stage; then along to the second row,
-    // bent over a gentleman's coat, her gloved hand at his pocket; caught
-    const walk = ramp(t, WALK0, WALK1);
-    const at1 = t >= WALK1;
-    const pos = lerp3(A_POS0, A_POS1, ease.sineInOut(walk));
-    const moving = t > WALK0 && t < WALK1;
-    const bend = at1 ? ez(t, WALK1, WALK1 + 0.6) : 0;
-    const lift = ez(t, FLIP - 0.4, CATCH - 0.1, ease.cubicInOut);     // the watch comes out while the coin is in the air
-    const caught = ez(t, PNT + 0.1, PNT + 0.35, ease.cubicOut);
-    const pocket = toRoot(add3(wpos(v3.parts.pelvis, [-0.15, 0.06, 0.02]), [0, 0, 0]), pos, 90);
-    const R = lerp3([-0.06, 0.98, 0.18], lerp3(pocket, add3(pocket, [0.02, 0.16, -0.06]), lift), bend);
-    const L = at1 ? [0.12, 1.02, 0.2] : [0.06, 0.98, 0.2];
-    const [lp, ly] = lookAngles(add3(pos, [0, 1.5, 0]), at1 ? [V3_SEAT[0] - 0.12, 0.62, V3_SEAT[2] + 0.05] : STAGE_EYE, 90);
-    const [hp, hy] = lookAngles(add3(pos, [0, 1.45, 0]), H_HEAD_UP, 90);
-    const ex = caught > 0.3 ? 'caught' : 'sweet';
-    // while Iris clears her, she lifts her face to the stage, all innocence, hand still at the pocket
-    const sm = bump(t, SMILE - 0.2, JOB + 0.2, 0.35);
-    const [sp, sy] = lookAngles(add3(pos, [0, 1.48, 0]), STAGE_EYE, 90);
-    const hp0 = lerp(clamp(lp, -30, 40), clamp(sp, -30, 30), sm), hy0 = lerp(clamp(ly, -70, 70), clamp(sy, -70, 70), sm);
-    const base = moving
-      ? { pos: [pos[0], 0, pos[2]], yaw: 180 + 5 * Math.sin(walk * 6), ...walkParts(walk * 6 * Math.PI, 'walk', 0.7) }
-      : { pos: [pos[0], 0, pos[2]], yaw: 90, kneeL: 6, kneeR: 10, hipL: [-6 * bend, 0, 3], hipR: [-12 * bend, 0, -3] };
-    return { ...base, expr: ex, head: [lerp(hp0, hp, caught) + 2 * Math.sin(t * 1.7), lerp(hy0, clamp(hy, -75, 75), caught), 0],
-      chest: [18 * bend * (1 - 0.5 * caught) * (1 - 0.45 * sm), -10 * sm, 0],
-      armR: moving ? { sh: [10, 0, -8], el: -20 } : { ik: R, pole: [-0.7, -0.4, -0.3] }, armL: moving ? { sh: [-10, 0, 8], el: -20 } : { ik: L, pole: [0.7, -0.4, -0.3] } };
+    // a sweet smile up at the stage, hands folded; but each time the hall gasps at the coin, her hands go to work:
+    // the watch off his chain, the purse off her chair, the pearls off her neck
+    const step = ramp(t, STEP0, STEP1);
+    const pos = lerp3(A_POS1, A_POS2, ease.sineInOut(step));
+    const at2 = t >= STEP1 - 0.2;
+    const W1 = toRoot(CHAIN_W, A_POS1, 0), N3 = toRoot(NECK_W, A_POS2, 0);
+    const HK = toRoot(PURSE_HOOK, A_POS2, 0);
+    // theft 1: her left hand down over his shoulder to the chain, the watch lifted, tucked into her right sleeve
+    const g1 = bump(t, GONE + 0.2, TUCK1 + 0.15, 0.4), l1 = ez(t, LIFT1, LIFT1 + 0.4, ease.cubicInOut), t1 = ez(t, TUCK1 - 0.35, TUCK1);
+    // theft 2: right hand to the cord, the snip; the purse drops into her left; tucked
+    const g2 = bump(t, PRODUCE, TUCK2 + 0.15, 0.4), t2 = ez(t, TUCK2 - 0.35, TUCK2), snipped = ez(t, SNIP, SNIP + 0.15);
+    // theft 3: both hands to the clasp at the back of her neck; the pearls lifted in her left
+    const g3 = ez(t, FINAL + 0.1, FINAL + 0.6, ease.cubicInOut), l3 = ez(t, LIFT3, LIFT3 + 0.4, ease.cubicInOut);
+    const caught = ez(t, PNT + 0.05, PNT + 0.25, ease.cubicOut);
+    const hook = ez(t, HOOK - 0.05, HOOK + 0.1), tug = ez(t, TUG - 0.05, TUG + 0.22, ease.cubicOut);
+    const restL = [0.06, 1.0, 0.2], restR = [-0.06, 0.98, 0.2];
+    let L = restL, R = restR;
+    if (!at2) {
+      L = lerp3(L, lerp3(add3(W1, [0, 0.02, 0]), add3(W1, [-0.02, 0.28, -0.12]), l1), g1);
+      L = lerp3(L, [-0.1, 1.12, 0.18], t1 * g1);
+    } else {
+      R = lerp3(R, add3(HK, [0, -0.04, 0]), g2);
+      L = lerp3(L, add3(HK, [0.02, -0.26 + 0.06 * snipped, 0.02]), g2);
+      L = lerp3(L, [-0.08, 1.1, 0.2], t2 * g2);
+      // the clasp: both hands at the back of her neck; the pearls come up in her left, and she freezes there
+      R = lerp3(R, add3(N3, [-0.04, 0.02, -0.02]), g3 * (1 - l3));
+      L = lerp3(L, lerp3(add3(N3, [0.04, 0.02, -0.02]), add3(N3, [0.12, 0.18, -0.08]), l3), g3);
+      if (hook > 0) L = lerp3(L, toRoot(lerp3(HOOKP, TUGP, tug), A_POS2, 0), hook);
+    }
+    const bend = Math.max(g1 * 0.9, g2 * 0.75, g3 * 0.6);
+    // her face: up at the stage, all innocence; a glance down at her hands as each one goes in; caught; a smile and a
+    // shake of the head; then the tug
+    const [sp, sy] = lookAngles(add3(pos, [0, 1.48, 0]), STAGE_EYE, 0);
+    const glance = Math.max(bump(t, LIFT1 - 0.4, LIFT1 + 0.2, 0.15), bump(t, SNIP - 0.4, SNIP + 0.15, 0.15), bump(t, LIFT3 - 0.4, LIFT3 + 0.15, 0.15));
+    const [hp, hy] = lookAngles(add3(pos, [0, 1.45, 0]), H_HEAD_UP, 0);
+    const shake = bump(t, PNT + 0.7, HOOK - 0.3, 0.2) * Math.sin((t - PNT) * 11) * 14;
+    const ex = tug > 0.3 ? 'gasp' : caught > 0.3 ? (shake !== 0 ? 'sweet' : 'caught') : glance > 0.4 ? 'sly' : 'sweet';
+    const base = step > 0 && step < 1
+      ? { pos: [pos[0], 0, pos[2]], yaw: 0, kneeL: 8 + 10 * Math.max(0, Math.sin(step * 4 * Math.PI)), kneeR: 8 + 10 * Math.max(0, -Math.sin(step * 4 * Math.PI)) }
+      : { pos: [pos[0], 0, pos[2]], yaw: 0, kneeL: 6, kneeR: 10, hipL: [-8 * bend, 0, 3], hipR: [-12 * bend, 0, -3] };
+    const head = [lerp(clamp(sp, -20, 20) - 6 * bend, 34, glance) + 2 * Math.sin(t * 1.7), lerp(sy, at2 ? 10 : -8, glance), 0];
+    return { ...base, expr: ex,
+      head: [lerp(head[0], clamp(hp, -25, 25), caught), lerp(head[1], clamp(hy, -70, 70), caught) + shake, 0],
+      chest: [22 * bend * (1 - 0.6 * caught * (1 - g3)), 0, 0],
+      armR: { ik: R, pole: [-0.7, -0.4, -0.3] }, armL: { ik: L, pole: [0.7, -0.4, -0.3] } };
   }],
 ];
 
-// ------------------------------------------------------------------ the audience: everyone watches the coin; then Holmes; then her
+// ------------------------------------------------------------------ the audience: the coin; then Holmes; then her; then the hat
 let COIN_W = [0, 2, 1.5];
-function crowdTarget(t, stagger) {
-  if (t >= PNT + 0.1 + stagger) return A_HEAD;
-  if (t >= CATCH + 0.08 + stagger) return H_HEAD_UP;
-  return COIN_W;
+const B_HAT = [1.75, 2.55, 1.42];
+const CROWD = [[-99, () => COIN_W], [CATCH + 0.08, () => H_HEAD_UP], [PNT + 0.12, () => A_HEAD], [HATHIT + 0.05, () => B_HAT], [SIT0 + 0.6, () => STAGE_EYE]];
+const CLAPS = [[SPREAD + 0.25, SPREAD + 2.2], [SPREAD2 + 0.25, SPREAD2 + 1.7]];
+function crowdLook(t, hd, stagger, yaw0 = 0) {
+  let i = 0; while (i < CROWD.length - 1 && t >= CROWD[i + 1][0] + stagger) i++;
+  const [p1, y1] = lookAngles(hd, CROWD[i][1](), yaw0);
+  if (i === 0) return [p1, y1];
+  const [p0, y0] = lookAngles(hd, CROWD[i - 1][1](), yaw0);
+  const k = ez(t, CROWD[i][0] + stagger, CROWD[i][0] + stagger + 0.35);
+  return [lerp(p0, p1, k), lerp(y0, y1, k)];
 }
-const CLAP0 = SPREAD + 0.25, CLAP1 = ONCE + 0.2;
+function crowdFace(t, stagger, cl) {
+  if (t >= DOVE0 + 0.1 + stagger * 0.5 && t < DOES + 1.5) return 'laugh';
+  if (t >= BONK && t < DOES + 2) return 'laugh';
+  if (t >= CATCH - 0.05 + stagger * 0.4 && t < PNT + 0.1) return 'gasp';
+  if (t >= PNT + 0.1 && t < DOVE0) return 'caught';
+  return cl > 0.4 ? 'laugh' : 'rapt';
+}
 function sitter(c, seat, t, stagger, clap, rest = {}) {
   const hd = add3(seat, [0, 1.22, 0.06]);
-  const tgt = crowdTarget(t, stagger);
-  const k = t >= PNT + 0.1 + stagger ? ez(t, PNT + 0.1 + stagger, PNT + 0.45 + stagger) : t >= CATCH + 0.08 + stagger ? ez(t, CATCH + 0.08 + stagger, CATCH + 0.4 + stagger) : 1;
-  const prev = t >= PNT + 0.1 + stagger ? H_HEAD_UP : COIN_W;
-  const [p0, y0] = lookAngles(hd, prev, 0), [p1, y1] = lookAngles(hd, tgt, 0);
-  const pitch = lerp(p0, p1, k), yaw = lerp(y0, y1, k);
+  const [pitch, yaw] = crowdLook(t, hd, stagger);
   const hy = clamp(yaw, -70, 70), cy = clamp(yaw - hy, -30, 30);
-  const cl = clap ? bump(t, CLAP0 + stagger * 0.5, CLAP1, 0.2) : 0;
-  const hit = 0.5 + 0.5 * Math.sin((t - CLAP0) * 2 * Math.PI * 3.2);
-  const gasp = t >= GASP - 0.2 + stagger * 0.5 && t < USED + 1.5;
-  const ex = gasp ? 'gasp' : cl > 0.4 ? 'clapX' : t >= CATCH + 0.2 && t < USED + 1.5 ? 'caught' : 'rapt';
-  return SIT(seat, 0, SEAT_H, { expr: ex, head: [clamp(pitch, -35, 35), hy, 0], chest: [4 + breathe(t + stagger * 5, 0.6), cy, 0],
+  const cl = clap ? Math.max(...CLAPS.map(([a, b]) => bump(t, a + stagger * 0.5, b, 0.2))) : 0;
+  const hit = 0.5 + 0.5 * Math.sin((t - CLAPS[0][0]) * 2 * Math.PI * 3.2);
+  return SIT(seat, 0, SEAT_H, { expr: crowdFace(t, stagger, cl), head: [clamp(pitch, -35, 35), hy, 0], chest: [4 + breathe(t + stagger * 5, 0.6), cy, 0],
     armL: cl > 0 ? { ik: lerp3(lapL.ik, [0.03 + 0.06 * hit, 1.0, 0.3], cl), pole: [0.8, -0.3, -0.4] } : lapL,
     armR: cl > 0 ? { ik: lerp3(lapR.ik, [-0.03 - 0.06 * hit, 1.0, 0.3], cl), pole: [-0.8, -0.3, -0.4] } : lapR, ...rest });
 }
 
-// ------------------------------------------------------------------ the coin
-// returns { p, rot, vis } in story time
+// ------------------------------------------------------------------ the coin (story time)
 const COIN_FLY = {};
 function coinAt(t) {
   const handR = () => wpos(bellamy.parts.armR.hand, [0.0, -0.1, 0.03]);
   const handL = () => wpos(bellamy.parts.armL.hand, [0.0, -0.1, 0.03]);
-  if (t < INHAND) return { p: handR(), rot: [0.3, t, 0] };
+  const cuff = () => wpos(bellamy.parts.armL.wrist, [0, 0.0, 0.035]);
+  const knuck = (ph) => ({ p: wpos(bellamy.parts.armR.hand, [0.024 * Math.sin(ph * Math.PI), -0.075, 0.03]), rot: [Math.PI / 2, ph * Math.PI, 0] });
+  const sleeve = (a, b) => ({ p: lerp3(handL(), cuff(), ease.sineInOut(ramp(t, a, b))), rot: [0.3 + 1.2 * ramp(t, a, b), 0, 0] });
+  if (t < INHAND) return t > INTRO - 0.5 && t < BET + 0.3 ? knuck((t - INTRO) * 2.6) : { p: handR(), rot: [0.3, t, 0] };
   if (t < VAN) return { p: handL(), rot: [0.3, t, 0] };
-  if (t < VAN + 0.3) {     // up the sleeve: from the palm to the cuff
-    const u = ease.sineInOut(ramp(t, VAN, VAN + 0.3));
-    return { p: lerp3(handL(), wpos(bellamy.parts.armL.wrist, [0, 0.0, 0.035]), u), rot: [0.3 + 1.2 * u, 0, 0] };
-  }
-  if (t < PRODUCE) return { p: wpos(bellamy.parts.armL.wrist, [0, 0.0, 0.035]), rot: [1.5, 0, 0], vis: t <= RP1 + 0.01 };
+  if (t < VAN + 0.3) return sleeve(VAN, VAN + 0.3);
+  if (t < PRODUCE) return { p: cuff(), rot: [1.5, 0, 0], vis: t <= RP1 + 0.01 };
+  if (t < INHAND2) return { p: handR(), rot: [0.3, t, 0] };
+  if (t < VAN2) return { p: handL(), rot: [0.3, t, 0] };
+  if (t < VAN2 + 0.3) return sleeve(VAN2, VAN2 + 0.3);
+  if (t < PROD3) return { p: cuff(), rot: [1.5, 0, 0], vis: false };
   if (t < FLIP) {
-    const hp = handR();
-    const toss = ramp(t, FLIP - 1.95, FLIP - 1.5);       // a little toss up and back into the palm
-    return { p: add3(hp, [0, 0.32 * Math.sin(Math.PI * toss), 0]), rot: [t * 14 * (toss > 0 && toss < 1 ? 1 : 0), 0, 0] };
+    const toss = ramp(t, TOSS0, TOSS1);       // a little toss up and back into the palm
+    return { p: add3(handR(), [0, 0.32 * Math.sin(Math.PI * toss), 0]), rot: [t * 14 * (toss > 0 && toss < 1 ? 1 : 0), 0, 0] };
   }
-  if (t < CATCH) {         // the flip: a high arc out over the front row, into Holmes's left hand
-    const u = ramp(t, FLIP, CATCH);
-    const a = COIN_FLY.from, b = COIN_FLY.to;
-    const p = lerp3(a, b, u); p[1] += 1.05 * Math.sin(Math.PI * u);
-    return { p, rot: [t * 30, 0.4, 0] };
-  }
+  if (t < CATCH) return { p: arc(COIN_FLY.from, COIN_FLY.to, ramp(t, FLIP, CATCH), 1.05), rot: [t * 30, 0.4, 0] };
   const hh = () => wpos(holmes.parts.armL.hand, [0.0, -0.1, 0.035]);
-  if (t < USING) return { p: hh(), rot: [0, 0, 0], vis: true };
+  if (t < HATFLICK) return { p: hh(), rot: [0, 0, 0] };
+  if (t < HATHIT) return { p: arc(COIN_FLY.flk, COIN_FLY.hat, ramp(t, HATFLICK, HATHIT), 0.5), rot: [t * 28, 0.3, 0] };
+  if (t < RETURN) return { p: arc(COIN_FLY.hat, COIN_FLY.ret, ramp(t, HATHIT, RETURN), 0.45), rot: [t * 24, 0.5, 0] };
   if (t < FLICK) {
-    const walk = bump(t, USING, POINTT + 0.2, 0.25);
-    if (walk > 0.5) {      // over the knuckles: rolling from one side of the hand to the other
-      const ph = (t - USING) * 2.4, s_ = Math.sin(ph * Math.PI);
+    const walk = bump(t, EVERY, TE('everyone') + 0.25, 0.25);
+    if (walk > 0.5) {      // over the knuckles
+      const ph = (t - EVERY) * 2.4, s_ = Math.sin(ph * Math.PI);
       return { p: wpos(holmes.parts.armL.hand, [0.022 * s_, -0.07, 0.03]), rot: [Math.PI / 2, ph * Math.PI, 0] };
     }
-    const held = bump(t, SODID - 0.15, DONT + 0.1, 0.25) > 0.5 || t > DONT;
+    const held = t > DONT;
     return { p: wpos(holmes.parts.armL.hand, held ? [0.0, -0.135, 0.03] : [0, -0.1, 0.035]), rot: held ? [Math.PI / 2, 0, 0] : [0, 0, 0] };
   }
-  // flicked straight up, spinning, out of the top of the frame
-  const u = t - FLICK;
+  const u = t - FLICK;       // flicked up, spinning, out of the top of the frame
   return { p: add3(COIN_FLY.flick, [0.16 * u, 3.4 * u - 1.2 * u * u, 0.05 * u]), rot: [t * 26, 0.3, 0] };
+}
+
+// ------------------------------------------------------------------ the haul: where each thing is, in story time
+// out of her left sleeve one after another, into the lady's lap; the dove last, up and away over the stalls
+const SPILL = [watch1, watch2, strand, purse, watch3, ccase];
+const LAP = [V2_SEAT[0], SEAT_H + 0.2, V2_SEAT[2] + 0.24];
+const LAND = [[-0.05, 0.0, 0.02, 0.4, 0.2], [0.05, 0.0, -0.03, -0.3, 1.1], [0.0, 0.02, 0.05, 0.1, 2.2], [-0.04, 0.03, -0.02, 0.0, 0.6], [0.06, 0.03, 0.04, 0.5, 1.7], [0.0, 0.05, -0.04, -0.2, 0.9]];
+const SLEEVE_W = [0, 0, 0];
+function haulAt(i, t) {
+  const t0 = SPILL0 + i * SPILL_DT, d = 0.42;
+  if (t < t0) return null;
+  const [dx, dy, dz, rx, ry] = LAND[i];
+  const L = add3(LAP, [dx, dy + (i === 2 ? 0.01 : 0.012), dz]);
+  const u = ramp(t, t0, t0 + d);
+  const bounce = t > t0 + d ? 0.03 * Math.abs(Math.sin((t - t0 - d) * 14)) * Math.exp(-(t - t0 - d) * 9) : 0;
+  const p = add3(arc(SLEEVE_W, L, u, 0.1), [0, bounce, 0]);
+  const spin = (1 - u) * 6;
+  return { p, rot: i === 2 ? [deg(-80) * u + spin, ry, 0] : [rx * u + spin, ry, 0.3 * spin] };
+}
+function doveAt(t) {
+  if (t < DOVE0) return null;
+  const u = ramp(t, DOVE0, DOVE0 + 1.8);
+  const a = SLEEVE_W, b = [-0.4, 3.1, -3.2];
+  const p = add3(lerp3(a, b, ease.sineIn(u)), [0.25 * Math.sin(u * Math.PI), 0.35 * Math.sin(u * Math.PI), 0]);
+  const dir = sub3(b, a);
+  return { p, yaw: Math.atan2(dir[0], dir[2]), flap: Math.sin((t - DOVE0) * 26) };
 }
 
 // ------------------------------------------------------------------ camera
@@ -409,68 +498,53 @@ const ev = (v) => (typeof v === 'function' ? v() : v);
 const S_ = ease.sineInOut;
 const near = (p, o) => () => add3(ev(p), o);
 const LENS = () => iris.world();
-// an offset in Holmes's own frame (seated he faces +z; standing he has turned to the aisle)
-const nearLens = (o) => () => { const a = holmes.root.rotation.y, c = Math.cos(a), sn = Math.sin(a); return add3(LENS(), [o[0] * c + o[2] * sn, o[1], -o[0] * sn + o[2] * c]); };
 const BLH = () => wpos(bellamy.parts.armL.wrist, [0, -0.04, 0]);
-const CHAINP = () => wpos(v1.parts.chest, [-0.02, 1.13 - 0.93, 0.13]);
-const PURSEP = () => wpos(purse, [0.02, 0.08, 0.03]);
-const COINP = () => COIN_W;
-const WIDE = [{ eye: [-1.3, 3.45, 2.45], look: [-1.82, 0.95, -1.75], fov: 55, ap: 0 }, { eye: [-1.3, 3.43, 2.36], look: [-1.82, 0.95, -1.75], fov: 54, ap: 0 }];
+const BRH = () => wpos(bellamy.parts.armR.hand, [0, -0.06, 0]);
 const HMCU = (dy = 0) => [{ eye: [-0.76, 1.445 + dy, 0.12], look: [-0.92, 1.265 + dy, -0.96], fov: 38, ap: 1.0 }, { eye: [-0.77, 1.445 + dy, 0.05], look: [-0.92, 1.265 + dy, -0.96], fov: 37, ap: 1.0 }];
-const BELL = [{ eye: [-0.45, 1.6, -2.1], look: [0.0, 2.1, 1.6], fov: 27, ap: 0.6 }, { eye: [-0.45, 1.6, -2.0], look: [0.0, 2.11, 1.6], fov: 26, ap: 0.6 }];
+const LENS_ECU = [{ eye: near(LENS, [-0.12, 0.1, 0.56]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: near(LENS, [-0.11, 0.09, 0.5]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }];
+// over the magician's right shoulder: his hands low in the frame, the front row and the woman behind it beyond
+const OTS_A = [{ eye: [0.62, 2.5, 1.92], look: [-1.75, 1.35, -1.25], fov: 46, ap: 0.25 }, { eye: [0.6, 2.48, 1.86], look: [-1.75, 1.35, -1.25], fov: 45, ap: 0.25 }];
+// over his left shoulder, the other side: her, behind the lady
+const OTS_B = [{ eye: [-0.55, 2.45, 2.15], look: [-1.75, 1.3, -1.45], fov: 40, ap: 0.25 }, { eye: [-0.55, 2.43, 2.08], look: [-1.75, 1.3, -1.45], fov: 39, ap: 0.25 }];
+const SNATCH = [{ eye: [-1.78, 1.58, 0.05], look: [-1.02, 1.5, -0.86], fov: 44, ap: 0.6 }, { eye: [-1.76, 1.58, 0.0], look: [-1.02, 1.5, -0.86], fov: 43, ap: 0.6 }];
 const SHOTS = [
-  // COLD OPEN. the magician from the front row, looking up: the coin drops into his glove; "Watch the coin!"; the flip
+  // COLD OPEN. the magician from the front row, looking up: the coin in his glove; "Watch the coin!"; the flip
   [0, { eye: [0.3, 1.5, -0.55], look: [-0.08, 2.2, 1.6], fov: 35, ap: 0.4 }, { eye: [0.3, 1.5, -0.45], look: [-0.08, 2.22, 1.6], fov: 34, ap: 0.4 }],
-  // freeze: punch in on the coin in the light
-  [FREEZE, { eye: near(COINP, [0.35, -0.9, -2.3]), look: near(COINP, [0, -0.28, 0]), fov: 30, ap: 0.4 }, { eye: near(COINP, [0.33, -0.86, -2.15]), look: near(COINP, [0, -0.28, 0]), fov: 29, ap: 0.4 }],
-  // still frozen: the whole hall from the stage, every face up at the coin. Somewhere in it, a theft
-  [FRZ2, ...WIDE],
-  // rewind: back on the magician
-  [REWIND, { eye: [0.3, 1.5, -0.45], look: [-0.08, 2.22, 1.6], fov: 34, ap: 0.4 }, { eye: [0.3, 1.5, -0.55], look: [-0.08, 2.2, 1.6], fov: 35, ap: 0.4 }],
-  // INTRO. a minute earlier: Holmes in the front stalls, bored
-  [INTRO, { eye: [-0.76, 1.47, 0.12], look: [-0.92, 1.3, -0.96], fov: 46, ap: 1.0 }, { eye: [-0.77, 1.47, 0.05], look: [-0.92, 1.3, -0.96], fov: 44, ap: 1.0 }],
-  // "I've been upgraded": the lens on his lapel
-  [UPG, { eye: near(LENS, [-0.12, 0.1, 0.56]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: near(LENS, [-0.11, 0.09, 0.5]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
-  // "Lucky you."
-  [LUCKY, ...HMCU(0.01)],
-  // the vanish: the magician from the stalls
-  [GONE, ...BELL],
+  // slow motion: over his shoulder, the coin turning in the light, every face up at it
+  [CO1, ...OTS_A],
+  // "Except one.": Holmes, whose eyes are not on the coin
+  [T('except') - 0.12, { eye: [-0.8, 1.45, -0.1], look: [-0.94, 1.27, -0.98], fov: 40, ap: 1.0 }, { eye: [-0.81, 1.45, -0.16], look: [-0.94, 1.27, -0.98], fov: 38, ap: 1.0 }],
+  // at speed: up, the snatch, the cane out. Freeze. Rewind (the same shot, running backwards)
+  [SNATCH0, ...SNATCH],
+  // INTRO. thirty seconds earlier: his gloved hands, the coin walking over his knuckles
+  [INTRO, { eye: near(BRH, [0.12, -0.12, -0.62]), look: near(BRH, [0.0, 0.02, 0]), fov: 30, ap: 1.0 }, { eye: near(BRH, [0.11, -0.12, -0.56]), look: near(BRH, [0.0, 0.02, 0]), fov: 29, ap: 1.0 }],
+  // the bet: Holmes slumped in the front row, the lens awake
+  [BET, { eye: [-0.76, 1.47, 0.12], look: [-0.92, 1.3, -0.96], fov: 46, ap: 1.0 }, { eye: [-0.77, 1.47, 0.05], look: [-0.92, 1.3, -0.96], fov: 44, ap: 1.0 }],
+  [ON, ...HMCU()],
+  // the vanish, over his shoulder: behind the front row, the watch comes off the chain
+  [GONE, ...OTS_A],
   // Iris's replay: close on his left hand and cuff
   [REPLAY0, { eye: near(BLH, [0.3, -0.3, -0.95]), look: near(BLH, [0.0, -0.03, 0]), fov: 16, ap: 1.2 }, { eye: near(BLH, [0.28, -0.28, -0.88]), look: near(BLH, [0.0, -0.03, 0]), fov: 15.5, ap: 1.2 }],
-  // "Correct. You watched the coin.": Holmes; his head turns away from the stage
-  [CORRECT, ...HMCU()],
-  // "Once more!"
-  [ONCE, ...BELL],
-  // "repeated the trick three times": wider, room for her readout
-  [REPEAT, { eye: [-0.5, 1.65, -2.5], look: [0.0, 2.0, 1.6], fov: 36, ap: 0.6 }, { eye: [-0.5, 1.65, -2.4], look: [0.0, 2.0, 1.6], fov: 35, ap: 0.6 }],
-  // "Stalling.": Holmes leans in, a finger up; "Three things."
-  [STALL, ...HMCU(0.008)],
-  // clue 1: the empty chain
-  [C1, { eye: near(CHAINP, [0.22, 0.12, 0.85]), look: near(CHAINP, [0, 0.02, 0]), fov: 30, ap: 1.4 }, { eye: near(CHAINP, [0.21, 0.11, 0.78]), look: near(CHAINP, [0, 0.02, 0]), fov: 29, ap: 1.4 }],
-  // clue 2: the cut purse string
-  [C2, { eye: near(PURSEP, [0.26, 0.4, 0.62]), look: PURSEP, fov: 30, ap: 1.4 }, { eye: near(PURSEP, [0.24, 0.38, 0.57]), look: PURSEP, fov: 29, ap: 1.4 }],
-  // clue 3: the hall from the stage: one face not looking up
-  [C3, ...WIDE],
-  // "The assistant? She is smiling.": her, bent over the gentleman
-  [SMILE, { eye: [-1.9, 1.71, -0.88], look: [-2.6, 1.51, -1.93], fov: 32, ap: 1.0 }, { eye: [-1.92, 1.71, -0.94], look: [-2.6, 1.51, -1.93], fov: 30, ap: 1.0 }],
-  // "That's her job."
-  [JOB, ...HMCU()],
-  // the final trick: the magician, the flip
-  [FINAL, { eye: [0.3, 1.5, -0.55], look: [-0.08, 2.2, 1.6], fov: 35, ap: 0.4 }, { eye: [0.3, 1.5, -0.47], look: [-0.08, 2.22, 1.6], fov: 34, ap: 0.4 }],
-  // the coin comes down; Holmes stands and catches it
-  [FLIP + 0.22, { eye: [0.35, 1.62, 0.2], look: [-0.88, 1.55, -0.95], fov: 44, ap: 0.6 }, { eye: [0.33, 1.62, 0.15], look: [-0.88, 1.55, -0.95], fov: 43, ap: 0.6 }],
-  // every head turns to him; then his cane turns them on to her
-  [CATCH + 0.3, ...WIDE],
-  // her, caught
-  [GASP, { eye: [-1.84, 1.7, -0.92], look: [-2.58, 1.5, -1.93], fov: 32, ap: 1.0 }, { eye: [-1.86, 1.7, -0.97], look: [-2.58, 1.5, -1.93], fov: 30, ap: 1.0 }],
-  // "You used his own trick."
-  [USED, { eye: nearLens([-0.12, 0.1, 0.56]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: nearLens([-0.11, 0.09, 0.5]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
-  // "He was using it on you.": back in his seat, the coin over his knuckles
-  [USING, ...HMCU(-0.04)],
-  // "But I found the coin."
-  [FOUND, { eye: near(LENS, [-0.12, 0.1, 0.56]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 29, ap: 1.4 }, { eye: near(LENS, [-0.11, 0.09, 0.5]), look: () => add3(LENS(), [0, -0.03, 0]), fov: 28, ap: 1.4 }],
-  // "So did I."
-  [SODID, ...HMCU()],
+  [SLOW, ...LENS_ECU],
+  // "Hmm.": his eyes along the row
+  [MM, ...HMCU()],
+  // "Once more!": the other shoulder; behind the lady, the purse string goes
+  [ONCE, ...OTS_B],
+  [AGAIN, ...LENS_ECU],
+  [STILL, ...HMCU()],
+  // the final trick: over his shoulder again; behind the lady, the pearls
+  [FINAL, ...OTS_A],
+  // the coin comes down; Holmes is up and has it
+  [RISE, ...SNATCH],
+  // "Madam. Your sleeve.": the spotlight swings off the stage and follows the cane to her
+  [MADAM - 0.15, { eye: [0.4, 2.75, 1.4], look: [-1.55, 1.15, -1.3], fov: 44, ap: 0.3 }, { eye: [0.38, 2.72, 1.32], look: [-1.55, 1.15, -1.3], fov: 42, ap: 0.3 }],
+  // the hook and the haul, into the lady's lap; the dove
+  [HOOK - 0.25, { eye: [-1.0, 1.62, 0.25], look: [-1.5, 1.08, -1.2], fov: 42, ap: 0.6 }, { eye: [-1.02, 1.6, 0.18], look: [-1.5, 1.08, -1.2], fov: 41, ap: 0.6 }],
+  // the magician, tiptoeing for the wings; the coin; the hat; the curtain
+  [HATFLICK - 0.15, { eye: [0.4, 1.75, -1.4], look: [1.55, 1.85, 1.4], fov: 40, ap: 0.4 }, { eye: [0.42, 1.75, -1.32], look: [1.55, 1.85, 1.4], fov: 39, ap: 0.4 }],
+  [DOES, ...HMCU()],
+  [WAS, ...LENS_ECU],
+  [EVERY, ...HMCU()],
   // "Now. Don't watch the coin.": straight down the lens
   [DONT, { eye: [-0.93, 1.36, -0.02], look: [-0.93, 1.26, -0.98], fov: 42, ap: 1.0 }, { eye: [-0.93, 1.36, -0.12], look: [-0.93, 1.26, -0.98], fov: 39, ap: 1.0 }],
 ];
@@ -490,16 +564,17 @@ const G = {
 };
 function gradeFor(t) {
   let g = G.hall;
-  if (t < FREEZE) g = { ...g, sat: 0.95, con: 1.12, vig: 0.46, fade: t < 0.16 ? 0.85 * (1 - ez(t, 0, 0.16)) : 0, fadeCol: [1, 1, 1] };     // slow motion (and the loop's white, going)
-  else if (t < REWIND) {
-    const f = 1 - ez(t, FREEZE, FREEZE + 0.22), f2 = t >= FRZ2 ? 1 - ez(t, FRZ2, FRZ2 + 0.16) : 0;
-    g = { ...g, sat: 0.6, con: 1.16, vig: 0.5, fade: 0.85 * Math.max(f, f2 * 0.7), fadeCol: [1, 1, 1] };
-  } else if (t < INTRO) g = { ...g, sat: 0.25, con: 1.2, vig: 0.6, lift: [0.03, 0.03, 0.05] };
-  else if (t < INTRO + 0.25) g = { ...g, fade: 0.8 * (1 - ez(t, INTRO, INTRO + 0.25)), fadeCol: [1, 1, 1] };
+  if (t < 0.16) g = { ...g, fade: 0.85 * (1 - ez(t, 0, 0.16)), fadeCol: [1, 1, 1] };                  // the loop's white, going
+  else if (t >= CO1 && t < SNATCH0) g = { ...g, sat: 0.9, con: 1.12, vig: 0.46 };                   // slow motion
+  else if (t >= FREEZE && t < REWIND) {
+    const f = 1 - ez(t, FREEZE, FREEZE + 0.22);
+    g = { ...g, sat: 0.55, con: 1.16, vig: 0.5, fade: 0.85 * f, fadeCol: [1, 1, 1] };
+  } else if (t >= REWIND && t < INTRO) g = { ...g, sat: 0.25, con: 1.2, vig: 0.6, lift: [0.03, 0.03, 0.05] };
+  else if (t >= INTRO && t < INTRO + 0.25) g = { ...g, fade: 0.8 * (1 - ez(t, INTRO, INTRO + 0.25)), fadeCol: [1, 1, 1] };
   else if (inReplay(t)) {         // Iris's replay: blue-grey, a flash in and out
     const f = 1 - ez(t, REPLAY0, REPLAY0 + 0.18);
     g = { ...g, sat: 0.28, con: 1.14, vig: 0.5, lift: [0.0, 0.03, 0.06], gain: [0.86, 1.0, 1.12], fade: 0.7 * f, fadeCol: [0.6, 0.95, 1] };
-  } else if (t >= CORRECT && t < CORRECT + 0.18) g = { ...g, fade: 0.6 * (1 - ez(t, CORRECT, CORRECT + 0.18)), fadeCol: [0.6, 0.95, 1] };
+  } else if (t >= REPLAY1 && t < REPLAY1 + 0.18) g = { ...g, fade: 0.6 * (1 - ez(t, REPLAY1, REPLAY1 + 0.18)), fadeCol: [0.6, 0.95, 1] };
   else if (t > DUR - 0.18) g = { ...g, fade: 0.92 * ez(t, DUR - 0.18, DUR - 0.01), fadeCol: [1, 1, 1] };     // up into the light: white, and round again
   return g;
 }
@@ -511,73 +586,112 @@ function setCam(eye, look, fov) {
   env.dome.position.copy(camera.position); env.clouds.position.copy(camera.position);
 }
 function poseAll(tt, t) {
-  poseSeq(bellamy, tt, bellSegs.map(([a, f, b]) => [a, (x) => f(x, t), b]));
+  poseSeq(bellamy, tt, bellSegs.map(([a, f, b]) => [a, (x) => f(x, t), b])); hatAt(tt);
   poseSeq(holmes, tt, holmesSegs);
   const cw = coinAt(tt); COIN_W = cw.p;
-  poseSeq(v3, tt, [[-99, (x) => ({ ...sitter(v3, V3_SEAT, x, 0.12, false), armL: lapL, armR: lapR })]]);
   poseSeq(asst, tt, aSegs);
-  poseSeq(v1, tt, [[-99, (x) => sitter(v1, V1_SEAT, x, 0.2, true)]]);
-  poseSeq(v2, tt, [[-99, (x) => sitter(v2, V2_SEAT, x, 0.05, false, { armL: { ik: [0.06, 0.64, 0.3], pole: [0.8, -0.2, -0.4] }, armR: { ik: [-0.06, 0.64, 0.3], pole: [-0.8, -0.2, -0.4] } })]]);
+  const spill = ez(tt, SPILL0 + 0.1, SPILL0 + 0.4);
+  const pat = bump(tt, SPILL0 + 0.4, DOES + 0.8, 0.3);
+  poseSeq(v1, tt, [[-99, (x) => sitter(v1, V1_SEAT, x, 0.2, true, pat > 0 ? { armR: { ik: lerp3(lapR.ik, [0.02 + 0.03 * Math.sin(x * 9), 1.02, 0.2], pat), pole: [-0.8, -0.3, -0.4] } } : {})]]);
+  poseSeq(v2, tt, [[-99, (x) => sitter(v2, V2_SEAT, x, 0.05, false, { armL: { ik: lerp3([0.06, 0.64, 0.3], [0.17, 1.02, 0.24], spill), pole: [0.8, -0.2, -0.4] }, armR: { ik: lerp3([-0.06, 0.64, 0.3], [-0.17, 1.02, 0.24], spill), pole: [-0.8, -0.2, -0.4] } })]]);
   for (const e of extras) applyPose(e.c, sitter(e.c, e.seat, tt, e.stagger, e.clap));
   return cw;
 }
 function seek(t) {
   const tt = storyT(t);
   const cw = poseAll(tt, t);
-  // fingers: one for "Stalling", three for "Three things"
-  const fin = bump(tt, STALL - 0.05, THREEF - 0.02, 0.22) > 0.5, thr = bump(tt, THREEF - 0.02, C1 + 0.4, 0.22) > 0.5;
-  fingers[0].visible = (fin || thr) && tt < FLIP; fingers[1].visible = fingers[2].visible = thr && tt < FLIP;
   // the coin
-  const replayVis = inReplay(t);
-  if (cw.vis === false && !replayVis) coin.visible = false;
+  if (cw.vis === false && !inReplay(t)) coin.visible = false;
   else placeAt(coin, cw.p, cw.rot);
   if (tt > FLICK && t > DUR - 0.02) coin.visible = false;
-  // the watch: her hand, coming out of his pocket with it, the chain swinging
-  if (tt > FLIP - 0.2 && tt < USING + 3) { const h = wpos(asst.parts.armR.hand, [0, -0.13, 0.02]); placeAt(watch, h, [deg(90) + 0.2 * Math.sin(tt * 5), 0, 0.15 * Math.sin(tt * 3.4)]); } else watch.visible = false;
-  // the cane: upright between his knees; standing, out in his right hand at her
+  // the cane: upright between his knees; standing, out at her, then hooked on her wrist
   const hh = wpos(holmes.parts.armR.hand, [0, -0.05, 0.0]);
-  const out = tt > RISE ? ez(tt, PNT - 0.25, PNT + 0.2, ease.cubicOut) * (1 - ez(tt, USING - 0.5, USING, ease.cubicInOut)) : 0;
   let tip;
-  if (tt < RISE || tt >= USING) tip = add3(H_SEAT, [-0.2, 0, 0.56]);
+  if (tt < RISE || tt >= SIT0 + 0.35) tip = add3(H_SEAT, [-0.2, 0, 0.56]);
   else {
-    const tgt = add3(A_HEAD, [0, -0.3, 0]), u = sub3(tgt, hh), d = Math.hypot(...u);
-    const pt = add3(hh, u, 0.78 / d);
+    const out = ez(tt, PNT - 0.25, PNT + 0.2, ease.cubicOut);
+    const hook = ez(tt, HOOK - 0.4, HOOK, ease.cubicInOut), tug = ez(tt, TUG - 0.05, TUG + 0.22, ease.cubicOut);
+    const tgt = add3(A_HEAD, [0, -0.25, 0]), u = sub3(tgt, hh), d = len3(u);
+    const pt = add3(hh, u, 0.82 / d);
     const hang = add3(hh, [0.02, -0.8, 0.1]);
-    tip = lerp3(hang, pt, out);
+    tip = lerp3(lerp3(hang, pt, out), lerp3(HOOKP, TUGP, tug), hook);
+    if (tt >= SIT0) tip = lerp3(tip, add3(H_SEAT, [-0.2, 0, 0.56]), ez(tt, SIT0, SIT0 + 0.35));
   }
   const dir = sub3(hh, tip);
-  placeAlong(cane, tip, add3(hh, dir, 0.1));
+  placeAlong(cane, tip, add3(hh, dir, 0.1 / len3(dir)));
+  // the watch on his chain until she lifts it; in her left glove; up her sleeve; out again with the rest
+  const g1 = tt >= LIFT1 && tt < TUCK1;
+  if (tt < LIFT1) placeAt(watch1, wpos(v1.parts.chest, [-0.03, 0.06, 0.15]), [deg(90), 0, 0.1 * Math.sin(tt * 2)]);
+  else if (g1) placeAt(watch1, wpos(asst.parts.armL.hand, [0, -0.12, 0.02]), [deg(90) + 0.25 * Math.sin(tt * 6), 0, 0.2 * Math.sin(tt * 4)]);
+  else watch1.visible = false;
+  // the purse on its cord off the back of her chair; snipped into the assistant's glove; up her sleeve
+  if (tt < SNIP) { placeAt(purse, add3(PURSE_HOOK, [0, -0.33, -0.02]), [0, 0.3, 0]); placeAlong(cord, PURSE_HOOK, add3(PURSE_HOOK, [0, -0.2, -0.01]), 0.2); }
+  else if (tt < TUCK2) { placeAt(purse, wpos(asst.parts.armL.hand, [0, -0.2, 0.03]), [0, 0.3, 0]); placeAlong(cord, PURSE_HOOK, add3(PURSE_HOOK, [0, -0.06, -0.01]), 0.06); }
+  else { purse.visible = false; placeAlong(cord, PURSE_HOOK, add3(PURSE_HOOK, [0, -0.06, -0.01]), 0.06); }
+  // the pearls: round the lady's neck; lifted; in the assistant's fingers; spilled
+  pearlsOn.visible = tt < LIFT3 + 0.15;
+  strand.visible = false;
+  if (tt >= LIFT3 + 0.15 && tt < SPILL0 + 2 * SPILL_DT) placeAt(strand, wpos(asst.parts.armL.hand, [0, -0.1, 0.02]), [0, 0, 0.15 * Math.sin(tt * 5)]);
+  // the haul
+  for (const [i, o] of SPILL.entries()) {
+    if (o === strand && tt < SPILL0 + 2 * SPILL_DT) continue;
+    if (o === watch1 && tt < SPILL0) continue;
+    if (o === purse && tt < SPILL0) continue;
+    const h = haulAt(i, tt);
+    if (h) placeAt(o, h.p, h.rot); else if (o !== watch1 && o !== purse) o.visible = false;
+  }
+  const dv = doveAt(tt);
+  if (dv && tt < DOVE0 + 1.8) { placeAt(dove, dv.p, [0, dv.yaw, 0], 1.0); for (const [k, w] of dove.userData.wings.entries()) w.rotation.z = (k ? -1 : 1) * deg(10 + 45 * dv.flap); } else dove.visible = false;
   // Iris
-  iris.at(tt >= FOUND && t < SODID ? 0.05 : 0.5 + 0.5 * irisLevel(t), 0.5 + 0.5 * irisLevel(t), 0);
-  if (t >= INTRO && t < UPG + 0.2) {     // asleep until she speaks; she wakes with a stutter
-    const on = t < UPG ? 0 : (Math.floor((t - UPG) * 22) % 3 === 0 && t < UPG + 0.18) ? 0.15 : ez(t, UPG, UPG + 0.2);
+  iris.at(tt >= SLOW && tt < MM ? 0.35 : t >= WAS && t < EVERY ? 0.15 : 0.5 + 0.5 * irisLevel(t), 0.5 + 0.5 * irisLevel(t), 0);
+  if (t >= INTRO && t < BET + 0.2) {     // asleep until the bet; she wakes with a stutter
+    const on = t < BET ? 0 : (Math.floor((t - BET) * 22) % 3 === 0 && t < BET + 0.18) ? 0.15 : ez(t, BET, BET + 0.2);
     iris.at(0.4 + 0.6 * on, on);
     if (on < 0.05) iris.glowM.color.setRGB(0.03, 0.05, 0.06);
   }
   // ---- camera
   const cs = rig.at(t);
   setCam(cs.eye, cs.look, cs.fov);
-  // ---- light: the follow spot on the magician, the footlights, the gas sconces, a warm fill over the stalls
+  // ---- light: the follow spot (on the magician; at "Madam" it swings onto her; at the coin's flick, back onto him),
+  // the footlights, the gas sconces, a warm fill over the stalls
   env.update(t, [[-1e6, 'hall'], [1e6, 'hall']], { focus: cs.look, shadowSize: clamp(cs.dist * 0.9, 2.5, 12), sunDir: [0.1, 0.9, -0.6] });
   const bh = headOf(bellamy, -0.5);
+  const swing = ez(tt, MADAM - 0.05, MADAM + 0.45, ease.cubicInOut) * (1 - ez(tt, HATFLICK - 0.1, HATFLICK + 0.4, ease.cubicInOut));
+  const spotOn = lerp3(add3(bh, [0, 0.3, 0]), add3(A_HEAD, [0, -0.2, 0]), swing);
   prac.begin();
-  prac.put(add3(bh, [0.2, 1.6, -1.4]), '#fff1d8', 2.4, 5.5, 1.2);
+  prac.put(lerp3(add3(bh, [0.2, 1.6, -1.4]), add3(A_HEAD, [0.6, 1.0, 1.0]), swing), '#fff1d8', 2.4, 5.5, 1.2);
   prac.put([0, 1.1, 0.3], '#ffd49a', 1.2, 4.5, 1.4);
   prac.put([-1.4, 2.8, -1.4], '#ffcf98', 0.9, 5.5, 1.3);
+  prac.put([-2.0, 2.3, -0.9], '#ffd8a8', 0.55, 2.6, 1.5);          // a little light on the woman behind the row
   prac.put(hall.SCONCES[0], '#ffcf80', 0.5, 3.5, 1.6);
   prac.put([1.4, 2.6, -2.6], '#ffcf98', 0.5, 5, 1.4);
-  if (!q.has('noiris')) prac.put(iris.world(), '#6ff4ff', (t >= INTRO && t < UPG ? 0 : 1) * (0.03 + 0.07 * irisLevel(t)), 0.4, 2);
+  if (!q.has('noiris')) prac.put(iris.world(), '#6ff4ff', (t >= INTRO && t < BET ? 0 : 1) * (0.03 + 0.07 * irisLevel(t)), 0.4, 2);
   prac.end();
-  const from = [0.4, 4.9, -5.6], to = add3(bh, [0, 0.3, 0]);
-  beam.aim(from, sub3(to, from), 1.0, 1.0, Math.hypot(...sub3(to, from)) * 1.1, '#ffe6b8', 0.11);
+  const from = [0.4, 4.9, -5.6];
+  beam.aim(from, sub3(spotOn, from), 1.0, 1.0, len3(sub3(spotOn, from)) * 1.1, '#ffe6b8', 0.11);
   setRim(camera, [0.3, 0.6, 0.75], '#ffe2b8', 0.5);
   return { ...cs, focus: cs.focus ?? cs.dist, ap: cs.ap ?? 0, t };
 }
-// the flip's path: from his hand at the flip to Holmes's left hand at the catch
+// paths that depend on poses at other moments, worked out once: the flip, the flick to the hat and back, the hook,
+// the sleeve the haul comes out of, the flick at the end
 {
   const bs = bellSegs.map(([a, f, b]) => [a, (x) => f(x, x), b]);
+  const aPose = (x) => { poseSeq(asst, x, aSegs); };
+  poseSeq(v1, INHAND, [[-99, (x) => sitter(v1, V1_SEAT, x, 0.2, true)]]);
+  CHAIN_W.splice(0, 3, ...wpos(v1.parts.chest, [-0.03, 0.08, 0.15]));
+  poseSeq(v2, FINAL, [[-99, (x) => sitter(v2, V2_SEAT, x, 0.05, false)]]);
+  NECK_W.splice(0, 3, ...wpos(v2.parts.neck, [0, 0.0, -0.05]));
+  aPose(HOOK - 0.5);
+  HOOKP.splice(0, 3, ...wpos(asst.parts.armL.wrist, [0, 0, 0]));
+  TUGP.splice(0, 3, ...add3(HOOKP, [0.3, 0.06, 0.26]));
+  poseSeq(asst, TUG + 0.3, aSegs);
+  SLEEVE_W.splice(0, 3, ...wpos(asst.parts.armL.wrist, [0, 0.03, 0]));
   poseSeq(bellamy, FLIP, bs); COIN_FLY.from = wpos(bellamy.parts.armR.hand, [0.0, -0.1, 0.03]);
   poseSeq(holmes, CATCH, holmesSegs); COIN_FLY.to = wpos(holmes.parts.armL.hand, [0.0, -0.1, 0.035]);
+  poseSeq(holmes, HATFLICK, holmesSegs); COIN_FLY.flk = wpos(holmes.parts.armL.hand, [0.0, -0.1, 0.035]);
+  poseSeq(holmes, RETURN, holmesSegs); COIN_FLY.ret = wpos(holmes.parts.armL.hand, [0.0, -0.1, 0.035]);
+  poseSeq(bellamy, HATHIT, bs); hatAt(HATHIT - 0.01); COIN_FLY.hat = wpos(hat, [0.02, 0.21, 0]);
+  B_HAT.splice(0, 3, ...COIN_FLY.hat);
   poseSeq(holmes, FLICK, holmesSegs); COIN_FLY.flick = wpos(holmes.parts.armL.hand, [0.0, -0.135, 0.03]);
 }
 
@@ -594,40 +708,26 @@ document.body.appendChild(out);
 const g = out.getContext('2d');
 
 // ---- type
-const Y = '#ffd23f', CY = '#5ef0ff', RED = '#ff4a5a', GREEN = '#3ee07a', NAVY = '#0e1424', ROSE = '#ff9ab0';
+const Y = '#ffd23f', CY = '#5ef0ff', RED = '#ff4a5a', NAVY = '#0e1424', ROSE = '#ff9ab0';
 function font(wt, px) { return `${wt} ${Math.round(px * SCALE)}px Poppins`; }
 function spaced(txt, x, y, sp) { g.letterSpacing = `${sp * SCALE}px`; g.fillText(txt, x, y); g.letterSpacing = '0px'; }
 
 const SERIES = 'HOLMES vs. THE MACHINE';
 const SUB = 'ROUND 2  ·  THE MUSIC HALL';
-const BEATS = [
-  [-9, null, null],
-  [FREEZE, 'everyone is watching', 'watching'],
-  [FRZ2, 'find the theft', 'theft'],
-  [REWIND, null, null],
-  [INTRO, 'round two', 'two'],
-  [UPG, 'the AI got an upgrade', 'upgrade'],
-  [GONE, null, null],
-  [REPLAY0, 'slow-motion replay', 'replay'],
-  [CORRECT, 'he watches the room', 'room'],
-  [ONCE, null, null],
-  [STALL, 'three clues', 'three'],
-  [SMILE, null, null],
-];
-const topHidden = (t) => t < FREEZE || (t >= FLIP + 0.22 && t < CATCH + 0.3) || (t >= USED && t < USING);      // the lens close-up over the crowd
+// the top bar: only once the bet is on; not over the shots where a face would be under it
+const topHidden = (t) => t < ON || (t >= RISE && t < MADAM - 0.15);
 function drawTop(t) {
   if (topHidden(t)) return;
-  let i = 0; while (i < BEATS.length - 1 && t >= BEATS[i + 1][0]) i++;
-  const [t0, head, hot] = BEATS[i];
-  const gr = g.createLinearGradient(0, 0, 0, H * 0.2);
+  const gr = g.createLinearGradient(0, 0, 0, H * 0.14);
   gr.addColorStop(0, 'rgba(10,6,8,0.8)'); gr.addColorStop(0.6, 'rgba(10,6,8,0.38)'); gr.addColorStop(1, 'rgba(10,6,8,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, W, H * 0.2);
+  g.fillStyle = gr; g.fillRect(0, 0, W, H * 0.14);
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = font(800, 34);
-  const live = t >= INTRO;
   const a = 'HOLMES', v = '  vs.  ', b = 'THE MACHINE';
   g.letterSpacing = `${4 * SCALE}px`;
-  const BOX = live ? 52 * SCALE : 0, GAP = live ? 16 * SCALE : 0;
+  const BOX = 52 * SCALE, GAP = 16 * SCALE;
+  const drop = ease.cubicOut(ramp(t, ON, ON + 0.35));
+  g.translate(0, -60 * SCALE * (1 - drop));
   const wa = g.measureText(a).width, wv = g.measureText(v).width, wb = g.measureText(b).width;
   let x = W / 2 - (wa + wv + wb + 2 * (BOX + GAP)) / 2; g.textAlign = 'left';
   g.fillStyle = Y; g.fillText(a, x, H * 0.04); x += wa;
@@ -636,33 +736,20 @@ function drawTop(t) {
     g.fillStyle = col; g.beginPath(); g.roundRect(-BOX / 2, -BOX / 2, BOX, BOX, 10 * SCALE); g.fill();
     g.fillStyle = NAVY; g.letterSpacing = '0px'; g.textAlign = 'center'; g.fillText(n, 0, 2 * SCALE); g.restore();
   };
-  if (live) digit(t >= POINTT ? '2' : '1', Y, x, Math.min(spring(t, t >= POINTT ? POINTT : INTRO, { freq: 3.4, damp: 0.45 }), 1.25)), x += BOX + GAP;
+  digit(t >= POINTT ? '2' : '1', Y, x, Math.min(spring(t, t >= POINTT ? POINTT : ON, { freq: 3.4, damp: 0.45 }), 1.25)); x += BOX + GAP;
   g.letterSpacing = `${4 * SCALE}px`; g.textAlign = 'left';
   g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillText(v, x, H * 0.04); x += wv;
-  if (live) digit(t >= POINTM ? '1' : '0', CY, x - GAP, Math.min(spring(t, t >= POINTM ? POINTM : INTRO + 0.08, { freq: 3.4, damp: 0.45 }), 1.25)), x += BOX + GAP;
+  digit(t >= POINTM ? '1' : '0', CY, x - GAP, Math.min(spring(t, t >= POINTM ? POINTM : ON + 0.08, { freq: 3.4, damp: 0.45 }), 1.25)); x += BOX + GAP;
   g.letterSpacing = `${4 * SCALE}px`; g.textAlign = 'left';
   g.fillStyle = CY; g.fillText(b, x, H * 0.04);
   g.letterSpacing = '0px'; g.textAlign = 'center';
   g.fillStyle = 'rgba(255,255,255,0.82)'; g.font = font(600, 24); spaced(SUB, W / 2, H * 0.064, 4);
-  if (head) {
-    const pop = Math.min(spring(t, Math.max(t0, 0.3), { freq: 3.2, damp: 0.55 }), 1.08);
-    g.translate(W / 2, H * 0.108); g.scale(pop, pop);
-    g.font = font(800, 72);
-    const words = head.split(' ');
-    const shown = words.map((w, k) => { const bb = w.replace(/[^a-z']/g, ''); const cap = k === 0 || /^(holmes|sherlock|i)$/.test(bb); return cap ? w.charAt(0).toUpperCase() + w.slice(1) : w; });
-    const widths = shown.map((w) => g.measureText(w + ' ').width);
-    const tw = widths.reduce((p, c) => p + c, 0) - g.measureText(' ').width;
-    let xx = -tw / 2;
-    g.textAlign = 'left'; g.lineJoin = 'round';
-    g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 16 * SCALE; g.shadowOffsetY = 5 * SCALE;
-    words.forEach((w, k) => { g.fillStyle = w === hot ? (/^(AI|upgrade|replay)$/.test(hot) ? CY : hot === 'theft' ? RED : Y) : '#ffffff'; g.fillText(shown[k], xx, 0); xx += widths[k]; });
-  }
   g.restore();
 }
 
-// captions: who is talking (a pill: HOLMES yellow, IRIS cyan, BELLAMY rose), then a line of up to four words
-const HOT = /^(coin|everyone|robbed|sherlock|upgraded|thousand|lucky|gone|replaying|sleeve|point|correct|watched|closely|repeated|showmanship|stalling|waiting|three|empty|cut|face|stage|assistant|smiling|job|final|watching|own|using|found|i|don't)$/;
-const PROPER = { sherlock: 'Sherlock', holmes: 'Holmes', iris: 'Iris', ai: 'AI', i: 'I', "i've": "I've" };
+// captions: who is talking (a pill: HOLMES yellow, IRIS cyan, BELLAMY rose, none for the narrator), then up to four words
+const HOT = /^(coin|everyone|except|staring|eyes|thousand|crack|on|hand|gone|sleeve|point|slow|hmm|once|closely|same|watching|final|madam|trick|stealing|don't)$/;
+const PROPER = { sherlock: 'Sherlock', holmes: 'Holmes', iris: 'Iris', ai: 'AI', i: 'I', "i'll": "I'll", "i've": "I've" };
 const lines = [];
 for (const c of tl.chunks) {
   const ws = c.words.map((w) => ({ t: w.t, raw: w.w.replace(/["“”]/g, '') }));
@@ -750,10 +837,8 @@ function pointBox(p, rad) {
 }
 const ITEM = (k, w, n = 0) => WT(k, w, n) - 0.05;
 const HUDS = [
-  { t0: UPG + 0.3, t1: LUCKY, title: 'UPGRADE', box: () => pointBox(iris.world(), 0.045), items: [['SLOW-MO: ENABLED', ITEM('upg', 'upgraded')], ['1000 FRAMES / SEC', ITEM('upg', 'thousand')]] },
-  { t0: SLEEVE0, t1: CORRECT, title: 'REPLAY · FOUND', box: () => pointBox(BLH(), 0.06), items: [['COIN: LEFT SLEEVE', ITEM('sleeve', 'left')], ['POINT: IRIS', ITEM('sleeve', 'point'), CY]] },
-  { t0: REPEAT + 0.1, t1: STALL, title: 'MAGICIAN', box: () => faceBox(bellamy), items: [['REPEATS: 3', ITEM('repeat', 'three')], ['SHOWMANSHIP', ITEM('repeat', 'showmanship')], ['RELEVANCE: LOW', ITEM('repeat', 'showmanship') + 0.4]] },
-  { t0: SMILE + 0.1, t1: JOB, title: 'ASSISTANT', box: () => faceBox(asst), items: [['SMILE DETECTED', ITEM('smile', 'smiling')], ['THREAT: LOW', ITEM('smile', 'unlikely')]] },
+  { t0: BET + 0.3, t1: ON, title: 'UPGRADE', box: () => pointBox(iris.world(), 0.045), items: [['SLOW-MO: ON', BET + 0.45], ['1000 FRAMES / SEC', ITEM('bet', 'thousand')]] },
+  { t0: SLEEVE0, t1: REPLAY1, title: 'REPLAY · FOUND', box: () => pointBox(BLH(), 0.06), items: [['COIN: LEFT SLEEVE', ITEM('replay', 'left')], ['POINT: IRIS', ITEM('replay', 'point'), CY]] },
 ];
 const PANEL_W = 380, ROW = 46;
 function hudLayout(t) {
@@ -828,7 +913,7 @@ function drawHud(t) {
   }
 }
 
-// ---- Iris's replay: a scrub bar and a frame counter low in the frame, scan lines, a REPLAY mark
+// ---- Iris's replay: a scrub bar and a frame counter low in the frame, scan lines
 const REPLAY_RECT = () => [40 * SCALE, H * 0.655 - 60 * SCALE, W - 40 * SCALE, H * 0.655 + 40 * SCALE];
 function drawReplay(t, measure = false) {
   if (!inReplay(t)) return [];
@@ -850,7 +935,7 @@ function drawReplay(t, measure = false) {
   return [];
 }
 
-// ---- the cold open's marks: a circle round the coin in the air; FIND IT; the rewind; the tag
+// ---- the cold open's marks: a ring round the coin in the air; the question on the freeze; the rewind; the tag
 function pill(txt, x, y, bg, fg, px = 34, measure = false, rot = 0, k = 1) {
   g.save(); g.font = font(800, px);
   g.letterSpacing = `${2 * SCALE}px`;
@@ -871,25 +956,34 @@ function circleMark(b, k, col) {
   g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); g.stroke(); g.restore();
   return [cx, cy, r];
 }
+const HOOK_Q = [['Why did Sherlock just', null], ['ruin the magic show?', 'ruin']];
 function drawCold(t, measure = false) {
   const R_ = [];
-  if (t >= FREEZE && t < FRZ2) {
+  const R0 = WT('cold1', 'watching') - 0.1;
+  if (t >= R0 && t < T('except') - 0.12) {
     const b = pointBox(COIN_W, 0.03); if (b) {
-      const k = ease.cubicOut(ramp(t, FREEZE + 0.08, FREEZE + 0.4));
+      const k = ease.cubicOut(ramp(t, R0, R0 + 0.3));
       const [cx, cy, r] = measure ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.max(46 * SCALE, (b[2] - b[0]) / 2 + 22 * SCALE)] : circleMark(b, k, Y);
-      if (t >= FREEZE + 0.3) R_.push(pill('THE COIN', cx, cy + r + 58 * SCALE, Y, NAVY, 38, measure, 0, Math.min(spring(t, FREEZE + 0.3, { freq: 3.2, damp: 0.5 }), 1.1)));
+      if (t >= R0 + 0.2) R_.push(pill('THE COIN', cx, cy - r - 52 * SCALE, Y, NAVY, 36, measure, 0, Math.min(spring(t, R0 + 0.2, { freq: 3.2, damp: 0.5 }), 1.1)));
     }
   }
-  if (t >= FRZ2 + 0.2 && t < REWIND) {
-    const tf = WT('cold2', 'robbed') - 0.05;
-    if (t >= tf) R_.push(pill('FIND IT', W / 2, H * 0.715, RED, '#ffffff', 44, measure, deg(-4), lerp(1.7, 1, ease.cubicOut(ramp(t, tf, tf + 0.14)))));
-    const td = T('dare') - 0.05;
-    if (t >= td && !measure) {     // a clock ticking down beside it
-      const u = ramp(t, td, REWIND), cx = W / 2 + 230 * SCALE, cy = H * 0.715;
-      g.save(); g.fillStyle = 'rgba(10,12,18,0.85)'; g.beginPath(); g.arc(cx, cy, 34 * SCALE, 0, 7); g.fill();
-      g.strokeStyle = '#ffffff'; g.lineWidth = 5 * SCALE; g.beginPath(); g.arc(cx, cy, 26 * SCALE, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - u)); g.stroke(); g.restore();
-    }
-    if (t >= td) R_.push([W / 2 + 190 * SCALE, H * 0.715 - 40 * SCALE, W / 2 + 270 * SCALE, H * 0.715 + 40 * SCALE]);
+  if (t >= FREEZE + 0.1 && t < REWIND) {       // the question, on the freeze
+    const k = Math.min(spring(t, FREEZE + 0.1, { freq: 3.0, damp: 0.55 }), 1.08);
+    g.save(); g.font = font(800, 74); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    HOOK_Q.forEach(([line, hot], i) => {
+      const y = H * (0.085 + i * 0.055);
+      const w = g.measureText(line).width;
+      R_.push([W / 2 - w / 2 - 10 * SCALE, y - 50 * SCALE, W / 2 + w / 2 + 10 * SCALE, y + 50 * SCALE]);
+      if (measure) return;
+      g.save(); g.translate(W / 2, y); g.scale(k, k);
+      g.strokeStyle = 'rgba(6,8,12,0.95)'; g.lineWidth = 14 * SCALE; g.strokeText(line, 0, 0);
+      if (!hot) { g.fillStyle = '#ffffff'; g.fillText(line, 0, 0); } else {
+        const words = line.split(' '); let xx = -w / 2; g.textAlign = 'left';
+        for (const wd of words) { g.fillStyle = wd === hot ? Y : '#ffffff'; g.fillText(wd, xx, 0); xx += g.measureText(wd + ' ').width; }
+      }
+      g.restore();
+    });
+    g.restore();
   }
   if (t >= REWIND && t < INTRO) {
     if (!measure) {
@@ -907,38 +1001,8 @@ function drawCold(t, measure = false) {
   }
   if (t >= INTRO && t < INTRO + 1.9) {
     const k = Math.min(spring(t, INTRO + 0.05, { freq: 3, damp: 0.55 }), 1.08) * (1 - ez(t, INTRO + 1.6, INTRO + 1.9));
-    R_.push(pill('ONE MINUTE EARLIER', W / 2, H * 0.7, 'rgba(10,12,18,0.88)', Y, 40, measure, 0, Math.max(k, 0.001)));
+    R_.push(pill('30 SECONDS EARLIER', W / 2, H * 0.15, 'rgba(10,12,18,0.88)', Y, 40, measure, 0, Math.max(k, 0.001)));
   }
-  return R_;
-}
-
-// ---- the three clues: a counter, then a stamp slammed onto each thing as he names it
-const CLUES = [
-  [C1, WT('c1', 'empty'), C2, 'EMPTY', RED],
-  [C2, WT('c2', 'cut'), C3, 'CUT', RED],
-  [C3, WT('c3', 'not'), SMILE, 'LOOKING AWAY', RED],
-];
-function drawClues(t, measure = false) {
-  const R_ = [];
-  if (!measure && t >= CLUES[2][1] + 0.15 && t < CLUES[2][2]) { const b = faceBox(asst); if (b) circleMark([b[0] + 6 * SCALE, b[1] + 6 * SCALE, b[2] - 6 * SCALE, b[3] - 6 * SCALE], ease.cubicOut(ramp(t, CLUES[2][1] + 0.15, CLUES[2][1] + 0.5)), RED); }
-  CLUES.forEach(([t0, ts, t1, word, col], i) => {
-    if (t < t0 || t >= t1) return;
-    R_.push(pill(`CLUE ${i + 1} OF 3`, W / 2, H * 0.19, 'rgba(10,12,18,0.85)', '#ffffff', 32, measure, 0, Math.min(spring(t, t0, { freq: 3.4, damp: 0.55 }), 1.08)));
-    if (t >= ts - 0.03) {
-      const k = lerp(1.9, 1, ease.cubicOut(ramp(t, ts - 0.03, ts + 0.1)));
-      g.save(); g.font = font(800, i === 2 ? 84 : 104); g.letterSpacing = `${6 * SCALE}px`;
-      const w = g.measureText(word).width + 70 * SCALE, h = 150 * SCALE, x = W / 2, y = H * 0.685;
-      R_.push([x - w / 2 - 20 * SCALE, y - h / 2 - 30 * SCALE, x + w / 2 + 20 * SCALE, y + h / 2 + 30 * SCALE]);
-      if (!measure) {
-        g.translate(x, y); g.rotate(deg(i === 1 ? 6 : -6)); g.scale(k, k);
-        g.globalAlpha = clamp((t - ts + 0.03) / 0.06, 0, 1);
-        g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 16 * SCALE); g.fill();
-        g.strokeStyle = col; g.lineWidth = 10 * SCALE; g.stroke();
-        g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word, 3 * SCALE, 6 * SCALE);
-      }
-      g.restore();
-    }
-  });
   return R_;
 }
 
@@ -953,6 +1017,7 @@ function travel(t) {
     for (const c of [holmes, bellamy, asst]) ps.push(headOf(c, 0), wpos(c.parts.armR.hand), wpos(c.parts.armL.hand));
     for (const e of extras.slice(0, 6)) ps.push(headOf(e.c, 0));
     if (coin.visible) ps.push(wpos(coin));
+    for (const o of [dove, watch2, ccase]) if (o.visible) ps.push(wpos(o));
     ps.push(wpos(cane, [0, 0.4, 0]));
     const d = Math.max(0.3, cs.dist * 0.3);
     for (const o of [[d, 0, 0], [-d, 0, 0], [0, d, 0], [0, -d, 0], [0, 0, d], [0, 0, -d]]) ps.push(add3(cs.look, o));
@@ -976,28 +1041,25 @@ function renderAt(t, n) {
   renderView(t, n);
   g.drawImage(renderer.domElement, 0, 0, W, H);
   seek(t);
-  drawReplay(t); drawCold(t); drawClues(t);
+  drawReplay(t); drawCold(t);
   drawHud(t); drawTop(t); drawCaption(t);
 }
 
-// ---- the face rule: no headline, caption, HUD panel or banner over a face. faceCheck(t) lists every overlap.
+// ---- the face rule: no caption, HUD panel or banner over a face. faceCheck(t) lists every overlap.
 function textRects(t) {
   const R = [];
-  let i = 0; while (i < BEATS.length - 1 && t >= BEATS[i + 1][0]) i++;
-  const [, head] = BEATS[i];
-  g.font = font(800, 34); let w = g.measureText(SERIES).width + 120 * SCALE + (t >= INTRO ? 150 * SCALE : 0);
+  g.font = font(800, 34); let w = g.measureText(SERIES).width + 270 * SCALE;
   if (!topHidden(t)) R.push(['series', [W / 2 - w / 2, H * 0.04 - 26 * SCALE, W / 2 + w / 2, H * 0.04 + 24 * SCALE]]);
   g.font = font(600, 24); w = g.measureText(SUB).width + 120 * SCALE;
   if (!topHidden(t)) R.push(['sub', [W / 2 - w / 2, H * 0.064 - 20 * SCALE, W / 2 + w / 2, H * 0.064 + 20 * SCALE]]);
-  if (head && !topHidden(t)) { g.font = font(800, 72); w = g.measureText(head).width * 1.08; R.push(['headline', [W / 2 - w / 2, H * 0.108 - 48 * SCALE, W / 2 + w / 2, H * 0.108 + 48 * SCALE]]); }
   const L = lines.find((x) => t >= x.t0 - 0.02 && t < x.t1);
   if (L) { g.font = font(800, 64); const tw = g.measureText(L.words.map((x) => x.raw).join(' ')).width + 40 * SCALE; const y = CAP_Y(); R.push(['caption', [W / 2 - tw / 2, y - 100 * SCALE, W / 2 + tw / 2, y + 50 * SCALE]]); }
   seek(t); for (const h of hudLayout(t)) R.push(['hud ' + h.h.title, h.rect]);
   drawReplay(t, true).forEach((r) => R.push(['replay', r]));
-  drawCold(t, true).forEach((r) => R.push(['cold', r])); drawClues(t, true).forEach((r) => R.push(['clue', r]));
+  drawCold(t, true).forEach((r) => R.push(['cold', r]));
   return R;
 }
-const NAMES = ['holmes', 'bellamy', 'assistant', 'v1', 'v2', 'v3', ...extras.map((e, i) => 'x' + i)];
+const NAMES = ['holmes', 'bellamy', 'assistant', 'v1', 'v2', ...extras.map((e, i) => 'x' + i)];
 function faceCheck(t) {
   const hits = [];
   const ov = (a, b) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
@@ -1010,9 +1072,9 @@ function faceCheck(t) {
   return hits;
 }
 
-// ---- the thumbnail: the hall from the stage, every face up at the coin, one hand in a pocket, the question on top
+// ---- the thumbnail: the freeze, the question on top
 function thumb() {
-  const t = FRZ2 + 0.6;
+  const t = FREEZE + 0.8;
   renderView(t, 1);
   g.drawImage(renderer.domElement, 0, 0, W, H);
   seek(t);
@@ -1026,7 +1088,7 @@ function thumb() {
   g.restore();
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = font(800, 76); g.lineJoin = 'round'; g.strokeStyle = '#06080c'; g.lineWidth = 16 * SCALE;
-  for (const [k, s_] of ['SOMEONE IN HERE', 'IS BEING ROBBED'].entries()) { g.strokeText(s_, W / 2, H * 0.86 + k * 92 * SCALE); g.fillStyle = k === 1 ? RED : '#ffffff'; g.fillText(s_, W / 2, H * 0.86 + k * 92 * SCALE); }
+  for (const [k, s_] of ['WHY DID HE JUST RUIN', 'THE MAGIC SHOW?'].entries()) { g.strokeText(s_, W / 2, H * 0.86 + k * 92 * SCALE); g.fillStyle = k === 1 ? Y : '#ffffff'; g.fillText(s_, W / 2, H * 0.86 + k * 92 * SCALE); }
   g.restore();
   return out.toDataURL('image/jpeg', 0.95);
 }
@@ -1038,11 +1100,12 @@ window.__film = {
   still(t, n = 1) { renderAt(t, n); return out.toDataURL('image/jpeg', 0.9); },
   thumb,
   chunks: tl.chunks.map((c) => [c.key, c.start, c.end, c.who]),
-  cues: { CO1, FREEZE, FRZ2, REWIND, INTRO, UPG, LUCKY, GONE, INHAND, VAN, SPREAD, REPLAY0, SLEEVE0, CORRECT, POINTM, TURN, ONCE, PRODUCE, REPEAT, STALL, THREEF, C1, C2, C3,
-    STAMPS: CLUES.map((c) => c[1]), SMILE, JOB, FINAL, FLIP, RISE, CATCH, PNT, GASP, USED, USING, POINTT, FOUND, SODID, DONT, FLICK, DUR, CUTS, CLAP0, CLAP1,
+  cues: { CO1, SNATCH0, FREEZE, REWIND, INTRO, BET, ON, GONE, INHAND, VAN, SPREAD, REPLAY0, REPLAY1, SLEEVE0, POINTM, SLOW, MM, ONCE, PRODUCE, INHAND2, VAN2, SPREAD2,
+    AGAIN, STILL, FINAL, PROD3, TOSS0, TOSS1, FLIP, RISE, CATCH, PNT, MADAM, HOOK, TUG, SPILL0, SPILL_DT, DOVE0, TIPTOE0, HATFLICK, HATHIT, RETURN, BONK, SIT0,
+    DOES, POINTT, WAS, EVERY, DONT, FLICK, DUR, CUTS, CLAPS, LIFT1, SNIP, LIFT3,
     IRIS: tl.chunks.filter((c) => c.who === 'iris').map((c) => [c.start, c.end, c.words.map((w) => w.t)]),
     HUDITEMS: HUDS.flatMap((h) => [h.t0, ...h.items.map((x) => x[1])]) },
 };
-window.__dbg = { storyT, seek, holmes, bellamy, asst, v1, v2, v3, extras, wpos, headOf, T, TE, WT, rig, camera, applyPose, THREE, scene, faceCheck, faceBox, hudLayout, iris, coin, cane, watch, COIN_FLY };
+window.__dbg = { storyT, seek, holmes, bellamy, asst, v1, v2, extras, wpos, headOf, T, TE, WT, rig, camera, applyPose, THREE, scene, faceCheck, faceBox, hudLayout, iris, coin, cane, COIN_FLY, HOOKP, TUGP, SLEEVE_W, CHAIN_W, NECK_W };
 if (q.has('t')) renderAt(+q.get('t'), 1);
 window.__ready = true;

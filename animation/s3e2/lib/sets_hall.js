@@ -255,3 +255,39 @@ export function addPlume(c, col = '#f4f0ea', band = '#c41e2c') {
   add(j, SPH, toon(band), [0, 0, 0], { scale: [0.024, 0.024, 0.024] });
   return j;
 }
+
+// ------------------------------------------------------------------ v2: the haul in her sleeve
+// a pearl necklace off its owner: a loose U of pearls, held at its clasp (the origin), hanging down -y
+export function buildPearlStrand(parent) {
+  const g = group(parent);
+  const m = toon('#fbf8ee', { emissive: '#3a3830', emissiveIntensity: 0.2 });
+  for (let i = 0; i < 20; i++) { const a = (i / 19) * Math.PI; add(g, SPH, m, [0.06 * Math.cos(a), -0.11 * Math.sin(a), 0.01 * Math.sin(2 * a)], { scale: [0.013, 0.013, 0.013], cast: false }); }
+  add(g, SPH, gold, [0.06, 0, 0], { scale: [0.008, 0.008, 0.008], cast: false });
+  return g;
+}
+// a silver cigarette case, flat
+export function buildCase(parent) {
+  const g = group(parent);
+  add(g, rbox(0.085, 0.012, 0.06, 0.005), toon('#c8ccd4', { emissive: '#40444c', emissiveIntensity: 0.3 }), [0, 0, 0]);
+  add(g, rbox(0.06, 0.002, 0.04, 0.001), toon('#9aa0aa'), [0, 0.007, 0], { cast: false });
+  return g;
+}
+// a white dove: body, head, beak, two wings on hinges (returned so they can flap)
+export function buildDove(parent) {
+  const g = group(parent);
+  const w = toon('#fafaf6');
+  add(g, SPH, w, [0, 0, 0], { scale: [0.045, 0.04, 0.075] });
+  add(g, SPH, w, [0, 0.04, 0.06], { scale: [0.028, 0.028, 0.028] });
+  add(g, geo.cyl(0.0, 0.007, 0.022, 8), toon('#f0a040'), [0, 0.038, 0.09], { rot: [Math.PI / 2, 0, 0], cast: false });
+  for (const s of [-1, 1]) add(g, SPH, toon('#1a1a1a'), [s * 0.016, 0.048, 0.074], { scale: [0.004, 0.004, 0.004], cast: false });
+  add(g, SPH, w, [0, 0.005, -0.08], { scale: [0.03, 0.01, 0.05], rot: [0.2, 0, 0] });
+  const wings = [-1, 1].map((s) => { const h = group(g, [s * 0.035, 0.02, 0]); add(h, SPH, w, [s * 0.07, 0, -0.01], { scale: [0.075, 0.008, 0.045] }); return h; });
+  g.userData.wings = wings;
+  return g;
+}
+// a length of cord (unit length along +y; scale it)
+export function buildCord(parent, col = '#d8b860') {
+  const g = group(parent);
+  add(g, geo.cyl(0.0035, 0.0035, 1, 6), toon(col), [0, 0.5, 0], { cast: false });
+  return g;
+}

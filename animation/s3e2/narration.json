@@ -5,38 +5,162 @@
  "tail": 0.75,
  "align_fps": 30,
  "speakers": {
-  "iris": { "voice": "af_heart", "speed": 1.12, "gain": 1.15, "fx": "sheen" },
-  "holmes": { "voice": "am_michael", "speed": 1.15 },
-  "bellamy": { "voice": "bm_george", "speed": 1.05, "gain": 1.05 }
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.12,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "bellamy": {
+   "voice": "bm_george",
+   "speed": 1.05,
+   "gain": 1.05
+  }
  },
  "chunks": [
-  ["watch", "Watch the coin!", 0.25, null, "bellamy"],
-  ["cold1", "Everyone in this hall is watching this coin.", 0.35, null, "narrator"],
-  ["cold2", "And someone in this picture is being robbed. Right now.", 0.35, null, "narrator"],
-  ["dare", "Find it before Sherlock does.", 0.7, null, "narrator"],
-  ["intro", "Round two. Sherlock Holmes and his AI go to the theatre.", 0.3, null, "narrator"],
-  ["upg", "I've been upgraded, Sherlock. I see a thousand frames a second.", 0.25, null, "iris"],
-  ["lucky", "Lucky you.", 0.35, null, "holmes"],
-  ["gone", "The coin is in my hand. And now... it's gone!", 0.45, null, "bellamy"],
-  ["replay", "Replaying. Slowly.", 1.0, null, "iris"],
-  ["sleeve", "Left sleeve. Point to me.", 0.35, null, "iris"],
-  ["correct", "Correct. Well done. You watched the coin.", 0.3, null, "holmes"],
-  ["once", "Once more! Watch closely!", 0.3, null, "bellamy"],
-  ["repeat", "He has repeated the trick three times. Showmanship.", 0.25, null, "iris"],
-  ["stall", "Stalling. He's waiting for someone to finish.", 0.25, null, "holmes"],
-  ["three", "Three things.", 0.2, null, "holmes"],
-  ["c1", "An empty watch chain.", 0.35, null, "holmes"],
-  ["c2", "A purse string, cut clean.", 0.35, null, "holmes"],
-  ["c3", "And the only face in this room not looking at the stage.", 0.3, null, "holmes"],
-  ["smile", "The assistant? Unlikely. She is smiling.", 0.2, null, "iris"],
-  ["job", "That's her job.", 0.35, null, "holmes"],
-  ["final", "And for my final trick!", 1.9, null, "bellamy"],
-  ["everyone", "Now everyone's watching you.", 1.0, null, "holmes"],
-  ["used", "You used his own trick.", 0.2, null, "iris"],
-  ["using", "He was using it on you.", 0.35, null, "holmes"],
-  ["point", "Point to you.", 0.3, null, "iris"],
-  ["found", "But I found the coin.", 0.2, null, "iris"],
-  ["sodid", "So did I.", 0.45, null, "holmes"],
-  ["dont", "Now. Don't watch the coin.", 0.0, null, "holmes"]
+  [
+   "watch",
+   "Watch the coin!",
+   0.2,
+   null,
+   "bellamy"
+  ],
+  [
+   "cold1",
+   "Everyone in this hall is watching this coin.",
+   0.3,
+   null,
+   "narrator"
+  ],
+  [
+   "except",
+   "Except one.",
+   1.7,
+   null,
+   "narrator"
+  ],
+  [
+   "stare",
+   "Sherlock. Sit down. Everyone is staring.",
+   1.2,
+   null,
+   "iris"
+  ],
+  [
+   "keep",
+   "Ladies and gentlemen! Keep your eyes on the coin!",
+   0.3,
+   null,
+   "bellamy"
+  ],
+  [
+   "bet",
+   "A thousand frames a second, Sherlock. I'll crack his trick before you do.",
+   0.2,
+   null,
+   "iris"
+  ],
+  [
+   "on",
+   "You're on.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "gone",
+   "The coin is in my hand. And now... it's gone!",
+   1.1,
+   null,
+   "bellamy"
+  ],
+  [
+   "replay",
+   "Replaying. Up his left sleeve. Point to me.",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "slow",
+   "Too slow, Sherlock.",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "mm",
+   "Hmm.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "once",
+   "Once more! Watch closely!",
+   1.3,
+   null,
+   "bellamy"
+  ],
+  [
+   "again",
+   "Why is he doing the same trick again?",
+   0.25,
+   null,
+   "iris"
+  ],
+  [
+   "still",
+   "Because you're still watching.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "final",
+   "And for my final trick!",
+   2.0,
+   null,
+   "bellamy"
+  ],
+  [
+   "madam",
+   "Madam. Your sleeve.",
+   4.6,
+   null,
+   "holmes"
+  ],
+  [
+   "does",
+   "He does the trick. She does the stealing.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "was",
+   "I was watching the coin.",
+   0.25,
+   null,
+   "iris"
+  ],
+  [
+   "everyone",
+   "Everyone was. That's the trick.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "dont",
+   "Now. Don't watch the coin.",
+   0.0,
+   null,
+   "holmes"
+  ]
  ]
 }
