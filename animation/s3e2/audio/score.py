@@ -597,14 +597,50 @@ def piano(f, d=0.5, bright=0.55):
     """a slightly out-of-tune upright: two strings, a hammer"""
     return 0.6 * pluck(f, d, bright) + 0.4 * pluck(f * 1.004, d, bright)
 
+# ------------------------------------------------------------------ more of the hall: a laughing house, a dove, a hat, a curtain
+def laughter(t0, t1, gain, n=14, pan_w=0.9):
+    """a house laughing: many voices, each a run of 'ha's at its own pitch and pace, swelling and dying away"""
+    for k in range(n):
+        f = rng.uniform(150, 320); rate = rng.uniform(4.0, 6.0); pan = rng.uniform(-pan_w, pan_w); g = rng.uniform(0.4, 1.0)
+        tb = t0 + rng.uniform(0, 0.35); end = t1 - rng.uniform(0, 0.6)
+        while tb < end:
+            d = 0.1; t = tt(d)
+            ph = 2 * np.pi * np.cumsum(f * (1 - 0.15 * t / d) * np.ones_like(t)) / SR
+            voice = np.sign(np.sin(ph)) * 0.3 + np.sin(ph)
+            h = band(voice * 0.6 + noise(d) * 0.5, 350, 2600) * np.sin(np.pi * t / d) ** 0.8
+            e = min(1, (tb - t0) / 0.3, (t1 - tb) / 0.8)
+            put(sfx, tb, norm(h), gain * g * e * rng.uniform(0.6, 1), pan); tb += 1 / rate * rng.uniform(0.85, 1.15)
+            if rng.random() < 0.12: tb += rng.uniform(0.15, 0.35)          # a breath
+
+def flutter(d=1.0):
+    """wings: soft feathery beats, fast, fading off as it flies"""
+    out = np.zeros(int(d * SR)); tb = 0.0
+    while tb < d - 0.05:
+        x = band(noise(0.05), 250, 2200) * env(0.05, 0.004, curve=6) * (1 - tb / d) ** 1.5
+        i = int(tb * SR); out[i:i + len(x)] += x[:len(out) - i]; tb += rng.uniform(0.065, 0.085)
+    return norm(out)
+
+def hat_tonk():
+    """the coin off a top hat: a dull felt knock and the coin ringing away"""
+    return norm(mix_(thump(240, 0.07), wood(700) * 0.6, bell(4100, 0.6, ((1, 1, 4), (2.71, 0.4, 7))) * 0.4))
+
+def curtain_flump():
+    return norm(mix_(thump(70, 0.3), band(noise(0.45), 200, 1800) * env(0.45, 0.01, curve=4) * 0.7))
+
 # ------------------------------------------------------------------ cues
 g = C.get
-CO1, FREEZE, FRZ2, REWIND, INTRO, UPG = g('CO1'), g('FREEZE'), g('FRZ2'), g('REWIND'), g('INTRO'), g('UPG')
-LUCKY, GONE, INHAND, VAN, SPREAD = g('LUCKY'), g('GONE'), g('INHAND'), g('VAN'), g('SPREAD')
-REPLAY0, SLEEVE0, CORRECT, POINTM, ONCE, PRODUCE, REPEAT = g('REPLAY0'), g('SLEEVE0'), g('CORRECT'), g('POINTM'), g('ONCE'), g('PRODUCE'), g('REPEAT')
-STALL, THREEF, SMILE, JOB, FINAL, FLIP, RISE, CATCH = g('STALL'), g('THREEF'), g('SMILE'), g('JOB'), g('FINAL'), g('FLIP'), g('RISE'), g('CATCH')
-PNT, GASP, USED, USING, POINTT, FOUND, SODID, DONT, FLICK = g('PNT'), g('GASP'), g('USED'), g('USING'), g('POINTT'), g('FOUND'), g('SODID'), g('DONT'), g('FLICK')
-CLAP0, CLAP1 = g('CLAP0'), g('CLAP1')
+CO1, SNATCH0, FREEZE, REWIND, INTRO, BET, ON = g('CO1'), g('SNATCH0'), g('FREEZE'), g('REWIND'), g('INTRO'), g('BET'), g('ON')
+GONE, INHAND, VAN, SPREAD = g('GONE'), g('INHAND'), g('VAN'), g('SPREAD')
+REPLAY0, REPLAY1, SLEEVE0, POINTM, SLOW, MM = g('REPLAY0'), g('REPLAY1'), g('SLEEVE0'), g('POINTM'), g('SLOW'), g('MM')
+ONCE, PRODUCE, INHAND2, VAN2, SPREAD2, AGAIN, STILL = g('ONCE'), g('PRODUCE'), g('INHAND2'), g('VAN2'), g('SPREAD2'), g('AGAIN'), g('STILL')
+FINAL, TOSS0, TOSS1, FLIP, RISE, CATCH, PNT, MADAM = g('FINAL'), g('TOSS0'), g('TOSS1'), g('FLIP'), g('RISE'), g('CATCH'), g('PNT'), g('MADAM')
+HOOK, TUG, SPILL0, SPILL_DT, DOVE0 = g('HOOK'), g('TUG'), g('SPILL0'), g('SPILL_DT'), g('DOVE0')
+TIPTOE0, HATFLICK, HATHIT, RETURN, BONK, SIT0 = g('TIPTOE0'), g('HATFLICK'), g('HATHIT'), g('RETURN'), g('BONK'), g('SIT0')
+DOES, POINTT, WAS, EVERY, DONT, FLICK = g('DOES'), g('POINTT'), g('WAS'), g('EVERY'), g('DONT'), g('FLICK')
+LIFT1, SNIP, LIFT3 = g('LIFT1'), g('SNIP'), g('LIFT3')
+CLAPS = C['CLAPS']
+SN_STORY = FLIP + 0.05 * (SNATCH0 - CO1)
+def cold(ts): return SNATCH0 + (ts - SN_STORY)          # the final trick at real speed, as it plays in the cold open
 
 # ------------------------------------------------------------------ the music: a music-hall oom-pah in F, piano and a brushed snare
 BEAT = 0.42
@@ -615,13 +651,15 @@ TUNE = [[(0, 72), (1, 74), (2, 76), (3, 77)], [(0, 79), (2, 76)], [(0, 77), (1, 
 
 def section(t):
     if t < INTRO: return None                       # the cold open: its own sound
-    if t < GONE - 0.1: return 'soft'                # the hall settling in, under the narrator and Iris
+    if t < GONE - 0.1: return 'soft'                # the act begins; the bet
     if t < REPLAY0 - 0.05: return 'show'            # the vanish: the band plays him on
-    if t < CORRECT + 0.1: return None               # the replay: tape and hum
+    if t < REPLAY1: return None                     # the replay: tape, a slowed chord
+    if t < ONCE - 0.1: return 'soft'
+    if t < AGAIN - 0.1: return 'show'               # once more
     if t < FINAL - 0.1: return 'soft'
-    if t < USING - 0.3: return None                 # the final trick: just the drum, then the gasp
-    if t > DUR - 0.35: return None
-    return 'show'
+    if t < DOES - 0.2: return None                  # the final trick, the catch, the haul, the hat: drum, gasps, laughter
+    if t > DONT - 0.1: return None
+    return 'soft'
 
 for n in range(int(DUR / BEAT) + 1):
     tb = n * BEAT; sec = section(tb)
@@ -638,20 +676,24 @@ for n in range(int(DUR / BEAT) + 1):
         for b, m in TUNE[bar % 8]:
             if b == bt: put(music, tb, piano(mtof(m), 0.5, 0.7), 0.16, 0.2)
 
-# ---- the cold open: the roll under "Watch the coin!", the flick, slow motion (the roll stretches out), the freeze
-put(music, 0.0, pad([mtof(41), mtof(48), mtof(53)], FREEZE + 0.3, 0.05, 0.3), 0.14)
+# ---- the cold open: the roll under "Watch the coin!", the flip; slow motion (the roll stretches out, a low pulse);
+# then at speed: up, the catch, the drum cut dead, the gasp; the cane; the freeze
+put(music, 0.0, pad([mtof(41), mtof(48), mtof(53)], SNATCH0 + 0.2, 0.05, 0.2), 0.14)
 roll_var(0.0, CO1, 0.13, 0.05, 0.05, swell=True)
 put(sfx, CO1 - 0.02, coin_flick(), 0.16, 0.05)
-put(sfx, CO1, whoosh(FREEZE - CO1, 150, 1400, 0.5), 0.08)
-roll_var(CO1, FREEZE - 0.05, 0.12, 0.08, 0.32, swell=False)            # the drum slowing with the picture
-for tb in np.arange(CO1 + 0.1, FREEZE, 0.6): put(sfx, tb, thump(50, 0.35), 0.18)
+put(sfx, CO1, whoosh(SNATCH0 - CO1, 150, 1400, 0.5), 0.07)
+roll_var(CO1, SNATCH0 - 0.05, 0.11, 0.08, 0.34, swell=False)          # the drum slowing with the picture
+for tb in np.arange(CO1 + 0.1, SNATCH0, 0.6): put(sfx, tb, thump(50, 0.35), 0.17)
+put(sfx, SNATCH0 - 0.06, whoosh(0.2, 500, 6000, 0.9), 0.12)            # back up to speed
+roll_var(SNATCH0, cold(CATCH), 0.14, 0.045, 0.045, swell=False)
+put(sfx, cold(RISE) + 0.02, rustle(0.35), 0.08, -0.2)
+put(sfx, cold(CATCH), slap(), 0.26, -0.2); put(sfx, cold(CATCH) + 0.01, impact(0.6), 0.14)
+put(sfx, cold(CATCH) + 0.04, crowd_gasp(0.5), 0.12)
+put(sfx, cold(PNT) - 0.12, whoosh(0.3, 300, 3000, 0.7), 0.09, 0.2)
 put(sfx, FREEZE, shutter(), 0.3); put(sfx, FREEZE, thump(42, 0.9), 0.4); put(sfx, FREEZE + 0.02, impact(0.6), 0.14)
-put(sfx, FREEZE + 0.3, sting((77, 84, 89), 53), 0.11)
-put(sfx, FRZ2, shutter(), 0.26); put(sfx, FRZ2, thump(46, 0.7), 0.28)
-put(music, FREEZE, pad([mtof(40), mtof(47), mtof(52), mtof(55)], REWIND - FREEZE + 0.2, 0.2, 0.2), 0.12)   # held breath
-ticks(FRZ2 + 0.6, REWIND - 0.05, 2.0, 3.2, 0.12, 2300)                    # the clock on the dare
-put(sfx, WT('dare', 'find') - 0.03, stamp(), 0.26)
-# rewind to a minute earlier
+put(sfx, FREEZE + 0.15, sting((77, 84, 89), 53), 0.12)
+put(music, FREEZE, pad([mtof(40), mtof(47), mtof(52), mtof(55)], REWIND - FREEZE + 0.2, 0.2, 0.2), 0.11)   # held breath
+# rewind to thirty seconds earlier
 def backspin(d):
     t = tt(d); u = t / d
     f = 900 * (0.25 + 0.75 * (1 - 4 * u * (1 - u))) * (1 + 0.12 * np.sin(2 * np.pi * 17 * t))
@@ -659,66 +701,95 @@ def backspin(d):
 put(sfx, REWIND - 0.02, scratch(), 0.3, -0.1)
 put(sfx, REWIND + 0.05, backspin(INTRO - REWIND - 0.05), 0.1)
 put(sfx, INTRO, impact(0.8), 0.2); put(sfx, INTRO, sting((77, 81, 84), 53), 0.13)
-put(sfx, WT('intro', 'two'), pop(700, 1300, 0.07), 0.1)
+put(sfx, INTRO + 0.05, pop(700, 1300, 0.07), 0.08)
+for k, tb in enumerate(np.arange(INTRO - 0.4, BET + 0.3, 1 / 2.6)): put(sfx, tb, clink(rng.uniform(3600, 4200)), 0.02, -0.15)   # over the knuckles
 # Iris wakes, upgraded: a stutter, a rising chirp, the sweep; a camera-shutter rattle on "a thousand frames"
-for k in range(3): put(sfx, UPG + 0.1 + 0.07 * k, blip(1400 + 500 * k), 0.04, 0.2)
-put(sfx, UPG + 0.32, chirp(900, 2600, 0.25), 0.06, 0.2)
-put(sfx, UPG + 0.4, scan_sweep(0.7), 0.05, 0.2)
-for k in range(8): put(sfx, WT('upg', 'thousand') + k * 0.045, click(2800, 0.015), 0.04, 0.25)
+for k in range(3): put(sfx, BET + 0.05 + 0.07 * k, blip(1400 + 500 * k), 0.04, 0.2)
+put(sfx, BET + 0.28, chirp(900, 2600, 0.25), 0.06, 0.2)
+put(sfx, BET + 0.35, scan_sweep(0.7), 0.05, 0.2)
+for k in range(8): put(sfx, WT('bet', 'thousand') + k * 0.045, click(2800, 0.015), 0.04, 0.25)
+put(sfx, ON + 0.05, pop(800, 1500, 0.07), 0.1); put(sfx, ON + 0.1, sting((77, 84, 89), 53), 0.08)   # the bet is on: the score drops in
 
-# ---- the vanish: into the hand; the sleeve; gone! the band, the applause, an ooh
+# ---- trick one: into the hand; the sleeve; gone! the band, the applause, an ooh. Behind, a watch leaves a chain
 put(sfx, INHAND + 0.2, click(2600, 0.02), 0.05, 0.1)
+put(sfx, LIFT1 + 0.2, clink(3300), 0.018, -0.5)
 put(sfx, VAN - 0.04, whoosh(0.3, 600, 5000, 0.6), 0.07, 0.1)
 put(sfx, VAN + 0.05, sparkle(), 0.09)
 put(sfx, VAN + 0.05, sting((77, 84, 89), 53), 0.12)
 put(sfx, SPREAD, oooh(1.3), 0.08)
-applause(CLAP0, CLAP1, 0.03)
+applause(CLAPS[0][0], CLAPS[0][1], 0.03)
 
-# ---- the replay: the tape winds down to slow motion, a low hum while Iris scrubs; she points; back to speed
+# ---- the replay: the tape winds down to slow motion, a slowed chord while Iris scrubs; she points; back to speed
 put(sfx, REPLAY0 - 0.05, tape(0.6, up=False), 0.07)
-put(music, REPLAY0, pad([mtof(41), mtof(48), mtof(56)], CORRECT - REPLAY0, 0.4, 0.3), 0.12)      # a slowed, wrong-footed chord, no hum
-for tb in np.arange(REPLAY0 + 0.6, CORRECT - 0.2, 0.5): put(sfx, tb, blip(1800, 0.025), 0.02, 0.25)
+put(music, REPLAY0, pad([mtof(41), mtof(48), mtof(56)], REPLAY1 - REPLAY0, 0.4, 0.3), 0.12)
+for tb in np.arange(REPLAY0 + 0.6, REPLAY1 - 0.2, 0.5): put(sfx, tb, blip(1800, 0.025), 0.02, 0.25)
 put(sfx, SLEEVE0 + 0.1, beep(1500, 0.08), 0.05, 0.25)
-put(sfx, POINTM - 0.02, pop(800, 1600, 0.07), 0.12, 0.2); put(sfx, POINTM, sting((77, 84, 81), 53), 0.11)   # the machine's first point
-put(sfx, CORRECT - 0.08, tape(0.35, up=True), 0.05)
-# once more: the coin comes back out of nowhere
+put(sfx, POINTM - 0.02, pop(800, 1600, 0.07), 0.12, 0.2); put(sfx, POINTM, sting((77, 84, 81), 53), 0.11)   # the machine's point
+put(sfx, REPLAY1 - 0.08, tape(0.35, up=True), 0.05)
+put(sfx, MM + 0.1, piano(mtof(41), 0.9, 0.3), 0.12, -0.1); put(sfx, MM + 0.1, piano(mtof(48), 0.9, 0.3), 0.07, -0.1)   # "Hmm."
+
+# ---- trick two: the coin back from behind his ear; the roll; gone again. Behind, a purse string is snipped
 put(sfx, PRODUCE, sparkle(), 0.06)
-put(sfx, ONCE + 0.05, roll(0.5), 0.08, -0.1); put(sfx, ONCE + 0.55, click(2000, 0.03), 0.06)
+put(sfx, ONCE + 0.05, roll(0.5), 0.08, -0.1)
+put(sfx, INHAND2 + 0.2, click(2600, 0.02), 0.05, 0.1)
+put(sfx, SNIP, click(4200, 0.012), 0.03, -0.5)
+put(sfx, VAN2 - 0.04, whoosh(0.3, 600, 5000, 0.6), 0.06, 0.1); put(sfx, VAN2 + 0.05, sparkle(), 0.07)
+put(sfx, SPREAD2, oooh(1.0, 200), 0.06)
+applause(CLAPS[1][0], CLAPS[1][1], 0.026, n=20)
+put(sfx, STILL + 0.1, piano(mtof(65), 0.4, 0.6), 0.06, 0.1); put(sfx, STILL + 0.3, piano(mtof(60), 0.5, 0.6), 0.05, 0.1)
 
-# ---- three clues: a cut on each, a stamp as he names it
-for c, ts, notes in zip((C['C1'], C['C2'], C['C3']), C['STAMPS'], ((65, 69, 72), (77, 81, 84), (65, 68, 72))):
-    put(sfx, c - 0.06, whoosh(0.22, 600, 6000, 0.8), 0.07)
-    put(sfx, ts - 0.03, stamp(), 0.3); put(sfx, ts, sting(notes, 53), 0.1)
-put(sfx, WT('c2', 'cut') + 0.02, rip(0.12), 0.05, 0.2)
-put(sfx, C['STAMPS'][2] + 0.5, beep(880, 0.08), 0.04, -0.2)          # the red ring on her face
-
-# ---- the final trick: the drum roll from "And for my final trick", the toss, the flip; the drum cuts dead at the catch
+# ---- the final trick: the drum roll, the toss, the flip; the drum cuts dead at the catch; the cane; "Madam."
 roll_var(FINAL + 0.2, CATCH, 0.16, 0.05, 0.045, swell=True)
 put(music, FINAL, pad([mtof(40), mtof(47), mtof(52)], CATCH - FINAL, 0.6, 0.02), 0.1)
-put(sfx, FLIP - 1.95, click(2400, 0.02), 0.05); put(sfx, FLIP - 1.5, slap(), 0.06)      # the little toss
+put(sfx, TOSS0, click(2400, 0.02), 0.05); put(sfx, TOSS1, slap(), 0.06)
+put(sfx, LIFT3 + 0.1, clink(3000), 0.015, -0.5)
 put(sfx, FLIP - 0.02, coin_flick(), 0.16, 0.05)
 put(sfx, FLIP + 0.1, whoosh(CATCH - FLIP - 0.1, 300, 3000, 0.8), 0.08, -0.2)
 put(sfx, RISE + 0.05, rustle(0.35), 0.06, -0.2)
 put(sfx, CATCH, slap(), 0.24, -0.2); put(sfx, CATCH + 0.01, impact(0.5), 0.12)
 put(sfx, CATCH + 0.05, crowd_gasp(0.45), 0.1)
-# the cane comes out at her; the hall turns and gasps
 put(sfx, PNT - 0.1, whoosh(0.35, 300, 3000, 0.7), 0.08, 0.2)
-put(sfx, PNT + 0.1, sting((76, 83, 88), 52), 0.13)
-put(sfx, GASP - 0.1, crowd_gasp(0.55), 0.14)
-put(sfx, GASP + 0.4, oooh(1.4, 190), 0.06)
+put(sfx, MADAM - 0.05, lamp_clunk(), 0.12, -0.3)                         # the follow spot swings
+put(sfx, MADAM + 0.1, sting((76, 83, 88), 52), 0.12)
+put(sfx, MADAM + 0.2, crowd_gasp(0.55), 0.12); put(sfx, MADAM + 0.6, oooh(1.4, 190), 0.05)
+put(music, MADAM, pad([mtof(40), mtof(46), mtof(52)], HOOK - MADAM + 0.3, 0.3, 0.2), 0.08)
+
+# ---- the haul: the cane hooks her cuff; a tug; out it all comes, clattering into the lady's lap; a dove; the house laughs
+put(sfx, HOOK - 0.02, wood(1100), 0.12, -0.2)
+put(sfx, TUG, whoosh(0.25, 400, 4000, 0.8), 0.08, -0.2)
+items = ['watch', 'watch', 'pearls', 'purse', 'watch', 'case']
+for k, it in enumerate(items):
+    tl_ = SPILL0 + k * SPILL_DT + 0.42
+    if it == 'watch': put(sfx, tl_, clink(rng.uniform(2600, 3200)), 0.1, -0.2); put(sfx, tl_ + 0.05, click(3600, 0.02), 0.05, -0.2)
+    elif it == 'pearls': tinkles(tl_ - 0.05, 12, 0.35, 0.05, -0.2)
+    elif it == 'purse': put(sfx, tl_, thump(170, 0.08), 0.12, -0.2)
+    else: put(sfx, tl_, clang(1800), 0.05, -0.2)
+    put(sfx, SPILL0 + k * SPILL_DT, pop(500 + 90 * k, 900 + 120 * k, 0.06), 0.05, -0.2)        # each one out of the sleeve, a step higher
+put(sfx, DOVE0, flutter(1.4), 0.14, -0.1); put(sfx, DOVE0 + 0.05, chirp(1800, 2600, 0.12), 0.03, -0.1)
+laughter(DOVE0 + 0.15, HATFLICK + 0.5, 0.045)
+
+# ---- the magician tiptoes for the wings (pizzicato); the coin, flicked without a look; the hat; the curtain
+for k, tb in enumerate(np.arange(TIPTOE0 + 0.3, BONK - 0.05, (BONK - TIPTOE0 - 0.25) / 9)):
+    put(music, tb, piano(mtof([60, 64, 67, 64, 62, 65, 69, 65, 64][k % 9]), 0.15, 0.75), 0.2, 0.2)
+put(sfx, HATFLICK - 0.02, coin_flick(), 0.14, -0.1)
+put(sfx, HATFLICK + 0.05, whoosh(HATHIT - HATFLICK - 0.05, 500, 5000, 0.85), 0.06, 0.1)
+put(sfx, HATHIT, hat_tonk(), 0.2, 0.25); put(sfx, HATHIT + 0.05, slide(0.2, up=False), 0.05, 0.25)
+put(sfx, RETURN - 0.02, slap(), 0.1, -0.15)
+put(sfx, BONK, curtain_flump(), 0.22, 0.35); put(sfx, BONK + 0.05, boing(140, 0.5), 0.05, 0.35)
+laughter(BONK + 0.1, DOES + 0.6, 0.06, n=18)
+applause(BONK + 0.3, DOES + 0.4, 0.02, n=16)
+
 # Holmes's point: his digit flips to 2
 put(sfx, POINTT - 0.02, pop(800, 1600, 0.07), 0.12); put(sfx, POINTT, sting((77, 84, 89), 53), 0.12)
-put(sfx, FOUND + 0.15, sad_chirp(), 0.04, 0.25)
-# coin over the knuckles
-for k, tb in enumerate(np.arange(USING + 0.05, POINTT + 0.1, 1 / 2.4)): put(sfx, tb, clink(rng.uniform(3600, 4200)), 0.025, -0.15)
-put(sfx, SODID + 0.1, sparkle(), 0.06)
+put(sfx, WAS + 0.6, sad_chirp(), 0.04, 0.25)
+for k, tb in enumerate(np.arange(EVERY + 0.05, DONT - 0.3, 1 / 2.4)): put(sfx, tb, clink(rng.uniform(3600, 4200)), 0.025, -0.15)
 
-# ---- the end. "Don't watch the coin." a riser; the flick; the coin rings up out of frame and on into the open,
-# where Bellamy is about to say "Watch the coin!": the bed's tail folds onto its start, so the loop has no seam
+# ---- the end. "Now. Don't watch the coin." a riser; the flick; the coin rings up out of frame and on into the open,
+# where the drum is already rolling under "Watch the coin!": the bed's tail folds onto its start, so the loop has no seam
 put(sfx, DONT + 0.1, vertigo(FLICK - DONT - 0.1), 0.05)
 put(sfx, FLICK - 0.02, coin_flick(), 0.2, 0.05)
 put(sfx, FLICK + 0.02, whoosh(DUR - FLICK + 0.3, 400, 6000, 0.85), 0.1)
-roll_var(DUR - 0.3, DUR - 0.01, 0.05, 0.05, 0.05, swell=True)          # the roll picks up under the cut and runs on into the open
+roll_var(DUR - 0.3, DUR - 0.01, 0.05, 0.05, 0.05, swell=True)
 
 # Iris: a chirp before each line; a blip as each readout types
 for c in TL['chunks']:

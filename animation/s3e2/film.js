@@ -532,7 +532,7 @@ const SHOTS = [
   [REPLAY0, { eye: near(BLH, [0.3, -0.3, -0.95]), look: near(BLH, [0.0, -0.03, 0]), fov: 16, ap: 1.2 }, { eye: near(BLH, [0.28, -0.28, -0.88]), look: near(BLH, [0.0, -0.03, 0]), fov: 15.5, ap: 1.2 }],
   [SLOW, ...LENS_ECU],
   // "Hmm.": his eyes along the row (from his right, so we see them go)
-  [MM, { eye: [-1.5, 1.47, -0.15], look: [-0.95, 1.2, -0.98], fov: 40, ap: 1.0 }, { eye: [-1.47, 1.47, -0.2], look: [-0.95, 1.2, -0.98], fov: 38, ap: 1.0 }],
+  [MM, { eye: [-1.58, 1.5, -0.08], look: [-0.95, 1.25, -0.98], fov: 42, ap: 1.0 }, { eye: [-1.55, 1.5, -0.13], look: [-0.95, 1.25, -0.98], fov: 40, ap: 1.0 }],
   // "Once more!": the other shoulder; behind the lady, the purse string goes
   [ONCE, ...OTS_B],
   [AGAIN, ...LENS_ECU],
