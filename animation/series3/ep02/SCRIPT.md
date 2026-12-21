@@ -1,124 +1,115 @@
-# Holmes vs. The Machine, Round 2: Watch the Coin
+# Holmes vs. The Machine, Round 2: Watch the Coin (v2)
 
-About 60 seconds, built to loop. Four voices:
+About 60 seconds, built to loop. v2 replaces the first draft: fewer words, the trick and the theft shown rather than
+explained, and a payoff you can see.
+
+Four voices, the narrator only in the opening:
 
 - **The narrator and Holmes:** the series voice (am_michael, 1.15).
-- **Iris, the machine:** af_heart, 1.12, the same faint sheen as Round 1.
+- **Iris, the machine:** af_heart, 1.12, the same faint sheen as Round 1. She whispers from the lens on his lapel.
 - **The Great Bellamy, a stage magician:** a big theatrical British voice (bm_george, about 1.05). He is invented;
   not based on any real performer.
 
-Every Iris line is also typed on screen in her HUD. The film will live in `s3e2/`.
+The film will live in `s3e2/`.
 
-**The idea.** Iris has had an upgrade: she can replay anything in slow motion, frame by frame. Holmes takes her to a
-music hall, where a magician makes a gold coin vanish. Iris catches the trick and takes her first point. But a magic
-show is the best cover in London for a pickpocket. While the whole hall watches the coin, the magician's assistant is
-working the front row. Iris watched exactly where she was told to look. Holmes watched everything else.
-
-**The rewatch.** The cold open freezes on a wide of the audience and dares the viewer to find the theft. The theft is
-really in that frame: small, but findable. The ending loops straight back to it.
+**The idea.** Holmes takes Iris, freshly upgraded with slow-motion replay, to a music hall. They make a bet: who
+cracks the magician's trick first. Iris wins it. But the trick was never the point. While the whole hall watches the
+coin, the magician's assistant is robbing the front row, and she is doing it in plain sight, in the background of
+every shot of the trick. On a second watch, the viewer can catch her every time.
 
 ## Script
 
 | Time | Who | Line | Picture |
 | --- | --- | --- | --- |
-| 0–1 s | Bellamy | Watch the coin! | A gold coin drops into a gloved palm. The magician flips it up into the stage light. |
-| 1–3 s | Narrator | Everyone in this hall is watching this coin. | Slow motion: the coin turning in the light. Freeze. A yellow circle: THE COIN. |
-| 3–6 s | Narrator | And someone in this picture is being robbed. Right now. | Still frozen: a hard cut to the wide from the stage, every face in the hall turned up to the coin. No circle. A small pill at the bottom: FIND IT. |
-| 6–8 s | Narrator | Find it before Sherlock does. | The frozen wide holds. A clock ticks once. Unfreeze. |
-| 8–11 s | Narrator | Round two. Sherlock Holmes and his AI go to the theatre. | Holmes in the front stalls, bored, chin on his cane. The lens on his lapel wakes. The top bar drops in: HOLMES 1 vs. 0 THE MACHINE. |
-| 11–13 s | Iris | I've been upgraded, Sherlock. I see a thousand frames a second. | The lens close-up. Her HUD: IRIS · SLOW-MO ENABLED. |
-| 13–14 s | Holmes | Lucky you. | Holmes, eyes still on the stage. A small wave of his free hand. |
-| 14–17 s | Bellamy | The coin is in my hand. And now... it's gone! | On stage: his hand closes, opens, empty. The hall gasps and claps. |
-| 17–20 s | Iris | Replaying. Slowly. | Iris's view: the frame goes blue-grey, a scrub bar along the bottom. In slow motion the coin slides off his palm and up his left sleeve. Brackets snap round the cuff. |
-| 20–21 s | Iris | Left sleeve. Point to me. | The top bar flips: HOLMES 1 vs. 1 THE MACHINE. A chirp. |
-| 21–23 s | Holmes | Correct. Well done. You watched the coin. | Holmes nods slowly, then turns his head away from the stage, toward the seats. |
-| 23–25 s | Bellamy | Once more! Watch closely! | The magician spreads his arms. The coin reappears. |
-| 25–28 s | Iris | He has repeated the trick three times. Showmanship. | Her HUD counts: REPEATS 3. RELEVANCE: LOW. |
-| 28–30 s | Holmes | Stalling. He's waiting for someone to finish. | Holmes leans in, a finger up. |
-| 30–31 s | Holmes | Three things. | His hand opens, three fingers. |
-| 31–33 s | Holmes | An empty watch chain. | Hard cut: a gentleman in the front row, a gold chain across his waistcoat with nothing on the end. CLUE 1 OF 3. Stamp: EMPTY. |
-| 33–35 s | Holmes | A purse string, cut clean. | Hard cut: a lady's purse on her lap, its cord hanging in two. CLUE 2 OF 3. Stamp: CUT. |
-| 35–38 s | Holmes | And the only face in this room not looking at the stage. | Hard cut: the wide from the stage again. Every head up toward the coin, except one: the assistant in red, at the end of the second row, looking down at a gentleman's coat. CLUE 3 OF 3. Stamp: LOOKING AWAY. |
-| 38–40 s | Iris | The assistant? Unlikely. She is smiling. | Iris brackets the assistant: SMILE DETECTED · THREAT: LOW. |
-| 40–41 s | Holmes | That's her job. | Holmes, dry, one eyebrow up. |
-| 41–43 s | Bellamy | And for my final trick... | The magician flips the coin high, out over the front row, toward a volunteer's top hat. |
-| 43–45 s | | | Holmes stands and snatches the coin out of the air, one-handed. Every head in the hall turns from the stage to him. |
-| 45–47 s | Holmes | Now everyone's watching you. | Holmes, coin in his fist, points his cane down the row. The whole hall's eyes follow the cane: the assistant, frozen, her hand in a gentleman's pocket, a gold watch dangling from her fingers. A gasp. |
-| 47–49 s | Iris | You used his own trick. | The lens, a slow pulse. |
-| 49–50 s | Holmes | He was using it on you. | Holmes sits, flips the coin across his knuckles. |
-| 50–52 s | Iris | Point to you. | The top bar flips: HOLMES 2 vs. 1 THE MACHINE. |
-| 52–54 s | Iris | But I found the coin. | The lens, a little sulky: the iris narrows. |
-| 54–55 s | Holmes | So did I. | He holds it up between two fingers. |
-| 55–59 s | Holmes | Now. Don't watch the coin. | Holmes, straight down the lens, the coin by his face. He flicks it up. The camera tilts with it into the stage light. White. The coin falls into the magician's gloved palm: the opening frame. The film loops to "Watch the coin!" |
+| **The opening** | | | |
+| 0–2 s | Bellamy | Watch the coin! | Big and close: a gold coin drops into a white-gloved palm. The magician holds it up to the hall, then flips it high into the spotlight. |
+| 2–5 s | Narrator | Everyone in this hall is watching this coin. | Slow motion: the coin turning in the light. A wide over the magician's shoulder: every face in the stalls tilted up, following it. A yellow ring: THE COIN. |
+| 5–6 s | Narrator | Except one. | The coin, still turning slowly in the air. |
+| 6–8 s | | | Real speed, a hard cut: Holmes vaults up out of the front row and snatches the coin out of the air, one-handed. The drum roll stops dead. The whole hall gasps. He swings his cane out and points it into the crowd. |
+| 8–10 s | Iris | Sherlock. Sit down. Everyone is staring. | FREEZE on Holmes mid-point, coin in his fist. Text across the top: *Why did Sherlock just ruin the magic show?* |
+| 10–11 s | | | A record scratch. The picture rewinds. Tag: *30 seconds earlier.* |
+| **The bet** | | | |
+| 11–14 s | Bellamy | Ladies and gentlemen! Keep your eyes on the coin! | The magician's hands, big: the coin walking across his gloved knuckles. The piano strikes up. |
+| 14–17 s | Iris | A thousand frames a second, Sherlock. I'll crack his trick before you do. | Holmes, slumped in the front row, chin on his cane. The lens on his lapel glows. Her HUD: *SLOW-MO: ON*. |
+| 17–18 s | Holmes | You're on. | He doesn't even look up. Top bar drops in: HOLMES 1 vs. 0 THE MACHINE. |
+| **The vanish** (theft 1) | | | |
+| 18–22 s | Bellamy | The coin is in my hand. And now... it's gone! | Over the magician's shoulder, the hall behind him. His hand closes, opens, empty. "Ooooh!" Applause. **In the background, clear and lit, the assistant in red leans over a gentleman in the front row and lifts the gold watch off his chain.** One clean second, readable on a phone. |
+| 22–25 s | Iris | Replaying. Up his left sleeve. Point to me. | Iris's view: blue-grey, a scrub bar. In slow motion the coin slides up his cuff. Brackets snap round it. The top bar flips: 1 vs. 1. |
+| 25–26 s | Iris | Too slow, Sherlock. | The lens gives a smug little blink. |
+| 26–27 s | Holmes | Mm. | Holmes is not looking at the stage. His eyes slide sideways, along the row. |
+| **Once more** (theft 2) | | | |
+| 27–30 s | Bellamy | Once more! Watch closely! | The trick again, from a new angle over his shoulder. **Behind him: the assistant, two seats along, snips a lady's purse string with tiny scissors and the purse drops into her glove.** |
+| 30–32 s | Iris | Why is he doing the same trick again? | The lens tilts, puzzled. |
+| 32–34 s | Holmes | Because you're still watching. | Holmes, dry, finally turning his head toward the stage. |
+| **The final trick** (theft 3, and the catch) | | | |
+| 34–37 s | Bellamy | And for my final trick! | Drum roll. The coin flies high into the spotlight. **Behind him: the assistant's hand reaches for a lady's pearl necklace.** This is the opening shot again, from the other side. |
+| 37–39 s | | | The snatch, in real time this time: Holmes up, coin caught, drum roll dead, the gasp. His cane swings out and points. |
+| 39–41 s | Holmes | Madam. Your sleeve. | The spotlight operator, flustered, swings the beam off the stage and follows the cane. It lands on the assistant, frozen mid-reach, pearls in her fingers. Every head in the hall turns to her. |
+| **The payoff** | | | |
+| 41–45 s | | | She smiles and shakes her head. Holmes hooks her cuff with the crook of his cane and tugs. Out of her sleeve pour: the gold watch, a second watch, a third, the purse, a silver cigarette case, the pearls, and finally a white dove, which flaps off over the stalls. Each lands with a clink. The gasp turns into laughter. The gentleman pats his empty waistcoat. |
+| 45–47 s | | | On stage, the Great Bellamy is tiptoeing toward the wings. Without looking, Holmes flicks the coin. It pings off the magician's top hat, the hat drops over his eyes, and he walks straight into the curtain. |
+| 47–49 s | Holmes | He does the trick. She does the stealing. | Holmes sits back down and straightens his coat. Top bar: HOLMES 2 vs. 1 THE MACHINE. |
+| 49–51 s | Iris | I was watching the coin. | The lens, sulky: the iris narrows. |
+| 51–53 s | Holmes | Everyone was. That's the trick. | Holmes catches the coin as it rolls back to him off the stage. |
+| **The loop** | | | |
+| 53–57 s | Holmes | Now. Don't watch the coin. | Holmes, straight down the lens, the coin by his face. He flicks it up into the spotlight. White. |
+| 57–58 s | | | The coin falls into the magician's white glove: the opening frame. It loops to "Watch the coin!" |
 
-## How the loop works
+About 17 spoken lines, most of them very short. The first draft had 28.
 
-- **The words:** Holmes's last line, "Don't watch the coin.", runs straight into the magician's first: "Watch the
-  coin!"
-- **The picture:** the coin Holmes flicks up into the light is the coin that drops into the magician's palm in the
-  first frame.
-- **The rewatch:** the second time through, the viewer knows to look away from the coin. The freeze at 3–6 s really
-  shows the assistant's hand going into a coat pocket at the end of the second row.
+## Why this version works better
+
+- **The magician's opening stays.** "Watch the coin!" and "Everyone in this hall is watching this coin." pull the
+  viewer's eye exactly where the magician wants it. That is the trap, and the viewer falls into it too.
+- **Then the hook.** "Except one." Holmes ruins the show, and the freeze asks a question nobody can answer yet: *why
+  did Sherlock just ruin the magic show?*
+- **The theft is shown, not listed.** No "three things", no clue stamps. The assistant robs three people in the
+  background of the magician's three big shots. First time through, almost nobody sees her, because they are watching
+  the coin. Second time through, she is impossible to miss. That is the rewatch.
+- **Stakes.** Iris and Holmes have a bet. She wins the trick, gloats, and loses the round.
+- **A payoff you can see.** The sleeve full of watches and a dove, and the magician walking into the curtain. Funny,
+  and it answers the opening question with a picture rather than a speech.
+- **The loop.** "Don't watch the coin." runs into "Watch the coin!", and the coin Holmes flicks up is the coin that
+  drops into the glove.
 
 ## The score
 
-The series count carries over from Round 1.
+The series count carries over from Round 1: HOLMES 1 vs. 0 at the start, Iris takes the trick for 1–1, Holmes takes
+the round 2–1. The score lives in the top bar only. No next-round line.
 
-- It starts at HOLMES 1 vs. 0 THE MACHINE.
-- Iris takes her first point on the coin, making it 1–1. That is her first point of the series.
-- Holmes takes the round, making it 2–1.
+## On screen
 
-The score lives in the top bar only. There is no scoreboard card and no next-round line.
+- Very little text: the hook question during the freeze, *30 seconds earlier*, the score bar, small Iris HUD tags.
+- No text over any face. Sentence case throughout.
+- Calm camera: held frames and slow push-ins. The fast moves (the snatch, the sleeve spill, the hat gag) are in the
+  action, not the camera.
+- The three theft moments are staged in the lit background of the magician's shots, big enough to read on a phone.
 
-## Holmes's hands and face
+## Sound
 
-This round leans on the v3 rig: lip sync from his voice, brow lifts on stressed words, and his talking hand.
+- The opening: drum roll, the coin's ring, a slow-motion swell, then the drum stopping dead and the whole hall's gasp.
+  A record scratch into the rewind.
+- The hall: a jaunty music-hall piano, "ooh"s and applause on each vanish.
+- Iris's replay: a tape slow-down, a soft blip as the brackets snap.
+- The payoff: a cascade of clinks as the sleeve empties, a dove's wing flutter, laughter; a soft "ping" and a muffled
+  thump for the hat and the curtain.
+- The end: a riser under "Don't watch the coin", the coin's ring carrying into the opening so the loop has no seam.
+- No insects, hiss or buzzing. The voices sit clearly above the bed.
 
-- A lazy wave on "Lucky you."
-- A finger up on "Stalling."
-- Three fingers on "Three things."
-- The one-handed catch: the big physical beat.
-- The cane point down the row.
-- The coin walked across his knuckles.
-- The flick to camera.
+## What changes in the build
+
+The music hall, the cast and the score from the first build carry over. New:
+
+- **Shots over the magician's shoulder,** looking out at the stalls, so the assistant is in the background of the
+  trick.
+- **The assistant's three lifts:** the watch off the chain, the purse string snipped, the reach for the pearls.
+- **Holmes's vault and snatch,** and the spotlight swinging off the stage onto the assistant.
+- **The sleeve spill:** three watches, a purse, a cigarette case, pearls, a dove.
+- **The hat gag:** the coin off Bellamy's top hat, the hat over his eyes, the walk into the curtain.
+- **New voice lines** for all four voices, and the bed re-cut to the new timing.
 
 ## Notes
 
-- **The hook:** a coin in slow motion, a freeze, and a dare: "Find it before Sherlock does." The question it plants
-  is "where?", and the answer is in the frame the whole time.
-- **The duel is closer this time.** Iris is right about the trick and gets a real point. She loses the round because
-  she looked where the magician told everyone to look, which is the whole theme: watch what nobody else is watching.
-- **Iris is fictional.** She is not ChatGPT or any real product, and the film makes no claims about real AI tools.
-  "A thousand frames a second" is her own boast, not a real-world figure.
-- **On screen:**
-  - No text over a face.
-  - A calm camera: held frames and slow push-ins. The only fast moves are the coin flips and the catch, and those are
-    in the action, not the camera.
-  - All captions in sentence case.
-- **Sound:**
-  - The cold open: a music-hall drum roll that slows into the freeze, a shutter and bass hit on the freeze, and a
-    single clock tick before the unfreeze.
-  - The hall: a light, tinkly vaudeville piano in the background, with crowd murmur, gasps and applause on the
-    vanish.
-  - Iris's replay: a tape slow-down whoosh, then a hum under the slow motion.
-  - The clues: a stamp on each.
-  - The catch: the drum roll cuts dead, then the whole hall's gasp.
-  - The end: a riser under "Don't watch the coin", and the coin's ring carries into the opening drum roll so the
-    sound has no seam.
-  - No insects or hiss. The voices sit clearly above the bed.
-
-## What has to be built
-
-- **A music-hall set:**
-  - a stage with a red curtain, footlights and one hard spotlight;
-  - four or five rows of stalls;
-  - gas lamps on the walls.
-- **New characters:**
-  - The Great Bellamy: tailcoat, gloves, waxed moustache.
-  - The assistant: red dress, feathers in her hair, gloves.
-  - The gentleman with the empty chain.
-  - The lady with the cut purse.
-  - Holmes, seated front stalls with his cane.
-  - About twelve simple audience figures whose heads can all turn together.
-- **Props:** the gold coin, the pocket watch (reuse Round 1's), a purse with a cut cord, and a top hat.
-- **Iris's replay look:** reuse Round 1's time-warp (`storyT`), with her HUD, a scrub bar and a blue-grey grade.
+- **Iris is fictional.** She is not ChatGPT or any real product. "A thousand frames a second" is her own boast, not a
+  real-world figure.
+- **Holmes is public domain.** No elements from any modern screen adaptation.
