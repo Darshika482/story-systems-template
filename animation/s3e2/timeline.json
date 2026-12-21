@@ -1,0 +1,901 @@
+{
+ "duration": 58.3,
+ "chunks": [
+  {
+   "key": "watch",
+   "who": "bellamy",
+   "text": "Watch the coin!",
+   "start": 1.0,
+   "end": 2.044,
+   "words": [
+    {
+     "w": "Watch",
+     "t": 1.0
+    },
+    {
+     "w": "the",
+     "t": 1.369
+    },
+    {
+     "w": "coin!",
+     "t": 1.675
+    }
+   ]
+  },
+  {
+   "key": "cold1",
+   "who": "narrator",
+   "text": "Everyone in this hall is watching this coin.",
+   "start": 2.294,
+   "end": 4.256,
+   "words": [
+    {
+     "w": "Everyone",
+     "t": 2.294
+    },
+    {
+     "w": "in",
+     "t": 2.792
+    },
+    {
+     "w": "this",
+     "t": 2.946
+    },
+    {
+     "w": "hall",
+     "t": 3.135
+    },
+    {
+     "w": "is",
+     "t": 3.325
+    },
+    {
+     "w": "watching",
+     "t": 3.479
+    },
+    {
+     "w": "this",
+     "t": 3.858
+    },
+    {
+     "w": "coin.",
+     "t": 4.048
+    }
+   ]
+  },
+  {
+   "key": "cold2",
+   "who": "narrator",
+   "text": "And someone in this picture is being robbed. Right now.",
+   "start": 4.606,
+   "end": 7.456,
+   "words": [
+    {
+     "w": "And",
+     "t": 4.606
+    },
+    {
+     "w": "someone",
+     "t": 4.813
+    },
+    {
+     "w": "in",
+     "t": 5.25
+    },
+    {
+     "w": "this",
+     "t": 5.436
+    },
+    {
+     "w": "picture",
+     "t": 5.665
+    },
+    {
+     "w": "is",
+     "t": 6.102
+    },
+    {
+     "w": "being",
+     "t": 6.288
+    },
+    {
+     "w": "robbed.",
+     "t": 6.539
+    },
+    {
+     "w": "Right",
+     "t": 6.976
+    },
+    {
+     "w": "now.",
+     "t": 7.227
+    }
+   ]
+  },
+  {
+   "key": "dare",
+   "who": "narrator",
+   "text": "Find it before Sherlock does.",
+   "start": 7.806,
+   "end": 9.3,
+   "words": [
+    {
+     "w": "Find",
+     "t": 7.806
+    },
+    {
+     "w": "it",
+     "t": 8.028
+    },
+    {
+     "w": "before",
+     "t": 8.209
+    },
+    {
+     "w": "Sherlock",
+     "t": 8.612
+    },
+    {
+     "w": "does.",
+     "t": 9.057
+    }
+   ]
+  },
+  {
+   "key": "intro",
+   "who": "narrator",
+   "text": "Round two. Sherlock Holmes and his AI go to the theatre.",
+   "start": 10.0,
+   "end": 13.138,
+   "words": [
+    {
+     "w": "Round",
+     "t": 10.0
+    },
+    {
+     "w": "two.",
+     "t": 10.276
+    },
+    {
+     "w": "Sherlock",
+     "t": 10.528
+    },
+    {
+     "w": "Holmes",
+     "t": 11.033
+    },
+    {
+     "w": "and",
+     "t": 11.49
+    },
+    {
+     "w": "his",
+     "t": 11.719
+    },
+    {
+     "w": "AI",
+     "t": 11.947
+    },
+    {
+     "w": "go",
+     "t": 12.152
+    },
+    {
+     "w": "to",
+     "t": 12.357
+    },
+    {
+     "w": "the",
+     "t": 12.562
+    },
+    {
+     "w": "theatre.",
+     "t": 12.791
+    }
+   ]
+  },
+  {
+   "key": "upg",
+   "who": "iris",
+   "text": "I've been upgraded, Sherlock. I see a thousand frames a second.",
+   "start": 13.438,
+   "end": 16.599,
+   "words": [
+    {
+     "w": "I've",
+     "t": 13.438
+    },
+    {
+     "w": "been",
+     "t": 13.636
+    },
+    {
+     "w": "upgraded,",
+     "t": 13.834
+    },
+    {
+     "w": "Sherlock.",
+     "t": 14.446
+    },
+    {
+     "w": "I",
+     "t": 14.861
+    },
+    {
+     "w": "see",
+     "t": 15.003
+    },
+    {
+     "w": "a",
+     "t": 15.182
+    },
+    {
+     "w": "thousand",
+     "t": 15.325
+    },
+    {
+     "w": "frames",
+     "t": 15.721
+    },
+    {
+     "w": "a",
+     "t": 16.079
+    },
+    {
+     "w": "second.",
+     "t": 16.222
+    }
+   ]
+  },
+  {
+   "key": "lucky",
+   "who": "holmes",
+   "text": "Lucky you.",
+   "start": 16.849,
+   "end": 17.492,
+   "words": [
+    {
+     "w": "Lucky",
+     "t": 16.849
+    },
+    {
+     "w": "you.",
+     "t": 17.255
+    }
+   ]
+  },
+  {
+   "key": "gone",
+   "who": "bellamy",
+   "text": "The coin is in my hand. And now... it's gone!",
+   "start": 17.842,
+   "end": 20.874,
+   "words": [
+    {
+     "w": "The",
+     "t": 17.842
+    },
+    {
+     "w": "coin",
+     "t": 18.127
+    },
+    {
+     "w": "is",
+     "t": 18.442
+    },
+    {
+     "w": "in",
+     "t": 18.698
+    },
+    {
+     "w": "my",
+     "t": 18.954
+    },
+    {
+     "w": "hand.",
+     "t": 19.21
+    },
+    {
+     "w": "And",
+     "t": 19.555
+    },
+    {
+     "w": "now...",
+     "t": 19.84
+    },
+    {
+     "w": "it's",
+     "t": 20.214
+    },
+    {
+     "w": "gone!",
+     "t": 20.529
+    }
+   ]
+  },
+  {
+   "key": "replay",
+   "who": "iris",
+   "text": "Replaying. Slowly.",
+   "start": 21.324,
+   "end": 22.354,
+   "words": [
+    {
+     "w": "Replaying.",
+     "t": 21.324
+    },
+    {
+     "w": "Slowly.",
+     "t": 21.874
+    }
+   ]
+  },
+  {
+   "key": "sleeve",
+   "who": "iris",
+   "text": "Left sleeve. Point to me.",
+   "start": 23.354,
+   "end": 24.766,
+   "words": [
+    {
+     "w": "Left",
+     "t": 23.354
+    },
+    {
+     "w": "sleeve.",
+     "t": 23.631
+    },
+    {
+     "w": "Point",
+     "t": 23.986
+    },
+    {
+     "w": "to",
+     "t": 24.29
+    },
+    {
+     "w": "me.",
+     "t": 24.515
+    }
+   ]
+  },
+  {
+   "key": "correct",
+   "who": "holmes",
+   "text": "Correct. Well done. You watched the coin.",
+   "start": 25.116,
+   "end": 26.964,
+   "words": [
+    {
+     "w": "Correct.",
+     "t": 25.116
+    },
+    {
+     "w": "Well",
+     "t": 25.531
+    },
+    {
+     "w": "done.",
+     "t": 25.739
+    },
+    {
+     "w": "You",
+     "t": 25.966
+    },
+    {
+     "w": "watched",
+     "t": 26.154
+    },
+    {
+     "w": "the",
+     "t": 26.549
+    },
+    {
+     "w": "coin.",
+     "t": 26.738
+    }
+   ]
+  },
+  {
+   "key": "once",
+   "who": "bellamy",
+   "text": "Once more! Watch closely!",
+   "start": 27.264,
+   "end": 28.96,
+   "words": [
+    {
+     "w": "Once",
+     "t": 27.264
+    },
+    {
+     "w": "more!",
+     "t": 27.556
+    },
+    {
+     "w": "Watch",
+     "t": 27.875
+    },
+    {
+     "w": "closely!",
+     "t": 28.194
+    }
+   ]
+  },
+  {
+   "key": "repeat",
+   "who": "iris",
+   "text": "He has repeated the trick three times. Showmanship.",
+   "start": 29.26,
+   "end": 31.665,
+   "words": [
+    {
+     "w": "He",
+     "t": 29.26
+    },
+    {
+     "w": "has",
+     "t": 29.42
+    },
+    {
+     "w": "repeated",
+     "t": 29.598
+    },
+    {
+     "w": "the",
+     "t": 30.113
+    },
+    {
+     "w": "trick",
+     "t": 30.291
+    },
+    {
+     "w": "three",
+     "t": 30.505
+    },
+    {
+     "w": "times.",
+     "t": 30.72
+    },
+    {
+     "w": "Showmanship.",
+     "t": 31.076
+    }
+   ]
+  },
+  {
+   "key": "stall",
+   "who": "holmes",
+   "text": "Stalling. He's waiting for someone to finish.",
+   "start": 31.915,
+   "end": 34.013,
+   "words": [
+    {
+     "w": "Stalling.",
+     "t": 31.915
+    },
+    {
+     "w": "He's",
+     "t": 32.332
+    },
+    {
+     "w": "waiting",
+     "t": 32.531
+    },
+    {
+     "w": "for",
+     "t": 32.911
+    },
+    {
+     "w": "someone",
+     "t": 33.092
+    },
+    {
+     "w": "to",
+     "t": 33.472
+    },
+    {
+     "w": "finish.",
+     "t": 33.633
+    }
+   ]
+  },
+  {
+   "key": "three",
+   "who": "holmes",
+   "text": "Three things.",
+   "start": 34.263,
+   "end": 34.968,
+   "words": [
+    {
+     "w": "Three",
+     "t": 34.263
+    },
+    {
+     "w": "things.",
+     "t": 34.588
+    }
+   ]
+  },
+  {
+   "key": "c1",
+   "who": "holmes",
+   "text": "An empty watch chain.",
+   "start": 35.168,
+   "end": 36.243,
+   "words": [
+    {
+     "w": "An",
+     "t": 35.168
+    },
+    {
+     "w": "empty",
+     "t": 35.349
+    },
+    {
+     "w": "watch",
+     "t": 35.733
+    },
+    {
+     "w": "chain.",
+     "t": 35.978
+    }
+   ]
+  },
+  {
+   "key": "c2",
+   "who": "holmes",
+   "text": "A purse string, cut clean.",
+   "start": 36.593,
+   "end": 37.904,
+   "words": [
+    {
+     "w": "A",
+     "t": 36.593
+    },
+    {
+     "w": "purse",
+     "t": 36.763
+    },
+    {
+     "w": "string,",
+     "t": 37.02
+    },
+    {
+     "w": "cut",
+     "t": 37.411
+    },
+    {
+     "w": "clean.",
+     "t": 37.624
+    }
+   ]
+  },
+  {
+   "key": "c3",
+   "who": "holmes",
+   "text": "And the only face in this room not looking at the stage.",
+   "start": 38.254,
+   "end": 41.048,
+   "words": [
+    {
+     "w": "And",
+     "t": 38.254
+    },
+    {
+     "w": "the",
+     "t": 38.45
+    },
+    {
+     "w": "only",
+     "t": 38.645
+    },
+    {
+     "w": "face",
+     "t": 38.995
+    },
+    {
+     "w": "in",
+     "t": 39.21
+    },
+    {
+     "w": "this",
+     "t": 39.385
+    },
+    {
+     "w": "room",
+     "t": 39.601
+    },
+    {
+     "w": "not",
+     "t": 39.816
+    },
+    {
+     "w": "looking",
+     "t": 40.012
+    },
+    {
+     "w": "at",
+     "t": 40.422
+    },
+    {
+     "w": "the",
+     "t": 40.597
+    },
+    {
+     "w": "stage.",
+     "t": 40.793
+    }
+   ]
+  },
+  {
+   "key": "smile",
+   "who": "iris",
+   "text": "The assistant? Unlikely. She is smiling.",
+   "start": 41.348,
+   "end": 43.564,
+   "words": [
+    {
+     "w": "The",
+     "t": 41.348
+    },
+    {
+     "w": "assistant?",
+     "t": 41.535
+    },
+    {
+     "w": "Unlikely.",
+     "t": 42.112
+    },
+    {
+     "w": "She",
+     "t": 42.799
+    },
+    {
+     "w": "is",
+     "t": 42.986
+    },
+    {
+     "w": "smiling.",
+     "t": 43.153
+    }
+   ]
+  },
+  {
+   "key": "job",
+   "who": "holmes",
+   "text": "That's her job.",
+   "start": 43.764,
+   "end": 44.536,
+   "words": [
+    {
+     "w": "That's",
+     "t": 43.764
+    },
+    {
+     "w": "her",
+     "t": 44.06
+    },
+    {
+     "w": "job.",
+     "t": 44.286
+    }
+   ]
+  },
+  {
+   "key": "final",
+   "who": "bellamy",
+   "text": "And for my final trick!",
+   "start": 44.886,
+   "end": 46.298,
+   "words": [
+    {
+     "w": "And",
+     "t": 44.886
+    },
+    {
+     "w": "for",
+     "t": 45.117
+    },
+    {
+     "w": "my",
+     "t": 45.349
+    },
+    {
+     "w": "final",
+     "t": 45.556
+    },
+    {
+     "w": "trick!",
+     "t": 45.995
+    }
+   ]
+  },
+  {
+   "key": "everyone",
+   "who": "holmes",
+   "text": "Now everyone's watching you.",
+   "start": 48.198,
+   "end": 49.48,
+   "words": [
+    {
+     "w": "Now",
+     "t": 48.198
+    },
+    {
+     "w": "everyone's",
+     "t": 48.356
+    },
+    {
+     "w": "watching",
+     "t": 48.956
+    },
+    {
+     "w": "you.",
+     "t": 49.305
+    }
+   ]
+  },
+  {
+   "key": "used",
+   "who": "iris",
+   "text": "You used his own trick.",
+   "start": 50.48,
+   "end": 51.543,
+   "words": [
+    {
+     "w": "You",
+     "t": 50.48
+    },
+    {
+     "w": "used",
+     "t": 50.654
+    },
+    {
+     "w": "his",
+     "t": 50.966
+    },
+    {
+     "w": "own",
+     "t": 51.141
+    },
+    {
+     "w": "trick.",
+     "t": 51.315
+    }
+   ]
+  },
+  {
+   "key": "using",
+   "who": "holmes",
+   "text": "He was using it on you.",
+   "start": 51.743,
+   "end": 52.875,
+   "words": [
+    {
+     "w": "He",
+     "t": 51.743
+    },
+    {
+     "w": "was",
+     "t": 51.895
+    },
+    {
+     "w": "using",
+     "t": 52.064
+    },
+    {
+     "w": "it",
+     "t": 52.385
+    },
+    {
+     "w": "on",
+     "t": 52.536
+    },
+    {
+     "w": "you.",
+     "t": 52.688
+    }
+   ]
+  },
+  {
+   "key": "point",
+   "who": "iris",
+   "text": "Point to you.",
+   "start": 53.225,
+   "end": 53.846,
+   "words": [
+    {
+     "w": "Point",
+     "t": 53.225
+    },
+    {
+     "w": "to",
+     "t": 53.459
+    },
+    {
+     "w": "you.",
+     "t": 53.632
+    }
+   ]
+  },
+  {
+   "key": "found",
+   "who": "iris",
+   "text": "But I found the coin.",
+   "start": 54.146,
+   "end": 55.092,
+   "words": [
+    {
+     "w": "But",
+     "t": 54.146
+    },
+    {
+     "w": "I",
+     "t": 54.328
+    },
+    {
+     "w": "found",
+     "t": 54.472
+    },
+    {
+     "w": "the",
+     "t": 54.691
+    },
+    {
+     "w": "coin.",
+     "t": 54.873
+    }
+   ]
+  },
+  {
+   "key": "sodid",
+   "who": "holmes",
+   "text": "So did I.",
+   "start": 55.292,
+   "end": 55.991,
+   "words": [
+    {
+     "w": "So",
+     "t": 55.292
+    },
+    {
+     "w": "did",
+     "t": 55.517
+    },
+    {
+     "w": "I.",
+     "t": 55.767
+    }
+   ]
+  },
+  {
+   "key": "dont",
+   "who": "holmes",
+   "text": "Now. Don't watch the coin.",
+   "start": 56.441,
+   "end": 57.54,
+   "words": [
+    {
+     "w": "Now.",
+     "t": 56.441
+    },
+    {
+     "w": "Don't",
+     "t": 56.653
+    },
+    {
+     "w": "watch",
+     "t": 56.885
+    },
+    {
+     "w": "the",
+     "t": 57.117
+    },
+    {
+     "w": "coin.",
+     "t": 57.308
+    }
+   ]
+  }
+ ]
+}

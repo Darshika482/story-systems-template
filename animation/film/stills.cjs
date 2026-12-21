@@ -34,7 +34,7 @@ function serve() {
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(`  ${m.type()}: ${m.text()}`); });
   page.on('pageerror', (e) => console.log(`  pageerror: ${e.message}\n${e.stack}`));
   const t0 = Date.now();
-  await page.goto(`http://127.0.0.1:${server.address().port}/${film}/index.html?scale=${scale}`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/${film}/index.html?scale=${scale}${process.env.QX || ''}`);
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 300000 });
   console.log(`loaded in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   for (const t of times) {
