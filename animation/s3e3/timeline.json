@@ -1,0 +1,416 @@
+{
+ "duration": 39.833,
+ "chunks": [
+  {
+   "key": "left0",
+   "who": "hacked",
+   "text": "Step left, Holmes.",
+   "start": 1.0,
+   "end": 2.115,
+   "words": [
+    {
+     "w": "Step",
+     "t": 1.0
+    },
+    {
+     "w": "left,",
+     "t": 1.255
+    },
+    {
+     "w": "Holmes.",
+     "t": 1.629
+    }
+   ]
+  },
+  {
+   "key": "kill",
+   "who": "narrator",
+   "text": "His own AI just tried to kill him.",
+   "start": 4.115,
+   "end": 5.905,
+   "words": [
+    {
+     "w": "His",
+     "t": 4.115
+    },
+    {
+     "w": "own",
+     "t": 4.331
+    },
+    {
+     "w": "AI",
+     "t": 4.546
+    },
+    {
+     "w": "just",
+     "t": 4.739
+    },
+    {
+     "w": "tried",
+     "t": 4.977
+    },
+    {
+     "w": "to",
+     "t": 5.237
+    },
+    {
+     "w": "kill",
+     "t": 5.43
+    },
+    {
+     "w": "him.",
+     "t": 5.667
+    }
+   ]
+  },
+  {
+   "key": "tracks",
+   "who": "iris",
+   "text": "Two men. Fresh footprints. They went left, Sherlock.",
+   "start": 7.605,
+   "end": 10.242,
+   "words": [
+    {
+     "w": "Two",
+     "t": 7.605
+    },
+    {
+     "w": "men.",
+     "t": 7.825
+    },
+    {
+     "w": "Fresh",
+     "t": 8.068
+    },
+    {
+     "w": "footprints.",
+     "t": 8.334
+    },
+    {
+     "w": "They",
+     "t": 8.889
+    },
+    {
+     "w": "went",
+     "t": 9.133
+    },
+    {
+     "w": "left,",
+     "t": 9.376
+    },
+    {
+     "w": "Sherlock.",
+     "t": 9.733
+    }
+   ]
+  },
+  {
+   "key": "good",
+   "who": "holmes",
+   "text": "Good.",
+   "start": 10.542,
+   "end": 10.985,
+   "words": [
+    {
+     "w": "Good.",
+     "t": 10.542
+    }
+   ]
+  },
+  {
+   "key": "there",
+   "who": "iris",
+   "text": "There. By the crane. I found them first.",
+   "start": 11.485,
+   "end": 13.397,
+   "words": [
+    {
+     "w": "There.",
+     "t": 11.485
+    },
+    {
+     "w": "By",
+     "t": 11.766
+    },
+    {
+     "w": "the",
+     "t": 11.958
+    },
+    {
+     "w": "crane.",
+     "t": 12.172
+    },
+    {
+     "w": "I",
+     "t": 12.452
+    },
+    {
+     "w": "found",
+     "t": 12.622
+    },
+    {
+     "w": "them",
+     "t": 12.88
+    },
+    {
+     "w": "first.",
+     "t": 13.116
+    }
+   ]
+  },
+  {
+   "key": "ahead",
+   "who": "hacked",
+   "text": "Straight ahead, Holmes. Under the crane.",
+   "start": 14.897,
+   "end": 16.892,
+   "words": [
+    {
+     "w": "Straight",
+     "t": 14.897
+    },
+    {
+     "w": "ahead,",
+     "t": 15.192
+    },
+    {
+     "w": "Holmes.",
+     "t": 15.663
+    },
+    {
+     "w": "Under",
+     "t": 16.072
+    },
+    {
+     "w": "the",
+     "t": 16.442
+    },
+    {
+     "w": "crane.",
+     "t": 16.636
+    }
+   ]
+  },
+  {
+   "key": "left",
+   "who": "hacked",
+   "text": "Step left, Holmes.",
+   "start": 18.292,
+   "end": 19.407,
+   "words": [
+    {
+     "w": "Step",
+     "t": 18.292
+    },
+    {
+     "w": "left,",
+     "t": 18.547
+    },
+    {
+     "w": "Holmes.",
+     "t": 18.921
+    }
+   ]
+  },
+  {
+   "key": "recalc",
+   "who": "hacked",
+   "text": "Recalculating.",
+   "start": 21.307,
+   "end": 22.275,
+   "words": [
+    {
+     "w": "Recalculating.",
+     "t": 21.307
+    }
+   ]
+  },
+  {
+   "key": "never",
+   "who": "holmes",
+   "text": "You never call me Holmes.",
+   "start": 22.775,
+   "end": 24.057,
+   "words": [
+    {
+     "w": "You",
+     "t": 22.775
+    },
+    {
+     "w": "never",
+     "t": 22.958
+    },
+    {
+     "w": "call",
+     "t": 23.306
+    },
+    {
+     "w": "me",
+     "t": 23.508
+    },
+    {
+     "w": "Holmes.",
+     "t": 23.672
+    }
+   ]
+  },
+  {
+   "key": "clever",
+   "who": "moriarty",
+   "text": "Clever, Sherlock.",
+   "start": 25.957,
+   "end": 27.038,
+   "words": [
+    {
+     "w": "Clever,",
+     "t": 25.957
+    },
+    {
+     "w": "Sherlock.",
+     "t": 26.521
+    }
+   ]
+  },
+  {
+   "key": "evening",
+   "who": "holmes",
+   "text": "Good evening, Professor.",
+   "start": 27.338,
+   "end": 28.548,
+   "words": [
+    {
+     "w": "Good",
+     "t": 27.338
+    },
+    {
+     "w": "evening,",
+     "t": 27.516
+    },
+    {
+     "w": "Professor.",
+     "t": 28.049
+    }
+   ]
+  },
+  {
+   "key": "remember",
+   "who": "iris",
+   "text": "Sherlock? I can't remember the last minute.",
+   "start": 29.848,
+   "end": 31.844,
+   "words": [
+    {
+     "w": "Sherlock?",
+     "t": 29.848
+    },
+    {
+     "w": "I",
+     "t": 30.252
+    },
+    {
+     "w": "can't",
+     "t": 30.391
+    },
+    {
+     "w": "remember",
+     "t": 30.602
+    },
+    {
+     "w": "the",
+     "t": 31.109
+    },
+    {
+     "w": "last",
+     "t": 31.284
+    },
+    {
+     "w": "minute.",
+     "t": 31.477
+    }
+   ]
+  },
+  {
+   "key": "crate",
+   "who": "holmes",
+   "text": "You tried to drop a crate on me.",
+   "start": 32.144,
+   "end": 33.581,
+   "words": [
+    {
+     "w": "You",
+     "t": 32.144
+    },
+    {
+     "w": "tried",
+     "t": 32.322
+    },
+    {
+     "w": "to",
+     "t": 32.536
+    },
+    {
+     "w": "drop",
+     "t": 32.694
+    },
+    {
+     "w": "a",
+     "t": 32.89
+    },
+    {
+     "w": "crate",
+     "t": 33.031
+    },
+    {
+     "w": "on",
+     "t": 33.245
+    },
+    {
+     "w": "me.",
+     "t": 33.403
+    }
+   ]
+  },
+  {
+   "key": "hurt",
+   "who": "iris",
+   "text": "Did I... hurt you?",
+   "start": 33.931,
+   "end": 34.866,
+   "words": [
+    {
+     "w": "Did",
+     "t": 33.931
+    },
+    {
+     "w": "I...",
+     "t": 34.148
+    },
+    {
+     "w": "hurt",
+     "t": 34.387
+    },
+    {
+     "w": "you?",
+     "t": 34.626
+    }
+   ]
+  },
+  {
+   "key": "missed",
+   "who": "holmes",
+   "text": "You missed.",
+   "start": 35.316,
+   "end": 35.911,
+   "words": [
+    {
+     "w": "You",
+     "t": 35.316
+    },
+    {
+     "w": "missed.",
+     "t": 35.508
+    }
+   ]
+  }
+ ]
+}

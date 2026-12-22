@@ -51,13 +51,13 @@ function greenPaper() {     // Holmes's room: a dull green
   x.fillStyle = '#46604e'; for (let i = 0; i < 4; i++) x.fillRect(i * 32 + 6, 0, 10, 128);
   return c;
 }
-function brickTexture(a = '#6a4a42', b = '#4a3632') {
+export function brickTexture(a = '#6a4a42', b = '#4a3632') {
   const c = makeCanvas(256, 256), x = c.getContext('2d'), r = rng(6);
   x.fillStyle = b; x.fillRect(0, 0, 256, 256);
   for (let j = 0; j < 16; j++) for (let i = 0; i < 5; i++) { x.fillStyle = r() < 0.5 ? a : '#5e423c'; x.fillRect(i * 56 + (j % 2) * 28 - 26, j * 16 + 2, 52, 12); }
   return c;
 }
-function cobbleTexture() {
+export function cobbleTexture() {
   const c = makeCanvas(256, 256), x = c.getContext('2d'), r = rng(2);
   x.fillStyle = '#262a30'; x.fillRect(0, 0, 256, 256);
   for (let j = 0; j < 10; j++) for (let i = 0; i < 10; i++) { x.fillStyle = r() < 0.5 ? '#3a4048' : '#343a42'; x.beginPath(); x.ellipse(i * 26 + (j % 2) * 13 + 6, j * 26 + 12, 11, 10, 0, 0, 7); x.fill(); }
@@ -69,7 +69,7 @@ function flagTexture() {      // pavement flagstones
   for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { x.fillStyle = ['#53585e', '#4e5359', '#585d63'][Math.floor(r() * 3)]; x.fillRect(i * 64 + 2, j * 64 + 2, 60, 60); }
   return c;
 }
-function signTexture(text, bg, fg, w = 1024, h = 160, size = 92) {
+export function signTexture(text, bg, fg, w = 1024, h = 160, size = 92) {
   const c = makeCanvas(w, h), x = c.getContext('2d');
   x.fillStyle = bg; x.fillRect(0, 0, w, h);
   if (bg !== 'rgba(0,0,0,0)') { x.strokeStyle = fg; x.lineWidth = 6; x.strokeRect(10, 10, w - 20, h - 20); }

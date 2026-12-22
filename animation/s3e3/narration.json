@@ -1,0 +1,30 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.5,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {"voice": "af_heart", "speed": 1.12, "gain": 1.15, "fx": "sheen"},
+  "hacked": {"voice": "af_heart", "speed": 0.94, "gain": 1.1, "fx": "sheen"},
+  "holmes": {"voice": "am_michael", "speed": 1.15},
+  "moriarty": {"voice": "bm_lewis", "speed": 0.92, "gain": 1.1}
+ },
+ "chunks": [
+  ["left0", "Step left, Holmes.", 2.0, null, "hacked"],
+  ["kill", "His own AI just tried to kill him.", 1.7, null, "narrator"],
+  ["tracks", "Two men. Fresh footprints. They went left, Sherlock.", 0.3, null, "iris"],
+  ["good", "Good.", 0.5, null, "holmes"],
+  ["there", "There. By the crane. I found them first.", 1.5, null, "iris"],
+  ["ahead", "Straight ahead, Holmes. Under the crane.", 1.4, null, "hacked"],
+  ["left", "Step left, Holmes.", 1.9, null, "hacked"],
+  ["recalc", "Recalculating.", 0.5, null, "hacked"],
+  ["never", "You never call me Holmes.", 1.9, null, "holmes"],
+  ["clever", "Clever, Sherlock.", 0.3, null, "moriarty"],
+  ["evening", "Good evening, Professor.", 1.3, null, "holmes"],
+  ["remember", "Sherlock? I can't remember the last minute.", 0.3, null, "iris"],
+  ["crate", "You tried to drop a crate on me.", 0.35, null, "holmes"],
+  ["hurt", "Did I... hurt you?", 0.45, null, "iris"],
+  ["missed", "You missed.", 3.4, null, "holmes"]
+ ]
+}
