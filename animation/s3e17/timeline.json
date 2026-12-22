@@ -1,0 +1,404 @@
+{
+ "duration": 38.333,
+ "chunks": [
+  {
+   "key": "stole",
+   "who": "iris",
+   "text": "Holmes. You stole the crown.",
+   "start": 1.0,
+   "end": 2.287,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "You",
+     "t": 1.37
+    },
+    {
+     "w": "stole",
+     "t": 1.546
+    },
+    {
+     "w": "the",
+     "t": 1.88
+    },
+    {
+     "w": "crown.",
+     "t": 2.056
+    }
+   ]
+  },
+  {
+   "key": "didnot",
+   "who": "holmes",
+   "text": "I did not.",
+   "start": 2.637,
+   "end": 3.245,
+   "words": [
+    {
+     "w": "I",
+     "t": 2.637
+    },
+    {
+     "w": "did",
+     "t": 2.803
+    },
+    {
+     "w": "not.",
+     "t": 3.013
+    }
+   ]
+  },
+  {
+   "key": "photo",
+   "who": "iris",
+   "text": "There is a photograph.",
+   "start": 3.595,
+   "end": 4.482,
+   "words": [
+    {
+     "w": "There",
+     "t": 3.595
+    },
+    {
+     "w": "is",
+     "t": 3.771
+    },
+    {
+     "w": "a",
+     "t": 3.901
+    },
+    {
+     "w": "photograph.",
+     "t": 4.016
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "The crown is gone, and the camera saw Holmes take it. But this photograph is a fake.",
+   "start": 5.232,
+   "end": 9.687,
+   "words": [
+    {
+     "w": "The",
+     "t": 5.232
+    },
+    {
+     "w": "crown",
+     "t": 5.429
+    },
+    {
+     "w": "is",
+     "t": 5.666
+    },
+    {
+     "w": "gone,",
+     "t": 5.843
+    },
+    {
+     "w": "and",
+     "t": 6.162
+    },
+    {
+     "w": "the",
+     "t": 6.359
+    },
+    {
+     "w": "camera",
+     "t": 6.556
+    },
+    {
+     "w": "saw",
+     "t": 7.086
+    },
+    {
+     "w": "Holmes",
+     "t": 7.283
+    },
+    {
+     "w": "take",
+     "t": 7.676
+    },
+    {
+     "w": "it.",
+     "t": 7.894
+    },
+    {
+     "w": "But",
+     "t": 8.091
+    },
+    {
+     "w": "this",
+     "t": 8.288
+    },
+    {
+     "w": "photograph",
+     "t": 8.505
+    },
+    {
+     "w": "is",
+     "t": 9.116
+    },
+    {
+     "w": "a",
+     "t": 9.293
+    },
+    {
+     "w": "fake.",
+     "t": 9.449
+    }
+   ]
+  },
+  {
+   "key": "count",
+   "who": "holmes",
+   "text": "Count the fingers.",
+   "start": 15.287,
+   "end": 16.186,
+   "words": [
+    {
+     "w": "Count",
+     "t": 15.287
+    },
+    {
+     "w": "the",
+     "t": 15.532
+    },
+    {
+     "w": "fingers.",
+     "t": 15.736
+    }
+   ]
+  },
+  {
+   "key": "five",
+   "who": "iris",
+   "text": "One. Two. Three. Four. Five.",
+   "start": 16.786,
+   "end": 18.254,
+   "words": [
+    {
+     "w": "One.",
+     "t": 16.786
+    },
+    {
+     "w": "Two.",
+     "t": 17.059
+    },
+    {
+     "w": "Three.",
+     "t": 17.332
+    },
+    {
+     "w": "Four.",
+     "t": 17.657
+    },
+    {
+     "w": "Five.",
+     "t": 17.956
+    }
+   ]
+  },
+  {
+   "key": "six",
+   "who": "iris",
+   "text": "Six.",
+   "start": 18.804,
+   "end": 19.263,
+   "words": [
+    {
+     "w": "Six.",
+     "t": 18.804
+    }
+   ]
+  },
+  {
+   "key": "machines",
+   "who": "holmes",
+   "text": "Machines never get the hands right.",
+   "start": 19.963,
+   "end": 21.674,
+   "words": [
+    {
+     "w": "Machines",
+     "t": 19.963
+    },
+    {
+     "w": "never",
+     "t": 20.495
+    },
+    {
+     "w": "get",
+     "t": 20.844
+    },
+    {
+     "w": "the",
+     "t": 21.028
+    },
+    {
+     "w": "hands",
+     "t": 21.211
+    },
+    {
+     "w": "right.",
+     "t": 21.433
+    }
+   ]
+  },
+  {
+   "key": "built",
+   "who": "iris",
+   "text": "So somebody built a fake Holmes.",
+   "start": 22.274,
+   "end": 23.79,
+   "words": [
+    {
+     "w": "So",
+     "t": 22.274
+    },
+    {
+     "w": "somebody",
+     "t": 22.414
+    },
+    {
+     "w": "built",
+     "t": 22.975
+    },
+    {
+     "w": "a",
+     "t": 23.164
+    },
+    {
+     "w": "fake",
+     "t": 23.288
+    },
+    {
+     "w": "Holmes.",
+     "t": 23.461
+    }
+   ]
+  },
+  {
+   "key": "obv",
+   "who": "holmes",
+   "text": "Obviously.",
+   "start": 24.14,
+   "end": 24.818,
+   "words": [
+    {
+     "w": "Obviously.",
+     "t": 24.14
+    }
+   ]
+  },
+  {
+   "key": "high",
+   "who": "iris",
+   "text": "Brilliant. High five.",
+   "start": 25.518,
+   "end": 26.537,
+   "words": [
+    {
+     "w": "Brilliant.",
+     "t": 25.518
+    },
+    {
+     "w": "High",
+     "t": 26.038
+    },
+    {
+     "w": "five.",
+     "t": 26.276
+    }
+   ]
+  },
+  {
+   "key": "high6",
+   "who": "iris",
+   "text": "High six.",
+   "start": 30.137,
+   "end": 30.781,
+   "words": [
+    {
+     "w": "High",
+     "t": 30.137
+    },
+    {
+     "w": "six.",
+     "t": 30.459
+    }
+   ]
+  },
+  {
+   "key": "ah",
+   "who": "holmes",
+   "text": "Ah.",
+   "start": 31.781,
+   "end": 32.091,
+   "words": [
+    {
+     "w": "Ah.",
+     "t": 31.781
+    }
+   ]
+  },
+  {
+   "key": "late",
+   "who": "holmes",
+   "text": "Sorry I am late. What did I miss?",
+   "start": 33.391,
+   "end": 35.171,
+   "words": [
+    {
+     "w": "Sorry",
+     "t": 33.391
+    },
+    {
+     "w": "I",
+     "t": 33.77
+    },
+    {
+     "w": "am",
+     "t": 33.929
+    },
+    {
+     "w": "late.",
+     "t": 34.108
+    },
+    {
+     "w": "What",
+     "t": 34.35
+    },
+    {
+     "w": "did",
+     "t": 34.571
+    },
+    {
+     "w": "I",
+     "t": 34.771
+    },
+    {
+     "w": "miss?",
+     "t": 34.929
+    }
+   ]
+  },
+  {
+   "key": "catch",
+   "who": "holmes",
+   "text": "Catch.",
+   "start": 35.871,
+   "end": 36.313,
+   "words": [
+    {
+     "w": "Catch.",
+     "t": 35.871
+    }
+   ]
+  }
+ ]
+}
