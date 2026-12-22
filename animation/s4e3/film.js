@@ -188,7 +188,7 @@ function pose(ts) {
   PLANT.g.position.set(...PLP); PLANT.g.rotation.set(0, 0, 0); if (ts > HIT8 - 0.42 && ts < D9) { const p = fly(ts, HIT8, [off[0], off[1] - 0.5, off[2]], [hf[0] - 0.05, hf[1] - 0.5, hf[2] + 0.16]); PLANT.g.position.set(p[0], p[1], p[2]); PLANT.g.rotation.z = -1.1 * (p[3] - 0.5); }
   // the umbrella, and what's in it
   const up = ts >= STANDS; UM0.g.visible = !up; UM.g.visible = up; if (up) { const a = wpos(HO.parts.armR.hand, [0.01, -0.075, 0.015]); UM.g.position.set(...a); UM.g.rotation.set(0.02, 0, 0.05 - 0.05 * ez(ts, OPEN - 0.3, OPEN)); UM.open(ts < OPEN ? 0 : spring(ts, OPEN, { freq: 3.2, damp: 0.5 })); }
-  if (ts < D7) MONEY.one(ts + 0.12, [X0 + 0.02, 2.02, 0.42], [CUPAT[0], CUPAT[1] + 0.066, CUPAT[2]], LAND); else if (ts >= OPEN) MONEY.rain(ts - OPEN, [HS[0] + UHAND[0] + 0.12, 2.18, HS[2] + UHAND[2]]); else MONEY.hide();
+  if (ts < D7) MONEY.one(ts + 0.12, [X0 - 0.4, 1.46, 0.4], [CUPAT[0], CUPAT[1] + 0.066, CUPAT[2]], LAND); else if (ts >= OPEN) MONEY.rain(ts - OPEN, [HS[0] + UHAND[0] + 0.12, 2.18, HS[2] + UHAND[2]]); else MONEY.hide();
   TALL.set(wall(ts), ts);
   const [rk, rg] = irisRing(ts), sw = wpos(stand.sw), tgt = headOf(HO, 0), dT = nrm(sub3(tgt, sw)), dC = CAM ? nrm(sub3(CAM, sw)) : dT, d = nrm(lerp3(dT, dC, 0.72));
   stand.aim(Math.atan2(d[0], d[2]), Math.atan2(-d[1], Math.hypot(d[0], d[2]))); stand.at(rk, rg);
@@ -521,7 +521,7 @@ window.__film = {
   chunks: tl.chunks.map((c) => [c.key, c.start, c.end, c.who]),
   cues: { D7, D8, D9, D10, D11, WR0, SPLAT, DEND, HIT7, HIT8, OUT9, THUD9, OUTX, THUDX, LAND, CH0, CH1, STANDS, OPEN, BLK, TOPIN, DUR, CUTS },
 };
-window.__dbg = { seek, pose, HO, G3, wpos, headOf, T, TE, rig, camera, THREE, scene, faceCheck, faceBoxes, LENS_W };
+window.__dbg = { MONEY, toScreen, seek, pose, HO, G3, wpos, headOf, T, TE, rig, camera, THREE, scene, faceCheck, faceBoxes, LENS_W };
 await document.fonts.load(font(800, 64)); await document.fonts.load(font(800, 34)); await document.fonts.load(font(600, 30));
 if (q.has('t')) renderAt(+q.get('t'), 1);
 window.__ready = true;
