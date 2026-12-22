@@ -1,0 +1,511 @@
+{
+ "duration": 44.867,
+ "chunks": [
+  {
+   "key": "thirty",
+   "who": "iris",
+   "text": "Holmes. We have thirty seconds left.",
+   "start": 1.0,
+   "end": 2.748,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "We",
+     "t": 1.391
+    },
+    {
+     "w": "have",
+     "t": 1.557
+    },
+    {
+     "w": "thirty",
+     "t": 1.762
+    },
+    {
+     "w": "seconds",
+     "t": 2.134
+    },
+    {
+     "w": "left.",
+     "t": 2.524
+    }
+   ]
+  },
+  {
+   "key": "what",
+   "who": "holmes",
+   "text": "Until what?",
+   "start": 3.048,
+   "end": 3.654,
+   "words": [
+    {
+     "w": "Until",
+     "t": 3.048
+    },
+    {
+     "w": "what?",
+     "t": 3.419
+    }
+   ]
+  },
+  {
+   "key": "boom",
+   "who": "iris",
+   "text": "Until we explode.",
+   "start": 3.954,
+   "end": 4.898,
+   "words": [
+    {
+     "w": "Until",
+     "t": 3.954
+    },
+    {
+     "w": "we",
+     "t": 4.312
+    },
+    {
+     "w": "explode.",
+     "t": 4.481
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Moriarty has locked them in a bank vault. With a bomb.",
+   "start": 5.498,
+   "end": 8.442,
+   "words": [
+    {
+     "w": "Moriarty",
+     "t": 5.498
+    },
+    {
+     "w": "has",
+     "t": 6.098
+    },
+    {
+     "w": "locked",
+     "t": 6.305
+    },
+    {
+     "w": "them",
+     "t": 6.72
+    },
+    {
+     "w": "in",
+     "t": 6.948
+    },
+    {
+     "w": "a",
+     "t": 7.134
+    },
+    {
+     "w": "bank",
+     "t": 7.298
+    },
+    {
+     "w": "vault.",
+     "t": 7.527
+    },
+    {
+     "w": "With",
+     "t": 7.799
+    },
+    {
+     "w": "a",
+     "t": 8.027
+    },
+    {
+     "w": "bomb.",
+     "t": 8.192
+    }
+   ]
+  },
+  {
+   "key": "cut",
+   "who": "holmes",
+   "text": "Cut the red wire.",
+   "start": 9.042,
+   "end": 10.014,
+   "words": [
+    {
+     "w": "Cut",
+     "t": 9.042
+    },
+    {
+     "w": "the",
+     "t": 9.273
+    },
+    {
+     "w": "red",
+     "t": 9.504
+    },
+    {
+     "w": "wire.",
+     "t": 9.735
+    }
+   ]
+  },
+  {
+   "key": "easy",
+   "who": "iris",
+   "text": "Easy. Which one is red?",
+   "start": 10.364,
+   "end": 11.589,
+   "words": [
+    {
+     "w": "Easy.",
+     "t": 10.364
+    },
+    {
+     "w": "Which",
+     "t": 10.745
+    },
+    {
+     "w": "one",
+     "t": 10.987
+    },
+    {
+     "w": "is",
+     "t": 11.188
+    },
+    {
+     "w": "red?",
+     "t": 11.368
+    }
+   ]
+  },
+  {
+   "key": "black",
+   "who": "holmes",
+   "text": "They are all black.",
+   "start": 12.189,
+   "end": 13.02,
+   "words": [
+    {
+     "w": "They",
+     "t": 12.189
+    },
+    {
+     "w": "are",
+     "t": 12.397
+    },
+    {
+     "w": "all",
+     "t": 12.585
+    },
+    {
+     "w": "black.",
+     "t": 12.773
+    }
+   ]
+  },
+  {
+   "key": "c1",
+   "who": "holmes",
+   "text": "The red one is not next to the blue.",
+   "start": 13.97,
+   "end": 15.735,
+   "words": [
+    {
+     "w": "The",
+     "t": 13.97
+    },
+    {
+     "w": "red",
+     "t": 14.164
+    },
+    {
+     "w": "one",
+     "t": 14.358
+    },
+    {
+     "w": "is",
+     "t": 14.552
+    },
+    {
+     "w": "not",
+     "t": 14.726
+    },
+    {
+     "w": "next",
+     "t": 14.92
+    },
+    {
+     "w": "to",
+     "t": 15.134
+    },
+    {
+     "w": "the",
+     "t": 15.307
+    },
+    {
+     "w": "blue.",
+     "t": 15.501
+    }
+   ]
+  },
+  {
+   "key": "c2",
+   "who": "holmes",
+   "text": "The blue one is not on the right.",
+   "start": 16.085,
+   "end": 17.556,
+   "words": [
+    {
+     "w": "The",
+     "t": 16.085
+    },
+    {
+     "w": "blue",
+     "t": 16.264
+    },
+    {
+     "w": "one",
+     "t": 16.462
+    },
+    {
+     "w": "is",
+     "t": 16.641
+    },
+    {
+     "w": "not",
+     "t": 16.802
+    },
+    {
+     "w": "on",
+     "t": 16.981
+    },
+    {
+     "w": "the",
+     "t": 17.142
+    },
+    {
+     "w": "right.",
+     "t": 17.321
+    }
+   ]
+  },
+  {
+   "key": "three",
+   "who": "iris",
+   "text": "Number three! Cut it!",
+   "start": 23.556,
+   "end": 24.66,
+   "words": [
+    {
+     "w": "Number",
+     "t": 23.556
+    },
+    {
+     "w": "three!",
+     "t": 23.971
+    },
+    {
+     "w": "Cut",
+     "t": 24.244
+    },
+    {
+     "w": "it!",
+     "t": 24.452
+    }
+   ]
+  },
+  {
+   "key": "why",
+   "who": "holmes",
+   "text": "Why is Moriarty helping us?",
+   "start": 26.01,
+   "end": 27.562,
+   "words": [
+    {
+     "w": "Why",
+     "t": 26.01
+    },
+    {
+     "w": "is",
+     "t": 26.206
+    },
+    {
+     "w": "Moriarty",
+     "t": 26.383
+    },
+    {
+     "w": "helping",
+     "t": 26.952
+    },
+    {
+     "w": "us?",
+     "t": 27.366
+    }
+   ]
+  },
+  {
+   "key": "oh",
+   "who": "iris",
+   "text": "Oh.",
+   "start": 31.162,
+   "end": 31.492,
+   "words": [
+    {
+     "w": "Oh.",
+     "t": 31.162
+    }
+   ]
+  },
+  {
+   "key": "hour",
+   "who": "holmes",
+   "text": "It is a clock, Iris. I gave it another hour.",
+   "start": 34.242,
+   "end": 36.699,
+   "words": [
+    {
+     "w": "It",
+     "t": 34.242
+    },
+    {
+     "w": "is",
+     "t": 34.412
+    },
+    {
+     "w": "a",
+     "t": 34.581
+    },
+    {
+     "w": "clock,",
+     "t": 34.731
+    },
+    {
+     "w": "Iris.",
+     "t": 35.057
+    },
+    {
+     "w": "I",
+     "t": 35.415
+    },
+    {
+     "w": "gave",
+     "t": 35.565
+    },
+    {
+     "w": "it",
+     "t": 35.774
+    },
+    {
+     "w": "another",
+     "t": 35.943
+    },
+    {
+     "w": "hour.",
+     "t": 36.471
+    }
+   ]
+  },
+  {
+   "key": "open",
+   "who": "iris",
+   "text": "When does the bank open?",
+   "start": 37.699,
+   "end": 38.795,
+   "words": [
+    {
+     "w": "When",
+     "t": 37.699
+    },
+    {
+     "w": "does",
+     "t": 37.894
+    },
+    {
+     "w": "the",
+     "t": 38.089
+    },
+    {
+     "w": "bank",
+     "t": 38.265
+    },
+    {
+     "w": "open?",
+     "t": 38.46
+    }
+   ]
+  },
+  {
+   "key": "mon",
+   "who": "holmes",
+   "text": "Monday.",
+   "start": 39.145,
+   "end": 39.715,
+   "words": [
+    {
+     "w": "Monday.",
+     "t": 39.145
+    }
+   ]
+  },
+  {
+   "key": "day",
+   "who": "iris",
+   "text": "What day is it?",
+   "start": 40.065,
+   "end": 40.796,
+   "words": [
+    {
+     "w": "What",
+     "t": 40.065
+    },
+    {
+     "w": "day",
+     "t": 40.267
+    },
+    {
+     "w": "is",
+     "t": 40.449
+    },
+    {
+     "w": "it?",
+     "t": 40.613
+    }
+   ]
+  },
+  {
+   "key": "fri",
+   "who": "holmes",
+   "text": "Friday.",
+   "start": 41.496,
+   "end": 42.071,
+   "words": [
+    {
+     "w": "Friday.",
+     "t": 41.496
+    }
+   ]
+  },
+  {
+   "key": "later",
+   "who": "narrator",
+   "text": "One hour later.",
+   "start": 42.771,
+   "end": 43.709,
+   "words": [
+    {
+     "w": "One",
+     "t": 42.771
+    },
+    {
+     "w": "hour",
+     "t": 42.999
+    },
+    {
+     "w": "later.",
+     "t": 43.251
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.25,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  }
+ },
+ "chunks": [
+  [
+   "thirty",
+   "Holmes. We have thirty seconds left.",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "what",
+   "Until what?",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "boom",
+   "Until we explode.",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "narr",
+   "Moriarty has locked them in a bank vault. With a bomb.",
+   0.6,
+   null,
+   "narrator"
+  ],
+  [
+   "cut",
+   "Cut the red wire.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "easy",
+   "Easy. Which one is red?",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "black",
+   "They are all black.",
+   0.95,
+   null,
+   "holmes"
+  ],
+  [
+   "c1",
+   "The red one is not next to the blue.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "c2",
+   "The blue one is not on the right.",
+   6.0,
+   null,
+   "holmes"
+  ],
+  [
+   "three",
+   "Number three! Cut it!",
+   1.35,
+   null,
+   "iris"
+  ],
+  [
+   "why",
+   "Why is Moriarty helping us?",
+   3.6,
+   null,
+   "holmes"
+  ],
+  [
+   "oh",
+   "Oh.",
+   2.75,
+   null,
+   "iris"
+  ],
+  [
+   "hour",
+   "It is a clock, Iris. I gave it another hour.",
+   1.0,
+   null,
+   "holmes"
+  ],
+  [
+   "open",
+   "When does the bank open?",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "mon",
+   "Monday.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "day",
+   "What day is it?",
+   0.7,
+   null,
+   "iris"
+  ],
+  [
+   "fri",
+   "Friday.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "later",
+   "One hour later.",
+   0.9,
+   null,
+   "narrator"
+  ]
+ ]
+}
