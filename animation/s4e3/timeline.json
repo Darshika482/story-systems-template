@@ -1,0 +1,1080 @@
+{
+ "duration": 97.367,
+ "chunks": [
+  {
+   "key": "cold",
+   "who": "narrator",
+   "text": "There is a hundred thousand pounds hidden in this room.",
+   "start": 1.0,
+   "end": 3.491,
+   "words": [
+    {
+     "w": "There",
+     "t": 1.0
+    },
+    {
+     "w": "is",
+     "t": 1.219
+    },
+    {
+     "w": "a",
+     "t": 1.382
+    },
+    {
+     "w": "hundred",
+     "t": 1.526
+    },
+    {
+     "w": "thousand",
+     "t": 1.907
+    },
+    {
+     "w": "pounds",
+     "t": 2.308
+    },
+    {
+     "w": "hidden",
+     "t": 2.546
+    },
+    {
+     "w": "in",
+     "t": 2.909
+    },
+    {
+     "w": "this",
+     "t": 3.071
+    },
+    {
+     "w": "room.",
+     "t": 3.272
+    }
+   ]
+  },
+  {
+   "key": "cold2",
+   "who": "narrator",
+   "text": "And one of these people tells us where. Every single night.",
+   "start": 3.891,
+   "end": 6.874,
+   "words": [
+    {
+     "w": "And",
+     "t": 3.891
+    },
+    {
+     "w": "one",
+     "t": 4.084
+    },
+    {
+     "w": "of",
+     "t": 4.278
+    },
+    {
+     "w": "these",
+     "t": 4.451
+    },
+    {
+     "w": "people",
+     "t": 4.685
+    },
+    {
+     "w": "tells",
+     "t": 5.072
+    },
+    {
+     "w": "us",
+     "t": 5.306
+    },
+    {
+     "w": "where.",
+     "t": 5.479
+    },
+    {
+     "w": "Every",
+     "t": 5.733
+    },
+    {
+     "w": "single",
+     "t": 6.233
+    },
+    {
+     "w": "night.",
+     "t": 6.62
+    }
+   ]
+  },
+  {
+   "key": "good7",
+   "who": "iris",
+   "text": "Good evening, Holmes. Your guests are here.",
+   "start": 9.374,
+   "end": 11.304,
+   "words": [
+    {
+     "w": "Good",
+     "t": 9.374
+    },
+    {
+     "w": "evening,",
+     "t": 9.565
+    },
+    {
+     "w": "Holmes.",
+     "t": 10.139
+    },
+    {
+     "w": "Your",
+     "t": 10.503
+    },
+    {
+     "w": "guests",
+     "t": 10.695
+    },
+    {
+     "w": "are",
+     "t": 10.922
+    },
+    {
+     "w": "here.",
+     "t": 11.095
+    }
+   ]
+  },
+  {
+   "key": "w7",
+   "who": "colonel",
+   "text": "Dreadful weather.",
+   "start": 11.754,
+   "end": 12.872,
+   "words": [
+    {
+     "w": "Dreadful",
+     "t": 11.754
+    },
+    {
+     "w": "weather.",
+     "t": 12.313
+    }
+   ]
+  },
+  {
+   "key": "k7",
+   "who": "countess",
+   "text": "Where is my money?",
+   "start": 13.172,
+   "end": 14.251,
+   "words": [
+    {
+     "w": "Where",
+     "t": 13.172
+    },
+    {
+     "w": "is",
+     "t": 13.432
+    },
+    {
+     "w": "my",
+     "t": 13.626
+    },
+    {
+     "w": "money?",
+     "t": 13.82
+    }
+   ]
+  },
+  {
+   "key": "f7",
+   "who": "finch",
+   "text": "Lovely tea, Mister Holmes.",
+   "start": 14.651,
+   "end": 16.819,
+   "words": [
+    {
+     "w": "Lovely",
+     "t": 14.651
+    },
+    {
+     "w": "tea,",
+     "t": 15.353
+    },
+    {
+     "w": "Mister",
+     "t": 15.749
+    },
+    {
+     "w": "Holmes.",
+     "t": 16.271
+    }
+   ]
+  },
+  {
+   "key": "ask",
+   "who": "holmes",
+   "text": "Mister Finch. What did you do with her money?",
+   "start": 17.419,
+   "end": 19.571,
+   "words": [
+    {
+     "w": "Mister",
+     "t": 17.419
+    },
+    {
+     "w": "Finch.",
+     "t": 17.796
+    },
+    {
+     "w": "What",
+     "t": 18.043
+    },
+    {
+     "w": "did",
+     "t": 18.251
+    },
+    {
+     "w": "you",
+     "t": 18.44
+    },
+    {
+     "w": "do",
+     "t": 18.628
+    },
+    {
+     "w": "with",
+     "t": 18.797
+    },
+    {
+     "w": "her",
+     "t": 19.005
+    },
+    {
+     "w": "money?",
+     "t": 19.194
+    }
+   ]
+  },
+  {
+   "key": "noth",
+   "who": "finch",
+   "text": "Nothing. It was stolen from my bank. And I know who did it.",
+   "start": 20.071,
+   "end": 23.221,
+   "words": [
+    {
+     "w": "Nothing.",
+     "t": 20.071
+    },
+    {
+     "w": "It",
+     "t": 20.528
+    },
+    {
+     "w": "was",
+     "t": 20.714
+    },
+    {
+     "w": "stolen",
+     "t": 20.921
+    },
+    {
+     "w": "from",
+     "t": 21.335
+    },
+    {
+     "w": "my",
+     "t": 21.564
+    },
+    {
+     "w": "bank.",
+     "t": 21.75
+    },
+    {
+     "w": "And",
+     "t": 22.0
+    },
+    {
+     "w": "I",
+     "t": 22.207
+    },
+    {
+     "w": "know",
+     "t": 22.371
+    },
+    {
+     "w": "who",
+     "t": 22.6
+    },
+    {
+     "w": "did",
+     "t": 22.807
+    },
+    {
+     "w": "it.",
+     "t": 23.014
+    }
+   ]
+  },
+  {
+   "key": "who",
+   "who": "holmes",
+   "text": "Who?",
+   "start": 23.721,
+   "end": 24.095,
+   "words": [
+    {
+     "w": "Who?",
+     "t": 23.721
+    }
+   ]
+  },
+  {
+   "key": "it7",
+   "who": "finch",
+   "text": "It was the...",
+   "start": 24.545,
+   "end": 25.702,
+   "words": [
+    {
+     "w": "It",
+     "t": 24.545
+    },
+    {
+     "w": "was",
+     "t": 24.869
+    },
+    {
+     "w": "the...",
+     "t": 25.229
+    }
+   ]
+  },
+  {
+   "key": "it8",
+   "who": "finch",
+   "text": "As I was saying. It was the...",
+   "start": 27.502,
+   "end": 29.483,
+   "words": [
+    {
+     "w": "As",
+     "t": 27.502
+    },
+    {
+     "w": "I",
+     "t": 27.745
+    },
+    {
+     "w": "was",
+     "t": 27.96
+    },
+    {
+     "w": "saying.",
+     "t": 28.231
+    },
+    {
+     "w": "It",
+     "t": 28.614
+    },
+    {
+     "w": "was",
+     "t": 28.857
+    },
+    {
+     "w": "the...",
+     "t": 29.128
+    }
+   ]
+  },
+  {
+   "key": "it9",
+   "who": "finch",
+   "text": "It was...",
+   "start": 31.283,
+   "end": 32.188,
+   "words": [
+    {
+     "w": "It",
+     "t": 31.283
+    },
+    {
+     "w": "was...",
+     "t": 31.65
+    }
+   ]
+  },
+  {
+   "key": "write",
+   "who": "holmes",
+   "text": "Write it down.",
+   "start": 35.188,
+   "end": 35.934,
+   "words": [
+    {
+     "w": "Write",
+     "t": 35.188
+    },
+    {
+     "w": "it",
+     "t": 35.46
+    },
+    {
+     "w": "down.",
+     "t": 35.662
+    }
+   ]
+  },
+  {
+   "key": "good",
+   "who": "finch",
+   "text": "Good idea.",
+   "start": 36.334,
+   "end": 37.439,
+   "words": [
+    {
+     "w": "Good",
+     "t": 36.334
+    },
+    {
+     "w": "idea.",
+     "t": 36.741
+    }
+   ]
+  },
+  {
+   "key": "cee",
+   "who": "holmes",
+   "text": "It was the letter C.",
+   "start": 41.939,
+   "end": 42.911,
+   "words": [
+    {
+     "w": "It",
+     "t": 41.939
+    },
+    {
+     "w": "was",
+     "t": 42.09
+    },
+    {
+     "w": "the",
+     "t": 42.257
+    },
+    {
+     "w": "letter",
+     "t": 42.425
+    },
+    {
+     "w": "C.",
+     "t": 42.76
+    }
+   ]
+  },
+  {
+   "key": "list",
+   "who": "iris",
+   "text": "The Colonel. The Countess. The clock.",
+   "start": 43.361,
+   "end": 45.24,
+   "words": [
+    {
+     "w": "The",
+     "t": 43.361
+    },
+    {
+     "w": "Colonel.",
+     "t": 43.558
+    },
+    {
+     "w": "The",
+     "t": 44.13
+    },
+    {
+     "w": "Countess.",
+     "t": 44.328
+    },
+    {
+     "w": "The",
+     "t": 44.784
+    },
+    {
+     "w": "clock.",
+     "t": 44.981
+    }
+   ]
+  },
+  {
+   "key": "stop",
+   "who": "holmes",
+   "text": "Mister Finch. Stop helping.",
+   "start": 45.94,
+   "end": 47.415,
+   "words": [
+    {
+     "w": "Mister",
+     "t": 45.94
+    },
+    {
+     "w": "Finch.",
+     "t": 46.386
+    },
+    {
+     "w": "Stop",
+     "t": 46.678
+    },
+    {
+     "w": "helping.",
+     "t": 46.924
+    }
+   ]
+  },
+  {
+   "key": "glad",
+   "who": "finch",
+   "text": "Gladly.",
+   "start": 47.915,
+   "end": 48.78,
+   "words": [
+    {
+     "w": "Gladly.",
+     "t": 47.915
+    }
+   ]
+  },
+  {
+   "key": "some",
+   "who": "holmes",
+   "text": "Somebody does not want him to finish.",
+   "start": 49.68,
+   "end": 51.588,
+   "words": [
+    {
+     "w": "Somebody",
+     "t": 49.68
+    },
+    {
+     "w": "does",
+     "t": 50.314
+    },
+    {
+     "w": "not",
+     "t": 50.509
+    },
+    {
+     "w": "want",
+     "t": 50.686
+    },
+    {
+     "w": "him",
+     "t": 50.881
+    },
+    {
+     "w": "to",
+     "t": 51.057
+    },
+    {
+     "w": "finish.",
+     "t": 51.216
+    }
+   ]
+  },
+  {
+   "key": "three",
+   "who": "holmes",
+   "text": "Every night, my guests say three things. The tea was a mistake. The clock was an appointment.",
+   "start": 52.088,
+   "end": 56.978,
+   "words": [
+    {
+     "w": "Every",
+     "t": 52.088
+    },
+    {
+     "w": "night,",
+     "t": 52.625
+    },
+    {
+     "w": "my",
+     "t": 52.983
+    },
+    {
+     "w": "guests",
+     "t": 53.169
+    },
+    {
+     "w": "say",
+     "t": 53.441
+    },
+    {
+     "w": "three",
+     "t": 53.649
+    },
+    {
+     "w": "things.",
+     "t": 53.899
+    },
+    {
+     "w": "The",
+     "t": 54.193
+    },
+    {
+     "w": "tea",
+     "t": 54.401
+    },
+    {
+     "w": "was",
+     "t": 54.608
+    },
+    {
+     "w": "a",
+     "t": 54.816
+    },
+    {
+     "w": "mistake.",
+     "t": 54.98
+    },
+    {
+     "w": "The",
+     "t": 55.439
+    },
+    {
+     "w": "clock",
+     "t": 55.646
+    },
+    {
+     "w": "was",
+     "t": 55.897
+    },
+    {
+     "w": "an",
+     "t": 56.105
+    },
+    {
+     "w": "appointment.",
+     "t": 56.291
+    }
+   ]
+  },
+  {
+   "key": "left",
+   "who": "holmes",
+   "text": "That leaves one.",
+   "start": 57.478,
+   "end": 58.323,
+   "words": [
+    {
+     "w": "That",
+     "t": 57.478
+    },
+    {
+     "w": "leaves",
+     "t": 57.7
+    },
+    {
+     "w": "one.",
+     "t": 58.101
+    }
+   ]
+  },
+  {
+   "key": "win",
+   "who": "narrator",
+   "text": "Look out of the window. Then tell me where the money is.",
+   "start": 59.023,
+   "end": 61.666,
+   "words": [
+    {
+     "w": "Look",
+     "t": 59.023
+    },
+    {
+     "w": "out",
+     "t": 59.227
+    },
+    {
+     "w": "of",
+     "t": 59.411
+    },
+    {
+     "w": "the",
+     "t": 59.577
+    },
+    {
+     "w": "window.",
+     "t": 59.762
+    },
+    {
+     "w": "Then",
+     "t": 60.15
+    },
+    {
+     "w": "tell",
+     "t": 60.354
+    },
+    {
+     "w": "me",
+     "t": 60.558
+    },
+    {
+     "w": "where",
+     "t": 60.723
+    },
+    {
+     "w": "the",
+     "t": 60.946
+    },
+    {
+     "w": "money",
+     "t": 61.131
+    },
+    {
+     "w": "is.",
+     "t": 61.481
+    }
+   ]
+  },
+  {
+   "key": "r1",
+   "who": "holmes",
+   "text": "Every night, the Colonel tells us the same thing.",
+   "start": 68.366,
+   "end": 70.584,
+   "words": [
+    {
+     "w": "Every",
+     "t": 68.366
+    },
+    {
+     "w": "night,",
+     "t": 68.787
+    },
+    {
+     "w": "the",
+     "t": 69.068
+    },
+    {
+     "w": "Colonel",
+     "t": 69.23
+    },
+    {
+     "w": "tells",
+     "t": 69.685
+    },
+    {
+     "w": "us",
+     "t": 69.882
+    },
+    {
+     "w": "the",
+     "t": 70.028
+    },
+    {
+     "w": "same",
+     "t": 70.191
+    },
+    {
+     "w": "thing.",
+     "t": 70.37
+    }
+   ]
+  },
+  {
+   "key": "fbw",
+   "who": "colonel",
+   "text": "Dreadful weather.",
+   "start": 71.084,
+   "end": 72.201,
+   "words": [
+    {
+     "w": "Dreadful",
+     "t": 71.084
+    },
+    {
+     "w": "weather.",
+     "t": 71.642
+    }
+   ]
+  },
+  {
+   "key": "r2",
+   "who": "holmes",
+   "text": "There is not a cloud in the sky.",
+   "start": 72.801,
+   "end": 74.212,
+   "words": [
+    {
+     "w": "There",
+     "t": 72.801
+    },
+    {
+     "w": "is",
+     "t": 73.011
+    },
+    {
+     "w": "not",
+     "t": 73.167
+    },
+    {
+     "w": "a",
+     "t": 73.341
+    },
+    {
+     "w": "cloud",
+     "t": 73.479
+    },
+    {
+     "w": "in",
+     "t": 73.689
+    },
+    {
+     "w": "the",
+     "t": 73.846
+    },
+    {
+     "w": "sky.",
+     "t": 74.02
+    }
+   ]
+  },
+  {
+   "key": "r3",
+   "who": "holmes",
+   "text": "So, Colonel. Why did you bring an umbrella?",
+   "start": 74.712,
+   "end": 76.802,
+   "words": [
+    {
+     "w": "So,",
+     "t": 74.712
+    },
+    {
+     "w": "Colonel.",
+     "t": 74.95
+    },
+    {
+     "w": "Why",
+     "t": 75.437
+    },
+    {
+     "w": "did",
+     "t": 75.606
+    },
+    {
+     "w": "you",
+     "t": 75.774
+    },
+    {
+     "w": "bring",
+     "t": 75.943
+    },
+    {
+     "w": "an",
+     "t": 76.146
+    },
+    {
+     "w": "umbrella?",
+     "t": 76.297
+    }
+   ]
+  },
+  {
+   "key": "might",
+   "who": "colonel",
+   "text": "It might rain.",
+   "start": 77.502,
+   "end": 78.57,
+   "words": [
+    {
+     "w": "It",
+     "t": 77.502
+    },
+    {
+     "w": "might",
+     "t": 77.791
+    },
+    {
+     "w": "rain.",
+     "t": 78.181
+    }
+   ]
+  },
+  {
+   "key": "itm",
+   "who": "holmes",
+   "text": "It might.",
+   "start": 79.27,
+   "end": 79.822,
+   "words": [
+    {
+     "w": "It",
+     "t": 79.27
+    },
+    {
+     "w": "might.",
+     "t": 79.494
+    }
+   ]
+  },
+  {
+   "key": "drw",
+   "who": "holmes",
+   "text": "Dreadful weather.",
+   "start": 82.722,
+   "end": 83.569,
+   "words": [
+    {
+     "w": "Dreadful",
+     "t": 82.722
+    },
+    {
+     "w": "weather.",
+     "t": 83.146
+    }
+   ]
+  },
+  {
+   "key": "mym",
+   "who": "countess",
+   "text": "My money.",
+   "start": 84.769,
+   "end": 85.5,
+   "words": [
+    {
+     "w": "My",
+     "t": 84.769
+    },
+    {
+     "w": "money.",
+     "t": 84.996
+    }
+   ]
+  },
+  {
+   "key": "itc",
+   "who": "finch",
+   "text": "It was the Colonel.",
+   "start": 86.1,
+   "end": 87.689,
+   "words": [
+    {
+     "w": "It",
+     "t": 86.1
+    },
+    {
+     "w": "was",
+     "t": 86.346
+    },
+    {
+     "w": "the",
+     "t": 86.62
+    },
+    {
+     "w": "Colonel.",
+     "t": 86.895
+    }
+   ]
+  },
+  {
+   "key": "plant",
+   "who": "finch",
+   "text": "He threw a plant at me.",
+   "start": 88.289,
+   "end": 90.403,
+   "words": [
+    {
+     "w": "He",
+     "t": 88.289
+    },
+    {
+     "w": "threw",
+     "t": 88.605
+    },
+    {
+     "w": "a",
+     "t": 89.03
+    },
+    {
+     "w": "plant",
+     "t": 89.31
+    },
+    {
+     "w": "at",
+     "t": 89.735
+    },
+    {
+     "w": "me.",
+     "t": 90.051
+    }
+   ]
+  },
+  {
+   "key": "told",
+   "who": "colonel",
+   "text": "I was told to bring it here.",
+   "start": 91.103,
+   "end": 92.927,
+   "words": [
+    {
+     "w": "I",
+     "t": 91.103
+    },
+    {
+     "w": "was",
+     "t": 91.307
+    },
+    {
+     "w": "told",
+     "t": 91.564
+    },
+    {
+     "w": "to",
+     "t": 91.847
+    },
+    {
+     "w": "bring",
+     "t": 92.077
+    },
+    {
+     "w": "it",
+     "t": 92.387
+    },
+    {
+     "w": "here.",
+     "t": 92.618
+    }
+   ]
+  },
+  {
+   "key": "whom",
+   "who": "holmes",
+   "text": "By whom?",
+   "start": 93.377,
+   "end": 93.965,
+   "words": [
+    {
+     "w": "By",
+     "t": 93.377
+    },
+    {
+     "w": "whom?",
+     "t": 93.628
+    }
+   ]
+  },
+  {
+   "key": "by",
+   "who": "colonel",
+   "text": "By the...",
+   "start": 94.415,
+   "end": 95.243,
+   "words": [
+    {
+     "w": "By",
+     "t": 94.415
+    },
+    {
+     "w": "the...",
+     "t": 94.751
+    }
+   ]
+  }
+ ]
+}

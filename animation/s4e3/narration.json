@@ -1,0 +1,281 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "colonel": {
+   "voice": "bm_george",
+   "speed": 0.98,
+   "gain": 1.1
+  },
+  "countess": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "gain": 1.1
+  },
+  "finch": {
+   "voice": "bm_fable",
+   "speed": 0.95,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "cold",
+   "There is a hundred thousand pounds hidden in this room.",
+   0.4,
+   null,
+   "narrator"
+  ],
+  [
+   "cold2",
+   "And one of these people tells us where. Every single night.",
+   2.5,
+   null,
+   "narrator"
+  ],
+  [
+   "good7",
+   "Good evening, Holmes. Your guests are here.",
+   0.45,
+   null,
+   "iris"
+  ],
+  [
+   "w7",
+   "Dreadful weather.",
+   0.3,
+   null,
+   "colonel"
+  ],
+  [
+   "k7",
+   "Where is my money?",
+   0.4,
+   null,
+   "countess"
+  ],
+  [
+   "f7",
+   "Lovely tea, Mister Holmes.",
+   0.6,
+   null,
+   "finch"
+  ],
+  [
+   "ask",
+   "Mister Finch. What did you do with her money?",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "noth",
+   "Nothing. It was stolen from my bank. And I know who did it.",
+   0.5,
+   null,
+   "finch"
+  ],
+  [
+   "who",
+   "Who?",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "it7",
+   "It was the...",
+   1.8,
+   null,
+   "finch"
+  ],
+  [
+   "it8",
+   "As I was saying. It was the...",
+   1.8,
+   null,
+   "finch"
+  ],
+  [
+   "it9",
+   "It was...",
+   3.0,
+   null,
+   "finch"
+  ],
+  [
+   "write",
+   "Write it down.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "good",
+   "Good idea.",
+   4.5,
+   null,
+   "finch"
+  ],
+  [
+   "cee",
+   "It was the letter C.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "list",
+   "The Colonel. The Countess. The clock.",
+   0.7,
+   null,
+   "iris"
+  ],
+  [
+   "stop",
+   "Mister Finch. Stop helping.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "glad",
+   "Gladly.",
+   0.9,
+   null,
+   "finch"
+  ],
+  [
+   "some",
+   "Somebody does not want him to finish.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "three",
+   "Every night, my guests say three things. The tea was a mistake. The clock was an appointment.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "left",
+   "That leaves one.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "win",
+   "Look out of the window. Then tell me where the money is.",
+   6.7,
+   null,
+   "narrator"
+  ],
+  [
+   "r1",
+   "Every night, the Colonel tells us the same thing.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "fbw",
+   "Dreadful weather.",
+   0.6,
+   null,
+   "colonel"
+  ],
+  [
+   "r2",
+   "There is not a cloud in the sky.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "r3",
+   "So, Colonel. Why did you bring an umbrella?",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "might",
+   "It might rain.",
+   0.7,
+   null,
+   "colonel"
+  ],
+  [
+   "itm",
+   "It might.",
+   2.9,
+   null,
+   "holmes"
+  ],
+  [
+   "drw",
+   "Dreadful weather.",
+   1.2,
+   null,
+   "holmes"
+  ],
+  [
+   "mym",
+   "My money.",
+   0.6,
+   null,
+   "countess"
+  ],
+  [
+   "itc",
+   "It was the Colonel.",
+   0.6,
+   null,
+   "finch"
+  ],
+  [
+   "plant",
+   "He threw a plant at me.",
+   0.7,
+   null,
+   "finch"
+  ],
+  [
+   "told",
+   "I was told to bring it here.",
+   0.45,
+   null,
+   "colonel"
+  ],
+  [
+   "whom",
+   "By whom?",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "by",
+   "By the...",
+   2.1,
+   null,
+   "colonel"
+  ]
+ ]
+}
