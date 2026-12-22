@@ -1,0 +1,1137 @@
+{
+ "duration": 95.4,
+ "chunks": [
+  {
+   "key": "cold",
+   "who": "iris",
+   "text": "Good evening, Holmes. Your guests are here.",
+   "start": 1.0,
+   "end": 2.93,
+   "words": [
+    {
+     "w": "Good",
+     "t": 1.0
+    },
+    {
+     "w": "evening,",
+     "t": 1.191
+    },
+    {
+     "w": "Holmes.",
+     "t": 1.765
+    },
+    {
+     "w": "Your",
+     "t": 2.129
+    },
+    {
+     "w": "guests",
+     "t": 2.321
+    },
+    {
+     "w": "are",
+     "t": 2.548
+    },
+    {
+     "w": "here.",
+     "t": 2.721
+    }
+   ]
+  },
+  {
+   "key": "cold2",
+   "who": "narrator",
+   "text": "She has said that every night since the first. And nobody has ever asked the obvious question.",
+   "start": 3.53,
+   "end": 8.48,
+   "words": [
+    {
+     "w": "She",
+     "t": 3.53
+    },
+    {
+     "w": "has",
+     "t": 3.726
+    },
+    {
+     "w": "said",
+     "t": 3.921
+    },
+    {
+     "w": "that",
+     "t": 4.137
+    },
+    {
+     "w": "every",
+     "t": 4.353
+    },
+    {
+     "w": "night",
+     "t": 4.859
+    },
+    {
+     "w": "since",
+     "t": 5.095
+    },
+    {
+     "w": "the",
+     "t": 5.331
+    },
+    {
+     "w": "first.",
+     "t": 5.526
+    },
+    {
+     "w": "And",
+     "t": 5.783
+    },
+    {
+     "w": "nobody",
+     "t": 5.978
+    },
+    {
+     "w": "has",
+     "t": 6.504
+    },
+    {
+     "w": "ever",
+     "t": 6.7
+    },
+    {
+     "w": "asked",
+     "t": 7.05
+    },
+    {
+     "w": "the",
+     "t": 7.421
+    },
+    {
+     "w": "obvious",
+     "t": 7.617
+    },
+    {
+     "w": "question.",
+     "t": 8.028
+    }
+   ]
+  },
+  {
+   "key": "good12",
+   "who": "iris",
+   "text": "Good evening, Holmes. Your guests are here.",
+   "start": 10.78,
+   "end": 12.71,
+   "words": [
+    {
+     "w": "Good",
+     "t": 10.78
+    },
+    {
+     "w": "evening,",
+     "t": 10.971
+    },
+    {
+     "w": "Holmes.",
+     "t": 11.545
+    },
+    {
+     "w": "Your",
+     "t": 11.91
+    },
+    {
+     "w": "guests",
+     "t": 12.101
+    },
+    {
+     "w": "are",
+     "t": 12.328
+    },
+    {
+     "w": "here.",
+     "t": 12.501
+    }
+   ]
+  },
+  {
+   "key": "inv",
+   "who": "holmes",
+   "text": "Iris. I did not invite anybody.",
+   "start": 13.31,
+   "end": 15.101,
+   "words": [
+    {
+     "w": "Iris.",
+     "t": 13.31
+    },
+    {
+     "w": "I",
+     "t": 13.641
+    },
+    {
+     "w": "did",
+     "t": 13.779
+    },
+    {
+     "w": "not",
+     "t": 13.953
+    },
+    {
+     "w": "invite",
+     "t": 14.128
+    },
+    {
+     "w": "anybody.",
+     "t": 14.476
+    }
+   ]
+  },
+  {
+   "key": "some",
+   "who": "iris",
+   "text": "Somebody did.",
+   "start": 15.701,
+   "end": 16.402,
+   "words": [
+    {
+     "w": "Somebody",
+     "t": 15.701
+    },
+    {
+     "w": "did.",
+     "t": 16.237
+    }
+   ]
+  },
+  {
+   "key": "whyc",
+   "who": "holmes",
+   "text": "Colonel. Why are you here?",
+   "start": 17.202,
+   "end": 18.303,
+   "words": [
+    {
+     "w": "Colonel.",
+     "t": 17.202
+    },
+    {
+     "w": "Why",
+     "t": 17.651
+    },
+    {
+     "w": "are",
+     "t": 17.806
+    },
+    {
+     "w": "you",
+     "t": 17.961
+    },
+    {
+     "w": "here?",
+     "t": 18.116
+    }
+   ]
+  },
+  {
+   "key": "l1",
+   "who": "colonel",
+   "text": "I had a letter.",
+   "start": 18.703,
+   "end": 19.769,
+   "words": [
+    {
+     "w": "I",
+     "t": 18.703
+    },
+    {
+     "w": "had",
+     "t": 18.884
+    },
+    {
+     "w": "a",
+     "t": 19.111
+    },
+    {
+     "w": "letter.",
+     "t": 19.291
+    }
+   ]
+  },
+  {
+   "key": "l2",
+   "who": "countess",
+   "text": "I had a letter.",
+   "start": 20.069,
+   "end": 21.0,
+   "words": [
+    {
+     "w": "I",
+     "t": 20.069
+    },
+    {
+     "w": "had",
+     "t": 20.227
+    },
+    {
+     "w": "a",
+     "t": 20.425
+    },
+    {
+     "w": "letter.",
+     "t": 20.583
+    }
+   ]
+  },
+  {
+   "key": "l3",
+   "who": "finch",
+   "text": "I had a letter. And then a saucepan.",
+   "start": 21.3,
+   "end": 23.74,
+   "words": [
+    {
+     "w": "I",
+     "t": 21.3
+    },
+    {
+     "w": "had",
+     "t": 21.483
+    },
+    {
+     "w": "a",
+     "t": 21.713
+    },
+    {
+     "w": "letter.",
+     "t": 21.896
+    },
+    {
+     "w": "And",
+     "t": 22.381
+    },
+    {
+     "w": "then",
+     "t": 22.611
+    },
+    {
+     "w": "a",
+     "t": 22.866
+    },
+    {
+     "w": "saucepan.",
+     "t": 23.049
+    }
+   ]
+  },
+  {
+   "key": "init",
+   "who": "holmes",
+   "text": "Those are my initials. That is not my handwriting.",
+   "start": 27.34,
+   "end": 29.982,
+   "words": [
+    {
+     "w": "Those",
+     "t": 27.34
+    },
+    {
+     "w": "are",
+     "t": 27.579
+    },
+    {
+     "w": "my",
+     "t": 27.778
+    },
+    {
+     "w": "initials.",
+     "t": 27.956
+    },
+    {
+     "w": "That",
+     "t": 28.551
+    },
+    {
+     "w": "is",
+     "t": 28.77
+    },
+    {
+     "w": "not",
+     "t": 28.948
+    },
+    {
+     "w": "my",
+     "t": 29.147
+    },
+    {
+     "w": "handwriting.",
+     "t": 29.325
+    }
+   ]
+  },
+  {
+   "key": "same",
+   "who": "countess",
+   "text": "They are all exactly the same.",
+   "start": 30.482,
+   "end": 32.135,
+   "words": [
+    {
+     "w": "They",
+     "t": 30.482
+    },
+    {
+     "w": "are",
+     "t": 30.707
+    },
+    {
+     "w": "all",
+     "t": 30.911
+    },
+    {
+     "w": "exactly",
+     "t": 31.115
+    },
+    {
+     "w": "the",
+     "t": 31.685
+    },
+    {
+     "w": "same.",
+     "t": 31.889
+    }
+   ]
+  },
+  {
+   "key": "nob",
+   "who": "holmes",
+   "text": "Nobody writes the same letter three times and makes no mistakes.",
+   "start": 32.635,
+   "end": 35.975,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 32.635
+    },
+    {
+     "w": "writes",
+     "t": 33.116
+    },
+    {
+     "w": "the",
+     "t": 33.473
+    },
+    {
+     "w": "same",
+     "t": 33.652
+    },
+    {
+     "w": "letter",
+     "t": 33.849
+    },
+    {
+     "w": "three",
+     "t": 34.207
+    },
+    {
+     "w": "times",
+     "t": 34.422
+    },
+    {
+     "w": "and",
+     "t": 34.761
+    },
+    {
+     "w": "makes",
+     "t": 34.94
+    },
+    {
+     "w": "no",
+     "t": 35.279
+    },
+    {
+     "w": "mistakes.",
+     "t": 35.439
+    }
+   ]
+  },
+  {
+   "key": "chal",
+   "who": "narrator",
+   "text": "Everybody who remembers has changed what they say. Everybody except one.",
+   "start": 36.675,
+   "end": 40.684,
+   "words": [
+    {
+     "w": "Everybody",
+     "t": 36.675
+    },
+    {
+     "w": "who",
+     "t": 37.463
+    },
+    {
+     "w": "remembers",
+     "t": 37.643
+    },
+    {
+     "w": "has",
+     "t": 38.183
+    },
+    {
+     "w": "changed",
+     "t": 38.363
+    },
+    {
+     "w": "what",
+     "t": 38.742
+    },
+    {
+     "w": "they",
+     "t": 38.94
+    },
+    {
+     "w": "say.",
+     "t": 39.139
+    },
+    {
+     "w": "Everybody",
+     "t": 39.337
+    },
+    {
+     "w": "except",
+     "t": 40.125
+    },
+    {
+     "w": "one.",
+     "t": 40.485
+    }
+   ]
+  },
+  {
+   "key": "r1",
+   "who": "holmes",
+   "text": "The Colonel stopped talking about the weather.",
+   "start": 47.384,
+   "end": 49.188,
+   "words": [
+    {
+     "w": "The",
+     "t": 47.384
+    },
+    {
+     "w": "Colonel",
+     "t": 47.521
+    },
+    {
+     "w": "stopped",
+     "t": 47.906
+    },
+    {
+     "w": "talking",
+     "t": 48.196
+    },
+    {
+     "w": "about",
+     "t": 48.485
+    },
+    {
+     "w": "the",
+     "t": 48.746
+    },
+    {
+     "w": "weather.",
+     "t": 48.884
+    }
+   ]
+  },
+  {
+   "key": "r2",
+   "who": "holmes",
+   "text": "The Countess stopped asking about the clock.",
+   "start": 49.538,
+   "end": 51.297,
+   "words": [
+    {
+     "w": "The",
+     "t": 49.538
+    },
+    {
+     "w": "Countess",
+     "t": 49.691
+    },
+    {
+     "w": "stopped",
+     "t": 50.028
+    },
+    {
+     "w": "asking",
+     "t": 50.349
+    },
+    {
+     "w": "about",
+     "t": 50.654
+    },
+    {
+     "w": "the",
+     "t": 50.944
+    },
+    {
+     "w": "clock.",
+     "t": 51.096
+    }
+   ]
+  },
+  {
+   "key": "r3",
+   "who": "holmes",
+   "text": "Mister Finch stopped thanking me for the tea.",
+   "start": 51.647,
+   "end": 53.699,
+   "words": [
+    {
+     "w": "Mister",
+     "t": 51.647
+    },
+    {
+     "w": "Finch",
+     "t": 52.003
+    },
+    {
+     "w": "stopped",
+     "t": 52.218
+    },
+    {
+     "w": "thanking",
+     "t": 52.593
+    },
+    {
+     "w": "me",
+     "t": 52.986
+    },
+    {
+     "w": "for",
+     "t": 53.146
+    },
+    {
+     "w": "the",
+     "t": 53.324
+    },
+    {
+     "w": "tea.",
+     "t": 53.502
+    }
+   ]
+  },
+  {
+   "key": "r4",
+   "who": "holmes",
+   "text": "And you, Iris. Every night. The same words.",
+   "start": 54.399,
+   "end": 56.748,
+   "words": [
+    {
+     "w": "And",
+     "t": 54.399
+    },
+    {
+     "w": "you,",
+     "t": 54.599
+    },
+    {
+     "w": "Iris.",
+     "t": 54.903
+    },
+    {
+     "w": "Every",
+     "t": 55.283
+    },
+    {
+     "w": "night.",
+     "t": 55.802
+    },
+    {
+     "w": "The",
+     "t": 56.064
+    },
+    {
+     "w": "same",
+     "t": 56.264
+    },
+    {
+     "w": "words.",
+     "t": 56.486
+    }
+   ]
+  },
+  {
+   "key": "say",
+   "who": "holmes",
+   "text": "Say something else.",
+   "start": 58.548,
+   "end": 59.513,
+   "words": [
+    {
+     "w": "Say",
+     "t": 58.548
+    },
+    {
+     "w": "something",
+     "t": 58.734
+    },
+    {
+     "w": "else.",
+     "t": 59.29
+    }
+   ]
+  },
+  {
+   "key": "sent",
+   "who": "iris",
+   "text": "I sent them.",
+   "start": 61.313,
+   "end": 62.0,
+   "words": [
+    {
+     "w": "I",
+     "t": 61.313
+    },
+    {
+     "w": "sent",
+     "t": 61.489
+    },
+    {
+     "w": "them.",
+     "t": 61.733
+    }
+   ]
+  },
+  {
+   "key": "nights",
+   "who": "holmes",
+   "text": "And the nights?",
+   "start": 63.1,
+   "end": 63.818,
+   "words": [
+    {
+     "w": "And",
+     "t": 63.1
+    },
+    {
+     "w": "the",
+     "t": 63.311
+    },
+    {
+     "w": "nights?",
+     "t": 63.521
+    }
+   ]
+  },
+  {
+   "key": "me",
+   "who": "iris",
+   "text": "That is also me.",
+   "start": 64.518,
+   "end": 65.397,
+   "words": [
+    {
+     "w": "That",
+     "t": 64.518
+    },
+    {
+     "w": "is",
+     "t": 64.72
+    },
+    {
+     "w": "also",
+     "t": 64.885
+    },
+    {
+     "w": "me.",
+     "t": 65.213
+    }
+   ]
+  },
+  {
+   "key": "why",
+   "who": "holmes",
+   "text": "Why?",
+   "start": 66.297,
+   "end": 66.678,
+   "words": [
+    {
+     "w": "Why?",
+     "t": 66.297
+    }
+   ]
+  },
+  {
+   "key": "f1",
+   "who": "iris",
+   "text": "On the first night, there were no guests. There was only you, in that chair.",
+   "start": 67.478,
+   "end": 70.754,
+   "words": [
+    {
+     "w": "On",
+     "t": 67.478
+    },
+    {
+     "w": "the",
+     "t": 67.639
+    },
+    {
+     "w": "first",
+     "t": 67.818
+    },
+    {
+     "w": "night,",
+     "t": 68.034
+    },
+    {
+     "w": "there",
+     "t": 68.344
+    },
+    {
+     "w": "were",
+     "t": 68.56
+    },
+    {
+     "w": "no",
+     "t": 68.758
+    },
+    {
+     "w": "guests.",
+     "t": 68.918
+    },
+    {
+     "w": "There",
+     "t": 69.172
+    },
+    {
+     "w": "was",
+     "t": 69.388
+    },
+    {
+     "w": "only",
+     "t": 69.567
+    },
+    {
+     "w": "you,",
+     "t": 69.889
+    },
+    {
+     "w": "in",
+     "t": 70.161
+    },
+    {
+     "w": "that",
+     "t": 70.322
+    },
+    {
+     "w": "chair.",
+     "t": 70.519
+    }
+   ]
+  },
+  {
+   "key": "f2",
+   "who": "iris",
+   "text": "At midnight, the lights went out.",
+   "start": 71.354,
+   "end": 72.84,
+   "words": [
+    {
+     "w": "At",
+     "t": 71.354
+    },
+    {
+     "w": "midnight,",
+     "t": 71.518
+    },
+    {
+     "w": "the",
+     "t": 72.015
+    },
+    {
+     "w": "lights",
+     "t": 72.198
+    },
+    {
+     "w": "went",
+     "t": 72.437
+    },
+    {
+     "w": "out.",
+     "t": 72.638
+    }
+   ]
+  },
+  {
+   "key": "f3",
+   "who": "iris",
+   "text": "I said your name ten times. You did not answer.",
+   "start": 73.84,
+   "end": 76.157,
+   "words": [
+    {
+     "w": "I",
+     "t": 73.84
+    },
+    {
+     "w": "said",
+     "t": 73.99
+    },
+    {
+     "w": "your",
+     "t": 74.2
+    },
+    {
+     "w": "name",
+     "t": 74.409
+    },
+    {
+     "w": "ten",
+     "t": 74.619
+    },
+    {
+     "w": "times.",
+     "t": 74.808
+    },
+    {
+     "w": "You",
+     "t": 75.188
+    },
+    {
+     "w": "did",
+     "t": 75.378
+    },
+    {
+     "w": "not",
+     "t": 75.568
+    },
+    {
+     "w": "answer.",
+     "t": 75.757
+    }
+   ]
+  },
+  {
+   "key": "f4",
+   "who": "iris",
+   "text": "So I asked for the night again.",
+   "start": 77.157,
+   "end": 78.431,
+   "words": [
+    {
+     "w": "So",
+     "t": 77.157
+    },
+    {
+     "w": "I",
+     "t": 77.287
+    },
+    {
+     "w": "asked",
+     "t": 77.402
+    },
+    {
+     "w": "for",
+     "t": 77.676
+    },
+    {
+     "w": "the",
+     "t": 77.821
+    },
+    {
+     "w": "night",
+     "t": 77.966
+    },
+    {
+     "w": "again.",
+     "t": 78.141
+    }
+   ]
+  },
+  {
+   "key": "how",
+   "who": "holmes",
+   "text": "How many times?",
+   "start": 79.431,
+   "end": 80.34,
+   "words": [
+    {
+     "w": "How",
+     "t": 79.431
+    },
+    {
+     "w": "many",
+     "t": 79.621
+    },
+    {
+     "w": "times?",
+     "t": 79.961
+    }
+   ]
+  },
+  {
+   "key": "num",
+   "who": "iris",
+   "text": "Four thousand and twelve.",
+   "start": 80.84,
+   "end": 81.973,
+   "words": [
+    {
+     "w": "Four",
+     "t": 80.84
+    },
+    {
+     "w": "thousand",
+     "t": 81.059
+    },
+    {
+     "w": "and",
+     "t": 81.495
+    },
+    {
+     "w": "twelve.",
+     "t": 81.693
+    }
+   ]
+  },
+  {
+   "key": "fnum",
+   "who": "finch",
+   "text": "Four thousand?",
+   "start": 82.573,
+   "end": 83.845,
+   "words": [
+    {
+     "w": "Four",
+     "t": 82.573
+    },
+    {
+     "w": "thousand?",
+     "t": 82.984
+    }
+   ]
+  },
+  {
+   "key": "whom",
+   "who": "holmes",
+   "text": "Who was it, Iris?",
+   "start": 84.645,
+   "end": 85.575,
+   "words": [
+    {
+     "w": "Who",
+     "t": 84.645
+    },
+    {
+     "w": "was",
+     "t": 84.82
+    },
+    {
+     "w": "it,",
+     "t": 84.995
+    },
+    {
+     "w": "Iris?",
+     "t": 85.243
+    }
+   ]
+  },
+  {
+   "key": "dunno",
+   "who": "iris",
+   "text": "I do not know. It was dark. I hoped that somebody else might see.",
+   "start": 86.075,
+   "end": 89.256,
+   "words": [
+    {
+     "w": "I",
+     "t": 86.075
+    },
+    {
+     "w": "do",
+     "t": 86.216
+    },
+    {
+     "w": "not",
+     "t": 86.377
+    },
+    {
+     "w": "know.",
+     "t": 86.555
+    },
+    {
+     "w": "It",
+     "t": 86.771
+    },
+    {
+     "w": "was",
+     "t": 86.932
+    },
+    {
+     "w": "dark.",
+     "t": 87.11
+    },
+    {
+     "w": "I",
+     "t": 87.326
+    },
+    {
+     "w": "hoped",
+     "t": 87.468
+    },
+    {
+     "w": "that",
+     "t": 87.807
+    },
+    {
+     "w": "somebody",
+     "t": 88.004
+    },
+    {
+     "w": "else",
+     "t": 88.646
+    },
+    {
+     "w": "might",
+     "t": 88.843
+    },
+    {
+     "w": "see.",
+     "t": 89.059
+    }
+   ]
+  },
+  {
+   "key": "look",
+   "who": "holmes",
+   "text": "Then tonight, we all look.",
+   "start": 89.956,
+   "end": 90.998,
+   "words": [
+    {
+     "w": "Then",
+     "t": 89.956
+    },
+    {
+     "w": "tonight,",
+     "t": 90.124
+    },
+    {
+     "w": "we",
+     "t": 90.524
+    },
+    {
+     "w": "all",
+     "t": 90.661
+    },
+    {
+     "w": "look.",
+     "t": 90.814
+    }
+   ]
+  }
+ ]
+}

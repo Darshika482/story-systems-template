@@ -1,0 +1,972 @@
+{
+ "duration": 89.467,
+ "chunks": [
+  {
+   "key": "cold",
+   "who": "narrator",
+   "text": "There are four people in this room. Count the eyes.",
+   "start": 1.0,
+   "end": 3.458,
+   "words": [
+    {
+     "w": "There",
+     "t": 1.0
+    },
+    {
+     "w": "are",
+     "t": 1.249
+    },
+    {
+     "w": "four",
+     "t": 1.455
+    },
+    {
+     "w": "people",
+     "t": 1.682
+    },
+    {
+     "w": "in",
+     "t": 2.094
+    },
+    {
+     "w": "this",
+     "t": 2.279
+    },
+    {
+     "w": "room.",
+     "t": 2.506
+    },
+    {
+     "w": "Count",
+     "t": 2.755
+    },
+    {
+     "w": "the",
+     "t": 3.004
+    },
+    {
+     "w": "eyes.",
+     "t": 3.21
+    }
+   ]
+  },
+  {
+   "key": "good13",
+   "who": "iris",
+   "text": "Good evening, Holmes. You have one hour.",
+   "start": 8.658,
+   "end": 10.613,
+   "words": [
+    {
+     "w": "Good",
+     "t": 8.658
+    },
+    {
+     "w": "evening,",
+     "t": 8.858
+    },
+    {
+     "w": "Holmes.",
+     "t": 9.455
+    },
+    {
+     "w": "You",
+     "t": 9.835
+    },
+    {
+     "w": "have",
+     "t": 10.015
+    },
+    {
+     "w": "one",
+     "t": 10.214
+    },
+    {
+     "w": "hour.",
+     "t": 10.395
+    }
+   ]
+  },
+  {
+   "key": "alone",
+   "who": "holmes",
+   "text": "On the first night, I was alone in here. The door was locked. The window was shut. And at midnight, somebody killed me.",
+   "start": 11.213,
+   "end": 17.5,
+   "words": [
+    {
+     "w": "On",
+     "t": 11.213
+    },
+    {
+     "w": "the",
+     "t": 11.388
+    },
+    {
+     "w": "first",
+     "t": 11.583
+    },
+    {
+     "w": "night,",
+     "t": 11.818
+    },
+    {
+     "w": "I",
+     "t": 12.154
+    },
+    {
+     "w": "was",
+     "t": 12.309
+    },
+    {
+     "w": "alone",
+     "t": 12.504
+    },
+    {
+     "w": "in",
+     "t": 12.874
+    },
+    {
+     "w": "here.",
+     "t": 13.049
+    },
+    {
+     "w": "The",
+     "t": 13.284
+    },
+    {
+     "w": "door",
+     "t": 13.479
+    },
+    {
+     "w": "was",
+     "t": 13.694
+    },
+    {
+     "w": "locked.",
+     "t": 13.889
+    },
+    {
+     "w": "The",
+     "t": 14.299
+    },
+    {
+     "w": "window",
+     "t": 14.494
+    },
+    {
+     "w": "was",
+     "t": 14.885
+    },
+    {
+     "w": "shut.",
+     "t": 15.08
+    },
+    {
+     "w": "And",
+     "t": 15.315
+    },
+    {
+     "w": "at",
+     "t": 15.51
+    },
+    {
+     "w": "midnight,",
+     "t": 15.685
+    },
+    {
+     "w": "somebody",
+     "t": 16.216
+    },
+    {
+     "w": "killed",
+     "t": 16.915
+    },
+    {
+     "w": "me.",
+     "t": 17.305
+    }
+   ]
+  },
+  {
+   "key": "getin",
+   "who": "finch",
+   "text": "Then how did he get in?",
+   "start": 18.0,
+   "end": 19.761,
+   "words": [
+    {
+     "w": "Then",
+     "t": 18.0
+    },
+    {
+     "w": "how",
+     "t": 18.324
+    },
+    {
+     "w": "did",
+     "t": 18.618
+    },
+    {
+     "w": "he",
+     "t": 18.911
+    },
+    {
+     "w": "get",
+     "t": 19.174
+    },
+    {
+     "w": "in?",
+     "t": 19.467
+    }
+   ]
+  },
+  {
+   "key": "did",
+   "who": "holmes",
+   "text": "He did not get in. He was already here.",
+   "start": 20.161,
+   "end": 22.163,
+   "words": [
+    {
+     "w": "He",
+     "t": 20.161
+    },
+    {
+     "w": "did",
+     "t": 20.327
+    },
+    {
+     "w": "not",
+     "t": 20.512
+    },
+    {
+     "w": "get",
+     "t": 20.698
+    },
+    {
+     "w": "in.",
+     "t": 20.883
+    },
+    {
+     "w": "He",
+     "t": 21.069
+    },
+    {
+     "w": "was",
+     "t": 21.235
+    },
+    {
+     "w": "already",
+     "t": 21.421
+    },
+    {
+     "w": "here.",
+     "t": 21.939
+    }
+   ]
+  },
+  {
+   "key": "everyw",
+   "who": "countess",
+   "text": "We have looked everywhere.",
+   "start": 22.763,
+   "end": 23.995,
+   "words": [
+    {
+     "w": "We",
+     "t": 22.763
+    },
+    {
+     "w": "have",
+     "t": 22.903
+    },
+    {
+     "w": "looked",
+     "t": 23.075
+    },
+    {
+     "w": "everywhere.",
+     "t": 23.387
+    }
+   ]
+  },
+  {
+   "key": "move",
+   "who": "holmes",
+   "text": "Nobody move. Iris. The lights.",
+   "start": 24.495,
+   "end": 26.437,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 24.495
+    },
+    {
+     "w": "move.",
+     "t": 25.132
+    },
+    {
+     "w": "Iris.",
+     "t": 25.417
+    },
+    {
+     "w": "The",
+     "t": 25.866
+    },
+    {
+     "w": "lights.",
+     "t": 26.102
+    }
+   ]
+  },
+  {
+   "key": "four",
+   "who": "holmes",
+   "text": "Four people.",
+   "start": 33.837,
+   "end": 34.549,
+   "words": [
+    {
+     "w": "Four",
+     "t": 33.837
+    },
+    {
+     "w": "people.",
+     "t": 34.082
+    }
+   ]
+  },
+  {
+   "key": "five",
+   "who": "iris",
+   "text": "Five.",
+   "start": 35.349,
+   "end": 35.755,
+   "words": [
+    {
+     "w": "Five.",
+     "t": 35.349
+    }
+   ]
+  },
+  {
+   "key": "askq",
+   "who": "holmes",
+   "text": "Countess. Ask me your question.",
+   "start": 37.055,
+   "end": 38.463,
+   "words": [
+    {
+     "w": "Countess.",
+     "t": 37.055
+    },
+    {
+     "w": "Ask",
+     "t": 37.482
+    },
+    {
+     "w": "me",
+     "t": 37.667
+    },
+    {
+     "w": "your",
+     "t": 37.832
+    },
+    {
+     "w": "question.",
+     "t": 38.036
+    }
+   ]
+  },
+  {
+   "key": "ques",
+   "who": "countess",
+   "text": "Is that clock right?",
+   "start": 38.963,
+   "end": 40.198,
+   "words": [
+    {
+     "w": "Is",
+     "t": 38.963
+    },
+    {
+     "w": "that",
+     "t": 39.208
+    },
+    {
+     "w": "clock",
+     "t": 39.51
+    },
+    {
+     "w": "right?",
+     "t": 39.84
+    }
+   ]
+  },
+  {
+   "key": "no",
+   "who": "holmes",
+   "text": "No. It has not been right for four thousand nights.",
+   "start": 40.998,
+   "end": 43.491,
+   "words": [
+    {
+     "w": "No.",
+     "t": 40.998
+    },
+    {
+     "w": "It",
+     "t": 41.207
+    },
+    {
+     "w": "has",
+     "t": 41.394
+    },
+    {
+     "w": "not",
+     "t": 41.603
+    },
+    {
+     "w": "been",
+     "t": 41.812
+    },
+    {
+     "w": "right",
+     "t": 42.043
+    },
+    {
+     "w": "for",
+     "t": 42.295
+    },
+    {
+     "w": "four",
+     "t": 42.504
+    },
+    {
+     "w": "thousand",
+     "t": 42.734
+    },
+    {
+     "w": "nights.",
+     "t": 43.195
+    }
+   ]
+  },
+  {
+   "key": "man",
+   "who": "holmes",
+   "text": "There is a man in it.",
+   "start": 43.991,
+   "end": 44.897,
+   "words": [
+    {
+     "w": "There",
+     "t": 43.991
+    },
+    {
+     "w": "is",
+     "t": 44.179
+    },
+    {
+     "w": "a",
+     "t": 44.32
+    },
+    {
+     "w": "man",
+     "t": 44.444
+    },
+    {
+     "w": "in",
+     "t": 44.6
+    },
+    {
+     "w": "it.",
+     "t": 44.74
+    }
+   ]
+  },
+  {
+   "key": "told",
+   "who": "colonel",
+   "text": "It told me to bring the money.",
+   "start": 46.097,
+   "end": 48.037,
+   "words": [
+    {
+     "w": "It",
+     "t": 46.097
+    },
+    {
+     "w": "told",
+     "t": 46.314
+    },
+    {
+     "w": "me",
+     "t": 46.582
+    },
+    {
+     "w": "to",
+     "t": 46.799
+    },
+    {
+     "w": "bring",
+     "t": 47.016
+    },
+    {
+     "w": "the",
+     "t": 47.309
+    },
+    {
+     "w": "money.",
+     "t": 47.552
+    }
+   ]
+  },
+  {
+   "key": "theclock",
+   "who": "finch",
+   "text": "The clock?",
+   "start": 48.537,
+   "end": 49.51,
+   "words": [
+    {
+     "w": "The",
+     "t": 48.537
+    },
+    {
+     "w": "clock?",
+     "t": 48.958
+    }
+   ]
+  },
+  {
+   "key": "whis",
+   "who": "colonel",
+   "text": "It whispered.",
+   "start": 49.91,
+   "end": 50.877,
+   "words": [
+    {
+     "w": "It",
+     "t": 49.91
+    },
+    {
+     "w": "whispered.",
+     "t": 50.127
+    }
+   ]
+  },
+  {
+   "key": "nobody",
+   "who": "moriarty",
+   "text": "There is nobody in here.",
+   "start": 53.877,
+   "end": 55.459,
+   "words": [
+    {
+     "w": "There",
+     "t": 53.877
+    },
+    {
+     "w": "is",
+     "t": 54.154
+    },
+    {
+     "w": "nobody",
+     "t": 54.36
+    },
+    {
+     "w": "in",
+     "t": 54.976
+    },
+    {
+     "w": "here.",
+     "t": 55.182
+    }
+   ]
+  },
+  {
+   "key": "evening",
+   "who": "moriarty",
+   "text": "Good evening.",
+   "start": 57.759,
+   "end": 58.599,
+   "words": [
+    {
+     "w": "Good",
+     "t": 57.759
+    },
+    {
+     "w": "evening.",
+     "t": 57.99
+    }
+   ]
+  },
+  {
+   "key": "long",
+   "who": "holmes",
+   "text": "How long have you been in there?",
+   "start": 59.198,
+   "end": 60.511,
+   "words": [
+    {
+     "w": "How",
+     "t": 59.198
+    },
+    {
+     "w": "long",
+     "t": 59.373
+    },
+    {
+     "w": "have",
+     "t": 59.566
+    },
+    {
+     "w": "you",
+     "t": 59.758
+    },
+    {
+     "w": "been",
+     "t": 59.933
+    },
+    {
+     "w": "in",
+     "t": 60.125
+    },
+    {
+     "w": "there?",
+     "t": 60.282
+    }
+   ]
+  },
+  {
+   "key": "fourk",
+   "who": "moriarty",
+   "text": "Four thousand nights. I only wanted to kill you once.",
+   "start": 61.011,
+   "end": 64.284,
+   "words": [
+    {
+     "w": "Four",
+     "t": 61.011
+    },
+    {
+     "w": "thousand",
+     "t": 61.278
+    },
+    {
+     "w": "nights.",
+     "t": 61.812
+    },
+    {
+     "w": "I",
+     "t": 62.155
+    },
+    {
+     "w": "only",
+     "t": 62.347
+    },
+    {
+     "w": "wanted",
+     "t": 62.781
+    },
+    {
+     "w": "to",
+     "t": 63.266
+    },
+    {
+     "w": "kill",
+     "t": 63.483
+    },
+    {
+     "w": "you",
+     "t": 63.75
+    },
+    {
+     "w": "once.",
+     "t": 63.992
+    }
+   ]
+  },
+  {
+   "key": "kept",
+   "who": "iris",
+   "text": "I kept starting again.",
+   "start": 64.784,
+   "end": 65.919,
+   "words": [
+    {
+     "w": "I",
+     "t": 64.784
+    },
+    {
+     "w": "kept",
+     "t": 64.932
+    },
+    {
+     "w": "starting",
+     "t": 65.137
+    },
+    {
+     "w": "again.",
+     "t": 65.547
+    }
+   ]
+  },
+  {
+   "key": "notic",
+   "who": "moriarty",
+   "text": "I noticed.",
+   "start": 66.419,
+   "end": 67.185,
+   "words": [
+    {
+     "w": "I",
+     "t": 66.419
+    },
+    {
+     "w": "noticed.",
+     "t": 66.584
+    }
+   ]
+  },
+  {
+   "key": "midn",
+   "who": "narrator",
+   "text": "Midnight. The lights stay on. And nobody dies.",
+   "start": 68.485,
+   "end": 70.953,
+   "words": [
+    {
+     "w": "Midnight.",
+     "t": 68.485
+    },
+    {
+     "w": "The",
+     "t": 68.976
+    },
+    {
+     "w": "lights",
+     "t": 69.188
+    },
+    {
+     "w": "stay",
+     "t": 69.466
+    },
+    {
+     "w": "on.",
+     "t": 69.701
+    },
+    {
+     "w": "And",
+     "t": 69.913
+    },
+    {
+     "w": "nobody",
+     "t": 70.125
+    },
+    {
+     "w": "dies.",
+     "t": 70.696
+    }
+   ]
+  },
+  {
+   "key": "again",
+   "who": "iris",
+   "text": "Do you want the night again, Holmes?",
+   "start": 71.753,
+   "end": 73.143,
+   "words": [
+    {
+     "w": "Do",
+     "t": 71.753
+    },
+    {
+     "w": "you",
+     "t": 71.881
+    },
+    {
+     "w": "want",
+     "t": 72.024
+    },
+    {
+     "w": "the",
+     "t": 72.182
+    },
+    {
+     "w": "night",
+     "t": 72.325
+    },
+    {
+     "w": "again,",
+     "t": 72.497
+    },
+    {
+     "w": "Holmes?",
+     "t": 72.842
+    }
+   ]
+  },
+  {
+   "key": "nothx",
+   "who": "holmes",
+   "text": "No. Thank you, Iris.",
+   "start": 73.943,
+   "end": 75.046,
+   "words": [
+    {
+     "w": "No.",
+     "t": 73.943
+    },
+    {
+     "w": "Thank",
+     "t": 74.139
+    },
+    {
+     "w": "you,",
+     "t": 74.376
+    },
+    {
+     "w": "Iris.",
+     "t": 74.674
+    }
+   ]
+  },
+  {
+   "key": "morn",
+   "who": "iris",
+   "text": "Good morning, Holmes.",
+   "start": 77.646,
+   "end": 78.626,
+   "words": [
+    {
+     "w": "Good",
+     "t": 77.646
+    },
+    {
+     "w": "morning,",
+     "t": 77.831
+    },
+    {
+     "w": "Holmes.",
+     "t": 78.272
+    }
+   ]
+  },
+  {
+   "key": "lovely",
+   "who": "colonel",
+   "text": "Lovely weather.",
+   "start": 79.326,
+   "end": 80.408,
+   "words": [
+    {
+     "w": "Lovely",
+     "t": 79.326
+    },
+    {
+     "w": "weather.",
+     "t": 79.921
+    }
+   ]
+  },
+  {
+   "key": "tea",
+   "who": "finch",
+   "text": "More tea, Mister Holmes?",
+   "start": 81.008,
+   "end": 82.919,
+   "words": [
+    {
+     "w": "More",
+     "t": 81.008
+    },
+    {
+     "w": "tea,",
+     "t": 81.322
+    },
+    {
+     "w": "Mister",
+     "t": 81.753
+    },
+    {
+     "w": "Holmes?",
+     "t": 82.322
+    }
+   ]
+  },
+  {
+   "key": "no2",
+   "who": "holmes",
+   "text": "No.",
+   "start": 83.319,
+   "end": 83.715,
+   "words": [
+    {
+     "w": "No.",
+     "t": 83.319
+    }
+   ]
+  },
+  {
+   "key": "once",
+   "who": "holmes",
+   "text": "Iris. One more time.",
+   "start": 85.515,
+   "end": 86.667,
+   "words": [
+    {
+     "w": "Iris.",
+     "t": 85.515
+    },
+    {
+     "w": "One",
+     "t": 85.935
+    },
+    {
+     "w": "more",
+     "t": 86.156
+    },
+    {
+     "w": "time.",
+     "t": 86.4
+    }
+   ]
+  },
+  {
+   "key": "face",
+   "who": "holmes",
+   "text": "I want to see his face.",
+   "start": 87.067,
+   "end": 88.138,
+   "words": [
+    {
+     "w": "I",
+     "t": 87.067
+    },
+    {
+     "w": "want",
+     "t": 87.209
+    },
+    {
+     "w": "to",
+     "t": 87.406
+    },
+    {
+     "w": "see",
+     "t": 87.566
+    },
+    {
+     "w": "his",
+     "t": 87.744
+    },
+    {
+     "w": "face.",
+     "t": 87.923
+    }
+   ]
+  }
+ ]
+}

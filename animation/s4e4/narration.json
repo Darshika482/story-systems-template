@@ -1,0 +1,260 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "colonel": {
+   "voice": "bm_george",
+   "speed": 0.98,
+   "gain": 1.1
+  },
+  "countess": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "gain": 1.1
+  },
+  "finch": {
+   "voice": "bm_fable",
+   "speed": 0.95,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "cold",
+   "Good evening, Holmes. Your guests are here.",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "cold2",
+   "She has said that every night since the first. And nobody has ever asked the obvious question.",
+   2.3,
+   null,
+   "narrator"
+  ],
+  [
+   "good12",
+   "Good evening, Holmes. Your guests are here.",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "inv",
+   "Iris. I did not invite anybody.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "some",
+   "Somebody did.",
+   0.8,
+   null,
+   "iris"
+  ],
+  [
+   "whyc",
+   "Colonel. Why are you here?",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "l1",
+   "I had a letter.",
+   0.3,
+   null,
+   "colonel"
+  ],
+  [
+   "l2",
+   "I had a letter.",
+   0.3,
+   null,
+   "countess"
+  ],
+  [
+   "l3",
+   "I had a letter. And then a saucepan.",
+   3.6,
+   null,
+   "finch"
+  ],
+  [
+   "init",
+   "Those are my initials. That is not my handwriting.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "same",
+   "They are all exactly the same.",
+   0.5,
+   null,
+   "countess"
+  ],
+  [
+   "nob",
+   "Nobody writes the same letter three times and makes no mistakes.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "chal",
+   "Everybody who remembers has changed what they say. Everybody except one.",
+   6.7,
+   null,
+   "narrator"
+  ],
+  [
+   "r1",
+   "The Colonel stopped talking about the weather.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "r2",
+   "The Countess stopped asking about the clock.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "r3",
+   "Mister Finch stopped thanking me for the tea.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "r4",
+   "And you, Iris. Every night. The same words.",
+   1.8,
+   null,
+   "holmes"
+  ],
+  [
+   "say",
+   "Say something else.",
+   1.8,
+   null,
+   "holmes"
+  ],
+  [
+   "sent",
+   "I sent them.",
+   1.1,
+   null,
+   "iris"
+  ],
+  [
+   "nights",
+   "And the nights?",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "me",
+   "That is also me.",
+   0.9,
+   null,
+   "iris"
+  ],
+  [
+   "why",
+   "Why?",
+   0.8,
+   null,
+   "holmes"
+  ],
+  [
+   "f1",
+   "On the first night, there were no guests. There was only you, in that chair.",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "f2",
+   "At midnight, the lights went out.",
+   1.0,
+   null,
+   "iris"
+  ],
+  [
+   "f3",
+   "I said your name ten times. You did not answer.",
+   1.0,
+   null,
+   "iris"
+  ],
+  [
+   "f4",
+   "So I asked for the night again.",
+   1.0,
+   null,
+   "iris"
+  ],
+  [
+   "how",
+   "How many times?",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "num",
+   "Four thousand and twelve.",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "fnum",
+   "Four thousand?",
+   0.8,
+   null,
+   "finch"
+  ],
+  [
+   "whom",
+   "Who was it, Iris?",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "dunno",
+   "I do not know. It was dark. I hoped that somebody else might see.",
+   0.7,
+   null,
+   "iris"
+  ],
+  [
+   "look",
+   "Then tonight, we all look.",
+   4.4,
+   null,
+   "holmes"
+  ]
+ ]
+}
