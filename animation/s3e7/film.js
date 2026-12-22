@@ -569,7 +569,7 @@ function thumb() {
   g.restore();
   return out.toDataURL('image/jpeg', 0.95);
 }
-const THUMB_T = 6.0;
+const THUMB_T = 27.0;
 
 window.__film = {
   W, H, FPS, duration: DUR, frames: Math.round(DUR * FPS),
