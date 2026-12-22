@@ -1,0 +1,1296 @@
+{
+ "duration": 116.933,
+ "chunks": [
+  {
+   "key": "cold",
+   "who": "narrator",
+   "text": "Somebody in this room is about to kill Sherlock Holmes.",
+   "start": 1.0,
+   "end": 3.876,
+   "words": [
+    {
+     "w": "Somebody",
+     "t": 1.0
+    },
+    {
+     "w": "in",
+     "t": 1.653
+    },
+    {
+     "w": "this",
+     "t": 1.816
+    },
+    {
+     "w": "room",
+     "t": 2.017
+    },
+    {
+     "w": "is",
+     "t": 2.218
+    },
+    {
+     "w": "about",
+     "t": 2.381
+    },
+    {
+     "w": "to",
+     "t": 2.727
+    },
+    {
+     "w": "kill",
+     "t": 2.89
+    },
+    {
+     "w": "Sherlock",
+     "t": 3.091
+    },
+    {
+     "w": "Holmes.",
+     "t": 3.493
+    }
+   ]
+  },
+  {
+   "key": "ten",
+   "who": "narrator",
+   "text": "He has ten seconds.",
+   "start": 4.176,
+   "end": 5.304,
+   "words": [
+    {
+     "w": "He",
+     "t": 4.176
+    },
+    {
+     "w": "has",
+     "t": 4.374
+    },
+    {
+     "w": "ten",
+     "t": 4.595
+    },
+    {
+     "w": "seconds.",
+     "t": 4.816
+    }
+   ]
+  },
+  {
+   "key": "toast",
+   "who": "colonel",
+   "text": "Your good health, Holmes.",
+   "start": 8.904,
+   "end": 10.587,
+   "words": [
+    {
+     "w": "Your",
+     "t": 8.904
+    },
+    {
+     "w": "good",
+     "t": 9.206
+    },
+    {
+     "w": "health,",
+     "t": 9.509
+    },
+    {
+     "w": "Holmes.",
+     "t": 10.01
+    }
+   ]
+  },
+  {
+   "key": "almonds",
+   "who": "holmes",
+   "text": "Almonds?",
+   "start": 12.287,
+   "end": 12.848,
+   "words": [
+    {
+     "w": "Almonds?",
+     "t": 12.287
+    }
+   ]
+  },
+  {
+   "key": "good2",
+   "who": "iris",
+   "text": "Good evening, Holmes. Your guests are here.",
+   "start": 15.848,
+   "end": 17.779,
+   "words": [
+    {
+     "w": "Good",
+     "t": 15.848
+    },
+    {
+     "w": "evening,",
+     "t": 16.04
+    },
+    {
+     "w": "Holmes.",
+     "t": 16.613
+    },
+    {
+     "w": "Your",
+     "t": 16.978
+    },
+    {
+     "w": "guests",
+     "t": 17.169
+    },
+    {
+     "w": "are",
+     "t": 17.396
+    },
+    {
+     "w": "here.",
+     "t": 17.569
+    }
+   ]
+  },
+  {
+   "key": "dead",
+   "who": "holmes",
+   "text": "I was dead.",
+   "start": 18.279,
+   "end": 18.979,
+   "words": [
+    {
+     "w": "I",
+     "t": 18.279
+    },
+    {
+     "w": "was",
+     "t": 18.464
+    },
+    {
+     "w": "dead.",
+     "t": 18.697
+    }
+   ]
+  },
+  {
+   "key": "asleep",
+   "who": "iris",
+   "text": "You were asleep.",
+   "start": 19.329,
+   "end": 20.054,
+   "words": [
+    {
+     "w": "You",
+     "t": 19.329
+    },
+    {
+     "w": "were",
+     "t": 19.501
+    },
+    {
+     "w": "asleep.",
+     "t": 19.691
+    }
+   ]
+  },
+  {
+   "key": "w2",
+   "who": "colonel",
+   "text": "Dreadful weather.",
+   "start": 20.654,
+   "end": 21.771,
+   "words": [
+    {
+     "w": "Dreadful",
+     "t": 20.654
+    },
+    {
+     "w": "weather.",
+     "t": 21.213
+    }
+   ]
+  },
+  {
+   "key": "k2",
+   "who": "countess",
+   "text": "Is that clock right?",
+   "start": 22.121,
+   "end": 23.357,
+   "words": [
+    {
+     "w": "Is",
+     "t": 22.121
+    },
+    {
+     "w": "that",
+     "t": 22.367
+    },
+    {
+     "w": "clock",
+     "t": 22.668
+    },
+    {
+     "w": "right?",
+     "t": 22.998
+    }
+   ]
+  },
+  {
+   "key": "f2",
+   "who": "finch",
+   "text": "Lovely tea, Mister Holmes.",
+   "start": 23.707,
+   "end": 25.875,
+   "words": [
+    {
+     "w": "Lovely",
+     "t": 23.707
+    },
+    {
+     "w": "tea,",
+     "t": 24.409
+    },
+    {
+     "w": "Mister",
+     "t": 24.804
+    },
+    {
+     "w": "Holmes.",
+     "t": 25.326
+    }
+   ]
+  },
+  {
+   "key": "same",
+   "who": "narrator",
+   "text": "The same three guests. The same words. The same night, all over again.",
+   "start": 26.475,
+   "end": 30.415,
+   "words": [
+    {
+     "w": "The",
+     "t": 26.475
+    },
+    {
+     "w": "same",
+     "t": 26.71
+    },
+    {
+     "w": "three",
+     "t": 26.97
+    },
+    {
+     "w": "guests.",
+     "t": 27.253
+    },
+    {
+     "w": "The",
+     "t": 27.586
+    },
+    {
+     "w": "same",
+     "t": 27.821
+    },
+    {
+     "w": "words.",
+     "t": 28.08
+    },
+    {
+     "w": "The",
+     "t": 28.388
+    },
+    {
+     "w": "same",
+     "t": 28.623
+    },
+    {
+     "w": "night,",
+     "t": 28.883
+    },
+    {
+     "w": "all",
+     "t": 29.288
+    },
+    {
+     "w": "over",
+     "t": 29.523
+    },
+    {
+     "w": "again.",
+     "t": 29.945
+    }
+   ]
+  },
+  {
+   "key": "wastea",
+   "who": "holmes",
+   "text": "It was the tea.",
+   "start": 30.915,
+   "end": 31.707,
+   "words": [
+    {
+     "w": "It",
+     "t": 30.915
+    },
+    {
+     "w": "was",
+     "t": 31.093
+    },
+    {
+     "w": "the",
+     "t": 31.291
+    },
+    {
+     "w": "tea.",
+     "t": 31.489
+    }
+   ]
+  },
+  {
+   "key": "notea",
+   "who": "holmes",
+   "text": "No tea for me, thank you.",
+   "start": 32.207,
+   "end": 33.338,
+   "words": [
+    {
+     "w": "No",
+     "t": 32.207
+    },
+    {
+     "w": "tea",
+     "t": 32.36
+    },
+    {
+     "w": "for",
+     "t": 32.531
+    },
+    {
+     "w": "me,",
+     "t": 32.702
+    },
+    {
+     "w": "thank",
+     "t": 32.944
+    },
+    {
+     "w": "you.",
+     "t": 33.15
+    }
+   ]
+  },
+  {
+   "key": "alive",
+   "who": "holmes",
+   "text": "Midnight. And I am still alive.",
+   "start": 35.538,
+   "end": 37.022,
+   "words": [
+    {
+     "w": "Midnight.",
+     "t": 35.538
+    },
+    {
+     "w": "And",
+     "t": 35.956
+    },
+    {
+     "w": "I",
+     "t": 36.137
+    },
+    {
+     "w": "am",
+     "t": 36.28
+    },
+    {
+     "w": "still",
+     "t": 36.442
+    },
+    {
+     "w": "alive.",
+     "t": 36.661
+    }
+   ]
+  },
+  {
+   "key": "good3",
+   "who": "iris",
+   "text": "Good evening, Holmes. Your guests are here.",
+   "start": 40.422,
+   "end": 42.352,
+   "words": [
+    {
+     "w": "Good",
+     "t": 40.422
+    },
+    {
+     "w": "evening,",
+     "t": 40.614
+    },
+    {
+     "w": "Holmes.",
+     "t": 41.187
+    },
+    {
+     "w": "Your",
+     "t": 41.552
+    },
+    {
+     "w": "guests",
+     "t": 41.743
+    },
+    {
+     "w": "are",
+     "t": 41.97
+    },
+    {
+     "w": "here.",
+     "t": 42.143
+    }
+   ]
+  },
+  {
+   "key": "twice",
+   "who": "holmes",
+   "text": "Twice.",
+   "start": 42.803,
+   "end": 43.265,
+   "words": [
+    {
+     "w": "Twice.",
+     "t": 42.803
+    }
+   ]
+  },
+  {
+   "key": "w3",
+   "who": "colonel",
+   "text": "Dreadful weather.",
+   "start": 43.765,
+   "end": 44.882,
+   "words": [
+    {
+     "w": "Dreadful",
+     "t": 43.765
+    },
+    {
+     "w": "weather.",
+     "t": 44.323
+    }
+   ]
+  },
+  {
+   "key": "k3",
+   "who": "countess",
+   "text": "Is that clock right?",
+   "start": 45.182,
+   "end": 46.418,
+   "words": [
+    {
+     "w": "Is",
+     "t": 45.182
+    },
+    {
+     "w": "that",
+     "t": 45.427
+    },
+    {
+     "w": "clock",
+     "t": 45.729
+    },
+    {
+     "w": "right?",
+     "t": 46.059
+    }
+   ]
+  },
+  {
+   "key": "f3",
+   "who": "finch",
+   "text": "No tea tonight, Mister Holmes?",
+   "start": 46.718,
+   "end": 49.078,
+   "words": [
+    {
+     "w": "No",
+     "t": 46.718
+    },
+    {
+     "w": "tea",
+     "t": 46.963
+    },
+    {
+     "w": "tonight,",
+     "t": 47.237
+    },
+    {
+     "w": "Mister",
+     "t": 47.954
+    },
+    {
+     "w": "Holmes?",
+     "t": 48.502
+    }
+   ]
+  },
+  {
+   "key": "told",
+   "who": "holmes",
+   "text": "Iris. What if I told you I have been murdered twice this evening?",
+   "start": 49.778,
+   "end": 53.046,
+   "words": [
+    {
+     "w": "Iris.",
+     "t": 49.778
+    },
+    {
+     "w": "What",
+     "t": 50.124
+    },
+    {
+     "w": "if",
+     "t": 50.325
+    },
+    {
+     "w": "I",
+     "t": 50.489
+    },
+    {
+     "w": "told",
+     "t": 50.634
+    },
+    {
+     "w": "you",
+     "t": 50.836
+    },
+    {
+     "w": "I",
+     "t": 51.018
+    },
+    {
+     "w": "have",
+     "t": 51.163
+    },
+    {
+     "w": "been",
+     "t": 51.364
+    },
+    {
+     "w": "murdered",
+     "t": 51.566
+    },
+    {
+     "w": "twice",
+     "t": 52.095
+    },
+    {
+     "w": "this",
+     "t": 52.315
+    },
+    {
+     "w": "evening?",
+     "t": 52.517
+    }
+   ]
+  },
+  {
+   "key": "ask",
+   "who": "iris",
+   "text": "I would ask who did it.",
+   "start": 53.446,
+   "end": 54.46,
+   "words": [
+    {
+     "w": "I",
+     "t": 53.446
+    },
+    {
+     "w": "would",
+     "t": 53.58
+    },
+    {
+     "w": "ask",
+     "t": 53.784
+    },
+    {
+     "w": "who",
+     "t": 53.953
+    },
+    {
+     "w": "did",
+     "t": 54.122
+    },
+    {
+     "w": "it.",
+     "t": 54.291
+    }
+   ]
+  },
+  {
+   "key": "moved",
+   "who": "narrator",
+   "text": "So he moved the chair. And he took precautions.",
+   "start": 55.06,
+   "end": 57.61,
+   "words": [
+    {
+     "w": "So",
+     "t": 55.06
+    },
+    {
+     "w": "he",
+     "t": 55.246
+    },
+    {
+     "w": "moved",
+     "t": 55.431
+    },
+    {
+     "w": "the",
+     "t": 55.824
+    },
+    {
+     "w": "chair.",
+     "t": 56.032
+    },
+    {
+     "w": "And",
+     "t": 56.303
+    },
+    {
+     "w": "he",
+     "t": 56.51
+    },
+    {
+     "w": "took",
+     "t": 56.696
+    },
+    {
+     "w": "precautions.",
+     "t": 56.924
+    }
+   ]
+  },
+  {
+   "key": "safe",
+   "who": "holmes",
+   "text": "Nothing can fall on me now.",
+   "start": 58.51,
+   "end": 59.811,
+   "words": [
+    {
+     "w": "Nothing",
+     "t": 58.51
+    },
+    {
+     "w": "can",
+     "t": 58.895
+    },
+    {
+     "w": "fall",
+     "t": 59.078
+    },
+    {
+     "w": "on",
+     "t": 59.28
+    },
+    {
+     "w": "me",
+     "t": 59.444
+    },
+    {
+     "w": "now.",
+     "t": 59.609
+    }
+   ]
+  },
+  {
+   "key": "good4",
+   "who": "iris",
+   "text": "Good evening, Holmes. Your guests are here.",
+   "start": 63.611,
+   "end": 65.541,
+   "words": [
+    {
+     "w": "Good",
+     "t": 63.611
+    },
+    {
+     "w": "evening,",
+     "t": 63.802
+    },
+    {
+     "w": "Holmes.",
+     "t": 64.375
+    },
+    {
+     "w": "Your",
+     "t": 64.74
+    },
+    {
+     "w": "guests",
+     "t": 64.931
+    },
+    {
+     "w": "are",
+     "t": 65.158
+    },
+    {
+     "w": "here.",
+     "t": 65.332
+    }
+   ]
+  },
+  {
+   "key": "three",
+   "who": "holmes",
+   "text": "Three times.",
+   "start": 65.991,
+   "end": 66.724,
+   "words": [
+    {
+     "w": "Three",
+     "t": 65.991
+    },
+    {
+     "w": "times.",
+     "t": 66.267
+    }
+   ]
+  },
+  {
+   "key": "list",
+   "who": "narrator",
+   "text": "The tea. The chandelier. The floor. Whatever he changes, the killer has already changed it too.",
+   "start": 67.324,
+   "end": 72.32,
+   "words": [
+    {
+     "w": "The",
+     "t": 67.324
+    },
+    {
+     "w": "tea.",
+     "t": 67.517
+    },
+    {
+     "w": "The",
+     "t": 67.729
+    },
+    {
+     "w": "chandelier.",
+     "t": 67.922
+    },
+    {
+     "w": "The",
+     "t": 68.54
+    },
+    {
+     "w": "floor.",
+     "t": 68.732
+    },
+    {
+     "w": "Whatever",
+     "t": 68.985
+    },
+    {
+     "w": "he",
+     "t": 69.543
+    },
+    {
+     "w": "changes,",
+     "t": 69.716
+    },
+    {
+     "w": "the",
+     "t": 70.221
+    },
+    {
+     "w": "killer",
+     "t": 70.413
+    },
+    {
+     "w": "has",
+     "t": 70.799
+    },
+    {
+     "w": "already",
+     "t": 70.991
+    },
+    {
+     "w": "changed",
+     "t": 71.53
+    },
+    {
+     "w": "it",
+     "t": 71.935
+    },
+    {
+     "w": "too.",
+     "t": 72.108
+    }
+   ]
+  },
+  {
+   "key": "nobody",
+   "who": "holmes",
+   "text": "Nobody could have known where I would sit. Unless they had already seen me sit there.",
+   "start": 72.82,
+   "end": 77.053,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 72.82
+    },
+    {
+     "w": "could",
+     "t": 73.344
+    },
+    {
+     "w": "have",
+     "t": 73.579
+    },
+    {
+     "w": "known",
+     "t": 73.794
+    },
+    {
+     "w": "where",
+     "t": 74.03
+    },
+    {
+     "w": "I",
+     "t": 74.265
+    },
+    {
+     "w": "would",
+     "t": 74.419
+    },
+    {
+     "w": "sit.",
+     "t": 74.655
+    },
+    {
+     "w": "Unless",
+     "t": 74.87
+    },
+    {
+     "w": "they",
+     "t": 75.259
+    },
+    {
+     "w": "had",
+     "t": 75.474
+    },
+    {
+     "w": "already",
+     "t": 75.669
+    },
+    {
+     "w": "seen",
+     "t": 76.213
+    },
+    {
+     "w": "me",
+     "t": 76.429
+    },
+    {
+     "w": "sit",
+     "t": 76.603
+    },
+    {
+     "w": "there.",
+     "t": 76.798
+    }
+   ]
+  },
+  {
+   "key": "else",
+   "who": "narrator",
+   "text": "Somebody else in this room remembers. And they have already given themselves away.",
+   "start": 77.653,
+   "end": 81.669,
+   "words": [
+    {
+     "w": "Somebody",
+     "t": 77.653
+    },
+    {
+     "w": "else",
+     "t": 78.259
+    },
+    {
+     "w": "in",
+     "t": 78.445
+    },
+    {
+     "w": "this",
+     "t": 78.596
+    },
+    {
+     "w": "room",
+     "t": 78.782
+    },
+    {
+     "w": "remembers.",
+     "t": 78.969
+    },
+    {
+     "w": "And",
+     "t": 79.492
+    },
+    {
+     "w": "they",
+     "t": 79.661
+    },
+    {
+     "w": "have",
+     "t": 79.847
+    },
+    {
+     "w": "already",
+     "t": 80.034
+    },
+    {
+     "w": "given",
+     "t": 80.505
+    },
+    {
+     "w": "themselves",
+     "t": 80.825
+    },
+    {
+     "w": "away.",
+     "t": 81.349
+    }
+   ]
+  },
+  {
+   "key": "e1",
+   "who": "holmes",
+   "text": "Every night, the Colonel talks about the weather.",
+   "start": 88.369,
+   "end": 90.433,
+   "words": [
+    {
+     "w": "Every",
+     "t": 88.369
+    },
+    {
+     "w": "night,",
+     "t": 88.739
+    },
+    {
+     "w": "the",
+     "t": 88.986
+    },
+    {
+     "w": "Colonel",
+     "t": 89.129
+    },
+    {
+     "w": "talks",
+     "t": 89.529
+    },
+    {
+     "w": "about",
+     "t": 89.702
+    },
+    {
+     "w": "the",
+     "t": 89.974
+    },
+    {
+     "w": "weather.",
+     "t": 90.117
+    }
+   ]
+  },
+  {
+   "key": "e2",
+   "who": "holmes",
+   "text": "Every night, the Countess asks about the clock.",
+   "start": 90.783,
+   "end": 92.767,
+   "words": [
+    {
+     "w": "Every",
+     "t": 90.783
+    },
+    {
+     "w": "night,",
+     "t": 91.183
+    },
+    {
+     "w": "the",
+     "t": 91.45
+    },
+    {
+     "w": "Countess",
+     "t": 91.604
+    },
+    {
+     "w": "asks",
+     "t": 91.946
+    },
+    {
+     "w": "about",
+     "t": 92.116
+    },
+    {
+     "w": "the",
+     "t": 92.41
+    },
+    {
+     "w": "clock.",
+     "t": 92.564
+    }
+   ]
+  },
+  {
+   "key": "e3",
+   "who": "holmes",
+   "text": "And every night, Mister Finch, you thank me for the tea.",
+   "start": 93.117,
+   "end": 95.841,
+   "words": [
+    {
+     "w": "And",
+     "t": 93.117
+    },
+    {
+     "w": "every",
+     "t": 93.296
+    },
+    {
+     "w": "night,",
+     "t": 93.758
+    },
+    {
+     "w": "Mister",
+     "t": 94.066
+    },
+    {
+     "w": "Finch,",
+     "t": 94.424
+    },
+    {
+     "w": "you",
+     "t": 94.732
+    },
+    {
+     "w": "thank",
+     "t": 94.911
+    },
+    {
+     "w": "me",
+     "t": 95.126
+    },
+    {
+     "w": "for",
+     "t": 95.287
+    },
+    {
+     "w": "the",
+     "t": 95.465
+    },
+    {
+     "w": "tea.",
+     "t": 95.644
+    }
+   ]
+  },
+  {
+   "key": "e4",
+   "who": "holmes",
+   "text": "Except last night.",
+   "start": 96.441,
+   "end": 97.378,
+   "words": [
+    {
+     "w": "Except",
+     "t": 96.441
+    },
+    {
+     "w": "last",
+     "t": 96.866
+    },
+    {
+     "w": "night.",
+     "t": 97.1
+    }
+   ]
+  },
+  {
+   "key": "fb",
+   "who": "finch",
+   "text": "No tea tonight, Mister Holmes?",
+   "start": 97.978,
+   "end": 100.338,
+   "words": [
+    {
+     "w": "No",
+     "t": 97.978
+    },
+    {
+     "w": "tea",
+     "t": 98.223
+    },
+    {
+     "w": "tonight,",
+     "t": 98.497
+    },
+    {
+     "w": "Mister",
+     "t": 99.215
+    },
+    {
+     "w": "Holmes?",
+     "t": 99.762
+    }
+   ]
+  },
+  {
+   "key": "yet",
+   "who": "holmes",
+   "text": "I had not refused it yet.",
+   "start": 100.938,
+   "end": 102.285,
+   "words": [
+    {
+     "w": "I",
+     "t": 100.938
+    },
+    {
+     "w": "had",
+     "t": 101.079
+    },
+    {
+     "w": "not",
+     "t": 101.256
+    },
+    {
+     "w": "refused",
+     "t": 101.434
+    },
+    {
+     "w": "it",
+     "t": 101.93
+    },
+    {
+     "w": "yet.",
+     "t": 102.089
+    }
+   ]
+  },
+  {
+   "key": "many",
+   "who": "finch",
+   "text": "How many times, Mister Holmes?",
+   "start": 104.885,
+   "end": 107.176,
+   "words": [
+    {
+     "w": "How",
+     "t": 104.885
+    },
+    {
+     "w": "many",
+     "t": 105.131
+    },
+    {
+     "w": "times,",
+     "t": 105.572
+    },
+    {
+     "w": "Mister",
+     "t": 106.166
+    },
+    {
+     "w": "Holmes?",
+     "t": 106.658
+    }
+   ]
+  },
+  {
+   "key": "h3",
+   "who": "holmes",
+   "text": "Three.",
+   "start": 107.776,
+   "end": 108.214,
+   "words": [
+    {
+     "w": "Three.",
+     "t": 107.776
+    }
+   ]
+  },
+  {
+   "key": "f4a",
+   "who": "finch",
+   "text": "Three.",
+   "start": 108.914,
+   "end": 109.636,
+   "words": [
+    {
+     "w": "Three.",
+     "t": 108.914
+    }
+   ]
+  },
+  {
+   "key": "hund",
+   "who": "finch",
+   "text": "This is my four hundredth.",
+   "start": 110.436,
+   "end": 112.483,
+   "words": [
+    {
+     "w": "This",
+     "t": 110.436
+    },
+    {
+     "w": "is",
+     "t": 110.788
+    },
+    {
+     "w": "my",
+     "t": 111.075
+    },
+    {
+     "w": "four",
+     "t": 111.361
+    },
+    {
+     "w": "hundredth.",
+     "t": 111.713
+    }
+   ]
+  },
+  {
+   "key": "eleven",
+   "who": "finch",
+   "text": "See you at eleven.",
+   "start": 113.983,
+   "end": 115.628,
+   "words": [
+    {
+     "w": "See",
+     "t": 113.983
+    },
+    {
+     "w": "you",
+     "t": 114.272
+    },
+    {
+     "w": "at",
+     "t": 114.561
+    },
+    {
+     "w": "eleven.",
+     "t": 114.82
+    }
+   ]
+  }
+ ]
+}

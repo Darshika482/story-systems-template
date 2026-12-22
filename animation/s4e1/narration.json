@@ -1,0 +1,309 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "colonel": {
+   "voice": "bm_george",
+   "speed": 0.98,
+   "gain": 1.1
+  },
+  "countess": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "gain": 1.1
+  },
+  "finch": {
+   "voice": "bm_fable",
+   "speed": 0.95,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "cold",
+   "Somebody in this room is about to kill Sherlock Holmes.",
+   0.3,
+   null,
+   "narrator"
+  ],
+  [
+   "ten",
+   "He has ten seconds.",
+   3.6,
+   null,
+   "narrator"
+  ],
+  [
+   "toast",
+   "Your good health, Holmes.",
+   1.7,
+   null,
+   "colonel"
+  ],
+  [
+   "almonds",
+   "Almonds?",
+   3.0,
+   null,
+   "holmes"
+  ],
+  [
+   "good2",
+   "Good evening, Holmes. Your guests are here.",
+   0.5,
+   null,
+   "iris"
+  ],
+  [
+   "dead",
+   "I was dead.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "asleep",
+   "You were asleep.",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "w2",
+   "Dreadful weather.",
+   0.35,
+   null,
+   "colonel"
+  ],
+  [
+   "k2",
+   "Is that clock right?",
+   0.35,
+   null,
+   "countess"
+  ],
+  [
+   "f2",
+   "Lovely tea, Mister Holmes.",
+   0.6,
+   null,
+   "finch"
+  ],
+  [
+   "same",
+   "The same three guests. The same words. The same night, all over again.",
+   0.5,
+   null,
+   "narrator"
+  ],
+  [
+   "wastea",
+   "It was the tea.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "notea",
+   "No tea for me, thank you.",
+   2.2,
+   null,
+   "holmes"
+  ],
+  [
+   "alive",
+   "Midnight. And I am still alive.",
+   3.4,
+   null,
+   "holmes"
+  ],
+  [
+   "good3",
+   "Good evening, Holmes. Your guests are here.",
+   0.45,
+   null,
+   "iris"
+  ],
+  [
+   "twice",
+   "Twice.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "w3",
+   "Dreadful weather.",
+   0.3,
+   null,
+   "colonel"
+  ],
+  [
+   "k3",
+   "Is that clock right?",
+   0.3,
+   null,
+   "countess"
+  ],
+  [
+   "f3",
+   "No tea tonight, Mister Holmes?",
+   0.7,
+   null,
+   "finch"
+  ],
+  [
+   "told",
+   "Iris. What if I told you I have been murdered twice this evening?",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "ask",
+   "I would ask who did it.",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "moved",
+   "So he moved the chair. And he took precautions.",
+   0.9,
+   null,
+   "narrator"
+  ],
+  [
+   "safe",
+   "Nothing can fall on me now.",
+   3.8,
+   null,
+   "holmes"
+  ],
+  [
+   "good4",
+   "Good evening, Holmes. Your guests are here.",
+   0.45,
+   null,
+   "iris"
+  ],
+  [
+   "three",
+   "Three times.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "list",
+   "The tea. The chandelier. The floor. Whatever he changes, the killer has already changed it too.",
+   0.5,
+   null,
+   "narrator"
+  ],
+  [
+   "nobody",
+   "Nobody could have known where I would sit. Unless they had already seen me sit there.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "else",
+   "Somebody else in this room remembers. And they have already given themselves away.",
+   6.7,
+   null,
+   "narrator"
+  ],
+  [
+   "e1",
+   "Every night, the Colonel talks about the weather.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "e2",
+   "Every night, the Countess asks about the clock.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "e3",
+   "And every night, Mister Finch, you thank me for the tea.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "e4",
+   "Except last night.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "fb",
+   "No tea tonight, Mister Holmes?",
+   0.6,
+   null,
+   "finch"
+  ],
+  [
+   "yet",
+   "I had not refused it yet.",
+   2.6,
+   null,
+   "holmes"
+  ],
+  [
+   "many",
+   "How many times, Mister Holmes?",
+   0.6,
+   null,
+   "finch"
+  ],
+  [
+   "h3",
+   "Three.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "f4a",
+   "Three.",
+   0.8,
+   null,
+   "finch"
+  ],
+  [
+   "hund",
+   "This is my four hundredth.",
+   1.5,
+   null,
+   "finch"
+  ],
+  [
+   "eleven",
+   "See you at eleven.",
+   1.3,
+   null,
+   "finch"
+  ]
+ ]
+}
