@@ -1,0 +1,34 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.6,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {"voice": "af_heart", "speed": 1.1, "gain": 1.15, "fx": "sheen"},
+  "holmes": {"voice": "am_michael", "speed": 1.15}
+ },
+ "chunks": [
+  ["keep", "Holmes. Can I keep it?", 0.5, null, "iris"],
+  ["narr", "Moriarty sent Sherlock Holmes's AI a present. A clockwork body. All it needs is a head.", 0.9, null, "narrator"],
+  ["no", "No.", 0.3, null, "holmes"],
+  ["hands", "It has hands, Holmes. I've never had hands.", 0.4, null, "iris"],
+  ["from", "It's from Moriarty.", 0.25, null, "holmes"],
+  ["every", "Everything's from Moriarty.", 0.9, null, "iris"],
+  ["five", "Five minutes.", 3.0, "...Five minutes.", "holmes"],
+  ["knees", "Oh. Oh! Knees!", 1.4, null, "iris"],
+  ["fingers", "Look. Fingers!", 1.3, null, "iris"],
+  ["dont", "Don't.", 1.3, null, "holmes"],
+  ["notme", "Holmes. I'm not doing this.", 0.3, null, "iris"],
+  ["know", "I know.", 0.4, null, "holmes"],
+  ["door", "It's taking me to the door!", 0.3, null, "iris"],
+  ["stairs", "Down the stairs, and into Moriarty's cab.", 0.3, null, "holmes"],
+  ["tea", "And you're drinking tea?", 2.4, "And you're drinking tea?!", "iris"],
+  ["cant", "I can't move.", 0.4, "...I can't move.", "iris"],
+  ["turns", "Clockwork. He wound it for the walk to his cab. I took back three turns.", 0.35, null, "holmes"],
+  ["when", "When?", 0.3, null, "iris"],
+  ["knees2", "While you were admiring your knees.", 1.0, null, "holmes"],
+  ["keephand", "Can I at least keep the hands?", 0.5, null, "iris"],
+  ["one", "One hand.", 0.0, "...One hand.", "holmes"]
+ ]
+}

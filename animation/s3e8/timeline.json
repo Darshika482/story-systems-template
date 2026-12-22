@@ -1,0 +1,602 @@
+{
+ "duration": 47.033,
+ "chunks": [
+  {
+   "key": "keep",
+   "who": "iris",
+   "text": "Holmes. Can I keep it?",
+   "start": 1.0,
+   "end": 2.11,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "Can",
+     "t": 1.389
+    },
+    {
+     "w": "I",
+     "t": 1.574
+    },
+    {
+     "w": "keep",
+     "t": 1.721
+    },
+    {
+     "w": "it?",
+     "t": 1.925
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Moriarty sent Sherlock Holmes's AI a present. A clockwork body. All it needs is a head.",
+   "start": 2.61,
+   "end": 7.917,
+   "words": [
+    {
+     "w": "Moriarty",
+     "t": 2.61
+    },
+    {
+     "w": "sent",
+     "t": 3.269
+    },
+    {
+     "w": "Sherlock",
+     "t": 3.521
+    },
+    {
+     "w": "Holmes's",
+     "t": 4.023
+    },
+    {
+     "w": "AI",
+     "t": 4.525
+    },
+    {
+     "w": "a",
+     "t": 4.73
+    },
+    {
+     "w": "present.",
+     "t": 4.91
+    },
+    {
+     "w": "A",
+     "t": 5.413
+    },
+    {
+     "w": "clockwork",
+     "t": 5.593
+    },
+    {
+     "w": "body.",
+     "t": 6.119
+    },
+    {
+     "w": "All",
+     "t": 6.551
+    },
+    {
+     "w": "it",
+     "t": 6.779
+    },
+    {
+     "w": "needs",
+     "t": 6.983
+    },
+    {
+     "w": "is",
+     "t": 7.257
+    },
+    {
+     "w": "a",
+     "t": 7.462
+    },
+    {
+     "w": "head.",
+     "t": 7.642
+    }
+   ]
+  },
+  {
+   "key": "no",
+   "who": "holmes",
+   "text": "No.",
+   "start": 8.817,
+   "end": 9.213,
+   "words": [
+    {
+     "w": "No.",
+     "t": 8.817
+    }
+   ]
+  },
+  {
+   "key": "hands",
+   "who": "iris",
+   "text": "It has hands, Holmes. I've never had hands.",
+   "start": 9.513,
+   "end": 11.836,
+   "words": [
+    {
+     "w": "It",
+     "t": 9.513
+    },
+    {
+     "w": "has",
+     "t": 9.701
+    },
+    {
+     "w": "hands,",
+     "t": 9.912
+    },
+    {
+     "w": "Holmes.",
+     "t": 10.275
+    },
+    {
+     "w": "I've",
+     "t": 10.718
+    },
+    {
+     "w": "never",
+     "t": 10.95
+    },
+    {
+     "w": "had",
+     "t": 11.349
+    },
+    {
+     "w": "hands.",
+     "t": 11.56
+    }
+   ]
+  },
+  {
+   "key": "from",
+   "who": "holmes",
+   "text": "It's from Moriarty.",
+   "start": 12.236,
+   "end": 13.206,
+   "words": [
+    {
+     "w": "It's",
+     "t": 12.236
+    },
+    {
+     "w": "from",
+     "t": 12.441
+    },
+    {
+     "w": "Moriarty.",
+     "t": 12.647
+    }
+   ]
+  },
+  {
+   "key": "every",
+   "who": "iris",
+   "text": "Everything's from Moriarty.",
+   "start": 13.456,
+   "end": 14.726,
+   "words": [
+    {
+     "w": "Everything's",
+     "t": 13.456
+    },
+    {
+     "w": "from",
+     "t": 14.083
+    },
+    {
+     "w": "Moriarty.",
+     "t": 14.256
+    }
+   ]
+  },
+  {
+   "key": "five",
+   "who": "holmes",
+   "text": "...Five minutes.",
+   "start": 15.626,
+   "end": 16.377,
+   "words": [
+    {
+     "w": "...Five",
+     "t": 15.626
+    },
+    {
+     "w": "minutes.",
+     "t": 15.872
+    }
+   ]
+  },
+  {
+   "key": "knees",
+   "who": "iris",
+   "text": "Oh. Oh! Knees!",
+   "start": 19.377,
+   "end": 20.323,
+   "words": [
+    {
+     "w": "Oh.",
+     "t": 19.377
+    },
+    {
+     "w": "Oh!",
+     "t": 19.663
+    },
+    {
+     "w": "Knees!",
+     "t": 19.949
+    }
+   ]
+  },
+  {
+   "key": "fingers",
+   "who": "iris",
+   "text": "Look. Fingers!",
+   "start": 21.723,
+   "end": 22.52,
+   "words": [
+    {
+     "w": "Look.",
+     "t": 21.723
+    },
+    {
+     "w": "Fingers!",
+     "t": 22.005
+    }
+   ]
+  },
+  {
+   "key": "dont",
+   "who": "holmes",
+   "text": "Don't.",
+   "start": 23.82,
+   "end": 24.301,
+   "words": [
+    {
+     "w": "Don't.",
+     "t": 23.82
+    }
+   ]
+  },
+  {
+   "key": "notme",
+   "who": "iris",
+   "text": "Holmes. I'm not doing this.",
+   "start": 25.601,
+   "end": 26.897,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 25.601
+    },
+    {
+     "w": "I'm",
+     "t": 26.019
+    },
+    {
+     "w": "not",
+     "t": 26.218
+    },
+    {
+     "w": "doing",
+     "t": 26.417
+    },
+    {
+     "w": "this.",
+     "t": 26.657
+    }
+   ]
+  },
+  {
+   "key": "know",
+   "who": "holmes",
+   "text": "I know.",
+   "start": 27.197,
+   "end": 27.716,
+   "words": [
+    {
+     "w": "I",
+     "t": 27.197
+    },
+    {
+     "w": "know.",
+     "t": 27.403
+    }
+   ]
+  },
+  {
+   "key": "door",
+   "who": "iris",
+   "text": "It's taking me to the door!",
+   "start": 28.116,
+   "end": 29.298,
+   "words": [
+    {
+     "w": "It's",
+     "t": 28.116
+    },
+    {
+     "w": "taking",
+     "t": 28.299
+    },
+    {
+     "w": "me",
+     "t": 28.632
+    },
+    {
+     "w": "to",
+     "t": 28.782
+    },
+    {
+     "w": "the",
+     "t": 28.931
+    },
+    {
+     "w": "door!",
+     "t": 29.097
+    }
+   ]
+  },
+  {
+   "key": "stairs",
+   "who": "holmes",
+   "text": "Down the stairs, and into Moriarty's cab.",
+   "start": 29.598,
+   "end": 31.704,
+   "words": [
+    {
+     "w": "Down",
+     "t": 29.598
+    },
+    {
+     "w": "the",
+     "t": 29.811
+    },
+    {
+     "w": "stairs,",
+     "t": 30.003
+    },
+    {
+     "w": "and",
+     "t": 30.355
+    },
+    {
+     "w": "into",
+     "t": 30.548
+    },
+    {
+     "w": "Moriarty's",
+     "t": 30.893
+    },
+    {
+     "w": "cab.",
+     "t": 31.491
+    }
+   ]
+  },
+  {
+   "key": "tea",
+   "who": "iris",
+   "text": "And you're drinking tea?!",
+   "start": 32.004,
+   "end": 32.974,
+   "words": [
+    {
+     "w": "And",
+     "t": 32.004
+    },
+    {
+     "w": "you're",
+     "t": 32.173
+    },
+    {
+     "w": "drinking",
+     "t": 32.395
+    },
+    {
+     "w": "tea?!",
+     "t": 32.77
+    }
+   ]
+  },
+  {
+   "key": "cant",
+   "who": "iris",
+   "text": "...I can't move.",
+   "start": 35.374,
+   "end": 36.099,
+   "words": [
+    {
+     "w": "...I",
+     "t": 35.374
+    },
+    {
+     "w": "can't",
+     "t": 35.602
+    },
+    {
+     "w": "move.",
+     "t": 35.85
+    }
+   ]
+  },
+  {
+   "key": "turns",
+   "who": "holmes",
+   "text": "Clockwork. He wound it for the walk to his cab. I took back three turns.",
+   "start": 36.499,
+   "end": 40.452,
+   "words": [
+    {
+     "w": "Clockwork.",
+     "t": 36.499
+    },
+    {
+     "w": "He",
+     "t": 37.059
+    },
+    {
+     "w": "wound",
+     "t": 37.267
+    },
+    {
+     "w": "it",
+     "t": 37.548
+    },
+    {
+     "w": "for",
+     "t": 37.756
+    },
+    {
+     "w": "the",
+     "t": 37.988
+    },
+    {
+     "w": "walk",
+     "t": 38.22
+    },
+    {
+     "w": "to",
+     "t": 38.476
+    },
+    {
+     "w": "his",
+     "t": 38.684
+    },
+    {
+     "w": "cab.",
+     "t": 38.916
+    },
+    {
+     "w": "I",
+     "t": 39.172
+    },
+    {
+     "w": "took",
+     "t": 39.356
+    },
+    {
+     "w": "back",
+     "t": 39.612
+    },
+    {
+     "w": "three",
+     "t": 39.868
+    },
+    {
+     "w": "turns.",
+     "t": 40.148
+    }
+   ]
+  },
+  {
+   "key": "when",
+   "who": "iris",
+   "text": "When?",
+   "start": 40.802,
+   "end": 41.166,
+   "words": [
+    {
+     "w": "When?",
+     "t": 40.802
+    }
+   ]
+  },
+  {
+   "key": "knees2",
+   "who": "holmes",
+   "text": "While you were admiring your knees.",
+   "start": 41.466,
+   "end": 42.989,
+   "words": [
+    {
+     "w": "While",
+     "t": 41.466
+    },
+    {
+     "w": "you",
+     "t": 41.777
+    },
+    {
+     "w": "were",
+     "t": 41.94
+    },
+    {
+     "w": "admiring",
+     "t": 42.12
+    },
+    {
+     "w": "your",
+     "t": 42.594
+    },
+    {
+     "w": "knees.",
+     "t": 42.774
+    }
+   ]
+  },
+  {
+   "key": "keephand",
+   "who": "iris",
+   "text": "Can I at least keep the hands?",
+   "start": 43.989,
+   "end": 45.253,
+   "words": [
+    {
+     "w": "Can",
+     "t": 43.989
+    },
+    {
+     "w": "I",
+     "t": 44.162
+    },
+    {
+     "w": "at",
+     "t": 44.299
+    },
+    {
+     "w": "least",
+     "t": 44.454
+    },
+    {
+     "w": "keep",
+     "t": 44.663
+    },
+    {
+     "w": "the",
+     "t": 44.854
+    },
+    {
+     "w": "hands?",
+     "t": 45.027
+    }
+   ]
+  },
+  {
+   "key": "one",
+   "who": "holmes",
+   "text": "...One hand.",
+   "start": 45.753,
+   "end": 46.427,
+   "words": [
+    {
+     "w": "...One",
+     "t": 45.753
+    },
+    {
+     "w": "hand.",
+     "t": 46.104
+    }
+   ]
+  }
+ ]
+}
