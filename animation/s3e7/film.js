@@ -481,6 +481,7 @@ function drawHook(t, measure = false) {
   return R_;
 }
 
+const toScreen = (p) => { _p.set(...p).project(camera); return [(_p.x + 1) * W / 2, (1 - _p.y) * H / 2, _p.z]; };
 // ---- motion blur where things move (never across a cut)
 const sideOf = (t, ts) => { for (const c of CUTS) { if (t < c && ts >= c) return c - 1e-4; if (t >= c && ts < c) return c; } return ts; };
 const SHUTTER = 0.5 / FPS;
