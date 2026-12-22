@@ -87,6 +87,14 @@ def main(model, voices, base=HERE):
             audio, sr = tts.create(say, voice=vc, speed=spd, lang="en-us")
         assert sr == SR, sr
         audio = trim(audio.astype(np.float32))
+        if sp.get("double"):
+            # two people saying one line at once: a second take at a slightly different speed, summed, so the two drift
+            d2 = sp["double"]
+            say2 = G2P(say)[0] if G2P else say
+            a2, _ = tts.create(say2, voice=d2.get("voice", vc), speed=d2.get("speed", spd), lang="en-us", is_phonemes=bool(G2P))
+            a2 = trim(a2.astype(np.float32))
+            n = max(len(audio), len(a2))
+            audio = 0.62 * np.pad(audio, (0, n - len(audio))) + 0.62 * np.pad(a2, (0, n - len(a2)))
         if sp.get("fx") == "sheen":
             # a machine voice without changing its pitch: a faint 7 ms double (a comb shimmer) and a lighter low end
             d = int(0.007 * SR)

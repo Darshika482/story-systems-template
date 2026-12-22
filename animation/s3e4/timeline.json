@@ -1,0 +1,453 @@
+{
+ "duration": 41.1,
+ "chunks": [
+  {
+   "key": "fake0",
+   "who": "both",
+   "text": "He's the fake.",
+   "start": 1.0,
+   "end": 1.711,
+   "words": [
+    {
+     "w": "He's",
+     "t": 1.0
+    },
+    {
+     "w": "the",
+     "t": 1.237
+    },
+    {
+     "w": "fake.",
+     "t": 1.452
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "One of them is Sherlock Holmes. His AI has to choose.",
+   "start": 2.161,
+   "end": 5.167,
+   "words": [
+    {
+     "w": "One",
+     "t": 2.161
+    },
+    {
+     "w": "of",
+     "t": 2.385
+    },
+    {
+     "w": "them",
+     "t": 2.586
+    },
+    {
+     "w": "is",
+     "t": 2.833
+    },
+    {
+     "w": "Sherlock",
+     "t": 3.034
+    },
+    {
+     "w": "Holmes.",
+     "t": 3.529
+    },
+    {
+     "w": "His",
+     "t": 4.0
+    },
+    {
+     "w": "AI",
+     "t": 4.225
+    },
+    {
+     "w": "has",
+     "t": 4.425
+    },
+    {
+     "w": "to",
+     "t": 4.65
+    },
+    {
+     "w": "choose.",
+     "t": 4.851
+    }
+   ]
+  },
+  {
+   "key": "morning",
+   "who": "fake",
+   "text": "Good morning, Iris. Thank you for waiting.",
+   "start": 8.367,
+   "end": 10.52,
+   "words": [
+    {
+     "w": "Good",
+     "t": 8.367
+    },
+    {
+     "w": "morning,",
+     "t": 8.583
+    },
+    {
+     "w": "Iris.",
+     "t": 9.094
+    },
+    {
+     "w": "Thank",
+     "t": 9.464
+    },
+    {
+     "w": "you",
+     "t": 9.699
+    },
+    {
+     "w": "for",
+     "t": 9.894
+    },
+    {
+     "w": "waiting.",
+     "t": 10.089
+    }
+   ]
+  },
+  {
+   "key": "match",
+   "who": "iris",
+   "text": "Face: match. Voice: match. Welcome home, Sherlock.",
+   "start": 10.82,
+   "end": 13.329,
+   "words": [
+    {
+     "w": "Face:",
+     "t": 10.82
+    },
+    {
+     "w": "match.",
+     "t": 11.091
+    },
+    {
+     "w": "Voice:",
+     "t": 11.385
+    },
+    {
+     "w": "match.",
+     "t": 11.679
+    },
+    {
+     "w": "Welcome",
+     "t": 11.974
+    },
+    {
+     "w": "home,",
+     "t": 12.446
+    },
+    {
+     "w": "Sherlock.",
+     "t": 12.81
+    }
+   ]
+  },
+  {
+   "key": "putdown",
+   "who": "holmes",
+   "text": "Put that down.",
+   "start": 16.829,
+   "end": 17.652,
+   "words": [
+    {
+     "w": "Put",
+     "t": 16.829
+    },
+    {
+     "w": "that",
+     "t": 17.077
+    },
+    {
+     "w": "down.",
+     "t": 17.352
+    }
+   ]
+  },
+  {
+   "key": "fake1",
+   "who": "both",
+   "text": "He's the fake.",
+   "start": 18.952,
+   "end": 19.663,
+   "words": [
+    {
+     "w": "He's",
+     "t": 18.952
+    },
+    {
+     "w": "the",
+     "t": 19.189
+    },
+    {
+     "w": "fake.",
+     "t": 19.403
+    }
+   ]
+  },
+  {
+   "key": "bothhim",
+   "who": "iris",
+   "text": "Face: match. Face: match. You're both him.",
+   "start": 20.113,
+   "end": 22.114,
+   "words": [
+    {
+     "w": "Face:",
+     "t": 20.113
+    },
+    {
+     "w": "match.",
+     "t": 20.395
+    },
+    {
+     "w": "Face:",
+     "t": 20.702
+    },
+    {
+     "w": "match.",
+     "t": 20.984
+    },
+    {
+     "w": "You're",
+     "t": 21.291
+    },
+    {
+     "w": "both",
+     "t": 21.598
+    },
+    {
+     "w": "him.",
+     "t": 21.856
+    }
+   ]
+  },
+  {
+   "key": "stop",
+   "who": "holmes",
+   "text": "Then stop scanning.",
+   "start": 22.364,
+   "end": 23.336,
+   "words": [
+    {
+     "w": "Then",
+     "t": 22.364
+    },
+    {
+     "w": "stop",
+     "t": 22.602
+    },
+    {
+     "w": "scanning.",
+     "t": 22.839
+    }
+   ]
+  },
+  {
+   "key": "say",
+   "who": "iris",
+   "text": "Sherlock. What do you say when someone helps you?",
+   "start": 24.736,
+   "end": 26.766,
+   "words": [
+    {
+     "w": "Sherlock.",
+     "t": 24.736
+    },
+    {
+     "w": "What",
+     "t": 25.132
+    },
+    {
+     "w": "do",
+     "t": 25.322
+    },
+    {
+     "w": "you",
+     "t": 25.476
+    },
+    {
+     "w": "say",
+     "t": 25.647
+    },
+    {
+     "w": "when",
+     "t": 25.819
+    },
+    {
+     "w": "someone",
+     "t": 26.009
+    },
+    {
+     "w": "helps",
+     "t": 26.37
+    },
+    {
+     "w": "you?",
+     "t": 26.577
+    }
+   ]
+  },
+  {
+   "key": "thanks",
+   "who": "fake",
+   "text": "Thank you, of course.",
+   "start": 27.216,
+   "end": 28.196,
+   "words": [
+    {
+     "w": "Thank",
+     "t": 27.216
+    },
+    {
+     "w": "you,",
+     "t": 27.451
+    },
+    {
+     "w": "of",
+     "t": 27.746
+    },
+    {
+     "w": "course.",
+     "t": 27.921
+    }
+   ]
+  },
+  {
+   "key": "took",
+   "who": "holmes",
+   "text": "Took you long enough.",
+   "start": 28.696,
+   "end": 29.579,
+   "words": [
+    {
+     "w": "Took",
+     "t": 28.696
+    },
+    {
+     "w": "you",
+     "t": 28.88
+    },
+    {
+     "w": "long",
+     "t": 29.046
+    },
+    {
+     "w": "enough.",
+     "t": 29.229
+    }
+   ]
+  },
+  {
+   "key": "him",
+   "who": "iris",
+   "text": "That's him.",
+   "start": 29.929,
+   "end": 30.505,
+   "words": [
+    {
+     "w": "That's",
+     "t": 29.929
+    },
+    {
+     "w": "him.",
+     "t": 30.242
+    }
+   ]
+  },
+  {
+   "key": "notbad",
+   "who": "holmes",
+   "text": "Not bad, Iris.",
+   "start": 34.205,
+   "end": 35.208,
+   "words": [
+    {
+     "w": "Not",
+     "t": 34.205
+    },
+    {
+     "w": "bad,",
+     "t": 34.432
+    },
+    {
+     "w": "Iris.",
+     "t": 34.777
+    }
+   ]
+  },
+  {
+   "key": "word",
+   "who": "iris",
+   "text": "Not bad? Say the other word.",
+   "start": 35.508,
+   "end": 37.0,
+   "words": [
+    {
+     "w": "Not",
+     "t": 35.508
+    },
+    {
+     "w": "bad?",
+     "t": 35.715
+    },
+    {
+     "w": "Say",
+     "t": 35.943
+    },
+    {
+     "w": "the",
+     "t": 36.15
+    },
+    {
+     "w": "other",
+     "t": 36.357
+    },
+    {
+     "w": "word.",
+     "t": 36.75
+    }
+   ]
+  },
+  {
+   "key": "no",
+   "who": "holmes",
+   "text": "No.",
+   "start": 37.5,
+   "end": 37.896,
+   "words": [
+    {
+     "w": "No.",
+     "t": 37.5
+    }
+   ]
+  },
+  {
+   "key": "come",
+   "who": "iris",
+   "text": "Oh, come on.",
+   "start": 39.796,
+   "end": 40.482,
+   "words": [
+    {
+     "w": "Oh,",
+     "t": 39.796
+    },
+    {
+     "w": "come",
+     "t": 40.072
+    },
+    {
+     "w": "on.",
+     "t": 40.287
+    }
+   ]
+  }
+ ]
+}
