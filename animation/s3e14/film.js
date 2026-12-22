@@ -6,7 +6,7 @@
 // House rules: no text over a face (faceCheck below), a calm camera (held frames, slow push-ins only).
 import * as THREE from 'three';
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
-import { makeCanvas, INK } from '../src/toon.js';
+import { makeCanvas, INK, toon } from '../src/toon.js';
 import { clamp, lerp, ramp, ez, ease, spring, hash, makeTimeline } from '../film/lib/time.js';
 import { buildEnv, PRESETS } from '../film/lib/env.js';
 import { buildHolmesCast, applyPose } from '../film/lib/cast.js';
@@ -50,6 +50,10 @@ const LAMP = buildLamp(scene, LAMP_P, -Math.PI / 2 - 0.1), CANDLE = buildCandle(
 const PP = [TC[0] + 0.72, 0, TC[2] - 0.5], PS = 1.35;
 buildPerch(scene, PP);
 const PAR = buildParrot(); scene.add(PAR.root); PAR.root.scale.setScalar(PS); PAR.root.position.set(PP[0] - 0.03, PERCH_H + 0.014, PP[2]);
+
+// the open beak, for screaming
+const MAW = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), toon('#7a1424')); MAW.position.set(0, -0.024, 0.052); PAR.head.add(MAW);
+const JAW_Y = PAR.jaw.position.y;
 
 // ------------------------------------------------------------------ cast
 const HO = buildHolmesCast(); scene.add(HO.root); HO.parts.pipe.visible = false; HO.parts.magnifier.visible = false;
@@ -186,7 +190,7 @@ function pose(ts) {
     const tip = PH._bite ? wpos(HO.parts.headJ, [0, 0.02, 0.13]) : [h[0] + 0.05, h[1] - 0.3, h[2] - 0.02];
     FORK.g.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(...sub3(tip, h)).normalize());
   }
-  PAR.root.rotation.y = -0.45 + 0.0 * ts; PAR.set(parrotState(ts)); PAR.root.updateMatrixWorld(true);
+  PAR.root.rotation.y = -0.45 + 0.0 * ts; PAR.set(parrotState(ts)); { const k = scream(ts); MAW.visible = k > 0.02; MAW.scale.set(0.019, 0.004 + 0.021 * k, 0.017); PAR.jaw.position.y = JAW_Y - 0.032 * k; PAR.jaw.scale.setScalar(1 + 0.35 * k); } PAR.root.updateMatrixWorld(true);
   const [rk, rg] = irisRing(ts), sw = wpos(stand.sw), dT = nrm(sub3(irisLook(ts), sw)), dC = CAM ? nrm(sub3(CAM, sw)) : dT, d = nrm(lerp3(dT, dC, 0.6));
   const shud = bump(ts, SCR2, RET, 0.05) * 0.06 * Math.sin(ts * 47), nod = 0.12 * bump(ts, GUILTY, GUILTY + 0.4, 0.12);
   stand.aim(Math.atan2(d[0], d[2]) + shud, Math.atan2(-d[1], Math.hypot(d[0], d[2])) + nod); stand.g.rotation.set(shud, 0, 0.5 * shud); stand.at(rk, rg);
@@ -306,7 +310,7 @@ function font(wt, px) { return `${wt} ${Math.round(px * SCALE)}px Poppins`; }
 function spaced(txt, x, y, sp) { g.letterSpacing = `${sp * SCALE}px`; g.fillText(txt, x, y); g.letterSpacing = '0px'; }
 
 const SERIES = 'HOLMES vs. THE MACHINE';
-const topHidden = (t) => t < TOPIN || inFB(t) || (t >= NIGHT0 && t < RET);
+const topHidden = (t) => t < TOPIN || inFB(t) || t >= NIGHT0;
 function drawTop(t) {
   if (topHidden(t)) return;
   const gr = g.createLinearGradient(0, 0, 0, H * 0.14);
