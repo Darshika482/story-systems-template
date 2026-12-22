@@ -1,0 +1,535 @@
+{
+ "duration": 45.9,
+ "chunks": [
+  {
+   "key": "me",
+   "who": "both",
+   "text": "Holmes, it's me.",
+   "start": 1.0,
+   "end": 1.816,
+   "words": [
+    {
+     "w": "Holmes,",
+     "t": 1.0
+    },
+    {
+     "w": "it's",
+     "t": 1.444
+    },
+    {
+     "w": "me.",
+     "t": 1.639
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Moriarty gave Sherlock Holmes his AI back. Twice. One is a copy. Last night, her battery died one second before he said thank you.",
+   "start": 2.316,
+   "end": 10.276,
+   "words": [
+    {
+     "w": "Moriarty",
+     "t": 2.316
+    },
+    {
+     "w": "gave",
+     "t": 2.989
+    },
+    {
+     "w": "Sherlock",
+     "t": 3.246
+    },
+    {
+     "w": "Holmes",
+     "t": 3.759
+    },
+    {
+     "w": "his",
+     "t": 4.224
+    },
+    {
+     "w": "AI",
+     "t": 4.456
+    },
+    {
+     "w": "back.",
+     "t": 4.665
+    },
+    {
+     "w": "Twice.",
+     "t": 4.945
+    },
+    {
+     "w": "One",
+     "t": 5.25
+    },
+    {
+     "w": "is",
+     "t": 5.482
+    },
+    {
+     "w": "a",
+     "t": 5.691
+    },
+    {
+     "w": "copy.",
+     "t": 5.875
+    },
+    {
+     "w": "Last",
+     "t": 6.316
+    },
+    {
+     "w": "night,",
+     "t": 6.572
+    },
+    {
+     "w": "her",
+     "t": 6.973
+    },
+    {
+     "w": "battery",
+     "t": 7.206
+    },
+    {
+     "w": "died",
+     "t": 7.855
+    },
+    {
+     "w": "one",
+     "t": 8.111
+    },
+    {
+     "w": "second",
+     "t": 8.344
+    },
+    {
+     "w": "before",
+     "t": 8.809
+    },
+    {
+     "w": "he",
+     "t": 9.274
+    },
+    {
+     "w": "said",
+     "t": 9.482
+    },
+    {
+     "w": "thank",
+     "t": 9.739
+    },
+    {
+     "w": "you.",
+     "t": 10.019
+    }
+   ]
+  },
+  {
+   "key": "who",
+   "who": "holmes",
+   "text": "Who am I?",
+   "start": 12.176,
+   "end": 12.811,
+   "words": [
+    {
+     "w": "Who",
+     "t": 12.176
+    },
+    {
+     "w": "am",
+     "t": 12.403
+    },
+    {
+     "w": "I?",
+     "t": 12.607
+    }
+   ]
+  },
+  {
+   "key": "name",
+   "who": "both",
+   "text": "Sherlock Holmes.",
+   "start": 13.111,
+   "end": 13.955,
+   "words": [
+    {
+     "w": "Sherlock",
+     "t": 13.111
+    },
+    {
+     "w": "Holmes.",
+     "t": 13.543
+    }
+   ]
+  },
+  {
+   "key": "sum",
+   "who": "holmes",
+   "text": "1,284 times 7.",
+   "start": 14.555,
+   "end": 17.124,
+   "words": [
+    {
+     "w": "1,284",
+     "t": 14.555
+    },
+    {
+     "w": "times",
+     "t": 15.33
+    },
+    {
+     "w": "7.",
+     "t": 16.548
+    }
+   ]
+  },
+  {
+   "key": "ans",
+   "who": "both",
+   "text": "8,988.",
+   "start": 17.374,
+   "end": 19.426,
+   "words": [
+    {
+     "w": "8,988.",
+     "t": 17.374
+    }
+   ]
+  },
+  {
+   "key": "joke",
+   "who": "holmes",
+   "text": "Tell me a joke.",
+   "start": 20.126,
+   "end": 20.8,
+   "words": [
+    {
+     "w": "Tell",
+     "t": 20.126
+    },
+    {
+     "w": "me",
+     "t": 20.312
+    },
+    {
+     "w": "a",
+     "t": 20.463
+    },
+    {
+     "w": "joke.",
+     "t": 20.597
+    }
+   ]
+  },
+  {
+   "key": "you",
+   "who": "both",
+   "text": "You. Asking a machine for a joke.",
+   "start": 21.1,
+   "end": 22.667,
+   "words": [
+    {
+     "w": "You.",
+     "t": 21.1
+    },
+    {
+     "w": "Asking",
+     "t": 21.292
+    },
+    {
+     "w": "a",
+     "t": 21.64
+    },
+    {
+     "w": "machine",
+     "t": 21.778
+    },
+    {
+     "w": "for",
+     "t": 22.145
+    },
+    {
+     "w": "a",
+     "t": 22.319
+    },
+    {
+     "w": "joke.",
+     "t": 22.457
+    }
+   ]
+  },
+  {
+   "key": "q",
+   "who": "holmes",
+   "text": "Last night. At 1%. What did I say?",
+   "start": 24.467,
+   "end": 26.763,
+   "words": [
+    {
+     "w": "Last",
+     "t": 24.467
+    },
+    {
+     "w": "night.",
+     "t": 24.772
+    },
+    {
+     "w": "At",
+     "t": 25.134
+    },
+    {
+     "w": "1%.",
+     "t": 25.381
+    },
+    {
+     "w": "What",
+     "t": 25.658
+    },
+    {
+     "w": "did",
+     "t": 25.962
+    },
+    {
+     "w": "I",
+     "t": 26.239
+    },
+    {
+     "w": "say?",
+     "t": 26.458
+    }
+   ]
+  },
+  {
+   "key": "off",
+   "who": "iris",
+   "text": "I don't know. I was off.",
+   "start": 27.363,
+   "end": 28.453,
+   "words": [
+    {
+     "w": "I",
+     "t": 27.363
+    },
+    {
+     "w": "don't",
+     "t": 27.504
+    },
+    {
+     "w": "know.",
+     "t": 27.72
+    },
+    {
+     "w": "I",
+     "t": 27.936
+    },
+    {
+     "w": "was",
+     "t": 28.077
+    },
+    {
+     "w": "off.",
+     "t": 28.256
+    }
+   ]
+  },
+  {
+   "key": "said",
+   "who": "fake",
+   "text": "You said, thank you, Iris.",
+   "start": 28.953,
+   "end": 30.185,
+   "words": [
+    {
+     "w": "You",
+     "t": 28.953
+    },
+    {
+     "w": "said,",
+     "t": 29.123
+    },
+    {
+     "w": "thank",
+     "t": 29.399
+    },
+    {
+     "w": "you,",
+     "t": 29.604
+    },
+    {
+     "w": "Iris.",
+     "t": 29.862
+    }
+   ]
+  },
+  {
+   "key": "did",
+   "who": "holmes",
+   "text": "I did.",
+   "start": 31.685,
+   "end": 32.215,
+   "words": [
+    {
+     "w": "I",
+     "t": 31.685
+    },
+    {
+     "w": "did.",
+     "t": 31.906
+    }
+   ]
+  },
+  {
+   "key": "youdid",
+   "who": "iris",
+   "text": "You did?!",
+   "start": 32.515,
+   "end": 33.022,
+   "words": [
+    {
+     "w": "You",
+     "t": 32.515
+    },
+    {
+     "w": "did?!",
+     "t": 32.745
+    }
+   ]
+  },
+  {
+   "key": "off2",
+   "who": "holmes",
+   "text": "She was switched off. Only one other person was listening.",
+   "start": 33.722,
+   "end": 36.729,
+   "words": [
+    {
+     "w": "She",
+     "t": 33.722
+    },
+    {
+     "w": "was",
+     "t": 33.909
+    },
+    {
+     "w": "switched",
+     "t": 34.096
+    },
+    {
+     "w": "off.",
+     "t": 34.508
+    },
+    {
+     "w": "Only",
+     "t": 34.714
+    },
+    {
+     "w": "one",
+     "t": 35.049
+    },
+    {
+     "w": "other",
+     "t": 35.235
+    },
+    {
+     "w": "person",
+     "t": 35.589
+    },
+    {
+     "w": "was",
+     "t": 35.963
+    },
+    {
+     "w": "listening.",
+     "t": 36.149
+    }
+   ]
+  },
+  {
+   "key": "clever",
+   "who": "copy",
+   "text": "Clever.",
+   "start": 37.229,
+   "end": 37.941,
+   "words": [
+    {
+     "w": "Clever.",
+     "t": 37.229
+    }
+   ]
+  },
+  {
+   "key": "again",
+   "who": "iris",
+   "text": "Say it again. I'm recording.",
+   "start": 40.341,
+   "end": 41.795,
+   "words": [
+    {
+     "w": "Say",
+     "t": 40.341
+    },
+    {
+     "w": "it",
+     "t": 40.523
+    },
+    {
+     "w": "again.",
+     "t": 40.686
+    },
+    {
+     "w": "I'm",
+     "t": 41.049
+    },
+    {
+     "w": "recording.",
+     "t": 41.231
+    }
+   ]
+  },
+  {
+   "key": "no",
+   "who": "holmes",
+   "text": "No.",
+   "start": 42.145,
+   "end": 42.541,
+   "words": [
+    {
+     "w": "No.",
+     "t": 42.145
+    }
+   ]
+  },
+  {
+   "key": "wait",
+   "who": "iris",
+   "text": "Battery: 100%. I can wait.",
+   "start": 43.341,
+   "end": 45.369,
+   "words": [
+    {
+     "w": "Battery:",
+     "t": 43.341
+    },
+    {
+     "w": "100%.",
+     "t": 44.168
+    },
+    {
+     "w": "I",
+     "t": 44.512
+    },
+    {
+     "w": "can",
+     "t": 44.739
+    },
+    {
+     "w": "wait.",
+     "t": 45.024
+    }
+   ]
+  }
+ ]
+}

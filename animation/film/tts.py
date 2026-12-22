@@ -101,6 +101,11 @@ def main(model, voices, base=HERE):
             audio = audio + 0.32 * np.concatenate([np.zeros(d, np.float32), audio[:-d]])
             hp = np.convolve(audio, np.ones(24) / 24, mode="same")
             audio = (audio - 0.35 * hp).astype(np.float32)
+        if sp.get("drop"):
+            # the mask slipping: the same take played slower, so it is longer and lower (pitch and tempo together)
+            f = sp["drop"]
+            n = int(len(audio) / f)
+            audio = np.interp(np.arange(n) * f, np.arange(len(audio)), audio).astype(np.float32)
         audio = audio * sp.get("gain", 1.0)
         dur = len(audio) / SR
         words = show.split()

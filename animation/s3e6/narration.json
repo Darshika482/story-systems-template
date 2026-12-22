@@ -1,0 +1,34 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.5,
+ "align_fps": 30,
+ "speakers": {
+  "both": {"voice": "af_heart", "speed": 1.12, "gain": 1.15, "fx": "sheen", "double": {"speed": 1.09}},
+  "iris": {"voice": "af_heart", "speed": 1.12, "gain": 1.15, "fx": "sheen"},
+  "fake": {"voice": "af_heart", "speed": 1.12, "gain": 1.15, "fx": "sheen"},
+  "copy": {"voice": "af_heart", "speed": 1.0, "gain": 1.2, "fx": "sheen", "drop": 0.72},
+  "holmes": {"voice": "am_michael", "speed": 1.15}
+ },
+ "chunks": [
+  ["me", "Holmes, it's me.", 0.5, null, "both"],
+  ["narr", "Moriarty gave Sherlock Holmes his AI back. Twice. One is a copy. Last night, her battery died one second before he said thank you.", 1.9, null, "narrator"],
+  ["who", "Who am I?", 0.3, null, "holmes"],
+  ["name", "Sherlock Holmes.", 0.6, null, "both"],
+  ["sum", "One thousand, two hundred and eighty-four, times seven.", 0.25, "1,284 times 7.", "holmes"],
+  ["ans", "Eight thousand, nine hundred and eighty-eight.", 0.7, "8,988.", "both"],
+  ["joke", "Tell me a joke.", 0.3, null, "holmes"],
+  ["you", "You. Asking a machine for a joke.", 1.8, null, "both"],
+  ["q", "Last night. At one percent. What did I say?", 0.6, "Last night. At 1%. What did I say?", "holmes"],
+  ["off", "I don't know. I was off.", 0.5, null, "iris"],
+  ["said", "You said, thank you, Iris.", 1.5, null, "fake"],
+  ["did", "I did.", 0.3, null, "holmes"],
+  ["youdid", "You did?", 0.7, "You did?!", "iris"],
+  ["off2", "She was switched off. Only one other person was listening.", 0.5, null, "holmes"],
+  ["clever", "Clever.", 2.4, null, "copy"],
+  ["again", "Say it again. I'm recording.", 0.35, null, "iris"],
+  ["no", "No.", 0.8, null, "holmes"],
+  ["wait", "Battery, one hundred percent. I can wait.", 0.0, "Battery: 100%. I can wait.", "iris"]
+ ]
+}
