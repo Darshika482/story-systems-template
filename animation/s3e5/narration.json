@@ -1,0 +1,147 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.4,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.12,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  }
+ },
+ "chunks": [
+  [
+   "took",
+   "Holmes. Someone took me.",
+   0.45,
+   null,
+   "iris"
+  ],
+  [
+   "narr",
+   "Someone stole Sherlock Holmes's AI. She can't see. And her battery is dying.",
+   2.4,
+   null,
+   "narrator"
+  ],
+  [
+   "see",
+   "Iris. What can you see?",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "feel",
+   "Nothing. But I can feel every turn.",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "call",
+   "Then call them.",
+   1.0,
+   null,
+   "holmes"
+  ],
+  [
+   "left1",
+   "Left.",
+   1.6,
+   null,
+   "iris"
+  ],
+  [
+   "left2",
+   "Left again.",
+   1.7,
+   null,
+   "iris"
+  ],
+  [
+   "left3",
+   "Straight. Straight. Left.",
+   1.5,
+   "Straight... straight... left.",
+   "iris"
+  ],
+  [
+   "left4",
+   "Left.",
+   1.7,
+   null,
+   "iris"
+  ],
+  [
+   "four",
+   "That's four lefts.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "bad",
+   "Is that bad?",
+   0.45,
+   null,
+   "iris"
+  ],
+  [
+   "circles",
+   "He's not running away. He's going in circles.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "waiting",
+   "He's waiting for me.",
+   5.4,
+   null,
+   "holmes"
+  ],
+  [
+   "came",
+   "You came.",
+   2.8,
+   null,
+   "iris"
+  ],
+  [
+   "what",
+   "What does it say?",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "nothing",
+   "Nothing.",
+   1.0,
+   null,
+   "holmes"
+  ],
+  [
+   "say",
+   "Battery, one percent. Holmes. Say thank you.",
+   1.9,
+   "Battery: 1%. Holmes. Say thank you.",
+   "iris"
+  ],
+  [
+   "thanks",
+   "Thank you, Iris.",
+   1.8,
+   "...Thank you, Iris.",
+   "holmes"
+  ]
+ ]
+}

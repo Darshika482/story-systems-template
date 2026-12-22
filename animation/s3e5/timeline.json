@@ -1,0 +1,459 @@
+{
+ "duration": 49.2,
+ "chunks": [
+  {
+   "key": "took",
+   "who": "iris",
+   "text": "Holmes. Someone took me.",
+   "start": 1.0,
+   "end": 2.225,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "Someone",
+     "t": 1.408
+    },
+    {
+     "w": "took",
+     "t": 1.816
+    },
+    {
+     "w": "me.",
+     "t": 2.031
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Someone stole Sherlock Holmes's AI. She can't see. And her battery is dying.",
+   "start": 2.675,
+   "end": 7.153,
+   "words": [
+    {
+     "w": "Someone",
+     "t": 2.675
+    },
+    {
+     "w": "stole",
+     "t": 3.152
+    },
+    {
+     "w": "Sherlock",
+     "t": 3.583
+    },
+    {
+     "w": "Holmes's",
+     "t": 4.084
+    },
+    {
+     "w": "AI.",
+     "t": 4.585
+    },
+    {
+     "w": "She",
+     "t": 4.812
+    },
+    {
+     "w": "can't",
+     "t": 5.039
+    },
+    {
+     "w": "see.",
+     "t": 5.313
+    },
+    {
+     "w": "And",
+     "t": 5.563
+    },
+    {
+     "w": "her",
+     "t": 5.79
+    },
+    {
+     "w": "battery",
+     "t": 6.017
+    },
+    {
+     "w": "is",
+     "t": 6.652
+    },
+    {
+     "w": "dying.",
+     "t": 6.855
+    }
+   ]
+  },
+  {
+   "key": "see",
+   "who": "holmes",
+   "text": "Iris. What can you see?",
+   "start": 9.553,
+   "end": 10.581,
+   "words": [
+    {
+     "w": "Iris.",
+     "t": 9.553
+    },
+    {
+     "w": "What",
+     "t": 9.872
+    },
+    {
+     "w": "can",
+     "t": 10.058
+    },
+    {
+     "w": "you",
+     "t": 10.226
+    },
+    {
+     "w": "see?",
+     "t": 10.395
+    }
+   ]
+  },
+  {
+   "key": "feel",
+   "who": "iris",
+   "text": "Nothing. But I can feel every turn.",
+   "start": 10.881,
+   "end": 12.675,
+   "words": [
+    {
+     "w": "Nothing.",
+     "t": 10.881
+    },
+    {
+     "w": "But",
+     "t": 11.281
+    },
+    {
+     "w": "I",
+     "t": 11.462
+    },
+    {
+     "w": "can",
+     "t": 11.606
+    },
+    {
+     "w": "feel",
+     "t": 11.787
+    },
+    {
+     "w": "every",
+     "t": 11.987
+    },
+    {
+     "w": "turn.",
+     "t": 12.456
+    }
+   ]
+  },
+  {
+   "key": "call",
+   "who": "holmes",
+   "text": "Then call them.",
+   "start": 12.975,
+   "end": 13.752,
+   "words": [
+    {
+     "w": "Then",
+     "t": 12.975
+    },
+    {
+     "w": "call",
+     "t": 13.226
+    },
+    {
+     "w": "them.",
+     "t": 13.477
+    }
+   ]
+  },
+  {
+   "key": "left1",
+   "who": "iris",
+   "text": "Left.",
+   "start": 14.752,
+   "end": 15.189,
+   "words": [
+    {
+     "w": "Left.",
+     "t": 14.752
+    }
+   ]
+  },
+  {
+   "key": "left2",
+   "who": "iris",
+   "text": "Left again.",
+   "start": 16.789,
+   "end": 17.432,
+   "words": [
+    {
+     "w": "Left",
+     "t": 16.789
+    },
+    {
+     "w": "again.",
+     "t": 17.017
+    }
+   ]
+  },
+  {
+   "key": "left3",
+   "who": "iris",
+   "text": "Straight... straight... left.",
+   "start": 19.132,
+   "end": 20.477,
+   "words": [
+    {
+     "w": "Straight...",
+     "t": 19.132
+    },
+    {
+     "w": "straight...",
+     "t": 19.637
+    },
+    {
+     "w": "left.",
+     "t": 20.143
+    }
+   ]
+  },
+  {
+   "key": "left4",
+   "who": "iris",
+   "text": "Left.",
+   "start": 21.977,
+   "end": 22.415,
+   "words": [
+    {
+     "w": "Left.",
+     "t": 21.977
+    }
+   ]
+  },
+  {
+   "key": "four",
+   "who": "holmes",
+   "text": "That's four lefts.",
+   "start": 24.115,
+   "end": 25.045,
+   "words": [
+    {
+     "w": "That's",
+     "t": 24.115
+    },
+    {
+     "w": "four",
+     "t": 24.442
+    },
+    {
+     "w": "lefts.",
+     "t": 24.717
+    }
+   ]
+  },
+  {
+   "key": "bad",
+   "who": "iris",
+   "text": "Is that bad?",
+   "start": 25.495,
+   "end": 26.209,
+   "words": [
+    {
+     "w": "Is",
+     "t": 25.495
+    },
+    {
+     "w": "that",
+     "t": 25.701
+    },
+    {
+     "w": "bad?",
+     "t": 25.955
+    }
+   ]
+  },
+  {
+   "key": "circles",
+   "who": "holmes",
+   "text": "He's not running away. He's going in circles.",
+   "start": 26.659,
+   "end": 29.167,
+   "words": [
+    {
+     "w": "He's",
+     "t": 26.659
+    },
+    {
+     "w": "not",
+     "t": 26.899
+    },
+    {
+     "w": "running",
+     "t": 27.117
+    },
+    {
+     "w": "away.",
+     "t": 27.575
+    },
+    {
+     "w": "He's",
+     "t": 27.988
+    },
+    {
+     "w": "going",
+     "t": 28.229
+    },
+    {
+     "w": "in",
+     "t": 28.491
+    },
+    {
+     "w": "circles.",
+     "t": 28.687
+    }
+   ]
+  },
+  {
+   "key": "waiting",
+   "who": "holmes",
+   "text": "He's waiting for me.",
+   "start": 29.667,
+   "end": 30.561,
+   "words": [
+    {
+     "w": "He's",
+     "t": 29.667
+    },
+    {
+     "w": "waiting",
+     "t": 29.857
+    },
+    {
+     "w": "for",
+     "t": 30.218
+    },
+    {
+     "w": "me.",
+     "t": 30.389
+    }
+   ]
+  },
+  {
+   "key": "came",
+   "who": "iris",
+   "text": "You came.",
+   "start": 35.961,
+   "end": 36.458,
+   "words": [
+    {
+     "w": "You",
+     "t": 35.961
+    },
+    {
+     "w": "came.",
+     "t": 36.186
+    }
+   ]
+  },
+  {
+   "key": "what",
+   "who": "iris",
+   "text": "What does it say?",
+   "start": 39.258,
+   "end": 39.955,
+   "words": [
+    {
+     "w": "What",
+     "t": 39.258
+    },
+    {
+     "w": "does",
+     "t": 39.44
+    },
+    {
+     "w": "it",
+     "t": 39.623
+    },
+    {
+     "w": "say?",
+     "t": 39.772
+    }
+   ]
+  },
+  {
+   "key": "nothing",
+   "who": "holmes",
+   "text": "Nothing.",
+   "start": 40.255,
+   "end": 40.803,
+   "words": [
+    {
+     "w": "Nothing.",
+     "t": 40.255
+    }
+   ]
+  },
+  {
+   "key": "say",
+   "who": "iris",
+   "text": "Battery: 1%. Holmes. Say thank you.",
+   "start": 41.803,
+   "end": 44.194,
+   "words": [
+    {
+     "w": "Battery:",
+     "t": 41.803
+    },
+    {
+     "w": "1%.",
+     "t": 42.547
+    },
+    {
+     "w": "Holmes.",
+     "t": 42.804
+    },
+    {
+     "w": "Say",
+     "t": 43.344
+    },
+    {
+     "w": "thank",
+     "t": 43.601
+    },
+    {
+     "w": "you.",
+     "t": 43.911
+    }
+   ]
+  },
+  {
+   "key": "thanks",
+   "who": "holmes",
+   "text": "...Thank you, Iris.",
+   "start": 46.094,
+   "end": 46.995,
+   "words": [
+    {
+     "w": "...Thank",
+     "t": 46.094
+    },
+    {
+     "w": "you,",
+     "t": 46.372
+    },
+    {
+     "w": "Iris.",
+     "t": 46.649
+    }
+   ]
+  }
+ ]
+}
