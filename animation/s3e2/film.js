@@ -475,7 +475,7 @@ const LAP = [V2_SEAT[0], SEAT_H + 0.2, V2_SEAT[2] + 0.24];
 const LAND = [[-0.05, 0.0, 0.02, 0.4, 0.2], [0.05, 0.0, -0.03, -0.3, 1.1], [0.0, 0.02, 0.05, 0.1, 2.2], [-0.04, 0.03, -0.02, 0.0, 0.6], [0.06, 0.03, 0.04, 0.5, 1.7], [0.0, 0.05, -0.04, -0.2, 0.9]];
 const SLEEVE_W = [0, 0, 0];
 function haulAt(i, t) {
-  const t0 = SPILL0 + i * SPILL_DT, d = 0.42;
+  const t0 = SPILL0 + i * SPILL_DT, d = 0.6;
   if (t < t0) return null;
   const [dx, dy, dz, rx, ry] = LAND[i];
   const L = add3(LAP, [dx, dy + (i === 2 ? 0.01 : 0.012), dz]);
@@ -542,9 +542,9 @@ const SHOTS = [
   // the coin comes down; Holmes is up and has it
   [RISE, ...SNATCH],
   // "Madam. Your sleeve.": the cane out at her; the spotlight swings off the stage and follows it
-  [PNT - 0.4, ...FRZ],
-  // the hook and the haul, into the lady's lap; the dove
-  [HOOK - 0.25, { eye: [-0.9, 2.1, 0.0], look: [-1.6, 1.15, -1.35], fov: 46, ap: 0.6 }, { eye: [-0.92, 2.08, -0.06], look: [-1.6, 1.15, -1.35], fov: 45, ap: 0.6 }],
+  [PNT - 0.4, FRZ[0], { eye: [-3.45, 1.85, -0.36], look: [-1.3, 1.22, -1.28], fov: 50, ap: 0.5 }],
+  // "Your sleeve.": close on her sleeve, her face, the lady's lap: the hook, the tug, the haul tumbling out, the dove
+  [WT('madam', 'sleeve') - 0.12, { eye: [-1.52, 2.08, 0.2], look: [-1.45, 1.1, -1.12], fov: 54, ap: 0.8 }, { eye: [-1.5, 2.04, 0.06], look: [-1.45, 1.1, -1.12], fov: 50, ap: 0.8 }],
   // the magician, tiptoeing for the wings; the coin; the hat; the curtain
   [HATFLICK - 0.15, { eye: [1.3, 2.3, -2.4], look: [2.2, 2.05, 1.4], fov: 40, ap: 0.4 }, { eye: [1.31, 2.3, -2.3], look: [2.2, 2.05, 1.4], fov: 39, ap: 0.4 }],
   [DOES, ...HMCU()],
@@ -590,6 +590,12 @@ function setCam(eye, look, fov) {
   camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
   env.dome.position.copy(camera.position); env.clouds.position.copy(camera.position);
 }
+// the lady, as her lap fills: eyes down at it
+function downAtLap(P_, x) {
+  const k = ez(x, SPILL0 + 0.2, SPILL0 + 0.6) * (1 - ez(x, DOES, DOES + 0.6));
+  if (k > 0) { P_.head = [lerp(P_.head[0], 34, k), lerp(P_.head[1], 6, k), 0]; P_.chest = [P_.chest[0] + 6 * k, P_.chest[1] * (1 - k), 0]; }
+  return P_;
+}
 function poseAll(tt, t) {
   poseSeq(bellamy, tt, bellSegs.map(([a, f, b]) => [a, (x) => f(x, t), b])); hatAt(tt);
   poseSeq(holmes, tt, holmesSegs);
@@ -598,7 +604,7 @@ function poseAll(tt, t) {
   const spill = ez(tt, SPILL0 + 0.1, SPILL0 + 0.4);
   const pat = bump(tt, SPILL0 + 0.4, DOES + 0.8, 0.3);
   poseSeq(v1, tt, [[-99, (x) => sitter(v1, V1_SEAT, x, 0.2, true, pat > 0 ? { armR: { ik: lerp3(lapR.ik, [0.02 + 0.03 * Math.sin(x * 9), 1.02, 0.2], pat), pole: [-0.8, -0.3, -0.4] } } : {})]]);
-  poseSeq(v2, tt, [[-99, (x) => sitter(v2, V2_SEAT, x, 0.05, false, { armL: { ik: lerp3([0.06, 0.64, 0.3], [0.17, 1.02, 0.24], spill), pole: [0.8, -0.2, -0.4] }, armR: { ik: lerp3([-0.06, 0.64, 0.3], [-0.17, 1.02, 0.24], spill), pole: [-0.8, -0.2, -0.4] } })]]);
+  poseSeq(v2, tt, [[-99, (x) => downAtLap(sitter(v2, V2_SEAT, x, 0.05, false, { armL: { ik: lerp3([0.06, 0.64, 0.3], [0.17, 1.02, 0.24], spill), pole: [0.8, -0.2, -0.4] }, armR: { ik: lerp3([-0.06, 0.64, 0.3], [-0.17, 1.02, 0.24], spill), pole: [-0.8, -0.2, -0.4] } }), x)]]);
   for (const e of extras) applyPose(e.c, sitter(e.c, e.seat, tt, e.stagger, e.clap));
   return cw;
 }
@@ -643,7 +649,7 @@ function seek(t) {
     if (o === watch1 && tt < SPILL0) continue;
     if (o === purse && tt < SPILL0) continue;
     const h = haulAt(i, tt);
-    if (h) placeAt(o, h.p, h.rot, o === strand ? 1 : 1.3); else if (o !== watch1 && o !== purse) o.visible = false;
+    if (h) placeAt(o, h.p, h.rot, o === strand ? 1.2 : 1.5); else if (o !== watch1 && o !== purse) o.visible = false;
   }
   const dv = doveAt(tt);
   if (dv && tt < DOVE0 + 1.8) { placeAt(dove, dv.p, [0, dv.yaw, 0], 1.0); for (const [k, w] of dove.userData.wings.entries()) w.rotation.z = (k ? -1 : 1) * deg(10 + 45 * dv.flap); } else dove.visible = false;

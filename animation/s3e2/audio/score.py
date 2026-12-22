@@ -759,7 +759,7 @@ put(sfx, HOOK - 0.02, wood(1100), 0.12, -0.2)
 put(sfx, TUG, whoosh(0.25, 400, 4000, 0.8), 0.08, -0.2)
 items = ['watch', 'watch', 'pearls', 'purse', 'watch', 'case']
 for k, it in enumerate(items):
-    tl_ = SPILL0 + k * SPILL_DT + 0.42
+    tl_ = SPILL0 + k * SPILL_DT + 0.6
     if it == 'watch': put(sfx, tl_, clink(rng.uniform(2600, 3200)), 0.1, -0.2); put(sfx, tl_ + 0.05, click(3600, 0.02), 0.05, -0.2)
     elif it == 'pearls': tinkles(tl_ - 0.05, 12, 0.35, 0.05, -0.2)
     elif it == 'purse': put(sfx, tl_, thump(170, 0.08), 0.12, -0.2)
