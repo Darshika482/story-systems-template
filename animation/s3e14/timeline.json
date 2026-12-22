@@ -1,0 +1,538 @@
+{
+ "duration": 44.8,
+ "chunks": [
+  {
+   "key": "cake",
+   "who": "iris",
+   "text": "Holmes. Who ate my cake?",
+   "start": 1.0,
+   "end": 2.131,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "Who",
+     "t": 1.383
+    },
+    {
+     "w": "ate",
+     "t": 1.566
+    },
+    {
+     "w": "my",
+     "t": 1.748
+    },
+    {
+     "w": "cake?",
+     "t": 1.911
+    }
+   ]
+  },
+  {
+   "key": "eat",
+   "who": "holmes",
+   "text": "You don't eat.",
+   "start": 2.481,
+   "end": 3.2,
+   "words": [
+    {
+     "w": "You",
+     "t": 2.481
+    },
+    {
+     "w": "don't",
+     "t": 2.698
+    },
+    {
+     "w": "eat.",
+     "t": 2.96
+    }
+   ]
+  },
+  {
+   "key": "name",
+   "who": "iris",
+   "text": "It had my name on it.",
+   "start": 3.55,
+   "end": 4.583,
+   "words": [
+    {
+     "w": "It",
+     "t": 3.55
+    },
+    {
+     "w": "had",
+     "t": 3.71
+    },
+    {
+     "w": "my",
+     "t": 3.888
+    },
+    {
+     "w": "name",
+     "t": 4.048
+    },
+    {
+     "w": "on",
+     "t": 4.245
+    },
+    {
+     "w": "it.",
+     "t": 4.405
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Somebody ate the cake in the middle of the night. And for once, Holmes is not the detective. He is the suspect.",
+   "start": 5.183,
+   "end": 10.933,
+   "words": [
+    {
+     "w": "Somebody",
+     "t": 5.183
+    },
+    {
+     "w": "ate",
+     "t": 5.861
+    },
+    {
+     "w": "the",
+     "t": 6.05
+    },
+    {
+     "w": "cake",
+     "t": 6.239
+    },
+    {
+     "w": "in",
+     "t": 6.448
+    },
+    {
+     "w": "the",
+     "t": 6.617
+    },
+    {
+     "w": "middle",
+     "t": 6.806
+    },
+    {
+     "w": "of",
+     "t": 7.185
+    },
+    {
+     "w": "the",
+     "t": 7.354
+    },
+    {
+     "w": "night.",
+     "t": 7.543
+    },
+    {
+     "w": "And",
+     "t": 7.791
+    },
+    {
+     "w": "for",
+     "t": 7.98
+    },
+    {
+     "w": "once,",
+     "t": 8.169
+    },
+    {
+     "w": "Holmes",
+     "t": 8.475
+    },
+    {
+     "w": "is",
+     "t": 8.853
+    },
+    {
+     "w": "not",
+     "t": 9.023
+    },
+    {
+     "w": "the",
+     "t": 9.212
+    },
+    {
+     "w": "detective.",
+     "t": 9.401
+    },
+    {
+     "w": "He",
+     "t": 9.988
+    },
+    {
+     "w": "is",
+     "t": 10.157
+    },
+    {
+     "w": "the",
+     "t": 10.327
+    },
+    {
+     "w": "suspect.",
+     "t": 10.516
+    }
+   ]
+  },
+  {
+   "key": "where",
+   "who": "iris",
+   "text": "Where were you last night?",
+   "start": 11.933,
+   "end": 12.908,
+   "words": [
+    {
+     "w": "Where",
+     "t": 11.933
+    },
+    {
+     "w": "were",
+     "t": 12.138
+    },
+    {
+     "w": "you",
+     "t": 12.326
+    },
+    {
+     "w": "last",
+     "t": 12.497
+    },
+    {
+     "w": "night?",
+     "t": 12.685
+    }
+   ]
+  },
+  {
+   "key": "asleep",
+   "who": "holmes",
+   "text": "Asleep. All night.",
+   "start": 13.408,
+   "end": 14.293,
+   "words": [
+    {
+     "w": "Asleep.",
+     "t": 13.408
+    },
+    {
+     "w": "All",
+     "t": 13.83
+    },
+    {
+     "w": "night.",
+     "t": 14.03
+    }
+   ]
+  },
+  {
+   "key": "never",
+   "who": "holmes",
+   "text": "I never even heard the parrot scream at two.",
+   "start": 14.593,
+   "end": 16.553,
+   "words": [
+    {
+     "w": "I",
+     "t": 14.593
+    },
+    {
+     "w": "never",
+     "t": 14.723
+    },
+    {
+     "w": "even",
+     "t": 15.033
+    },
+    {
+     "w": "heard",
+     "t": 15.325
+    },
+    {
+     "w": "the",
+     "t": 15.523
+    },
+    {
+     "w": "parrot",
+     "t": 15.686
+    },
+    {
+     "w": "scream",
+     "t": 16.012
+    },
+    {
+     "w": "at",
+     "t": 16.226
+    },
+    {
+     "w": "two.",
+     "t": 16.373
+    }
+   ]
+  },
+  {
+   "key": "thank",
+   "who": "iris",
+   "text": "Thank you, Holmes.",
+   "start": 17.303,
+   "end": 18.113,
+   "words": [
+    {
+     "w": "Thank",
+     "t": 17.303
+    },
+    {
+     "w": "you,",
+     "t": 17.506
+    },
+    {
+     "w": "Holmes.",
+     "t": 17.76
+    }
+   ]
+  },
+  {
+   "key": "so",
+   "who": "iris",
+   "text": "So you were asleep.",
+   "start": 22.813,
+   "end": 23.654,
+   "words": [
+    {
+     "w": "So",
+     "t": 22.813
+    },
+    {
+     "w": "you",
+     "t": 22.961
+    },
+    {
+     "w": "were",
+     "t": 23.126
+    },
+    {
+     "w": "asleep.",
+     "t": 23.307
+    }
+   ]
+  },
+  {
+   "key": "deep",
+   "who": "holmes",
+   "text": "Deeply.",
+   "start": 24.004,
+   "end": 24.545,
+   "words": [
+    {
+     "w": "Deeply.",
+     "t": 24.004
+    }
+   ]
+  },
+  {
+   "key": "then",
+   "who": "iris",
+   "text": "Then how do you know the parrot screamed?",
+   "start": 25.145,
+   "end": 26.668,
+   "words": [
+    {
+     "w": "Then",
+     "t": 25.145
+    },
+    {
+     "w": "how",
+     "t": 25.306
+    },
+    {
+     "w": "do",
+     "t": 25.452
+    },
+    {
+     "w": "you",
+     "t": 25.583
+    },
+    {
+     "w": "know",
+     "t": 25.73
+    },
+    {
+     "w": "the",
+     "t": 25.891
+    },
+    {
+     "w": "parrot",
+     "t": 26.037
+    },
+    {
+     "w": "screamed?",
+     "t": 26.33
+    }
+   ]
+  },
+  {
+   "key": "lucky",
+   "who": "holmes",
+   "text": "Lucky guess.",
+   "start": 29.768,
+   "end": 30.51,
+   "words": [
+    {
+     "w": "Lucky",
+     "t": 29.768
+    },
+    {
+     "w": "guess.",
+     "t": 30.207
+    }
+   ]
+  },
+  {
+   "key": "nobody",
+   "who": "parrot_h",
+   "text": "Nobody will know! Nobody will know!",
+   "start": 31.06,
+   "end": 32.542,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 31.06
+    },
+    {
+     "w": "will",
+     "t": 31.458
+    },
+    {
+     "w": "know!",
+     "t": 31.622
+    },
+    {
+     "w": "Nobody",
+     "t": 31.801
+    },
+    {
+     "w": "will",
+     "t": 32.199
+    },
+    {
+     "w": "know!",
+     "t": 32.363
+    }
+   ]
+  },
+  {
+   "key": "guilty",
+   "who": "iris",
+   "text": "Guilty.",
+   "start": 33.642,
+   "end": 34.179,
+   "words": [
+    {
+     "w": "Guilty.",
+     "t": 33.642
+    }
+   ]
+  },
+  {
+   "key": "good",
+   "who": "holmes",
+   "text": "It was very good cake.",
+   "start": 35.079,
+   "end": 36.162,
+   "words": [
+    {
+     "w": "It",
+     "t": 35.079
+    },
+    {
+     "w": "was",
+     "t": 35.241
+    },
+    {
+     "w": "very",
+     "t": 35.421
+    },
+    {
+     "w": "good",
+     "t": 35.745
+    },
+    {
+     "w": "cake.",
+     "t": 35.944
+    }
+   ]
+  },
+  {
+   "key": "baked",
+   "who": "narrator",
+   "text": "So Holmes had to bake her a new one.",
+   "start": 36.862,
+   "end": 38.525,
+   "words": [
+    {
+     "w": "So",
+     "t": 36.862
+    },
+    {
+     "w": "Holmes",
+     "t": 37.014
+    },
+    {
+     "w": "had",
+     "t": 37.354
+    },
+    {
+     "w": "to",
+     "t": 37.524
+    },
+    {
+     "w": "bake",
+     "t": 37.676
+    },
+    {
+     "w": "her",
+     "t": 37.863
+    },
+    {
+     "w": "a",
+     "t": 38.033
+    },
+    {
+     "w": "new",
+     "t": 38.168
+    },
+    {
+     "w": "one.",
+     "t": 38.338
+    }
+   ]
+  },
+  {
+   "key": "whisper",
+   "who": "holmes",
+   "text": "Nobody will know.",
+   "start": 41.125,
+   "end": 41.993,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 41.125
+    },
+    {
+     "w": "will",
+     "t": 41.592
+    },
+    {
+     "w": "know.",
+     "t": 41.784
+    }
+   ]
+  }
+ ]
+}

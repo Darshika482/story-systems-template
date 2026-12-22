@@ -1,0 +1,147 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.3,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "parrot_h": {
+   "voice": "am_michael",
+   "speed": 1.0,
+   "drop": 1.38,
+   "fx": "parrot",
+   "gain": 1.05
+  }
+ },
+ "chunks": [
+  [
+   "cake",
+   "Holmes. Who ate my cake?",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "eat",
+   "You don't eat.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "name",
+   "It had my name on it.",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "narr",
+   "Somebody ate the cake in the middle of the night. And for once, Holmes is not the detective. He is the suspect.",
+   1.0,
+   null,
+   "narrator"
+  ],
+  [
+   "where",
+   "Where were you last night?",
+   0.5,
+   null,
+   "iris"
+  ],
+  [
+   "asleep",
+   "Asleep. All night.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "never",
+   "I never even heard the parrot scream at two.",
+   0.75,
+   null,
+   "holmes"
+  ],
+  [
+   "thank",
+   "Thank you, Holmes.",
+   4.7,
+   null,
+   "iris"
+  ],
+  [
+   "so",
+   "So you were asleep.",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "deep",
+   "Deeply.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "then",
+   "Then how do you know the parrot screamed?",
+   3.1,
+   null,
+   "iris"
+  ],
+  [
+   "lucky",
+   "Lucky guess.",
+   0.55,
+   null,
+   "holmes"
+  ],
+  [
+   "nobody",
+   "Nobody will know! Nobody will know!",
+   1.1,
+   null,
+   "parrot_h"
+  ],
+  [
+   "guilty",
+   "Guilty.",
+   0.9,
+   null,
+   "iris"
+  ],
+  [
+   "good",
+   "It was very good cake.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "baked",
+   "So Holmes had to bake her a new one.",
+   2.6,
+   null,
+   "narrator"
+  ],
+  [
+   "whisper",
+   "Nobody will know.",
+   2.5,
+   null,
+   "holmes"
+  ]
+ ]
+}
