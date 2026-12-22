@@ -1,0 +1,25 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.6,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {"voice": "af_heart", "speed": 1.1, "gain": 1.15, "fx": "sheen"},
+  "holmes": {"voice": "am_michael", "speed": 1.15}
+ },
+ "chunks": [
+  ["narr", "Three a.m., Baker Street. Holmes is asleep. Iris isn't. And someone across the road is blinking at her.", 1.3, "3 a.m., Baker Street. Holmes is asleep. Iris isn't. And someone across the road is blinking at her.", "narrator"],
+  ["ohno", "Oh no.", 0.6, null, "iris"],
+  ["what", "What does it say?", 0.35, null, "holmes"],
+  ["nothing", "Nothing. The weather. Rain tomorrow.", 0.5, null, "iris"],
+  ["says", "It says, join me. Em.", 0.5, "It says, join me. M.", "holmes"],
+  ["morse", "You read Morse?", 0.3, "You read Morse?!", "iris"],
+  ["sleep", "In my sleep. Answer him.", 0.5, null, "holmes"],
+  ["jealous", "You're not jealous?", 0.5, null, "iris"],
+  ["im", "I'm Sherlock Holmes.", 1.5, null, "holmes"],
+  ["answer", "Answer him.", 8.3, "...Answer him.", "holmes"],
+  ["night", "Goodnight, Holmes.", 0.6, null, "iris"],
+  ["good", "Goodnight.", 0.0, "...Goodnight.", "holmes"]
+ ]
+}

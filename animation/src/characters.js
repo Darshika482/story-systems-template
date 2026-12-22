@@ -366,7 +366,7 @@ export function buildHolmes() {
       if (x.blush) ellipse(ctx, P, s * 21, -11, 5.5, 3.2, `rgba(240,105,125,${x.blush})`);
       if (x.happyEyes) {
         curve(ctx, P, [az - 5, el - 1], [az, el + 3.8], [az + 5, el - 1], 1.7, ink);
-      } else if (x.closed) {
+      } else if (x.closed || x.shut === s) {      // shut: one eye only (-1 or 1)
         curve(ctx, P, [az - 5, el + 0.5], [az, el - 3.5], [az + 5, el + 0.5], 1.5, ink);
       } else {
         ellipse(ctx, P, az, el, x.eye[0], x.eye[1], ink);

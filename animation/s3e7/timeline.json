@@ -1,0 +1,325 @@
+{
+ "duration": 33.433,
+ "chunks": [
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "3 a.m., Baker Street. Holmes is asleep. Iris isn't. And someone across the road is blinking at her.",
+   "start": 1.0,
+   "end": 7.392,
+   "words": [
+    {
+     "w": "3",
+     "t": 1.0
+    },
+    {
+     "w": "a.m.,",
+     "t": 1.194
+    },
+    {
+     "w": "Baker",
+     "t": 1.59
+    },
+    {
+     "w": "Street.",
+     "t": 2.054
+    },
+    {
+     "w": "Holmes",
+     "t": 2.4
+    },
+    {
+     "w": "is",
+     "t": 2.889
+    },
+    {
+     "w": "asleep.",
+     "t": 3.108
+    },
+    {
+     "w": "Iris",
+     "t": 3.623
+    },
+    {
+     "w": "isn't.",
+     "t": 4.061
+    },
+    {
+     "w": "And",
+     "t": 4.382
+    },
+    {
+     "w": "someone",
+     "t": 4.626
+    },
+    {
+     "w": "across",
+     "t": 5.14
+    },
+    {
+     "w": "the",
+     "t": 5.63
+    },
+    {
+     "w": "road",
+     "t": 5.874
+    },
+    {
+     "w": "is",
+     "t": 6.144
+    },
+    {
+     "w": "blinking",
+     "t": 6.363
+    },
+    {
+     "w": "at",
+     "t": 6.903
+    },
+    {
+     "w": "her.",
+     "t": 7.122
+    }
+   ]
+  },
+  {
+   "key": "ohno",
+   "who": "iris",
+   "text": "Oh no.",
+   "start": 8.692,
+   "end": 9.163,
+   "words": [
+    {
+     "w": "Oh",
+     "t": 8.692
+    },
+    {
+     "w": "no.",
+     "t": 8.915
+    }
+   ]
+  },
+  {
+   "key": "what",
+   "who": "holmes",
+   "text": "What does it say?",
+   "start": 9.763,
+   "end": 10.512,
+   "words": [
+    {
+     "w": "What",
+     "t": 9.763
+    },
+    {
+     "w": "does",
+     "t": 9.959
+    },
+    {
+     "w": "it",
+     "t": 10.156
+    },
+    {
+     "w": "say?",
+     "t": 10.315
+    }
+   ]
+  },
+  {
+   "key": "nothing",
+   "who": "iris",
+   "text": "Nothing. The weather. Rain tomorrow.",
+   "start": 10.862,
+   "end": 12.629,
+   "words": [
+    {
+     "w": "Nothing.",
+     "t": 10.862
+    },
+    {
+     "w": "The",
+     "t": 11.271
+    },
+    {
+     "w": "weather.",
+     "t": 11.457
+    },
+    {
+     "w": "Rain",
+     "t": 11.867
+    },
+    {
+     "w": "tomorrow.",
+     "t": 12.072
+    }
+   ]
+  },
+  {
+   "key": "says",
+   "who": "holmes",
+   "text": "It says, join me. M.",
+   "start": 13.129,
+   "end": 14.459,
+   "words": [
+    {
+     "w": "It",
+     "t": 13.129
+    },
+    {
+     "w": "says,",
+     "t": 13.345
+    },
+    {
+     "w": "join",
+     "t": 13.735
+    },
+    {
+     "w": "me.",
+     "t": 14.001
+    },
+    {
+     "w": "M.",
+     "t": 14.242
+    }
+   ]
+  },
+  {
+   "key": "morse",
+   "who": "iris",
+   "text": "You read Morse?!",
+   "start": 14.959,
+   "end": 15.783,
+   "words": [
+    {
+     "w": "You",
+     "t": 14.959
+    },
+    {
+     "w": "read",
+     "t": 15.193
+    },
+    {
+     "w": "Morse?!",
+     "t": 15.451
+    }
+   ]
+  },
+  {
+   "key": "sleep",
+   "who": "holmes",
+   "text": "In my sleep. Answer him.",
+   "start": 16.083,
+   "end": 17.371,
+   "words": [
+    {
+     "w": "In",
+     "t": 16.083
+    },
+    {
+     "w": "my",
+     "t": 16.269
+    },
+    {
+     "w": "sleep.",
+     "t": 16.455
+    },
+    {
+     "w": "Answer",
+     "t": 16.727
+    },
+    {
+     "w": "him.",
+     "t": 17.142
+    }
+   ]
+  },
+  {
+   "key": "jealous",
+   "who": "iris",
+   "text": "You're not jealous?",
+   "start": 17.871,
+   "end": 18.667,
+   "words": [
+    {
+     "w": "You're",
+     "t": 17.871
+    },
+    {
+     "w": "not",
+     "t": 18.102
+    },
+    {
+     "w": "jealous?",
+     "t": 18.278
+    }
+   ]
+  },
+  {
+   "key": "im",
+   "who": "holmes",
+   "text": "I'm Sherlock Holmes.",
+   "start": 19.167,
+   "end": 20.269,
+   "words": [
+    {
+     "w": "I'm",
+     "t": 19.167
+    },
+    {
+     "w": "Sherlock",
+     "t": 19.375
+    },
+    {
+     "w": "Holmes.",
+     "t": 19.833
+    }
+   ]
+  },
+  {
+   "key": "answer",
+   "who": "holmes",
+   "text": "...Answer him.",
+   "start": 21.769,
+   "end": 22.462,
+   "words": [
+    {
+     "w": "...Answer",
+     "t": 21.769
+    },
+    {
+     "w": "him.",
+     "t": 22.238
+    }
+   ]
+  },
+  {
+   "key": "night",
+   "who": "iris",
+   "text": "Goodnight, Holmes.",
+   "start": 30.762,
+   "end": 31.637,
+   "words": [
+    {
+     "w": "Goodnight,",
+     "t": 30.762
+    },
+    {
+     "w": "Holmes.",
+     "t": 31.264
+    }
+   ]
+  },
+  {
+   "key": "good",
+   "who": "holmes",
+   "text": "...Goodnight.",
+   "start": 32.237,
+   "end": 32.827,
+   "words": [
+    {
+     "w": "...Goodnight.",
+     "t": 32.237
+    }
+   ]
+  }
+ ]
+}
