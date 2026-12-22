@@ -1,0 +1,498 @@
+{
+ "duration": 43.833,
+ "chunks": [
+  {
+   "key": "blinked",
+   "who": "iris",
+   "text": "Holmes. Your reflection just blinked.",
+   "start": 1.0,
+   "end": 2.654,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "Your",
+     "t": 1.362
+    },
+    {
+     "w": "reflection",
+     "t": 1.551
+    },
+    {
+     "w": "just",
+     "t": 2.085
+    },
+    {
+     "w": "blinked.",
+     "t": 2.275
+    }
+   ]
+  },
+  {
+   "key": "reflect",
+   "who": "holmes",
+   "text": "Reflections blink, Iris.",
+   "start": 3.004,
+   "end": 4.406,
+   "words": [
+    {
+     "w": "Reflections",
+     "t": 3.004
+    },
+    {
+     "w": "blink,",
+     "t": 3.663
+    },
+    {
+     "w": "Iris.",
+     "t": 4.017
+    }
+   ]
+  },
+  {
+   "key": "didnot",
+   "who": "iris",
+   "text": "You did not.",
+   "start": 4.806,
+   "end": 5.436,
+   "words": [
+    {
+     "w": "You",
+     "t": 4.806
+    },
+    {
+     "w": "did",
+     "t": 5.009
+    },
+    {
+     "w": "not.",
+     "t": 5.212
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "He has looked in this mirror every morning for years. Today, something in it is wrong.",
+   "start": 6.736,
+   "end": 11.218,
+   "words": [
+    {
+     "w": "He",
+     "t": 6.736
+    },
+    {
+     "w": "has",
+     "t": 6.901
+    },
+    {
+     "w": "looked",
+     "t": 7.085
+    },
+    {
+     "w": "in",
+     "t": 7.454
+    },
+    {
+     "w": "this",
+     "t": 7.619
+    },
+    {
+     "w": "mirror",
+     "t": 7.823
+    },
+    {
+     "w": "every",
+     "t": 8.192
+    },
+    {
+     "w": "morning",
+     "t": 8.668
+    },
+    {
+     "w": "for",
+     "t": 9.056
+    },
+    {
+     "w": "years.",
+     "t": 9.241
+    },
+    {
+     "w": "Today,",
+     "t": 9.482
+    },
+    {
+     "w": "something",
+     "t": 9.927
+    },
+    {
+     "w": "in",
+     "t": 10.48
+    },
+    {
+     "w": "it",
+     "t": 10.646
+    },
+    {
+     "w": "is",
+     "t": 10.811
+    },
+    {
+     "w": "wrong.",
+     "t": 10.976
+    }
+   ]
+  },
+  {
+   "key": "sign",
+   "who": "holmes",
+   "text": "The sign. It is not backwards.",
+   "start": 16.718,
+   "end": 18.276,
+   "words": [
+    {
+     "w": "The",
+     "t": 16.718
+    },
+    {
+     "w": "sign.",
+     "t": 16.928
+    },
+    {
+     "w": "It",
+     "t": 17.182
+    },
+    {
+     "w": "is",
+     "t": 17.37
+    },
+    {
+     "w": "not",
+     "t": 17.559
+    },
+    {
+     "w": "backwards.",
+     "t": 17.769
+    }
+   ]
+  },
+  {
+   "key": "notmir",
+   "who": "iris",
+   "text": "So it is not a mirror.",
+   "start": 18.726,
+   "end": 19.75,
+   "words": [
+    {
+     "w": "So",
+     "t": 18.726
+    },
+    {
+     "w": "it",
+     "t": 18.866
+    },
+    {
+     "w": "is",
+     "t": 19.005
+    },
+    {
+     "w": "not",
+     "t": 19.144
+    },
+    {
+     "w": "a",
+     "t": 19.3
+    },
+    {
+     "w": "mirror.",
+     "t": 19.423
+    }
+   ]
+  },
+  {
+   "key": "hole",
+   "who": "holmes",
+   "text": "It is a hole in the wall.",
+   "start": 20.1,
+   "end": 21.169,
+   "words": [
+    {
+     "w": "It",
+     "t": 20.1
+    },
+    {
+     "w": "is",
+     "t": 20.228
+    },
+    {
+     "w": "a",
+     "t": 20.356
+    },
+    {
+     "w": "hole",
+     "t": 20.469
+    },
+    {
+     "w": "in",
+     "t": 20.725
+    },
+    {
+     "w": "the",
+     "t": 20.853
+    },
+    {
+     "w": "wall.",
+     "t": 20.996
+    }
+   ]
+  },
+  {
+   "key": "who",
+   "who": "iris",
+   "text": "Then who is that?",
+   "start": 21.869,
+   "end": 22.751,
+   "words": [
+    {
+     "w": "Then",
+     "t": 21.869
+    },
+    {
+     "w": "who",
+     "t": 22.1
+    },
+    {
+     "w": "is",
+     "t": 22.31
+    },
+    {
+     "w": "that?",
+     "t": 22.498
+    }
+   ]
+  },
+  {
+   "key": "way",
+   "who": "holmes",
+   "text": "One way to find out.",
+   "start": 23.251,
+   "end": 24.28,
+   "words": [
+    {
+     "w": "One",
+     "t": 23.251
+    },
+    {
+     "w": "way",
+     "t": 23.453
+    },
+    {
+     "w": "to",
+     "t": 23.655
+    },
+    {
+     "w": "find",
+     "t": 23.836
+    },
+    {
+     "w": "out.",
+     "t": 24.058
+    }
+   ]
+  },
+  {
+   "key": "rps1",
+   "who": "holmes",
+   "text": "Rock. Paper. Scissors.",
+   "start": 24.88,
+   "end": 26.085,
+   "words": [
+    {
+     "w": "Rock.",
+     "t": 24.88
+    },
+    {
+     "w": "Paper.",
+     "t": 25.144
+    },
+    {
+     "w": "Scissors.",
+     "t": 25.581
+    }
+   ]
+  },
+  {
+   "key": "lost",
+   "who": "iris",
+   "text": "You just lost to your own reflection.",
+   "start": 27.385,
+   "end": 29.001,
+   "words": [
+    {
+     "w": "You",
+     "t": 27.385
+    },
+    {
+     "w": "just",
+     "t": 27.557
+    },
+    {
+     "w": "lost",
+     "t": 27.746
+    },
+    {
+     "w": "to",
+     "t": 27.935
+    },
+    {
+     "w": "your",
+     "t": 28.089
+    },
+    {
+     "w": "own",
+     "t": 28.279
+    },
+    {
+     "w": "reflection.",
+     "t": 28.45
+    }
+   ]
+  },
+  {
+   "key": "double",
+   "who": "moriarty",
+   "text": "Double or nothing?",
+   "start": 30.501,
+   "end": 31.692,
+   "words": [
+    {
+     "w": "Double",
+     "t": 30.501
+    },
+    {
+     "w": "or",
+     "t": 30.968
+    },
+    {
+     "w": "nothing?",
+     "t": 31.177
+    }
+   ]
+  },
+  {
+   "key": "rps2",
+   "who": "holmes",
+   "text": "Rock. Paper. Scissors.",
+   "start": 32.292,
+   "end": 33.496,
+   "words": [
+    {
+     "w": "Rock.",
+     "t": 32.292
+    },
+    {
+     "w": "Paper.",
+     "t": 32.555
+    },
+    {
+     "w": "Scissors.",
+     "t": 32.992
+    }
+   ]
+  },
+  {
+   "key": "always",
+   "who": "holmes",
+   "text": "You always play rock.",
+   "start": 34.596,
+   "end": 35.568,
+   "words": [
+    {
+     "w": "You",
+     "t": 34.596
+    },
+    {
+     "w": "always",
+     "t": 34.779
+    },
+    {
+     "w": "play",
+     "t": 35.145
+    },
+    {
+     "w": "rock.",
+     "t": 35.347
+    }
+   ]
+  },
+  {
+   "key": "fine",
+   "who": "moriarty",
+   "text": "Fine.",
+   "start": 36.168,
+   "end": 36.718,
+   "words": [
+    {
+     "w": "Fine.",
+     "t": 36.168
+    }
+   ]
+  },
+  {
+   "key": "real",
+   "who": "iris",
+   "text": "Is that one real?",
+   "start": 38.418,
+   "end": 39.343,
+   "words": [
+    {
+     "w": "Is",
+     "t": 38.418
+    },
+    {
+     "w": "that",
+     "t": 38.615
+    },
+    {
+     "w": "one",
+     "t": 38.858
+    },
+    {
+     "w": "real?",
+     "t": 39.078
+    }
+   ]
+  },
+  {
+   "key": "back",
+   "who": "holmes",
+   "text": "Obviously. The sign is backwards.",
+   "start": 39.743,
+   "end": 41.724,
+   "words": [
+    {
+     "w": "Obviously.",
+     "t": 39.743
+    },
+    {
+     "w": "The",
+     "t": 40.465
+    },
+    {
+     "w": "sign",
+     "t": 40.698
+    },
+    {
+     "w": "is",
+     "t": 40.954
+    },
+    {
+     "w": "backwards.",
+     "t": 41.163
+    }
+   ]
+  }
+ ]
+}

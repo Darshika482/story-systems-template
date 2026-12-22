@@ -1,0 +1,145 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.1,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "moriarty": {
+   "voice": "bm_lewis",
+   "speed": 0.95,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "blinked",
+   "Holmes. Your reflection just blinked.",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "reflect",
+   "Reflections blink, Iris.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "didnot",
+   "You did not.",
+   1.3,
+   null,
+   "iris"
+  ],
+  [
+   "narr",
+   "He has looked in this mirror every morning for years. Today, something in it is wrong.",
+   5.5,
+   null,
+   "narrator"
+  ],
+  [
+   "sign",
+   "The sign. It is not backwards.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "notmir",
+   "So it is not a mirror.",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "hole",
+   "It is a hole in the wall.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "who",
+   "Then who is that?",
+   0.5,
+   null,
+   "iris"
+  ],
+  [
+   "way",
+   "One way to find out.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "rps1",
+   "Rock. Paper. Scissors.",
+   1.3,
+   null,
+   "holmes"
+  ],
+  [
+   "lost",
+   "You just lost to your own reflection.",
+   1.5,
+   null,
+   "iris"
+  ],
+  [
+   "double",
+   "Double or nothing?",
+   0.6,
+   null,
+   "moriarty"
+  ],
+  [
+   "rps2",
+   "Rock. Paper. Scissors.",
+   1.1,
+   null,
+   "holmes"
+  ],
+  [
+   "always",
+   "You always play rock.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "fine",
+   "Fine.",
+   1.7,
+   null,
+   "moriarty"
+  ],
+  [
+   "real",
+   "Is that one real?",
+   0.4,
+   null,
+   "iris"
+  ],
+  [
+   "back",
+   "Obviously. The sign is backwards.",
+   2.0,
+   null,
+   "holmes"
+  ]
+ ]
+}

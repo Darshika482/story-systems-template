@@ -426,8 +426,8 @@ function renderAt(t, n) {
   g.globalCompositeOperation = 'copy'; g.drawImage(renderer.domElement, 0, 0, W, H); g.globalCompositeOperation = 'source-over';
   g.fillStyle = 'rgba(0,0,0,1)'; g.globalCompositeOperation = 'destination-over'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
   seek(t);
-  drawHook(t); drawClue(t);
-  drawTop(t); drawCaption(t);
+  drawClue(t); drawTop(t);
+  drawHook(t); drawCaption(t);
 }
 
 // ---- the photograph, full frame, and the numbers on the fingers
