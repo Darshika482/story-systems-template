@@ -1,0 +1,642 @@
+{
+ "duration": 53.667,
+ "chunks": [
+  {
+   "key": "evening",
+   "who": "fake",
+   "text": "Good evening. I am Sherlock Holmes.",
+   "start": 1.0,
+   "end": 2.832,
+   "words": [
+    {
+     "w": "Good",
+     "t": 1.0
+    },
+    {
+     "w": "evening.",
+     "t": 1.202
+    },
+    {
+     "w": "I",
+     "t": 1.733
+    },
+    {
+     "w": "am",
+     "t": 1.878
+    },
+    {
+     "w": "Sherlock",
+     "t": 2.042
+    },
+    {
+     "w": "Holmes.",
+     "t": 2.447
+    }
+   ]
+  },
+  {
+   "key": "odd",
+   "who": "grubb",
+   "text": "That's odd. So is he.",
+   "start": 3.332,
+   "end": 4.716,
+   "words": [
+    {
+     "w": "That's",
+     "t": 3.332
+    },
+    {
+     "w": "odd.",
+     "t": 3.68
+    },
+    {
+     "w": "So",
+     "t": 3.974
+    },
+    {
+     "w": "is",
+     "t": 4.212
+    },
+    {
+     "w": "he.",
+     "t": 4.45
+    }
+   ]
+  },
+  {
+   "key": "coat",
+   "who": "holmes",
+   "text": "You're wearing my coat.",
+   "start": 6.016,
+   "end": 6.959,
+   "words": [
+    {
+     "w": "You're",
+     "t": 6.016
+    },
+    {
+     "w": "wearing",
+     "t": 6.24
+    },
+    {
+     "w": "my",
+     "t": 6.6
+    },
+    {
+     "w": "coat.",
+     "t": 6.753
+    }
+   ]
+  },
+  {
+   "key": "tell",
+   "who": "fake",
+   "text": "It's my coat. Iris, tell them.",
+   "start": 7.309,
+   "end": 8.978,
+   "words": [
+    {
+     "w": "It's",
+     "t": 7.309
+    },
+    {
+     "w": "my",
+     "t": 7.545
+    },
+    {
+     "w": "coat.",
+     "t": 7.736
+    },
+    {
+     "w": "Iris,",
+     "t": 7.993
+    },
+    {
+     "w": "tell",
+     "t": 8.486
+    },
+    {
+     "w": "them.",
+     "t": 8.721
+    }
+   ]
+  },
+  {
+   "key": "scan1",
+   "who": "iris",
+   "text": "Face, match. Voice, match. And I'm on his lapel. This is Sherlock.",
+   "start": 9.228,
+   "end": 12.451,
+   "words": [
+    {
+     "w": "Face,",
+     "t": 9.228
+    },
+    {
+     "w": "match.",
+     "t": 9.551
+    },
+    {
+     "w": "Voice,",
+     "t": 9.812
+    },
+    {
+     "w": "match.",
+     "t": 10.156
+    },
+    {
+     "w": "And",
+     "t": 10.417
+    },
+    {
+     "w": "I'm",
+     "t": 10.616
+    },
+    {
+     "w": "on",
+     "t": 10.816
+    },
+    {
+     "w": "his",
+     "t": 10.994
+    },
+    {
+     "w": "lapel.",
+     "t": 11.194
+    },
+    {
+     "w": "This",
+     "t": 11.592
+    },
+    {
+     "w": "is",
+     "t": 11.812
+    },
+    {
+     "w": "Sherlock.",
+     "t": 11.991
+    }
+   ]
+  },
+  {
+   "key": "thanks",
+   "who": "fake",
+   "text": "Thank you, Iris.",
+   "start": 12.701,
+   "end": 13.602,
+   "words": [
+    {
+     "w": "Thank",
+     "t": 12.701
+    },
+    {
+     "w": "you,",
+     "t": 12.936
+    },
+    {
+     "w": "Iris.",
+     "t": 13.232
+    }
+   ]
+  },
+  {
+   "key": "good",
+   "who": "grubb",
+   "text": "Good enough for me.",
+   "start": 13.902,
+   "end": 14.716,
+   "words": [
+    {
+     "w": "Good",
+     "t": 13.902
+    },
+    {
+     "w": "enough",
+     "t": 14.078
+    },
+    {
+     "w": "for",
+     "t": 14.397
+    },
+    {
+     "w": "me.",
+     "t": 14.557
+    }
+   ]
+  },
+  {
+   "key": "now",
+   "who": "holmes",
+   "text": "Now scan me.",
+   "start": 16.016,
+   "end": 16.734,
+   "words": [
+    {
+     "w": "Now",
+     "t": 16.016
+    },
+    {
+     "w": "scan",
+     "t": 16.247
+    },
+    {
+     "w": "me.",
+     "t": 16.502
+    }
+   ]
+  },
+  {
+   "key": "scan2",
+   "who": "iris",
+   "text": "Face, match. Voice, match. Oh no.",
+   "start": 17.034,
+   "end": 18.833,
+   "words": [
+    {
+     "w": "Face,",
+     "t": 17.034
+    },
+    {
+     "w": "match.",
+     "t": 17.405
+    },
+    {
+     "w": "Voice,",
+     "t": 17.705
+    },
+    {
+     "w": "match.",
+     "t": 18.099
+    },
+    {
+     "w": "Oh",
+     "t": 18.399
+    },
+    {
+     "w": "no.",
+     "t": 18.604
+    }
+   ]
+  },
+  {
+   "key": "stop",
+   "who": "both",
+   "text": "Stop that.",
+   "start": 21.433,
+   "end": 22.067,
+   "words": [
+    {
+     "w": "Stop",
+     "t": 21.433
+    },
+    {
+     "w": "that.",
+     "t": 21.736
+    }
+   ]
+  },
+  {
+   "key": "think",
+   "who": "grubb",
+   "text": "Right. What am I thinking?",
+   "start": 22.767,
+   "end": 24.078,
+   "words": [
+    {
+     "w": "Right.",
+     "t": 22.767
+    },
+    {
+     "w": "What",
+     "t": 23.035
+    },
+    {
+     "w": "am",
+     "t": 23.261
+    },
+    {
+     "w": "I",
+     "t": 23.444
+    },
+    {
+     "w": "thinking?",
+     "t": 23.606
+    }
+   ]
+  },
+  {
+   "key": "supper",
+   "who": "both",
+   "text": "Supper.",
+   "start": 24.378,
+   "end": 24.907,
+   "words": [
+    {
+     "w": "Supper.",
+     "t": 24.378
+    }
+   ]
+  },
+  {
+   "key": "pick",
+   "who": "grubb",
+   "text": "One of them is a thief. Left, or right?",
+   "start": 25.807,
+   "end": 28.169,
+   "words": [
+    {
+     "w": "One",
+     "t": 25.807
+    },
+    {
+     "w": "of",
+     "t": 26.047
+    },
+    {
+     "w": "them",
+     "t": 26.263
+    },
+    {
+     "w": "is",
+     "t": 26.528
+    },
+    {
+     "w": "a",
+     "t": 26.743
+    },
+    {
+     "w": "thief.",
+     "t": 26.934
+    },
+    {
+     "w": "Left,",
+     "t": 27.249
+    },
+    {
+     "w": "or",
+     "t": 27.639
+    },
+    {
+     "w": "right?",
+     "t": 27.854
+    }
+   ]
+  },
+  {
+   "key": "sorry",
+   "who": "iris",
+   "text": "Sherlock. On the train, I missed the ring. I'm sorry.",
+   "start": 31.169,
+   "end": 33.455,
+   "words": [
+    {
+     "w": "Sherlock.",
+     "t": 31.169
+    },
+    {
+     "w": "On",
+     "t": 31.548
+    },
+    {
+     "w": "the",
+     "t": 31.695
+    },
+    {
+     "w": "train,",
+     "t": 31.859
+    },
+    {
+     "w": "I",
+     "t": 32.142
+    },
+    {
+     "w": "missed",
+     "t": 32.272
+    },
+    {
+     "w": "the",
+     "t": 32.6
+    },
+    {
+     "w": "ring.",
+     "t": 32.764
+    },
+    {
+     "w": "I'm",
+     "t": 32.962
+    },
+    {
+     "w": "sorry.",
+     "t": 33.126
+    }
+   ]
+  },
+  {
+   "key": "best",
+   "who": "fake",
+   "text": "Don't worry, Iris. You did your best.",
+   "start": 33.855,
+   "end": 35.781,
+   "words": [
+    {
+     "w": "Don't",
+     "t": 33.855
+    },
+    {
+     "w": "worry,",
+     "t": 34.091
+    },
+    {
+     "w": "Iris.",
+     "t": 34.564
+    },
+    {
+     "w": "You",
+     "t": 34.936
+    },
+    {
+     "w": "did",
+     "t": 35.132
+    },
+    {
+     "w": "your",
+     "t": 35.328
+    },
+    {
+     "w": "best.",
+     "t": 35.544
+    }
+   ]
+  },
+  {
+   "key": "coin",
+   "who": "holmes",
+   "text": "You missed the coin as well.",
+   "start": 36.131,
+   "end": 37.224,
+   "words": [
+    {
+     "w": "You",
+     "t": 36.131
+    },
+    {
+     "w": "missed",
+     "t": 36.283
+    },
+    {
+     "w": "the",
+     "t": 36.586
+    },
+    {
+     "w": "coin",
+     "t": 36.738
+    },
+    {
+     "w": "as",
+     "t": 36.905
+    },
+    {
+     "w": "well.",
+     "t": 37.041
+    }
+   ]
+  },
+  {
+   "key": "nice",
+   "who": "iris",
+   "text": "Inspector. It's the nice one.",
+   "start": 38.324,
+   "end": 39.891,
+   "words": [
+    {
+     "w": "Inspector.",
+     "t": 38.324
+    },
+    {
+     "w": "It's",
+     "t": 38.98
+    },
+    {
+     "w": "the",
+     "t": 39.213
+    },
+    {
+     "w": "nice",
+     "t": 39.425
+    },
+    {
+     "w": "one.",
+     "t": 39.658
+    }
+   ]
+  },
+  {
+   "key": "never",
+   "who": "iris",
+   "text": "He thanked me. Sherlock never has.",
+   "start": 44.491,
+   "end": 46.282,
+   "words": [
+    {
+     "w": "He",
+     "t": 44.491
+    },
+    {
+     "w": "thanked",
+     "t": 44.666
+    },
+    {
+     "w": "me.",
+     "t": 45.075
+    },
+    {
+     "w": "Sherlock",
+     "t": 45.269
+    },
+    {
+     "w": "never",
+     "t": 45.698
+    },
+    {
+     "w": "has.",
+     "t": 46.067
+    }
+   ]
+  },
+  {
+   "key": "deduce",
+   "who": "holmes",
+   "text": "That's not a scan, Iris. That's a deduction.",
+   "start": 46.632,
+   "end": 49.011,
+   "words": [
+    {
+     "w": "That's",
+     "t": 46.632
+    },
+    {
+     "w": "not",
+     "t": 46.895
+    },
+    {
+     "w": "a",
+     "t": 47.096
+    },
+    {
+     "w": "scan,",
+     "t": 47.256
+    },
+    {
+     "w": "Iris.",
+     "t": 47.582
+    },
+    {
+     "w": "That's",
+     "t": 47.963
+    },
+    {
+     "w": "a",
+     "t": 48.227
+    },
+    {
+     "w": "deduction.",
+     "t": 48.387
+    }
+   ]
+  },
+  {
+   "key": "welcome",
+   "who": "iris",
+   "text": "You're welcome, Sherlock.",
+   "start": 49.711,
+   "end": 50.772,
+   "words": [
+    {
+     "w": "You're",
+     "t": 49.711
+    },
+    {
+     "w": "welcome,",
+     "t": 49.934
+    },
+    {
+     "w": "Sherlock.",
+     "t": 50.379
+    }
+   ]
+  },
+  {
+   "key": "than",
+   "who": "holmes",
+   "text": "Thank...",
+   "start": 51.272,
+   "end": 51.759,
+   "words": [
+    {
+     "w": "Thank...",
+     "t": 51.272
+    }
+   ]
+  }
+ ]
+}

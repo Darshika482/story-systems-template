@@ -1,0 +1,37 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.6,
+ "align_fps": 30,
+ "speakers": {
+  "iris": { "voice": "af_heart", "speed": 1.12, "gain": 1.15, "fx": "sheen" },
+  "holmes": { "voice": "am_michael", "speed": 1.15 },
+  "fake": { "voice": "am_michael", "speed": 1.15 },
+  "both": { "voice": "am_michael", "speed": 1.15 },
+  "grubb": { "voice": "bm_lewis", "speed": 1.08, "gain": 1.05 }
+ },
+ "chunks": [
+  ["evening", "Good evening. I am Sherlock Holmes.", 0.5, null, "fake"],
+  ["odd", "That's odd. So is he.", 1.3, null, "grubb"],
+  ["coat", "You're wearing my coat.", 0.35, null, "holmes"],
+  ["tell", "It's my coat. Iris, tell them.", 0.25, null, "fake"],
+  ["scan1", "Face, match. Voice, match. And I'm on his lapel. This is Sherlock.", 0.25, null, "iris"],
+  ["thanks", "Thank you, Iris.", 0.3, null, "fake"],
+  ["good", "Good enough for me.", 1.3, null, "grubb"],
+  ["now", "Now scan me.", 0.3, null, "holmes"],
+  ["scan2", "Face, match. Voice, match. Oh no.", 2.6, null, "iris"],
+  ["stop", "Stop that.", 0.7, null, "both"],
+  ["think", "Right. What am I thinking?", 0.3, null, "grubb"],
+  ["supper", "Supper.", 0.9, null, "both"],
+  ["pick", "One of them is a thief. Left, or right?", 3.0, null, "grubb"],
+  ["sorry", "Sherlock. On the train, I missed the ring. I'm sorry.", 0.4, null, "iris"],
+  ["best", "Don't worry, Iris. You did your best.", 0.35, null, "fake"],
+  ["coin", "You missed the coin as well.", 1.1, null, "holmes"],
+  ["nice", "Inspector. It's the nice one.", 4.6, null, "iris"],
+  ["never", "He thanked me. Sherlock never has.", 0.35, null, "iris"],
+  ["deduce", "That's not a scan, Iris. That's a deduction.", 0.7, null, "holmes"],
+  ["welcome", "You're welcome, Sherlock.", 0.5, null, "iris"],
+  ["than", "Thank...", 1.3, null, "holmes"]
+ ]
+}
