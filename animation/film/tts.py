@@ -110,6 +110,12 @@ def main(model, voices, base=HERE):
             # a man who has stood in the snow for three hours: a teeth-chattering tremble
             tt_ = np.arange(len(audio)) / SR
             audio = (audio * (1 + 0.32 * np.sin(2 * np.pi * 11 * tt_) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * tt_)))).astype(np.float32)
+        if sp.get("fx") == "blocked":
+            # a heavy cold: the top end closed off and a honk around 900 Hz, as if through a blocked nose
+            F = np.fft.rfft(audio); fr = np.fft.rfftfreq(len(audio), 1 / SR)
+            shape_ = 1 / (1 + (fr / 3400) ** 4) * (1 + 0.9 * np.exp(-((fr - 900) / 260) ** 2) - 0.45 * np.exp(-((fr - 2300) / 500) ** 2))
+            pk = np.abs(audio).max()
+            audio = np.fft.irfft(F * shape_, len(audio)); audio = (audio * pk / max(np.abs(audio).max(), 1e-6)).astype(np.float32)
         if sp.get("fx") == "parrot":
             # a bird doing an impression: the pitch already raised by "drop"; a fast flutter, a little grit, no low end
             tt_ = np.arange(len(audio)) / SR

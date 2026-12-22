@@ -144,6 +144,7 @@ export function buildPerson(o = {}) {
     if (x.mouth === 'flat') line(ctx, P, [[-6, m], [6, m]], 1.5);
     if (x.mouth === 'frown') curve(ctx, P, [-7, m - 1.5], [0, m + 2], [7, m - 1.5], 1.5);
     if (x.mouth === 'smirk') curve(ctx, P, [-7, m - 0.5], [1, m - 2.2], [8, m + 2.2], 1.5);
+    if (x.mouth === 'talk') { const o_ = x.open || 0; if (o_ < 0.08) line(ctx, P, [[-6, m], [6, m]], 1.5); else { ellipse(ctx, P, 0, m - 1, 5.4 - 0.8 * o_, 1 + 5 * o_, INK_CSS); ellipse(ctx, P, 0, m - 1.4, 4.2 - 0.8 * o_, 0.4 + 3.8 * o_, '#7a3329'); } }
     if (x.mouth === 'open') { ellipse(ctx, P, 0, m - 2, 4.8, 6, INK_CSS); ellipse(ctx, P, 0, m - 2, 3.6, 4.8, '#7a3329'); }
     if (x.mouth === 'grin') { shape(ctx, P, [[-12, m + 2.5], [12, m + 2.5], [9, m - 4], [-9, m - 4]], '#ffffff', INK_CSS, 1.4); line(ctx, P, [[-11, m - 0.8], [11, m - 0.8]], 0.9); }
     if (x.sweat) { ctx.fillStyle = '#9fd3f0'; ctx.strokeStyle = INK_CSS; ctx.lineWidth = P.s(0.9); const ax = 40, ey = 16; ctx.beginPath(); ctx.moveTo(P.x(ax), P.y(ey + 6)); ctx.quadraticCurveTo(P.x(ax + 4), P.y(ey - 2), P.x(ax), P.y(ey - 3)); ctx.quadraticCurveTo(P.x(ax - 4), P.y(ey - 2), P.x(ax), P.y(ey + 6)); ctx.fill(); ctx.stroke(); }

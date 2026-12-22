@@ -1,0 +1,472 @@
+{
+ "duration": 43.567,
+ "chunks": [
+  {
+   "key": "party",
+   "who": "iris",
+   "text": "Holmes. Moriarty is at this party.",
+   "start": 1.0,
+   "end": 2.789,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "Moriarty",
+     "t": 1.38
+    },
+    {
+     "w": "is",
+     "t": 1.904
+    },
+    {
+     "w": "at",
+     "t": 2.066
+    },
+    {
+     "w": "this",
+     "t": 2.228
+    },
+    {
+     "w": "party.",
+     "t": 2.428
+    }
+   ]
+  },
+  {
+   "key": "know",
+   "who": "holmes",
+   "text": "I know.",
+   "start": 3.139,
+   "end": 3.658,
+   "words": [
+    {
+     "w": "I",
+     "t": 3.139
+    },
+    {
+     "w": "know.",
+     "t": 3.345
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "New Year's Eve. A masked ball. Moriarty is one of these three guests.",
+   "start": 4.258,
+   "end": 8.29,
+   "words": [
+    {
+     "w": "New",
+     "t": 4.258
+    },
+    {
+     "w": "Year's",
+     "t": 4.496
+    },
+    {
+     "w": "Eve.",
+     "t": 4.808
+    },
+    {
+     "w": "A",
+     "t": 5.071
+    },
+    {
+     "w": "masked",
+     "t": 5.26
+    },
+    {
+     "w": "ball.",
+     "t": 5.736
+    },
+    {
+     "w": "Moriarty",
+     "t": 6.023
+    },
+    {
+     "w": "is",
+     "t": 6.713
+    },
+    {
+     "w": "one",
+     "t": 6.926
+    },
+    {
+     "w": "of",
+     "t": 7.165
+    },
+    {
+     "w": "these",
+     "t": 7.378
+    },
+    {
+     "w": "three",
+     "t": 7.665
+    },
+    {
+     "w": "guests.",
+     "t": 7.953
+    }
+   ]
+  },
+  {
+   "key": "lady",
+   "who": "narrator",
+   "text": "A lady.",
+   "start": 8.639,
+   "end": 9.216,
+   "words": [
+    {
+     "w": "A",
+     "t": 8.639
+    },
+    {
+     "w": "lady.",
+     "t": 8.809
+    }
+   ]
+  },
+  {
+   "key": "lion",
+   "who": "narrator",
+   "text": "A lion.",
+   "start": 9.766,
+   "end": 10.331,
+   "words": [
+    {
+     "w": "A",
+     "t": 9.766
+    },
+    {
+     "w": "lion.",
+     "t": 9.99
+    }
+   ]
+  },
+  {
+   "key": "fox",
+   "who": "narrator",
+   "text": "And a fox.",
+   "start": 10.881,
+   "end": 11.622,
+   "words": [
+    {
+     "w": "And",
+     "t": 10.881
+    },
+    {
+     "w": "a",
+     "t": 11.137
+    },
+    {
+     "w": "fox.",
+     "t": 11.34
+    }
+   ]
+  },
+  {
+   "key": "huge",
+   "who": "iris",
+   "text": "The lion. He's huge. He's hiding something.",
+   "start": 12.622,
+   "end": 14.787,
+   "words": [
+    {
+     "w": "The",
+     "t": 12.622
+    },
+    {
+     "w": "lion.",
+     "t": 12.824
+    },
+    {
+     "w": "He's",
+     "t": 13.068
+    },
+    {
+     "w": "huge.",
+     "t": 13.291
+    },
+    {
+     "w": "He's",
+     "t": 13.534
+    },
+    {
+     "w": "hiding",
+     "t": 13.757
+    },
+    {
+     "w": "something.",
+     "t": 14.161
+    }
+   ]
+  },
+  {
+   "key": "champ",
+   "who": "holmes",
+   "text": "Champagne. Mostly.",
+   "start": 15.137,
+   "end": 16.16,
+   "words": [
+    {
+     "w": "Champagne.",
+     "t": 15.137
+    },
+    {
+     "w": "Mostly.",
+     "t": 15.684
+    }
+   ]
+  },
+  {
+   "key": "then",
+   "who": "iris",
+   "text": "The lady, then. She keeps looking at you.",
+   "start": 16.86,
+   "end": 18.83,
+   "words": [
+    {
+     "w": "The",
+     "t": 16.86
+    },
+    {
+     "w": "lady,",
+     "t": 17.042
+    },
+    {
+     "w": "then.",
+     "t": 17.462
+    },
+    {
+     "w": "She",
+     "t": 17.682
+    },
+    {
+     "w": "keeps",
+     "t": 17.864
+    },
+    {
+     "w": "looking",
+     "t": 18.083
+    },
+    {
+     "w": "at",
+     "t": 18.466
+    },
+    {
+     "w": "you.",
+     "t": 18.629
+    }
+   ]
+  },
+  {
+   "key": "everyone",
+   "who": "holmes",
+   "text": "Everyone looks at me.",
+   "start": 19.18,
+   "end": 20.212,
+   "words": [
+    {
+     "w": "Everyone",
+     "t": 19.18
+    },
+    {
+     "w": "looks",
+     "t": 19.678
+    },
+    {
+     "w": "at",
+     "t": 19.886
+    },
+    {
+     "w": "me.",
+     "t": 20.04
+    }
+   ]
+  },
+  {
+   "key": "achoo",
+   "who": "moriarty",
+   "text": "Achoo!",
+   "start": 26.112,
+   "end": 26.768,
+   "words": [
+    {
+     "w": "Achoo!",
+     "t": 26.112
+    }
+   ]
+  },
+  {
+   "key": "bless",
+   "who": "holmes",
+   "text": "Bless you, Moriarty.",
+   "start": 27.468,
+   "end": 28.497,
+   "words": [
+    {
+     "w": "Bless",
+     "t": 27.468
+    },
+    {
+     "w": "you,",
+     "t": 27.685
+    },
+    {
+     "w": "Moriarty.",
+     "t": 27.958
+    }
+   ]
+  },
+  {
+   "key": "mori",
+   "who": "iris",
+   "text": "Moriarty?!",
+   "start": 28.847,
+   "end": 29.492,
+   "words": [
+    {
+     "w": "Moriarty?!",
+     "t": 28.847
+    }
+   ]
+  },
+  {
+   "key": "how",
+   "who": "moriarty",
+   "text": "How?",
+   "start": 29.892,
+   "end": 30.371,
+   "words": [
+    {
+     "w": "How?",
+     "t": 29.892
+    }
+   ]
+  },
+  {
+   "key": "scarf",
+   "who": "holmes",
+   "text": "Nice scarf.",
+   "start": 30.971,
+   "end": 31.594,
+   "words": [
+    {
+     "w": "Nice",
+     "t": 30.971
+    },
+    {
+     "w": "scarf.",
+     "t": 31.256
+    }
+   ]
+  },
+  {
+   "key": "cold",
+   "who": "moriarty",
+   "text": "I caught a cold.",
+   "start": 33.894,
+   "end": 35.063,
+   "words": [
+    {
+     "w": "I",
+     "t": 33.894
+    },
+    {
+     "w": "caught",
+     "t": 34.12
+    },
+    {
+     "w": "a",
+     "t": 34.493
+    },
+    {
+     "w": "cold.",
+     "t": 34.719
+    }
+   ]
+  },
+  {
+   "key": "three",
+   "who": "holmes",
+   "text": "Three hours in the snow will do that.",
+   "start": 35.513,
+   "end": 37.111,
+   "words": [
+    {
+     "w": "Three",
+     "t": 35.513
+    },
+    {
+     "w": "hours",
+     "t": 35.737
+    },
+    {
+     "w": "in",
+     "t": 35.96
+    },
+    {
+     "w": "the",
+     "t": 36.127
+    },
+    {
+     "w": "snow",
+     "t": 36.312
+    },
+    {
+     "w": "will",
+     "t": 36.517
+    },
+    {
+     "w": "do",
+     "t": 36.721
+    },
+    {
+     "w": "that.",
+     "t": 36.887
+    }
+   ]
+  },
+  {
+   "key": "happy",
+   "who": "iris",
+   "text": "Happy New Year, Moriarty.",
+   "start": 37.611,
+   "end": 38.902,
+   "words": [
+    {
+     "w": "Happy",
+     "t": 37.611
+    },
+    {
+     "w": "New",
+     "t": 37.937
+    },
+    {
+     "w": "Year,",
+     "t": 38.108
+    },
+    {
+     "w": "Moriarty.",
+     "t": 38.387
+    }
+   ]
+  },
+  {
+   "key": "again",
+   "who": "moriarty",
+   "text": "Achoo!",
+   "start": 39.602,
+   "end": 40.258,
+   "words": [
+    {
+     "w": "Achoo!",
+     "t": 39.602
+    }
+   ]
+  }
+ ]
+}

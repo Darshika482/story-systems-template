@@ -149,7 +149,7 @@ function smState(t) {
   }
   const talk = Math.max(0, ...SM_TALK.map((c) => (t >= c.start - 0.05 && t <= c.end + 0.05 ? 1 : 0))) * venv('moriarty', t);
   let scowl = 0.35 * bump(t, HOW - 0.2, DUR - 1.5, 0.3) + 0.4 * bump(t, HOURS - 0.1, DUR - 1.5, 0.3) + 0.25 * bump(t, WATCHED + 0.3, DUR - 1.5, 0.3);
-  const shiv = 0.006 + 0.02 * bump(t, SUGAR - 0.1, TE('how') + 0.3, 0.2) + 0.045 * bump(t, HOURS - 0.1, TE('hours') + 0.2, 0.2);
+  const shiv = 0.006 + 0.02 * bump(t, SUGAR - 0.1, TE('how') + 0.3, 0.2) + 0.009 * bump(t, HOURS - 0.1, TE('hours') + 0.2, 0.2);
   return { pos, yaw, hop, talk, scowl: clamp(scowl, 0, 1), shiv };
 }
 function smLookAt(t, P) {
@@ -634,7 +634,7 @@ function drawHook(t, measure = false) {
 
 const toScreen = (p) => { _p.set(...p).project(camera); return [(_p.x + 1) * W / 2, (1 - _p.y) * H / 2, _p.z]; };
 // ---- motion blur where things move (never across a cut)
-const sideOf = (t, ts) => { for (const c of CUTS) { if (t < c && ts >= c) return c - 1e-4; if (t >= c && ts < c) return c; } return ts; };
+const sideOf = (t, ts) => { for (const c of CUTS) { if (t < c && ts >= c) return c - 0.0021; if (t >= c && ts < c) return c; } return ts; };
 const SHUTTER = 0.5 / FPS;
 function travel(t) {
   const pts = (tt) => {

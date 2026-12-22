@@ -3,8 +3,8 @@
 New Year's Eve, two minutes to midnight. A masked ball in a grand London ballroom: chandeliers, a huge clock over the
 dance floor, everyone in half masks. Holmes, unmasked, sips punch. Iris rides in his top pocket, peeking over the edge.
 
-Continuity: this is the night after Round 11, when Moriarty stood in the snow for three hours as a snowman, wearing a
-purple scarf.
+Continuity: Round 11 was Boxing Day, when Moriarty stood in the snow for three hours as a snowman, wearing a purple
+scarf. It is now five days later, and he still has the cold.
 
 ## Script
 
@@ -17,7 +17,7 @@ Holmes. Moriarty is at this party.
 I know.
 
 **NARRATOR (V.O.)**
-New Year's Eve. A masked ball. Moriarty is one of these three guests.
+New Year's Eve. A masked ball. Moriarty is one of these three guests. A lady. A lion. And a fox.
 
 *On screen: Spot Moriarty / before Holmes does.*
 
@@ -57,7 +57,7 @@ How?
 **HOLMES**
 Nice scarf.
 
-*(Flashback, in sepia: yesterday's snowman across Baker Street, the same purple scarf round its neck.)*
+*(Flashback, in sepia: the Boxing Day snowman on Baker Street, the same purple scarf round its neck.)*
 
 *Score: HOLMES 9.*
 
@@ -79,6 +79,6 @@ out of the pocket again. Loop.)*
 
 ## The answer (for the pinned comment)
 
-The fox. He's the only one wearing a scarf indoors, and it's the same purple scarf the snowman wore yesterday, when
+The fox. He's the only one wearing a scarf indoors, and it's the same purple scarf the snowman wore on Boxing Day, when
 Moriarty stood in the snow for three hours (Round 11). He's sniffing from the first shot because he caught a cold. The
 lion is red because of the champagne, and the lady is only looking at Holmes because everyone does.

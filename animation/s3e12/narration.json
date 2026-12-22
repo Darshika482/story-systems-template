@@ -1,0 +1,160 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.4,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "moriarty": {
+   "voice": "bm_lewis",
+   "speed": 0.95,
+   "gain": 1.1,
+   "fx": "blocked"
+  }
+ },
+ "chunks": [
+  [
+   "party",
+   "Holmes. Moriarty is at this party.",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "know",
+   "I know.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "narr",
+   "New Year's Eve. A masked ball. Moriarty is one of these three guests.",
+   0.35,
+   null,
+   "narrator"
+  ],
+  [
+   "lady",
+   "A lady.",
+   0.55,
+   null,
+   "narrator"
+  ],
+  [
+   "lion",
+   "A lion.",
+   0.55,
+   null,
+   "narrator"
+  ],
+  [
+   "fox",
+   "And a fox.",
+   1.0,
+   null,
+   "narrator"
+  ],
+  [
+   "huge",
+   "The lion. He's huge. He's hiding something.",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "champ",
+   "Champagne. Mostly.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "then",
+   "The lady, then. She keeps looking at you.",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "everyone",
+   "Everyone looks at me.",
+   5.9,
+   null,
+   "holmes"
+  ],
+  [
+   "achoo",
+   "Ah, choo!",
+   0.7,
+   "Achoo!",
+   "moriarty"
+  ],
+  [
+   "bless",
+   "Bless you, Moriarty.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "mori",
+   "Moriarty?",
+   0.4,
+   "Moriarty?!",
+   "iris"
+  ],
+  [
+   "how",
+   "How?",
+   0.6,
+   null,
+   "moriarty"
+  ],
+  [
+   "scarf",
+   "Nice scarf.",
+   2.3,
+   null,
+   "holmes"
+  ],
+  [
+   "cold",
+   "I caught a cold.",
+   0.45,
+   null,
+   "moriarty"
+  ],
+  [
+   "three",
+   "Three hours in the snow will do that.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "happy",
+   "Happy New Year, Moriarty.",
+   0.7,
+   null,
+   "iris"
+  ],
+  [
+   "again",
+   "Ah, choo!",
+   2.9,
+   "Achoo!",
+   "moriarty"
+  ]
+ ]
+}
