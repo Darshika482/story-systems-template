@@ -1,0 +1,705 @@
+{
+ "duration": 54.267,
+ "chunks": [
+  {
+   "key": "wrap",
+   "who": "iris",
+   "text": "Holmes. Are you wrapping something?",
+   "start": 1.0,
+   "end": 2.551,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "Are",
+     "t": 1.346
+    },
+    {
+     "w": "you",
+     "t": 1.511
+    },
+    {
+     "w": "wrapping",
+     "t": 1.676
+    },
+    {
+     "w": "something?",
+     "t": 2.039
+    }
+   ]
+  },
+  {
+   "key": "no",
+   "who": "holmes",
+   "text": "No.",
+   "start": 2.851,
+   "end": 3.246,
+   "words": [
+    {
+     "w": "No.",
+     "t": 2.851
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Christmas Eve. Sherlock Holmes is wrapping a present for his AI. He is very bad at it.",
+   "start": 3.846,
+   "end": 8.794,
+   "words": [
+    {
+     "w": "Christmas",
+     "t": 3.846
+    },
+    {
+     "w": "Eve.",
+     "t": 4.341
+    },
+    {
+     "w": "Sherlock",
+     "t": 4.578
+    },
+    {
+     "w": "Holmes",
+     "t": 5.05
+    },
+    {
+     "w": "is",
+     "t": 5.478
+    },
+    {
+     "w": "wrapping",
+     "t": 5.67
+    },
+    {
+     "w": "a",
+     "t": 6.143
+    },
+    {
+     "w": "present",
+     "t": 6.313
+    },
+    {
+     "w": "for",
+     "t": 6.763
+    },
+    {
+     "w": "his",
+     "t": 6.978
+    },
+    {
+     "w": "AI.",
+     "t": 7.192
+    },
+    {
+     "w": "He",
+     "t": 7.406
+    },
+    {
+     "w": "is",
+     "t": 7.598
+    },
+    {
+     "w": "very",
+     "t": 7.79
+    },
+    {
+     "w": "bad",
+     "t": 8.174
+    },
+    {
+     "w": "at",
+     "t": 8.388
+    },
+    {
+     "w": "it.",
+     "t": 8.58
+    }
+   ]
+  },
+  {
+   "key": "look",
+   "who": "holmes",
+   "text": "Don't look.",
+   "start": 9.194,
+   "end": 9.795,
+   "words": [
+    {
+     "w": "Don't",
+     "t": 9.194
+    },
+    {
+     "w": "look.",
+     "t": 9.495
+    }
+   ]
+  },
+  {
+   "key": "eye",
+   "who": "iris",
+   "text": "Holmes. I am an eye.",
+   "start": 10.045,
+   "end": 10.998,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 10.045
+    },
+    {
+     "w": "I",
+     "t": 10.391
+    },
+    {
+     "w": "am",
+     "t": 10.521
+    },
+    {
+     "w": "an",
+     "t": 10.669
+    },
+    {
+     "w": "eye.",
+     "t": 10.816
+    }
+   ]
+  },
+  {
+   "key": "santa",
+   "who": "iris",
+   "text": "Holmes! He came! Father Christmas came!",
+   "start": 14.598,
+   "end": 16.622,
+   "words": [
+    {
+     "w": "Holmes!",
+     "t": 14.598
+    },
+    {
+     "w": "He",
+     "t": 15.036
+    },
+    {
+     "w": "came!",
+     "t": 15.222
+    },
+    {
+     "w": "Father",
+     "t": 15.474
+    },
+    {
+     "w": "Christmas",
+     "t": 15.89
+    },
+    {
+     "w": "came!",
+     "t": 16.371
+    }
+   ]
+  },
+  {
+   "key": "two",
+   "who": "iris",
+   "text": "Two presents! And they're both from you!",
+   "start": 18.622,
+   "end": 20.401,
+   "words": [
+    {
+     "w": "Two",
+     "t": 18.622
+    },
+    {
+     "w": "presents!",
+     "t": 18.819
+    },
+    {
+     "w": "And",
+     "t": 19.274
+    },
+    {
+     "w": "they're",
+     "t": 19.471
+    },
+    {
+     "w": "both",
+     "t": 19.749
+    },
+    {
+     "w": "from",
+     "t": 19.967
+    },
+    {
+     "w": "you!",
+     "t": 20.184
+    }
+   ]
+  },
+  {
+   "key": "one",
+   "who": "holmes",
+   "text": "Iris. One of these is from me. The other is from Moriarty.",
+   "start": 20.801,
+   "end": 24.092,
+   "words": [
+    {
+     "w": "Iris.",
+     "t": 20.801
+    },
+    {
+     "w": "One",
+     "t": 21.194
+    },
+    {
+     "w": "of",
+     "t": 21.401
+    },
+    {
+     "w": "these",
+     "t": 21.586
+    },
+    {
+     "w": "is",
+     "t": 21.836
+    },
+    {
+     "w": "from",
+     "t": 22.022
+    },
+    {
+     "w": "me.",
+     "t": 22.25
+    },
+    {
+     "w": "The",
+     "t": 22.457
+    },
+    {
+     "w": "other",
+     "t": 22.664
+    },
+    {
+     "w": "is",
+     "t": 23.057
+    },
+    {
+     "w": "from",
+     "t": 23.242
+    },
+    {
+     "w": "Moriarty.",
+     "t": 23.471
+    }
+   ]
+  },
+  {
+   "key": "mori",
+   "who": "iris",
+   "text": "Moriarty?!",
+   "start": 24.342,
+   "end": 24.987,
+   "words": [
+    {
+     "w": "Moriarty?!",
+     "t": 24.342
+    }
+   ]
+  },
+  {
+   "key": "pick",
+   "who": "holmes",
+   "text": "You pick.",
+   "start": 25.287,
+   "end": 25.835,
+   "words": [
+    {
+     "w": "You",
+     "t": 25.287
+    },
+    {
+     "w": "pick.",
+     "t": 25.535
+    }
+   ]
+  },
+  {
+   "key": "lumpy",
+   "who": "iris",
+   "text": "That one's lumpy. That's Moriarty. Obviously.",
+   "start": 27.035,
+   "end": 29.572,
+   "words": [
+    {
+     "w": "That",
+     "t": 27.035
+    },
+    {
+     "w": "one's",
+     "t": 27.261
+    },
+    {
+     "w": "lumpy.",
+     "t": 27.648
+    },
+    {
+     "w": "That's",
+     "t": 28.057
+    },
+    {
+     "w": "Moriarty.",
+     "t": 28.325
+    },
+    {
+     "w": "Obviously.",
+     "t": 28.938
+    }
+   ]
+  },
+  {
+   "key": "perfect",
+   "who": "iris",
+   "text": "This one is perfect. This one is you.",
+   "start": 29.872,
+   "end": 31.7,
+   "words": [
+    {
+     "w": "This",
+     "t": 29.872
+    },
+    {
+     "w": "one",
+     "t": 30.089
+    },
+    {
+     "w": "is",
+     "t": 30.285
+    },
+    {
+     "w": "perfect.",
+     "t": 30.461
+    },
+    {
+     "w": "This",
+     "t": 30.895
+    },
+    {
+     "w": "one",
+     "t": 31.111
+    },
+    {
+     "w": "is",
+     "t": 31.308
+    },
+    {
+     "w": "you.",
+     "t": 31.484
+    }
+   ]
+  },
+  {
+   "key": "open",
+   "who": "holmes",
+   "text": "Then let's open the perfect one.",
+   "start": 32.0,
+   "end": 33.499,
+   "words": [
+    {
+     "w": "Then",
+     "t": 32.0
+    },
+    {
+     "w": "let's",
+     "t": 32.199
+    },
+    {
+     "w": "open",
+     "t": 32.417
+    },
+    {
+     "w": "the",
+     "t": 32.74
+    },
+    {
+     "w": "perfect",
+     "t": 32.921
+    },
+    {
+     "w": "one.",
+     "t": 33.3
+    }
+   ]
+  },
+  {
+   "key": "magnet",
+   "who": "iris",
+   "text": "A magnet?! That would have wiped my memory!",
+   "start": 35.899,
+   "end": 37.837,
+   "words": [
+    {
+     "w": "A",
+     "t": 35.899
+    },
+    {
+     "w": "magnet?!",
+     "t": 36.027
+    },
+    {
+     "w": "That",
+     "t": 36.383
+    },
+    {
+     "w": "would",
+     "t": 36.561
+    },
+    {
+     "w": "have",
+     "t": 36.756
+    },
+    {
+     "w": "wiped",
+     "t": 36.935
+    },
+    {
+     "w": "my",
+     "t": 37.241
+    },
+    {
+     "w": "memory!",
+     "t": 37.386
+    }
+   ]
+  },
+  {
+   "key": "how",
+   "who": "iris",
+   "text": "How did you know?",
+   "start": 38.236,
+   "end": 38.929,
+   "words": [
+    {
+     "w": "How",
+     "t": 38.236
+    },
+    {
+     "w": "did",
+     "t": 38.401
+    },
+    {
+     "w": "you",
+     "t": 38.566
+    },
+    {
+     "w": "know?",
+     "t": 38.73
+    }
+   ]
+  },
+  {
+   "key": "hands",
+   "who": "holmes",
+   "text": "Look at my hands.",
+   "start": 39.229,
+   "end": 40.134,
+   "words": [
+    {
+     "w": "Look",
+     "t": 39.229
+    },
+    {
+     "w": "at",
+     "t": 39.466
+    },
+    {
+     "w": "my",
+     "t": 39.659
+    },
+    {
+     "w": "hands.",
+     "t": 39.852
+    }
+   ]
+  },
+  {
+   "key": "never",
+   "who": "holmes",
+   "text": "I have never wrapped anything perfectly in my life.",
+   "start": 40.334,
+   "end": 42.678,
+   "words": [
+    {
+     "w": "I",
+     "t": 40.334
+    },
+    {
+     "w": "have",
+     "t": 40.459
+    },
+    {
+     "w": "never",
+     "t": 40.634
+    },
+    {
+     "w": "wrapped",
+     "t": 40.935
+    },
+    {
+     "w": "anything",
+     "t": 41.268
+    },
+    {
+     "w": "perfectly",
+     "t": 41.727
+    },
+    {
+     "w": "in",
+     "t": 42.203
+    },
+    {
+     "w": "my",
+     "t": 42.345
+    },
+    {
+     "w": "life.",
+     "t": 42.487
+    }
+   ]
+  },
+  {
+   "key": "true",
+   "who": "iris",
+   "text": "That's true.",
+   "start": 43.178,
+   "end": 43.842,
+   "words": [
+    {
+     "w": "That's",
+     "t": 43.178
+    },
+    {
+     "w": "true.",
+     "t": 43.524
+    }
+   ]
+  },
+  {
+   "key": "made",
+   "who": "iris",
+   "text": "Holmes. You made this?",
+   "start": 45.442,
+   "end": 46.486,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 45.442
+    },
+    {
+     "w": "You",
+     "t": 45.848
+    },
+    {
+     "w": "made",
+     "t": 46.041
+    },
+    {
+     "w": "this?",
+     "t": 46.254
+    }
+   ]
+  },
+  {
+   "key": "hat",
+   "who": "holmes",
+   "text": "It's a hat.",
+   "start": 46.786,
+   "end": 47.39,
+   "words": [
+    {
+     "w": "It's",
+     "t": 46.786
+    },
+    {
+     "w": "a",
+     "t": 47.008
+    },
+    {
+     "w": "hat.",
+     "t": 47.168
+    }
+   ]
+  },
+  {
+   "key": "terrible",
+   "who": "iris",
+   "text": "It's terrible.",
+   "start": 47.69,
+   "end": 48.397,
+   "words": [
+    {
+     "w": "It's",
+     "t": 47.69
+    },
+    {
+     "w": "terrible.",
+     "t": 47.88
+    }
+   ]
+  },
+  {
+   "key": "yes",
+   "who": "holmes",
+   "text": "Yes.",
+   "start": 48.747,
+   "end": 49.202,
+   "words": [
+    {
+     "w": "Yes.",
+     "t": 48.747
+    }
+   ]
+  },
+  {
+   "key": "love",
+   "who": "iris",
+   "text": "I love it.",
+   "start": 49.702,
+   "end": 50.294,
+   "words": [
+    {
+     "w": "I",
+     "t": 49.702
+    },
+    {
+     "w": "love",
+     "t": 49.864
+    },
+    {
+     "w": "it.",
+     "t": 50.089
+    }
+   ]
+  },
+  {
+   "key": "merry",
+   "who": "holmes",
+   "text": "Merry Christmas, Moriarty.",
+   "start": 51.894,
+   "end": 53.248,
+   "words": [
+    {
+     "w": "Merry",
+     "t": 51.894
+    },
+    {
+     "w": "Christmas,",
+     "t": 52.226
+    },
+    {
+     "w": "Moriarty.",
+     "t": 52.722
+    }
+   ]
+  }
+ ]
+}

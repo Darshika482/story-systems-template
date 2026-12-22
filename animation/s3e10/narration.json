@@ -1,0 +1,189 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.6,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  }
+ },
+ "chunks": [
+  [
+   "wrap",
+   "Holmes. Are you wrapping something?",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "no",
+   "No.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "narr",
+   "Christmas Eve. Sherlock Holmes is wrapping a present for his AI. He is very bad at it.",
+   0.4,
+   null,
+   "narrator"
+  ],
+  [
+   "look",
+   "Don't look.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "eye",
+   "Holmes. I am an eye.",
+   3.6,
+   null,
+   "iris"
+  ],
+  [
+   "santa",
+   "Holmes! He came! Father Christmas came!",
+   2.0,
+   null,
+   "iris"
+  ],
+  [
+   "two",
+   "Two presents! And they're both from you!",
+   0.4,
+   null,
+   "iris"
+  ],
+  [
+   "one",
+   "Iris. One of these is from me. The other is from Moriarty.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "mori",
+   "Moriarty?",
+   0.3,
+   "Moriarty?!",
+   "iris"
+  ],
+  [
+   "pick",
+   "You pick.",
+   1.2,
+   null,
+   "holmes"
+  ],
+  [
+   "lumpy",
+   "That one's lumpy. That's Moriarty. Obviously.",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "perfect",
+   "This one is perfect. This one is you.",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "open",
+   "Then let's open the perfect one.",
+   2.4,
+   null,
+   "holmes"
+  ],
+  [
+   "magnet",
+   "A magnet? That would have wiped my memory!",
+   0.4,
+   "A magnet?! That would have wiped my memory!",
+   "iris"
+  ],
+  [
+   "how",
+   "How did you know?",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "hands",
+   "Look at my hands.",
+   0.2,
+   null,
+   "holmes"
+  ],
+  [
+   "never",
+   "I have never wrapped anything perfectly in my life.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "true",
+   "That's true.",
+   1.6,
+   null,
+   "iris"
+  ],
+  [
+   "made",
+   "Holmes. You made this?",
+   0.3,
+   null,
+   "iris"
+  ],
+  [
+   "hat",
+   "It's a hat.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "terrible",
+   "It's terrible.",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "yes",
+   "Yes.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "love",
+   "I love it.",
+   1.6,
+   null,
+   "iris"
+  ],
+  [
+   "merry",
+   "Merry Christmas, Moriarty.",
+   0.4,
+   null,
+   "holmes"
+  ]
+ ]
+}
