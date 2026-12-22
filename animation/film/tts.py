@@ -106,6 +106,13 @@ def main(model, voices, base=HERE):
             f = sp["drop"]
             n = int(len(audio) / f)
             audio = np.interp(np.arange(n) * f, np.arange(len(audio)), audio).astype(np.float32)
+        if sp.get("fx") == "parrot":
+            # a bird doing an impression: the pitch already raised by "drop"; a fast flutter, a little grit, no low end
+            tt_ = np.arange(len(audio)) / SR
+            audio = audio * (1 + 0.28 * np.sin(2 * np.pi * 38 * tt_))
+            audio = np.tanh(3.0 * audio / max(np.abs(audio).max(), 1e-6)) * np.abs(audio).max()
+            lp = np.convolve(audio, np.ones(40) / 40, mode="same")
+            audio = (audio - 0.6 * lp).astype(np.float32)
         audio = audio * sp.get("gain", 1.0)
         dur = len(audio) / SR
         words = show.split()

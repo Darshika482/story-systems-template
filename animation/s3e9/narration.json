@@ -1,0 +1,37 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.6,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {"voice": "af_heart", "speed": 1.1, "gain": 1.15, "fx": "sheen"},
+  "holmes": {"voice": "am_michael", "speed": 1.15},
+  "parrot_h": {"voice": "am_michael", "speed": 1.0, "drop": 1.38, "fx": "parrot", "gain": 1.05},
+  "parrot_m": {"voice": "bm_lewis", "speed": 0.92, "drop": 1.32, "fx": "parrot", "gain": 1.0}
+ },
+ "chunks": [
+  ["notnow", "Not now, Iris.", 0.35, null, "parrot_h"],
+  ["why", "Holmes. Why does the bird sound like you?", 0.6, null, "iris"],
+  ["narr", "Somebody sent Sherlock Holmes a parrot. No name. No note. His AI is not taking it well.", 0.7, null, "narrator"],
+  ["spy", "It's a spy, Holmes. It's Moriarty's spy.", 0.3, null, "iris"],
+  ["bird", "It's a bird, Iris.", 0.25, null, "holmes"],
+  ["bird2", "It's a bird, Iris!", 0.45, null, "parrot_h"],
+  ["stares", "And it stares at me.", 0.7, null, "iris"],
+  ["check", "Checkmate, Holmes.", 0.9, null, "parrot_m"],
+  ["every", "It knows everything we say. Everything!", 1.5, null, "iris"],
+  ["yard", "The stolen diamond is hidden in the cellar of Scotland Yard.", 0.3, null, "holmes"],
+  ["told", "Holmes! You just told the spy!", 0.2, null, "iris"],
+  ["yard2", "Scotland Yard! Scotland Yard!", 1.6, null, "parrot_h"],
+  ["letgo", "You're letting it go?", 0.3, "You're letting it go?!", "iris"],
+  ["post", "I'm posting a letter.", 4.6, null, "holmes"],
+  ["paper", "Burglars caught in the cellar of Scotland Yard. Holmes. There is no diamond.", 0.3, "\u201cBurglars caught in the cellar of Scotland Yard.\u201d Holmes. There is no diamond.", "iris"],
+  ["never", "There never was.", 0.7, null, "holmes"],
+  ["how", "How did you know the bird was his?", 0.3, null, "iris"],
+  ["said", "It said, checkmate, Holmes. Nobody in this house has ever said that to me.", 0.3, "It said \u201cCheckmate, Holmes.\u201d Nobody in this house has ever said that to me.", "holmes"],
+  ["beats", "Because nobody here beats you.", 0.3, null, "iris"],
+  ["practise", "Precisely. Somebody practises it. Every night. To a bird.", 2.2, null, "holmes"],
+  ["hate", "I hate him. I hate him!", 0.4, null, "parrot_m"],
+  ["moriarty", "Holmes. Why does the bird sound like Moriarty?", 0.4, null, "iris"]
+ ]
+}

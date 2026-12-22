@@ -1,0 +1,807 @@
+{
+ "duration": 60.7,
+ "chunks": [
+  {
+   "key": "notnow",
+   "who": "parrot_h",
+   "text": "Not now, Iris.",
+   "start": 1.0,
+   "end": 1.78,
+   "words": [
+    {
+     "w": "Not",
+     "t": 1.0
+    },
+    {
+     "w": "now,",
+     "t": 1.177
+    },
+    {
+     "w": "Iris.",
+     "t": 1.445
+    }
+   ]
+  },
+  {
+   "key": "why",
+   "who": "iris",
+   "text": "Holmes. Why does the bird sound like you?",
+   "start": 2.13,
+   "end": 3.967,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 2.13
+    },
+    {
+     "w": "Why",
+     "t": 2.528
+    },
+    {
+     "w": "does",
+     "t": 2.716
+    },
+    {
+     "w": "the",
+     "t": 2.925
+    },
+    {
+     "w": "bird",
+     "t": 3.114
+    },
+    {
+     "w": "sound",
+     "t": 3.322
+    },
+    {
+     "w": "like",
+     "t": 3.55
+    },
+    {
+     "w": "you?",
+     "t": 3.759
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Somebody sent Sherlock Holmes a parrot. No name. No note. His AI is not taking it well.",
+   "start": 4.567,
+   "end": 9.833,
+   "words": [
+    {
+     "w": "Somebody",
+     "t": 4.567
+    },
+    {
+     "w": "sent",
+     "t": 5.358
+    },
+    {
+     "w": "Sherlock",
+     "t": 5.601
+    },
+    {
+     "w": "Holmes",
+     "t": 6.087
+    },
+    {
+     "w": "a",
+     "t": 6.528
+    },
+    {
+     "w": "parrot.",
+     "t": 6.703
+    },
+    {
+     "w": "No",
+     "t": 7.166
+    },
+    {
+     "w": "name.",
+     "t": 7.364
+    },
+    {
+     "w": "No",
+     "t": 7.63
+    },
+    {
+     "w": "note.",
+     "t": 7.827
+    },
+    {
+     "w": "His",
+     "t": 8.093
+    },
+    {
+     "w": "AI",
+     "t": 8.314
+    },
+    {
+     "w": "is",
+     "t": 8.511
+    },
+    {
+     "w": "not",
+     "t": 8.709
+    },
+    {
+     "w": "taking",
+     "t": 8.929
+    },
+    {
+     "w": "it",
+     "t": 9.37
+    },
+    {
+     "w": "well.",
+     "t": 9.567
+    }
+   ]
+  },
+  {
+   "key": "spy",
+   "who": "iris",
+   "text": "It's a spy, Holmes. It's Moriarty's spy.",
+   "start": 10.533,
+   "end": 12.535,
+   "words": [
+    {
+     "w": "It's",
+     "t": 10.533
+    },
+    {
+     "w": "a",
+     "t": 10.737
+    },
+    {
+     "w": "spy,",
+     "t": 10.884
+    },
+    {
+     "w": "Holmes.",
+     "t": 11.164
+    },
+    {
+     "w": "It's",
+     "t": 11.553
+    },
+    {
+     "w": "Moriarty's",
+     "t": 11.757
+    },
+    {
+     "w": "spy.",
+     "t": 12.331
+    }
+   ]
+  },
+  {
+   "key": "bird",
+   "who": "holmes",
+   "text": "It's a bird, Iris.",
+   "start": 12.835,
+   "end": 13.945,
+   "words": [
+    {
+     "w": "It's",
+     "t": 12.835
+    },
+    {
+     "w": "a",
+     "t": 13.061
+    },
+    {
+     "w": "bird,",
+     "t": 13.224
+    },
+    {
+     "w": "Iris.",
+     "t": 13.556
+    }
+   ]
+  },
+  {
+   "key": "bird2",
+   "who": "parrot_h",
+   "text": "It's a bird, Iris!",
+   "start": 14.195,
+   "end": 15.053,
+   "words": [
+    {
+     "w": "It's",
+     "t": 14.195
+    },
+    {
+     "w": "a",
+     "t": 14.37
+    },
+    {
+     "w": "bird,",
+     "t": 14.495
+    },
+    {
+     "w": "Iris!",
+     "t": 14.752
+    }
+   ]
+  },
+  {
+   "key": "stares",
+   "who": "iris",
+   "text": "And it stares at me.",
+   "start": 15.503,
+   "end": 16.418,
+   "words": [
+    {
+     "w": "And",
+     "t": 15.503
+    },
+    {
+     "w": "it",
+     "t": 15.661
+    },
+    {
+     "w": "stares",
+     "t": 15.802
+    },
+    {
+     "w": "at",
+     "t": 16.119
+    },
+    {
+     "w": "me.",
+     "t": 16.26
+    }
+   ]
+  },
+  {
+   "key": "check",
+   "who": "parrot_m",
+   "text": "Checkmate, Holmes.",
+   "start": 17.119,
+   "end": 18.018,
+   "words": [
+    {
+     "w": "Checkmate,",
+     "t": 17.119
+    },
+    {
+     "w": "Holmes.",
+     "t": 17.634
+    }
+   ]
+  },
+  {
+   "key": "every",
+   "who": "iris",
+   "text": "It knows everything we say. Everything!",
+   "start": 18.918,
+   "end": 20.901,
+   "words": [
+    {
+     "w": "It",
+     "t": 18.918
+    },
+    {
+     "w": "knows",
+     "t": 19.069
+    },
+    {
+     "w": "everything",
+     "t": 19.272
+    },
+    {
+     "w": "we",
+     "t": 19.91
+    },
+    {
+     "w": "say.",
+     "t": 20.06
+    },
+    {
+     "w": "Everything!",
+     "t": 20.246
+    }
+   ]
+  },
+  {
+   "key": "yard",
+   "who": "holmes",
+   "text": "The stolen diamond is hidden in the cellar of Scotland Yard.",
+   "start": 22.401,
+   "end": 25.462,
+   "words": [
+    {
+     "w": "The",
+     "t": 22.401
+    },
+    {
+     "w": "stolen",
+     "t": 22.59
+    },
+    {
+     "w": "diamond",
+     "t": 22.968
+    },
+    {
+     "w": "is",
+     "t": 23.365
+    },
+    {
+     "w": "hidden",
+     "t": 23.534
+    },
+    {
+     "w": "in",
+     "t": 23.912
+    },
+    {
+     "w": "the",
+     "t": 24.081
+    },
+    {
+     "w": "cellar",
+     "t": 24.27
+    },
+    {
+     "w": "of",
+     "t": 24.648
+    },
+    {
+     "w": "Scotland",
+     "t": 24.818
+    },
+    {
+     "w": "Yard.",
+     "t": 25.234
+    }
+   ]
+  },
+  {
+   "key": "told",
+   "who": "iris",
+   "text": "Holmes! You just told the spy!",
+   "start": 25.762,
+   "end": 27.133,
+   "words": [
+    {
+     "w": "Holmes!",
+     "t": 25.762
+    },
+    {
+     "w": "You",
+     "t": 26.151
+    },
+    {
+     "w": "just",
+     "t": 26.336
+    },
+    {
+     "w": "told",
+     "t": 26.54
+    },
+    {
+     "w": "the",
+     "t": 26.744
+    },
+    {
+     "w": "spy!",
+     "t": 26.929
+    }
+   ]
+  },
+  {
+   "key": "yard2",
+   "who": "parrot_h",
+   "text": "Scotland Yard! Scotland Yard!",
+   "start": 27.333,
+   "end": 28.624,
+   "words": [
+    {
+     "w": "Scotland",
+     "t": 27.333
+    },
+    {
+     "w": "Yard!",
+     "t": 27.751
+    },
+    {
+     "w": "Scotland",
+     "t": 27.979
+    },
+    {
+     "w": "Yard!",
+     "t": 28.396
+    }
+   ]
+  },
+  {
+   "key": "letgo",
+   "who": "iris",
+   "text": "You're letting it go?!",
+   "start": 30.224,
+   "end": 31.021,
+   "words": [
+    {
+     "w": "You're",
+     "t": 30.224
+    },
+    {
+     "w": "letting",
+     "t": 30.417
+    },
+    {
+     "w": "it",
+     "t": 30.727
+    },
+    {
+     "w": "go?!",
+     "t": 30.859
+    }
+   ]
+  },
+  {
+   "key": "post",
+   "who": "holmes",
+   "text": "I'm posting a letter.",
+   "start": 31.322,
+   "end": 32.378,
+   "words": [
+    {
+     "w": "I'm",
+     "t": 31.322
+    },
+    {
+     "w": "posting",
+     "t": 31.498
+    },
+    {
+     "w": "a",
+     "t": 31.868
+    },
+    {
+     "w": "letter.",
+     "t": 32.008
+    }
+   ]
+  },
+  {
+   "key": "paper",
+   "who": "iris",
+   "text": "\u201cBurglars caught in the cellar of Scotland Yard.\u201d Holmes. There is no diamond.",
+   "start": 36.978,
+   "end": 41.035,
+   "words": [
+    {
+     "w": "\u201cBurglars",
+     "t": 36.978
+    },
+    {
+     "w": "caught",
+     "t": 37.465
+    },
+    {
+     "w": "in",
+     "t": 37.741
+    },
+    {
+     "w": "the",
+     "t": 37.93
+    },
+    {
+     "w": "cellar",
+     "t": 38.141
+    },
+    {
+     "w": "of",
+     "t": 38.563
+    },
+    {
+     "w": "Scotland",
+     "t": 38.752
+    },
+    {
+     "w": "Yard.\u201d",
+     "t": 39.217
+    },
+    {
+     "w": "Holmes.",
+     "t": 39.494
+    },
+    {
+     "w": "There",
+     "t": 39.937
+    },
+    {
+     "w": "is",
+     "t": 40.192
+    },
+    {
+     "w": "no",
+     "t": 40.381
+    },
+    {
+     "w": "diamond.",
+     "t": 40.57
+    }
+   ]
+  },
+  {
+   "key": "never",
+   "who": "holmes",
+   "text": "There never was.",
+   "start": 41.335,
+   "end": 42.289,
+   "words": [
+    {
+     "w": "There",
+     "t": 41.335
+    },
+    {
+     "w": "never",
+     "t": 41.609
+    },
+    {
+     "w": "was.",
+     "t": 42.039
+    }
+   ]
+  },
+  {
+   "key": "how",
+   "who": "iris",
+   "text": "How did you know the bird was his?",
+   "start": 42.989,
+   "end": 44.416,
+   "words": [
+    {
+     "w": "How",
+     "t": 42.989
+    },
+    {
+     "w": "did",
+     "t": 43.161
+    },
+    {
+     "w": "you",
+     "t": 43.333
+    },
+    {
+     "w": "know",
+     "t": 43.504
+    },
+    {
+     "w": "the",
+     "t": 43.694
+    },
+    {
+     "w": "bird",
+     "t": 43.866
+    },
+    {
+     "w": "was",
+     "t": 44.055
+    },
+    {
+     "w": "his?",
+     "t": 44.227
+    }
+   ]
+  },
+  {
+   "key": "said",
+   "who": "holmes",
+   "text": "It said \u201cCheckmate, Holmes.\u201d Nobody in this house has ever said that to me.",
+   "start": 44.716,
+   "end": 48.779,
+   "words": [
+    {
+     "w": "It",
+     "t": 44.716
+    },
+    {
+     "w": "said",
+     "t": 44.899
+    },
+    {
+     "w": "\u201cCheckmate,",
+     "t": 45.124
+    },
+    {
+     "w": "Holmes.\u201d",
+     "t": 45.721
+    },
+    {
+     "w": "Nobody",
+     "t": 46.171
+    },
+    {
+     "w": "in",
+     "t": 46.72
+    },
+    {
+     "w": "this",
+     "t": 46.902
+    },
+    {
+     "w": "house",
+     "t": 47.127
+    },
+    {
+     "w": "has",
+     "t": 47.373
+    },
+    {
+     "w": "ever",
+     "t": 47.577
+    },
+    {
+     "w": "said",
+     "t": 47.943
+    },
+    {
+     "w": "that",
+     "t": 48.168
+    },
+    {
+     "w": "to",
+     "t": 48.392
+    },
+    {
+     "w": "me.",
+     "t": 48.575
+    }
+   ]
+  },
+  {
+   "key": "beats",
+   "who": "iris",
+   "text": "Because nobody here beats you.",
+   "start": 49.079,
+   "end": 50.39,
+   "words": [
+    {
+     "w": "Because",
+     "t": 49.079
+    },
+    {
+     "w": "nobody",
+     "t": 49.415
+    },
+    {
+     "w": "here",
+     "t": 49.845
+    },
+    {
+     "w": "beats",
+     "t": 50.021
+    },
+    {
+     "w": "you.",
+     "t": 50.214
+    }
+   ]
+  },
+  {
+   "key": "practise",
+   "who": "holmes",
+   "text": "Precisely. Somebody practises it. Every night. To a bird.",
+   "start": 50.69,
+   "end": 53.708,
+   "words": [
+    {
+     "w": "Precisely.",
+     "t": 50.69
+    },
+    {
+     "w": "Somebody",
+     "t": 51.32
+    },
+    {
+     "w": "practises",
+     "t": 51.915
+    },
+    {
+     "w": "it.",
+     "t": 52.414
+    },
+    {
+     "w": "Every",
+     "t": 52.58
+    },
+    {
+     "w": "night.",
+     "t": 53.009
+    },
+    {
+     "w": "To",
+     "t": 53.227
+    },
+    {
+     "w": "a",
+     "t": 53.376
+    },
+    {
+     "w": "bird.",
+     "t": 53.507
+    }
+   ]
+  },
+  {
+   "key": "hate",
+   "who": "parrot_m",
+   "text": "I hate him. I hate him!",
+   "start": 55.908,
+   "end": 57.117,
+   "words": [
+    {
+     "w": "I",
+     "t": 55.908
+    },
+    {
+     "w": "hate",
+     "t": 56.067
+    },
+    {
+     "w": "him.",
+     "t": 56.29
+    },
+    {
+     "w": "I",
+     "t": 56.512
+    },
+    {
+     "w": "hate",
+     "t": 56.672
+    },
+    {
+     "w": "him!",
+     "t": 56.894
+    }
+   ]
+  },
+  {
+   "key": "moriarty",
+   "who": "iris",
+   "text": "Holmes. Why does the bird sound like Moriarty?",
+   "start": 57.517,
+   "end": 59.682,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 57.517
+    },
+    {
+     "w": "Why",
+     "t": 57.909
+    },
+    {
+     "w": "does",
+     "t": 58.095
+    },
+    {
+     "w": "the",
+     "t": 58.301
+    },
+    {
+     "w": "bird",
+     "t": 58.487
+    },
+    {
+     "w": "sound",
+     "t": 58.693
+    },
+    {
+     "w": "like",
+     "t": 58.918
+    },
+    {
+     "w": "Moriarty?",
+     "t": 59.123
+    }
+   ]
+  }
+ ]
+}
