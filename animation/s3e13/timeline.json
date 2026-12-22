@@ -1,0 +1,479 @@
+{
+ "duration": 49.8,
+ "chunks": [
+  {
+   "key": "bell",
+   "who": "iris",
+   "text": "This bell rings when you lie.",
+   "start": 1.0,
+   "end": 2.135,
+   "words": [
+    {
+     "w": "This",
+     "t": 1.0
+    },
+    {
+     "w": "bell",
+     "t": 1.189
+    },
+    {
+     "w": "rings",
+     "t": 1.378
+    },
+    {
+     "w": "when",
+     "t": 1.585
+    },
+    {
+     "w": "you",
+     "t": 1.774
+    },
+    {
+     "w": "lie.",
+     "t": 1.945
+    }
+   ]
+  },
+  {
+   "key": "never",
+   "who": "holmes",
+   "text": "I never lie.",
+   "start": 2.535,
+   "end": 3.292,
+   "words": [
+    {
+     "w": "I",
+     "t": 2.535
+    },
+    {
+     "w": "never",
+     "t": 2.693
+    },
+    {
+     "w": "lie.",
+     "t": 3.072
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Iris has built a lie detector. It is never wrong. And Holmes has a visitor.",
+   "start": 4.792,
+   "end": 9.256,
+   "words": [
+    {
+     "w": "Iris",
+     "t": 4.792
+    },
+    {
+     "w": "has",
+     "t": 5.164
+    },
+    {
+     "w": "built",
+     "t": 5.372
+    },
+    {
+     "w": "a",
+     "t": 5.623
+    },
+    {
+     "w": "lie",
+     "t": 5.788
+    },
+    {
+     "w": "detector.",
+     "t": 5.996
+    },
+    {
+     "w": "It",
+     "t": 6.619
+    },
+    {
+     "w": "is",
+     "t": 6.805
+    },
+    {
+     "w": "never",
+     "t": 6.992
+    },
+    {
+     "w": "wrong.",
+     "t": 7.386
+    },
+    {
+     "w": "And",
+     "t": 7.658
+    },
+    {
+     "w": "Holmes",
+     "t": 7.866
+    },
+    {
+     "w": "has",
+     "t": 8.281
+    },
+    {
+     "w": "a",
+     "t": 8.489
+    },
+    {
+     "w": "visitor.",
+     "t": 8.654
+    }
+   ]
+  },
+  {
+   "key": "peace",
+   "who": "moriarty",
+   "text": "I come in peace.",
+   "start": 9.956,
+   "end": 10.994,
+   "words": [
+    {
+     "w": "I",
+     "t": 9.956
+    },
+    {
+     "w": "come",
+     "t": 10.156
+    },
+    {
+     "w": "in",
+     "t": 10.436
+    },
+    {
+     "w": "peace.",
+     "t": 10.662
+    }
+   ]
+  },
+  {
+   "key": "room",
+   "who": "moriarty",
+   "text": "What a lovely room.",
+   "start": 12.244,
+   "end": 13.405,
+   "words": [
+    {
+     "w": "What",
+     "t": 12.244
+    },
+    {
+     "w": "a",
+     "t": 12.465
+    },
+    {
+     "w": "lovely",
+     "t": 12.624
+    },
+    {
+     "w": "room.",
+     "t": 13.163
+    }
+   ]
+  },
+  {
+   "key": "one",
+   "who": "moriarty",
+   "text": "One of these is poisoned.",
+   "start": 15.005,
+   "end": 16.624,
+   "words": [
+    {
+     "w": "One",
+     "t": 15.005
+    },
+    {
+     "w": "of",
+     "t": 15.236
+    },
+    {
+     "w": "these",
+     "t": 15.443
+    },
+    {
+     "w": "is",
+     "t": 15.723
+    },
+    {
+     "w": "poisoned.",
+     "t": 15.93
+    }
+   ]
+  },
+  {
+   "key": "didnt",
+   "who": "iris",
+   "text": "It didn't ring.",
+   "start": 18.124,
+   "end": 18.801,
+   "words": [
+    {
+     "w": "It",
+     "t": 18.124
+    },
+    {
+     "w": "didn't",
+     "t": 18.302
+    },
+    {
+     "w": "ring.",
+     "t": 18.562
+    }
+   ]
+  },
+  {
+   "key": "left",
+   "who": "moriarty",
+   "text": "The left cup is safe.",
+   "start": 19.401,
+   "end": 20.713,
+   "words": [
+    {
+     "w": "The",
+     "t": 19.401
+    },
+    {
+     "w": "left",
+     "t": 19.653
+    },
+    {
+     "w": "cup",
+     "t": 19.931
+    },
+    {
+     "w": "is",
+     "t": 20.183
+    },
+    {
+     "w": "safe.",
+     "t": 20.409
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "moriarty",
+   "text": "The right cup is safe.",
+   "start": 21.813,
+   "end": 23.1,
+   "words": [
+    {
+     "w": "The",
+     "t": 21.813
+    },
+    {
+     "w": "right",
+     "t": 22.056
+    },
+    {
+     "w": "cup",
+     "t": 22.348
+    },
+    {
+     "w": "is",
+     "t": 22.59
+    },
+    {
+     "w": "safe.",
+     "t": 22.808
+    }
+   ]
+  },
+  {
+   "key": "imp",
+   "who": "iris",
+   "text": "That's impossible!",
+   "start": 24.2,
+   "end": 25.192,
+   "words": [
+    {
+     "w": "That's",
+     "t": 24.2
+    },
+    {
+     "w": "impossible!",
+     "t": 24.45
+    }
+   ]
+  },
+  {
+   "key": "no",
+   "who": "iris",
+   "text": "Holmes! No!",
+   "start": 30.792,
+   "end": 31.509,
+   "words": [
+    {
+     "w": "Holmes!",
+     "t": 30.792
+    },
+    {
+     "w": "No!",
+     "t": 31.278
+    }
+   ]
+  },
+  {
+   "key": "deli",
+   "who": "holmes",
+   "text": "Delicious.",
+   "start": 32.809,
+   "end": 33.413,
+   "words": [
+    {
+     "w": "Delicious.",
+     "t": 32.809
+    }
+   ]
+  },
+  {
+   "key": "how",
+   "who": "moriarty",
+   "text": "How did you know?",
+   "start": 34.913,
+   "end": 35.851,
+   "words": [
+    {
+     "w": "How",
+     "t": 34.913
+    },
+    {
+     "w": "did",
+     "t": 35.136
+    },
+    {
+     "w": "you",
+     "t": 35.359
+    },
+    {
+     "w": "know?",
+     "t": 35.582
+    }
+   ]
+  },
+  {
+   "key": "cup",
+   "who": "holmes",
+   "text": "You never said cup.",
+   "start": 36.351,
+   "end": 37.292,
+   "words": [
+    {
+     "w": "You",
+     "t": 36.351
+    },
+    {
+     "w": "never",
+     "t": 36.535
+    },
+    {
+     "w": "said",
+     "t": 36.885
+    },
+    {
+     "w": "cup.",
+     "t": 37.088
+    }
+   ]
+  },
+  {
+   "key": "bisc",
+   "who": "holmes",
+   "text": "Biscuit?",
+   "start": 39.492,
+   "end": 40.057,
+   "words": [
+    {
+     "w": "Biscuit?",
+     "t": 39.492
+    }
+   ]
+  },
+  {
+   "key": "trying",
+   "who": "moriarty",
+   "text": "I wasn't even trying.",
+   "start": 41.957,
+   "end": 43.308,
+   "words": [
+    {
+     "w": "I",
+     "t": 41.957
+    },
+    {
+     "w": "wasn't",
+     "t": 42.158
+    },
+    {
+     "w": "even",
+     "t": 42.492
+    },
+    {
+     "w": "trying.",
+     "t": 42.948
+    }
+   ]
+  },
+  {
+   "key": "admit",
+   "who": "iris",
+   "text": "Admit it, Holmes. You love my bell.",
+   "start": 45.008,
+   "end": 46.763,
+   "words": [
+    {
+     "w": "Admit",
+     "t": 45.008
+    },
+    {
+     "w": "it,",
+     "t": 45.354
+    },
+    {
+     "w": "Holmes.",
+     "t": 45.612
+    },
+    {
+     "w": "You",
+     "t": 45.995
+    },
+    {
+     "w": "love",
+     "t": 46.178
+    },
+    {
+     "w": "my",
+     "t": 46.379
+    },
+    {
+     "w": "bell.",
+     "t": 46.543
+    }
+   ]
+  },
+  {
+   "key": "hate",
+   "who": "holmes",
+   "text": "I hate it.",
+   "start": 47.213,
+   "end": 47.789,
+   "words": [
+    {
+     "w": "I",
+     "t": 47.213
+    },
+    {
+     "w": "hate",
+     "t": 47.37
+    },
+    {
+     "w": "it.",
+     "t": 47.59
+    }
+   ]
+  }
+ ]
+}

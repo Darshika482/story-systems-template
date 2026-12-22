@@ -1,0 +1,152 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.3,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "moriarty": {
+   "voice": "bm_lewis",
+   "speed": 0.95,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "bell",
+   "This bell rings when you lie.",
+   0.4,
+   null,
+   "iris"
+  ],
+  [
+   "never",
+   "I never lie.",
+   1.5,
+   null,
+   "holmes"
+  ],
+  [
+   "narr",
+   "Iris has built a lie detector. It is never wrong. And Holmes has a visitor.",
+   0.7,
+   null,
+   "narrator"
+  ],
+  [
+   "peace",
+   "I come in peace.",
+   1.25,
+   null,
+   "moriarty"
+  ],
+  [
+   "room",
+   "What a lovely room.",
+   1.6,
+   null,
+   "moriarty"
+  ],
+  [
+   "one",
+   "One of these is poisoned.",
+   1.5,
+   null,
+   "moriarty"
+  ],
+  [
+   "didnt",
+   "It didn't ring.",
+   0.6,
+   null,
+   "iris"
+  ],
+  [
+   "left",
+   "The left cup is safe.",
+   1.1,
+   null,
+   "moriarty"
+  ],
+  [
+   "right",
+   "The right cup is safe.",
+   1.1,
+   null,
+   "moriarty"
+  ],
+  [
+   "imp",
+   "That's impossible!",
+   5.6,
+   null,
+   "iris"
+  ],
+  [
+   "no",
+   "Holmes! No!",
+   1.3,
+   null,
+   "iris"
+  ],
+  [
+   "deli",
+   "Delicious.",
+   1.5,
+   null,
+   "holmes"
+  ],
+  [
+   "how",
+   "How did you know?",
+   0.5,
+   null,
+   "moriarty"
+  ],
+  [
+   "cup",
+   "You never said, cup.",
+   2.2,
+   "You never said cup.",
+   "holmes"
+  ],
+  [
+   "bisc",
+   "Biscuit?",
+   1.9,
+   null,
+   "holmes"
+  ],
+  [
+   "trying",
+   "I wasn't even trying.",
+   1.7,
+   null,
+   "moriarty"
+  ],
+  [
+   "admit",
+   "Admit it, Holmes. You love my bell.",
+   0.45,
+   null,
+   "iris"
+  ],
+  [
+   "hate",
+   "I hate it.",
+   1.7,
+   null,
+   "holmes"
+  ]
+ ]
+}
