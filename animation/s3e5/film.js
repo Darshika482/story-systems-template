@@ -818,7 +818,7 @@ function faceCheck(t) {
 
 // ---- the thumbnail: the cab in the fog, the box on its footboard
 function thumb() {
-  const t = NARR + 2.6;
+  const t = SNORT + 0.22;
   renderView(t, 1);
   g.drawImage(renderer.domElement, 0, 0, W, H);
   seek(t);
