@@ -1,0 +1,29 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.6,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {"voice": "af_heart", "speed": 1.1, "gain": 1.15, "fx": "sheen"},
+  "holmes": {"voice": "am_michael", "speed": 1.15},
+  "moriarty": {"voice": "bm_lewis", "speed": 0.92, "gain": 1.1, "fx": "shiver"}
+ },
+ "chunks": [
+  ["looking", "Holmes. That snowman is looking at me.", 0.4, null, "iris"],
+  ["dont", "Snowmen don't look, Iris.", 0.6, null, "holmes"],
+  ["narr", "Boxing Day. Fresh snow on Baker Street. Overnight, a snowman appeared outside two twenty-one B. Iris does not like it.", 0.5, "Boxing Day. Fresh snow on Baker Street. Overnight, a snowman appeared outside 221B. Iris does not like it.", "narrator"],
+  ["closer", "It wasn't there last night. And now, it's closer.", 0.8, "It wasn't there last night. And now… it's closer.", "iris"],
+  ["out", "Iris. I'm going out. One hour.", 0.3, null, "holmes"],
+  ["alone", "You're leaving me alone? With that?", 0.3, "You're leaving me alone? With that?!", "iris"],
+  ["bye", "Goodbye, Iris!", 2.6, null, "holmes"],
+  ["help", "Holmes? Holmes!", 1.4, null, "iris"],
+  ["tea", "Tea?", 0.8, null, "holmes"],
+  ["sugar", "One sugar.", 1.0, null, "moriarty"],
+  ["mori", "Moriarty?", 0.35, "Moriarty?!", "iris"],
+  ["how", "How did you know?", 2.2, null, "moriarty"],
+  ["breathe", "Snowmen don't breathe.", 0.6, null, "holmes"],
+  ["hours", "Three hours, Holmes. I've been out here three hours.", 0.3, null, "moriarty"],
+  ["watched", "I know. I watched.", 3.2, null, "holmes"]
+ ]
+}

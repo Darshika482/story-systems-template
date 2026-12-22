@@ -106,6 +106,10 @@ def main(model, voices, base=HERE):
             f = sp["drop"]
             n = int(len(audio) / f)
             audio = np.interp(np.arange(n) * f, np.arange(len(audio)), audio).astype(np.float32)
+        if sp.get("fx") == "shiver":
+            # a man who has stood in the snow for three hours: a teeth-chattering tremble
+            tt_ = np.arange(len(audio)) / SR
+            audio = (audio * (1 + 0.32 * np.sin(2 * np.pi * 11 * tt_) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * tt_)))).astype(np.float32)
         if sp.get("fx") == "parrot":
             # a bird doing an impression: the pitch already raised by "drop"; a fast flutter, a little grit, no low end
             tt_ = np.arange(len(audio)) / SR

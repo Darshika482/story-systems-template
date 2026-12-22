@@ -1,0 +1,452 @@
+{
+ "duration": 43.067,
+ "chunks": [
+  {
+   "key": "looking",
+   "who": "iris",
+   "text": "Holmes. That snowman is looking at me.",
+   "start": 1.0,
+   "end": 2.873,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "That",
+     "t": 1.386
+    },
+    {
+     "w": "snowman",
+     "t": 1.589
+    },
+    {
+     "w": "is",
+     "t": 1.975
+    },
+    {
+     "w": "looking",
+     "t": 2.139
+    },
+    {
+     "w": "at",
+     "t": 2.525
+    },
+    {
+     "w": "me.",
+     "t": 2.69
+    }
+   ]
+  },
+  {
+   "key": "dont",
+   "who": "holmes",
+   "text": "Snowmen don't look, Iris.",
+   "start": 3.273,
+   "end": 4.612,
+   "words": [
+    {
+     "w": "Snowmen",
+     "t": 3.273
+    },
+    {
+     "w": "don't",
+     "t": 3.686
+    },
+    {
+     "w": "look,",
+     "t": 3.922
+    },
+    {
+     "w": "Iris.",
+     "t": 4.24
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Boxing Day. Fresh snow on Baker Street. Overnight, a snowman appeared outside 221B. Iris does not like it.",
+   "start": 5.212,
+   "end": 12.664,
+   "words": [
+    {
+     "w": "Boxing",
+     "t": 5.212
+    },
+    {
+     "w": "Day.",
+     "t": 5.74
+    },
+    {
+     "w": "Fresh",
+     "t": 6.031
+    },
+    {
+     "w": "snow",
+     "t": 6.349
+    },
+    {
+     "w": "on",
+     "t": 6.64
+    },
+    {
+     "w": "Baker",
+     "t": 6.877
+    },
+    {
+     "w": "Street.",
+     "t": 7.377
+    },
+    {
+     "w": "Overnight,",
+     "t": 7.75
+    },
+    {
+     "w": "a",
+     "t": 8.679
+    },
+    {
+     "w": "snowman",
+     "t": 8.888
+    },
+    {
+     "w": "appeared",
+     "t": 9.443
+    },
+    {
+     "w": "outside",
+     "t": 10.207
+    },
+    {
+     "w": "221B.",
+     "t": 10.762
+    },
+    {
+     "w": "Iris",
+     "t": 11.081
+    },
+    {
+     "w": "does",
+     "t": 11.554
+    },
+    {
+     "w": "not",
+     "t": 11.845
+    },
+    {
+     "w": "like",
+     "t": 12.109
+    },
+    {
+     "w": "it.",
+     "t": 12.4
+    }
+   ]
+  },
+  {
+   "key": "closer",
+   "who": "iris",
+   "text": "It wasn't there last night. And now\u2026 it's closer.",
+   "start": 13.164,
+   "end": 15.49,
+   "words": [
+    {
+     "w": "It",
+     "t": 13.164
+    },
+    {
+     "w": "wasn't",
+     "t": 13.351
+    },
+    {
+     "w": "there",
+     "t": 13.625
+    },
+    {
+     "w": "last",
+     "t": 13.877
+    },
+    {
+     "w": "night.",
+     "t": 14.107
+    },
+    {
+     "w": "And",
+     "t": 14.381
+    },
+    {
+     "w": "now\u2026",
+     "t": 14.59
+    },
+    {
+     "w": "it's",
+     "t": 14.82
+    },
+    {
+     "w": "closer.",
+     "t": 15.051
+    }
+   ]
+  },
+  {
+   "key": "out",
+   "who": "holmes",
+   "text": "Iris. I'm going out. One hour.",
+   "start": 16.29,
+   "end": 17.99,
+   "words": [
+    {
+     "w": "Iris.",
+     "t": 16.29
+    },
+    {
+     "w": "I'm",
+     "t": 16.725
+    },
+    {
+     "w": "going",
+     "t": 16.954
+    },
+    {
+     "w": "out.",
+     "t": 17.231
+    },
+    {
+     "w": "One",
+     "t": 17.484
+    },
+    {
+     "w": "hour.",
+     "t": 17.714
+    }
+   ]
+  },
+  {
+   "key": "alone",
+   "who": "iris",
+   "text": "You're leaving me alone? With that?!",
+   "start": 18.29,
+   "end": 19.929,
+   "words": [
+    {
+     "w": "You're",
+     "t": 18.29
+    },
+    {
+     "w": "leaving",
+     "t": 18.536
+    },
+    {
+     "w": "me",
+     "t": 18.932
+    },
+    {
+     "w": "alone?",
+     "t": 19.1
+    },
+    {
+     "w": "With",
+     "t": 19.476
+    },
+    {
+     "w": "that?!",
+     "t": 19.683
+    }
+   ]
+  },
+  {
+   "key": "bye",
+   "who": "holmes",
+   "text": "Goodbye, Iris!",
+   "start": 20.229,
+   "end": 21.147,
+   "words": [
+    {
+     "w": "Goodbye,",
+     "t": 20.229
+    },
+    {
+     "w": "Iris!",
+     "t": 20.692
+    }
+   ]
+  },
+  {
+   "key": "help",
+   "who": "iris",
+   "text": "Holmes? Holmes!",
+   "start": 23.747,
+   "end": 24.634,
+   "words": [
+    {
+     "w": "Holmes?",
+     "t": 23.747
+    },
+    {
+     "w": "Holmes!",
+     "t": 24.19
+    }
+   ]
+  },
+  {
+   "key": "tea",
+   "who": "holmes",
+   "text": "Tea?",
+   "start": 26.034,
+   "end": 26.426,
+   "words": [
+    {
+     "w": "Tea?",
+     "t": 26.034
+    }
+   ]
+  },
+  {
+   "key": "sugar",
+   "who": "moriarty",
+   "text": "One sugar.",
+   "start": 27.226,
+   "end": 28.089,
+   "words": [
+    {
+     "w": "One",
+     "t": 27.226
+    },
+    {
+     "w": "sugar.",
+     "t": 27.514
+    }
+   ]
+  },
+  {
+   "key": "mori",
+   "who": "iris",
+   "text": "Moriarty?!",
+   "start": 29.089,
+   "end": 29.735,
+   "words": [
+    {
+     "w": "Moriarty?!",
+     "t": 29.089
+    }
+   ]
+  },
+  {
+   "key": "how",
+   "who": "moriarty",
+   "text": "How did you know?",
+   "start": 30.085,
+   "end": 31.044,
+   "words": [
+    {
+     "w": "How",
+     "t": 30.085
+    },
+    {
+     "w": "did",
+     "t": 30.313
+    },
+    {
+     "w": "you",
+     "t": 30.541
+    },
+    {
+     "w": "know?",
+     "t": 30.769
+    }
+   ]
+  },
+  {
+   "key": "breathe",
+   "who": "holmes",
+   "text": "Snowmen don't breathe.",
+   "start": 33.244,
+   "end": 34.225,
+   "words": [
+    {
+     "w": "Snowmen",
+     "t": 33.244
+    },
+    {
+     "w": "don't",
+     "t": 33.671
+    },
+    {
+     "w": "breathe.",
+     "t": 33.917
+    }
+   ]
+  },
+  {
+   "key": "hours",
+   "who": "moriarty",
+   "text": "Three hours, Holmes. I've been out here three hours.",
+   "start": 34.825,
+   "end": 38.056,
+   "words": [
+    {
+     "w": "Three",
+     "t": 34.825
+    },
+    {
+     "w": "hours,",
+     "t": 35.153
+    },
+    {
+     "w": "Holmes.",
+     "t": 35.623
+    },
+    {
+     "w": "I've",
+     "t": 36.196
+    },
+    {
+     "w": "been",
+     "t": 36.497
+    },
+    {
+     "w": "out",
+     "t": 36.797
+    },
+    {
+     "w": "here",
+     "t": 37.07
+    },
+    {
+     "w": "three",
+     "t": 37.37
+    },
+    {
+     "w": "hours.",
+     "t": 37.699
+    }
+   ]
+  },
+  {
+   "key": "watched",
+   "who": "holmes",
+   "text": "I know. I watched.",
+   "start": 38.356,
+   "end": 39.242,
+   "words": [
+    {
+     "w": "I",
+     "t": 38.356
+    },
+    {
+     "w": "know.",
+     "t": 38.497
+    },
+    {
+     "w": "I",
+     "t": 38.71
+    },
+    {
+     "w": "watched.",
+     "t": 38.851
+    }
+   ]
+  }
+ ]
+}

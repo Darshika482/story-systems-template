@@ -763,7 +763,7 @@ function faceCheck(t) {
 }
 
 // ---- the thumbnail
-const THUMB_T = +(q.get('thumbT') || 34.6);
+const THUMB_T = +(q.get('thumbT') || 26.6);
 function thumb() {
   const t = THUMB_T;
   renderView(t, 1);
