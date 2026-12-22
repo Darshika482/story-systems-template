@@ -1,0 +1,288 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "colonel": {
+   "voice": "bm_george",
+   "speed": 0.98,
+   "gain": 1.1
+  },
+  "countess": {
+   "voice": "bf_emma",
+   "speed": 0.98,
+   "gain": 1.1
+  },
+  "finch": {
+   "voice": "bm_fable",
+   "speed": 0.95,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "cold",
+   "This man has murdered Sherlock Holmes four hundred times.",
+   0.35,
+   null,
+   "narrator"
+  ],
+  [
+   "cold2",
+   "Tonight, somebody is going to murder him.",
+   2.5,
+   null,
+   "narrator"
+  ],
+  [
+   "good5",
+   "Good evening, Holmes. Your guests are here.",
+   0.45,
+   null,
+   "iris"
+  ],
+  [
+   "w5",
+   "Dreadful weather.",
+   0.3,
+   null,
+   "colonel"
+  ],
+  [
+   "k5",
+   "Is that clock right?",
+   0.3,
+   null,
+   "countess"
+  ],
+  [
+   "f5",
+   "Lovely tea, Mister Holmes.",
+   1.3,
+   null,
+   "finch"
+  ],
+  [
+   "what",
+   "What is it tonight?",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "chair",
+   "The chair.",
+   1.5,
+   null,
+   "finch"
+  ],
+  [
+   "why",
+   "Four hundred times, Mister Finch. Why?",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "first",
+   "On the first night, you lived.",
+   0.4,
+   null,
+   "finch"
+  ],
+  [
+   "first2",
+   "At one minute past midnight, the lights went out. And somebody killed me.",
+   0.5,
+   null,
+   "finch"
+  ],
+  [
+   "rule",
+   "If either of them dies, the night starts again. So he made sure it was never him.",
+   0.5,
+   null,
+   "narrator"
+  ],
+  [
+   "tried",
+   "I did try letting them. It hurts.",
+   0.6,
+   null,
+   "finch"
+  ],
+  [
+   "let",
+   "Then tonight, do not kill me.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "me",
+   "And let them kill me?",
+   0.35,
+   null,
+   "finch"
+  ],
+  [
+   "once",
+   "Only once.",
+   1.0,
+   null,
+   "holmes"
+  ],
+  [
+   "midn",
+   "Midnight. Nobody dies.",
+   5.6,
+   null,
+   "narrator"
+  ],
+  [
+   "good6",
+   "Good evening, Holmes. Your guests are here.",
+   0.45,
+   null,
+   "iris"
+  ],
+  [
+   "step",
+   "One step. That was all I heard.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "unp",
+   "That was very unpleasant.",
+   0.6,
+   null,
+   "finch"
+  ],
+  [
+   "look",
+   "Look at where they are standing. Then remember what they say every night.",
+   6.7,
+   null,
+   "narrator"
+  ],
+  [
+   "r1",
+   "The Colonel would have to walk through the Countess.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "r2",
+   "The Countess takes one step.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "r3",
+   "And every night, she asks me the same question.",
+   0.55,
+   null,
+   "holmes"
+  ],
+  [
+   "fbk",
+   "Is that clock right?",
+   0.6,
+   null,
+   "countess"
+  ],
+  [
+   "appt",
+   "She has an appointment.",
+   3.7,
+   null,
+   "holmes"
+  ],
+  [
+   "hello",
+   "Hello.",
+   1.5,
+   null,
+   "iris"
+  ],
+  [
+   "expl",
+   "I can explain.",
+   0.7,
+   null,
+   "countess"
+  ],
+  [
+   "w6",
+   "Dreadful weather.",
+   0.8,
+   null,
+   "colonel"
+  ],
+  [
+   "whyhim",
+   "Why him?",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "ask",
+   "Ask him what he did with the money.",
+   1.7,
+   null,
+   "countess"
+  ],
+  [
+   "two",
+   "Two minutes past midnight. In four hundred nights, nobody had ever seen it.",
+   0.5,
+   null,
+   "narrator"
+  ],
+  [
+   "alive",
+   "I am alive.",
+   0.8,
+   null,
+   "finch"
+  ],
+  [
+   "toast",
+   "A toast, Mister Holmes. To tomorrow.",
+   1.9,
+   null,
+   "finch"
+  ],
+  [
+   "alm",
+   "Almonds?",
+   1.0,
+   null,
+   "holmes"
+  ],
+  [
+   "habit",
+   "Oh. Force of habit.",
+   1.3,
+   null,
+   "finch"
+  ]
+ ]
+}
