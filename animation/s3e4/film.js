@@ -460,7 +460,7 @@ const WIDE = [{ eye: [-0.13, 1.25, 6.3], look: [-0.13, 1.1, 0.0], fov: 45, ap: 0
 const IRIS_ECU = [{ eye: add3(IRIS_P, [0.16, 0.02, 1.0]), look: add3(IRIS_P, [0, -0.04, 0]), fov: 28, ap: 1.2 }, { eye: add3(IRIS_P, [0.15, 0.02, 0.92]), look: add3(IRIS_P, [0, -0.04, 0]), fov: 27, ap: 1.2 }];
 const A_MCU = [{ eye: [-0.45, 1.62, -0.75], look: [0.62, 1.55, 0.25], fov: 36, ap: 1.0 }, { eye: [-0.38, 1.62, -0.68], look: [0.62, 1.55, 0.25], fov: 35, ap: 1.0 }];
 const B_MCU = [{ eye: [0.42, 1.62, 1.12], look: [-0.88, 1.55, 0.42], fov: 36, ap: 1.0 }, { eye: [0.35, 1.62, 1.08], look: [-0.88, 1.55, 0.42], fov: 35, ap: 1.0 }];
-const B_MCU2 = [{ eye: [-0.6, 1.64, -0.78], look: [-0.88, 1.56, 0.42], fov: 36, ap: 1.0 }, { eye: [-0.61, 1.64, -0.7], look: [-0.88, 1.56, 0.42], fov: 35, ap: 1.0 }];
+const B_MCU2 = [{ eye: [-0.6, 1.7, -0.85], look: [-0.88, 1.66, 0.42], fov: 39, ap: 1.0 }, { eye: [-0.61, 1.7, -0.78], look: [-0.88, 1.66, 0.42], fov: 38, ap: 1.0 }];
 const POV = [{ eye: add3(IRIS_P, [0.05, 0.1, 0.2]), look: [-0.13, 1.25, 0.5], fov: 70, ap: 0.4 }, { eye: add3(IRIS_P, [0.05, 0.1, 0.24]), look: [-0.13, 1.25, 0.5], fov: 68, ap: 0.4 }];
 const SHOTS = [
   // COLD OPEN. the standoff, both pairs of boots in frame; freeze; rewind
@@ -492,7 +492,7 @@ const SHOTS = [
   // the bolt, the cane, the fall, the papers
   [BOLT - 0.1, { eye: [-1.3, 1.25, 5.4], look: [-1.25, 0.8, 0.6], fov: 58, ap: 0.3 }, { eye: [-1.35, 1.23, 5.25], look: [-1.4, 0.75, 0.6], fov: 57, ap: 0.3 }],
   // on the rug: the mask beside him, his own face; the real one above
-  [LAND + 0.4, { eye: [-2.4, 0.6, 2.4], look: [-2.75, 0.42, 1.05], fov: 42, ap: 0.6 }, { eye: [-2.42, 0.58, 2.28], look: [-2.75, 0.42, 1.05], fov: 41, ap: 0.6 }],
+  [LAND + 0.4, { eye: [-2.35, 0.62, 2.55], look: [-2.75, 0.5, 1.05], fov: 44, ap: 0.6 }, { eye: [-2.37, 0.66, 2.5], look: [-2.72, 0.66, 1.0], fov: 44, ap: 0.6 }],
   [NOTBAD - 0.12, ...B_MCU2],
   [WORD - 0.12, ...IRIS_ECU],
   [NO - 0.1, ...B_MCU2],
