@@ -1,0 +1,507 @@
+{
+ "duration": 46.9,
+ "chunks": [
+  {
+   "key": "two",
+   "who": "iris",
+   "text": "Holmes. I can hear two heartbeats.",
+   "start": 1.0,
+   "end": 2.69,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 1.0
+    },
+    {
+     "w": "I",
+     "t": 1.417
+    },
+    {
+     "w": "can",
+     "t": 1.575
+    },
+    {
+     "w": "hear",
+     "t": 1.773
+    },
+    {
+     "w": "two",
+     "t": 1.992
+    },
+    {
+     "w": "heartbeats.",
+     "t": 2.191
+    }
+   ]
+  },
+  {
+   "key": "and",
+   "who": "holmes",
+   "text": "And?",
+   "start": 3.09,
+   "end": 3.513,
+   "words": [
+    {
+     "w": "And?",
+     "t": 3.09
+    }
+   ]
+  },
+  {
+   "key": "one",
+   "who": "iris",
+   "text": "You only have one.",
+   "start": 3.913,
+   "end": 4.841,
+   "words": [
+    {
+     "w": "You",
+     "t": 3.913
+    },
+    {
+     "w": "only",
+     "t": 4.098
+    },
+    {
+     "w": "have",
+     "t": 4.431
+    },
+    {
+     "w": "one.",
+     "t": 4.636
+    }
+   ]
+  },
+  {
+   "key": "narr",
+   "who": "narrator",
+   "text": "Somebody is hiding in this room. And you are looking straight at him.",
+   "start": 5.491,
+   "end": 8.59,
+   "words": [
+    {
+     "w": "Somebody",
+     "t": 5.491
+    },
+    {
+     "w": "is",
+     "t": 6.098
+    },
+    {
+     "w": "hiding",
+     "t": 6.249
+    },
+    {
+     "w": "in",
+     "t": 6.588
+    },
+    {
+     "w": "this",
+     "t": 6.74
+    },
+    {
+     "w": "room.",
+     "t": 6.926
+    },
+    {
+     "w": "And",
+     "t": 7.131
+    },
+    {
+     "w": "you",
+     "t": 7.3
+    },
+    {
+     "w": "are",
+     "t": 7.469
+    },
+    {
+     "w": "looking",
+     "t": 7.638
+    },
+    {
+     "w": "straight",
+     "t": 7.994
+    },
+    {
+     "w": "at",
+     "t": 8.251
+    },
+    {
+     "w": "him.",
+     "t": 8.403
+    }
+   ]
+  },
+  {
+   "key": "curt",
+   "who": "holmes",
+   "text": "Not behind the curtain.",
+   "start": 16.79,
+   "end": 17.901,
+   "words": [
+    {
+     "w": "Not",
+     "t": 16.79
+    },
+    {
+     "w": "behind",
+     "t": 16.969
+    },
+    {
+     "w": "the",
+     "t": 17.327
+    },
+    {
+     "w": "curtain.",
+     "t": 17.506
+    }
+   ]
+  },
+  {
+   "key": "clock",
+   "who": "holmes",
+   "text": "Not in the clock.",
+   "start": 19.051,
+   "end": 19.778,
+   "words": [
+    {
+     "w": "Not",
+     "t": 19.051
+    },
+    {
+     "w": "in",
+     "t": 19.224
+    },
+    {
+     "w": "the",
+     "t": 19.379
+    },
+    {
+     "w": "clock.",
+     "t": 19.552
+    }
+   ]
+  },
+  {
+   "key": "six",
+   "who": "iris",
+   "text": "Holmes. He is six feet tall.",
+   "start": 20.228,
+   "end": 21.608,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 20.228
+    },
+    {
+     "w": "He",
+     "t": 20.631
+    },
+    {
+     "w": "is",
+     "t": 20.803
+    },
+    {
+     "w": "six",
+     "t": 20.974
+    },
+    {
+     "w": "feet",
+     "t": 21.166
+    },
+    {
+     "w": "tall.",
+     "t": 21.377
+    }
+   ]
+  },
+  {
+   "key": "clever",
+   "who": "holmes",
+   "text": "He is also very clever.",
+   "start": 21.958,
+   "end": 23.346,
+   "words": [
+    {
+     "w": "He",
+     "t": 21.958
+    },
+    {
+     "w": "is",
+     "t": 22.125
+    },
+    {
+     "w": "also",
+     "t": 22.291
+    },
+    {
+     "w": "very",
+     "t": 22.624
+    },
+    {
+     "w": "clever.",
+     "t": 22.956
+    }
+   ]
+  },
+  {
+   "key": "nobody",
+   "who": "holmes",
+   "text": "There is nobody here, Iris.",
+   "start": 24.846,
+   "end": 26.287,
+   "words": [
+    {
+     "w": "There",
+     "t": 24.846
+    },
+    {
+     "w": "is",
+     "t": 25.055
+    },
+    {
+     "w": "nobody",
+     "t": 25.211
+    },
+    {
+     "w": "here,",
+     "t": 25.677
+    },
+    {
+     "w": "Iris.",
+     "t": 25.958
+    }
+   ]
+  },
+  {
+   "key": "many",
+   "who": "iris",
+   "text": "How many chairs do we own?",
+   "start": 27.587,
+   "end": 28.78,
+   "words": [
+    {
+     "w": "How",
+     "t": 27.587
+    },
+    {
+     "w": "many",
+     "t": 27.757
+    },
+    {
+     "w": "chairs",
+     "t": 28.063
+    },
+    {
+     "w": "do",
+     "t": 28.286
+    },
+    {
+     "w": "we",
+     "t": 28.439
+    },
+    {
+     "w": "own?",
+     "t": 28.592
+    }
+   ]
+  },
+  {
+   "key": "deux",
+   "who": "holmes",
+   "text": "Two.",
+   "start": 29.18,
+   "end": 29.58,
+   "words": [
+    {
+     "w": "Two.",
+     "t": 29.18
+    }
+   ]
+  },
+  {
+   "key": "count",
+   "who": "iris",
+   "text": "Count them.",
+   "start": 29.98,
+   "end": 30.542,
+   "words": [
+    {
+     "w": "Count",
+     "t": 29.98
+    },
+    {
+     "w": "them.",
+     "t": 30.261
+    }
+   ]
+  },
+  {
+   "key": "c1",
+   "who": "holmes",
+   "text": "One.",
+   "start": 31.042,
+   "end": 31.413,
+   "words": [
+    {
+     "w": "One.",
+     "t": 31.042
+    }
+   ]
+  },
+  {
+   "key": "c2",
+   "who": "holmes",
+   "text": "Two.",
+   "start": 31.913,
+   "end": 32.314,
+   "words": [
+    {
+     "w": "Two.",
+     "t": 31.913
+    }
+   ]
+  },
+  {
+   "key": "ah",
+   "who": "holmes",
+   "text": "Ah.",
+   "start": 33.614,
+   "end": 33.924,
+   "words": [
+    {
+     "w": "Ah.",
+     "t": 33.614
+    }
+   ]
+  },
+  {
+   "key": "heavy",
+   "who": "moriarty",
+   "text": "You are heavier than you look.",
+   "start": 34.724,
+   "end": 36.442,
+   "words": [
+    {
+     "w": "You",
+     "t": 34.724
+    },
+    {
+     "w": "are",
+     "t": 34.955
+    },
+    {
+     "w": "heavier",
+     "t": 35.187
+    },
+    {
+     "w": "than",
+     "t": 35.675
+    },
+    {
+     "w": "you",
+     "t": 35.93
+    },
+    {
+     "w": "look.",
+     "t": 36.162
+    }
+   ]
+  },
+  {
+   "key": "tea",
+   "who": "holmes",
+   "text": "Tea, Iris. I shall be sitting here until the police arrive.",
+   "start": 37.642,
+   "end": 40.607,
+   "words": [
+    {
+     "w": "Tea,",
+     "t": 37.642
+    },
+    {
+     "w": "Iris.",
+     "t": 37.914
+    },
+    {
+     "w": "I",
+     "t": 38.255
+    },
+    {
+     "w": "shall",
+     "t": 38.397
+    },
+    {
+     "w": "be",
+     "t": 38.614
+    },
+    {
+     "w": "sitting",
+     "t": 38.775
+    },
+    {
+     "w": "here",
+     "t": 39.152
+    },
+    {
+     "w": "until",
+     "t": 39.351
+    },
+    {
+     "w": "the",
+     "t": 39.691
+    },
+    {
+     "w": "police",
+     "t": 39.871
+    },
+    {
+     "w": "arrive.",
+     "t": 40.23
+    }
+   ]
+  },
+  {
+   "key": "four",
+   "who": "narrator",
+   "text": "It took four policemen to carry him out.",
+   "start": 41.307,
+   "end": 43.181,
+   "words": [
+    {
+     "w": "It",
+     "t": 41.307
+    },
+    {
+     "w": "took",
+     "t": 41.451
+    },
+    {
+     "w": "four",
+     "t": 41.628
+    },
+    {
+     "w": "policemen",
+     "t": 41.805
+    },
+    {
+     "w": "to",
+     "t": 42.396
+    },
+    {
+     "w": "carry",
+     "t": 42.54
+    },
+    {
+     "w": "him",
+     "t": 42.844
+    },
+    {
+     "w": "out.",
+     "t": 43.004
+    }
+   ]
+  }
+ ]
+}

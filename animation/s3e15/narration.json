@@ -1,0 +1,152 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.0,
+ "tail": 0.3,
+ "align_fps": 30,
+ "speakers": {
+  "iris": {
+   "voice": "af_heart",
+   "speed": 1.1,
+   "gain": 1.15,
+   "fx": "sheen"
+  },
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "moriarty": {
+   "voice": "bm_lewis",
+   "speed": 0.95,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "two",
+   "Holmes. I can hear two heartbeats.",
+   0.4,
+   null,
+   "iris"
+  ],
+  [
+   "and",
+   "And?",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "one",
+   "You only have one.",
+   0.65,
+   null,
+   "iris"
+  ],
+  [
+   "narr",
+   "Somebody is hiding in this room. And you are looking straight at him.",
+   8.2,
+   null,
+   "narrator"
+  ],
+  [
+   "curt",
+   "Not behind the curtain.",
+   1.15,
+   null,
+   "holmes"
+  ],
+  [
+   "clock",
+   "Not in the clock.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "six",
+   "Holmes. He is six feet tall.",
+   0.35,
+   null,
+   "iris"
+  ],
+  [
+   "clever",
+   "He is also very clever.",
+   1.5,
+   null,
+   "holmes"
+  ],
+  [
+   "nobody",
+   "There is nobody here, Iris.",
+   1.3,
+   null,
+   "holmes"
+  ],
+  [
+   "many",
+   "How many chairs do we own?",
+   0.4,
+   null,
+   "iris"
+  ],
+  [
+   "deux",
+   "Two.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "count",
+   "Count them.",
+   0.5,
+   null,
+   "iris"
+  ],
+  [
+   "c1",
+   "One.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "c2",
+   "Two.",
+   1.3,
+   null,
+   "holmes"
+  ],
+  [
+   "ah",
+   "Ah.",
+   0.8,
+   null,
+   "holmes"
+  ],
+  [
+   "heavy",
+   "You are heavier than you look.",
+   1.2,
+   null,
+   "moriarty"
+  ],
+  [
+   "tea",
+   "Tea, Iris. I shall be sitting here until the police arrive.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "four",
+   "It took four policemen to carry him out.",
+   3.4,
+   null,
+   "narrator"
+  ]
+ ]
+}
