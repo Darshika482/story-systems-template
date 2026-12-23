@@ -1,0 +1,179 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.5,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "trump": {
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gain": 1.05
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 0.98,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "rob",
+   "Sherlock! I have been robbed.",
+   0.25,
+   null,
+   "trump"
+  ],
+  [
+   "great",
+   "Maybe the greatest robbery in history. People are saying it.",
+   0.3,
+   null,
+   "trump"
+  ],
+  [
+   "crumbs",
+   "There are crumbs on your tie.",
+   0.2,
+   null,
+   "holmes"
+  ],
+  [
+   "twenty",
+   "That is a clue. Twenty percent tariff.",
+   0.35,
+   null,
+   "trump"
+  ],
+  [
+   "own",
+   "On my own clue?",
+   0.2,
+   null,
+   "holmes"
+  ],
+  [
+   "thirty",
+   "Now it is thirty.",
+   0.4,
+   null,
+   "trump"
+  ],
+  [
+   "shoe",
+   "Your left shoe is wet.",
+   0.15,
+   null,
+   "holmes"
+  ],
+  [
+   "fifty",
+   "Fifty.",
+   0.4,
+   null,
+   "trump"
+  ],
+  [
+   "rain",
+   "It is raining.",
+   0.2,
+   null,
+   "holmes"
+  ],
+  [
+   "hundred",
+   "Weather. One hundred.",
+   0.45,
+   null,
+   "trump"
+  ],
+  [
+   "hat",
+   "Holmes, we are out of money. I have sold your hat.",
+   0.35,
+   null,
+   "watson"
+  ],
+  [
+   "hat2",
+   "I bought the hat. Tremendous hat.",
+   1.9,
+   null,
+   "trump"
+  ],
+  [
+   "point",
+   "Pointing. Two hundred percent.",
+   1.3,
+   null,
+   "trump"
+  ],
+  [
+   "think",
+   "I can hear you thinking. Three hundred.",
+   0.5,
+   null,
+   "trump"
+  ],
+  [
+   "fine",
+   "Fine. What was stolen?",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "house",
+   "My house. Beautiful house.",
+   0.3,
+   null,
+   "trump"
+  ],
+  [
+   "which",
+   "Which house?",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "this",
+   "This one.",
+   2.0,
+   null,
+   "trump"
+  ],
+  [
+   "live",
+   "I live here.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "last",
+   "That is what the last guy said.",
+   2.3,
+   null,
+   "trump"
+  ],
+  [
+   "dental",
+   "He offered me dental.",
+   1.5,
+   null,
+   "watson"
+  ],
+  [
+   "end",
+   "I have been robbed.",
+   0.75,
+   null,
+   "holmes"
+  ]
+ ]
+}

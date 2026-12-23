@@ -1,0 +1,627 @@
+{
+ "duration": 44.733,
+ "chunks": [
+  {
+   "key": "rob",
+   "who": "trump",
+   "text": "Sherlock! I have been robbed.",
+   "start": 1.5,
+   "end": 2.792,
+   "words": [
+    {
+     "w": "Sherlock!",
+     "t": 1.5
+    },
+    {
+     "w": "I",
+     "t": 1.903
+    },
+    {
+     "w": "have",
+     "t": 2.041
+    },
+    {
+     "w": "been",
+     "t": 2.233
+    },
+    {
+     "w": "robbed.",
+     "t": 2.425
+    }
+   ]
+  },
+  {
+   "key": "great",
+   "who": "trump",
+   "text": "Maybe the greatest robbery in history. People are saying it.",
+   "start": 3.042,
+   "end": 6.049,
+   "words": [
+    {
+     "w": "Maybe",
+     "t": 3.042
+    },
+    {
+     "w": "the",
+     "t": 3.264
+    },
+    {
+     "w": "greatest",
+     "t": 3.449
+    },
+    {
+     "w": "robbery",
+     "t": 3.856
+    },
+    {
+     "w": "in",
+     "t": 4.371
+    },
+    {
+     "w": "history.",
+     "t": 4.536
+    },
+    {
+     "w": "People",
+     "t": 5.07
+    },
+    {
+     "w": "are",
+     "t": 5.439
+    },
+    {
+     "w": "saying",
+     "t": 5.623
+    },
+    {
+     "w": "it.",
+     "t": 5.865
+    }
+   ]
+  },
+  {
+   "key": "crumbs",
+   "who": "holmes",
+   "text": "There are crumbs on your tie.",
+   "start": 6.349,
+   "end": 7.554,
+   "words": [
+    {
+     "w": "There",
+     "t": 6.349
+    },
+    {
+     "w": "are",
+     "t": 6.569
+    },
+    {
+     "w": "crumbs",
+     "t": 6.751
+    },
+    {
+     "w": "on",
+     "t": 6.989
+    },
+    {
+     "w": "your",
+     "t": 7.152
+    },
+    {
+     "w": "tie.",
+     "t": 7.353
+    }
+   ]
+  },
+  {
+   "key": "twenty",
+   "who": "trump",
+   "text": "That is a clue. Twenty percent tariff.",
+   "start": 7.754,
+   "end": 9.525,
+   "words": [
+    {
+     "w": "That",
+     "t": 7.754
+    },
+    {
+     "w": "is",
+     "t": 7.945
+    },
+    {
+     "w": "a",
+     "t": 8.101
+    },
+    {
+     "w": "clue.",
+     "t": 8.238
+    },
+    {
+     "w": "Twenty",
+     "t": 8.448
+    },
+    {
+     "w": "percent",
+     "t": 8.795
+    },
+    {
+     "w": "tariff.",
+     "t": 9.16
+    }
+   ]
+  },
+  {
+   "key": "own",
+   "who": "holmes",
+   "text": "On my own clue?",
+   "start": 9.875,
+   "end": 10.815,
+   "words": [
+    {
+     "w": "On",
+     "t": 9.875
+    },
+    {
+     "w": "my",
+     "t": 10.085
+    },
+    {
+     "w": "own",
+     "t": 10.296
+    },
+    {
+     "w": "clue?",
+     "t": 10.531
+    }
+   ]
+  },
+  {
+   "key": "thirty",
+   "who": "trump",
+   "text": "Now it is thirty.",
+   "start": 11.015,
+   "end": 11.846,
+   "words": [
+    {
+     "w": "Now",
+     "t": 11.015
+    },
+    {
+     "w": "it",
+     "t": 11.184
+    },
+    {
+     "w": "is",
+     "t": 11.337
+    },
+    {
+     "w": "thirty.",
+     "t": 11.489
+    }
+   ]
+  },
+  {
+   "key": "shoe",
+   "who": "holmes",
+   "text": "Your left shoe is wet.",
+   "start": 12.246,
+   "end": 13.253,
+   "words": [
+    {
+     "w": "Your",
+     "t": 12.246
+    },
+    {
+     "w": "left",
+     "t": 12.455
+    },
+    {
+     "w": "shoe",
+     "t": 12.665
+    },
+    {
+     "w": "is",
+     "t": 12.874
+    },
+    {
+     "w": "wet.",
+     "t": 13.044
+    }
+   ]
+  },
+  {
+   "key": "fifty",
+   "who": "trump",
+   "text": "Fifty.",
+   "start": 13.403,
+   "end": 13.942,
+   "words": [
+    {
+     "w": "Fifty.",
+     "t": 13.403
+    }
+   ]
+  },
+  {
+   "key": "rain",
+   "who": "holmes",
+   "text": "It is raining.",
+   "start": 14.342,
+   "end": 15.104,
+   "words": [
+    {
+     "w": "It",
+     "t": 14.342
+    },
+    {
+     "w": "is",
+     "t": 14.513
+    },
+    {
+     "w": "raining.",
+     "t": 14.683
+    }
+   ]
+  },
+  {
+   "key": "hundred",
+   "who": "trump",
+   "text": "Weather. One hundred.",
+   "start": 15.304,
+   "end": 16.297,
+   "words": [
+    {
+     "w": "Weather.",
+     "t": 15.304
+    },
+    {
+     "w": "One",
+     "t": 15.709
+    },
+    {
+     "w": "hundred.",
+     "t": 15.892
+    }
+   ]
+  },
+  {
+   "key": "hat",
+   "who": "watson",
+   "text": "Holmes, we are out of money. I have sold your hat.",
+   "start": 16.747,
+   "end": 19.662,
+   "words": [
+    {
+     "w": "Holmes,",
+     "t": 16.747
+    },
+    {
+     "w": "we",
+     "t": 17.29
+    },
+    {
+     "w": "are",
+     "t": 17.483
+    },
+    {
+     "w": "out",
+     "t": 17.699
+    },
+    {
+     "w": "of",
+     "t": 17.914
+    },
+    {
+     "w": "money.",
+     "t": 18.108
+    },
+    {
+     "w": "I",
+     "t": 18.539
+    },
+    {
+     "w": "have",
+     "t": 18.71
+    },
+    {
+     "w": "sold",
+     "t": 18.948
+    },
+    {
+     "w": "your",
+     "t": 19.186
+    },
+    {
+     "w": "hat.",
+     "t": 19.424
+    }
+   ]
+  },
+  {
+   "key": "hat2",
+   "who": "trump",
+   "text": "I bought the hat. Tremendous hat.",
+   "start": 20.012,
+   "end": 21.626,
+   "words": [
+    {
+     "w": "I",
+     "t": 20.012
+    },
+    {
+     "w": "bought",
+     "t": 20.164
+    },
+    {
+     "w": "the",
+     "t": 20.415
+    },
+    {
+     "w": "hat.",
+     "t": 20.607
+    },
+    {
+     "w": "Tremendous",
+     "t": 20.819
+    },
+    {
+     "w": "hat.",
+     "t": 21.414
+    }
+   ]
+  },
+  {
+   "key": "point",
+   "who": "trump",
+   "text": "Pointing. Two hundred percent.",
+   "start": 23.526,
+   "end": 24.781,
+   "words": [
+    {
+     "w": "Pointing.",
+     "t": 23.526
+    },
+    {
+     "w": "Two",
+     "t": 23.906
+    },
+    {
+     "w": "hundred",
+     "t": 24.071
+    },
+    {
+     "w": "percent.",
+     "t": 24.417
+    }
+   ]
+  },
+  {
+   "key": "think",
+   "who": "trump",
+   "text": "I can hear you thinking. Three hundred.",
+   "start": 26.081,
+   "end": 27.871,
+   "words": [
+    {
+     "w": "I",
+     "t": 26.081
+    },
+    {
+     "w": "can",
+     "t": 26.228
+    },
+    {
+     "w": "hear",
+     "t": 26.415
+    },
+    {
+     "w": "you",
+     "t": 26.62
+    },
+    {
+     "w": "thinking.",
+     "t": 26.806
+    },
+    {
+     "w": "Three",
+     "t": 27.236
+    },
+    {
+     "w": "hundred.",
+     "t": 27.46
+    }
+   ]
+  },
+  {
+   "key": "fine",
+   "who": "holmes",
+   "text": "Fine. What was stolen?",
+   "start": 28.371,
+   "end": 29.445,
+   "words": [
+    {
+     "w": "Fine.",
+     "t": 28.371
+    },
+    {
+     "w": "What",
+     "t": 28.61
+    },
+    {
+     "w": "was",
+     "t": 28.829
+    },
+    {
+     "w": "stolen?",
+     "t": 29.027
+    }
+   ]
+  },
+  {
+   "key": "house",
+   "who": "trump",
+   "text": "My house. Beautiful house.",
+   "start": 29.745,
+   "end": 31.112,
+   "words": [
+    {
+     "w": "My",
+     "t": 29.745
+    },
+    {
+     "w": "house.",
+     "t": 29.933
+    },
+    {
+     "w": "Beautiful",
+     "t": 30.207
+    },
+    {
+     "w": "house.",
+     "t": 30.837
+    }
+   ]
+  },
+  {
+   "key": "which",
+   "who": "holmes",
+   "text": "Which house?",
+   "start": 31.412,
+   "end": 32.077,
+   "words": [
+    {
+     "w": "Which",
+     "t": 31.412
+    },
+    {
+     "w": "house?",
+     "t": 31.73
+    }
+   ]
+  },
+  {
+   "key": "this",
+   "who": "trump",
+   "text": "This one.",
+   "start": 32.527,
+   "end": 33.122,
+   "words": [
+    {
+     "w": "This",
+     "t": 32.527
+    },
+    {
+     "w": "one.",
+     "t": 32.824
+    }
+   ]
+  },
+  {
+   "key": "live",
+   "who": "holmes",
+   "text": "I live here.",
+   "start": 35.122,
+   "end": 35.847,
+   "words": [
+    {
+     "w": "I",
+     "t": 35.122
+    },
+    {
+     "w": "live",
+     "t": 35.308
+    },
+    {
+     "w": "here.",
+     "t": 35.565
+    }
+   ]
+  },
+  {
+   "key": "last",
+   "who": "trump",
+   "text": "That is what the last guy said.",
+   "start": 36.147,
+   "end": 37.49,
+   "words": [
+    {
+     "w": "That",
+     "t": 36.147
+    },
+    {
+     "w": "is",
+     "t": 36.347
+    },
+    {
+     "w": "what",
+     "t": 36.509
+    },
+    {
+     "w": "the",
+     "t": 36.709
+    },
+    {
+     "w": "last",
+     "t": 36.891
+    },
+    {
+     "w": "guy",
+     "t": 37.091
+    },
+    {
+     "w": "said.",
+     "t": 37.272
+    }
+   ]
+  },
+  {
+   "key": "dental",
+   "who": "watson",
+   "text": "He offered me dental.",
+   "start": 39.79,
+   "end": 41.576,
+   "words": [
+    {
+     "w": "He",
+     "t": 39.79
+    },
+    {
+     "w": "offered",
+     "t": 40.03
+    },
+    {
+     "w": "me",
+     "t": 40.775
+    },
+    {
+     "w": "dental.",
+     "t": 41.014
+    }
+   ]
+  },
+  {
+   "key": "end",
+   "who": "holmes",
+   "text": "I have been robbed.",
+   "start": 43.076,
+   "end": 43.977,
+   "words": [
+    {
+     "w": "I",
+     "t": 43.076
+    },
+    {
+     "w": "have",
+     "t": 43.216
+    },
+    {
+     "w": "been",
+     "t": 43.411
+    },
+    {
+     "w": "robbed.",
+     "t": 43.606
+    }
+   ]
+  }
+ ]
+}
