@@ -1,0 +1,359 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.5,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "w1": {
+   "voice": "bm_george",
+   "speed": 1.02,
+   "gain": 1.1
+  },
+  "w2": {
+   "voice": "bm_lewis",
+   "speed": 1.02,
+   "gain": 1.1
+  },
+  "w3": {
+   "voice": "bm_fable",
+   "speed": 0.98,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "w1a",
+   "I am Doctor Watson.",
+   0.3,
+   null,
+   "w1"
+  ],
+  [
+   "w2a",
+   "I am Doctor Watson.",
+   0.3,
+   null,
+   "w2"
+  ],
+  [
+   "w3a",
+   "I am Doctor Watson.",
+   0.55,
+   null,
+   "w3"
+  ],
+  [
+   "lost",
+   "Sherlock Holmes has lost his memory. One of these men is his best friend. The other two are here to rob him.",
+   0.4,
+   null,
+   "narrator"
+  ],
+  [
+   "nine",
+   "The train stops in nine minutes.",
+   0.7,
+   null,
+   "narrator"
+  ],
+  [
+   "whoami",
+   "Who am I?",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "w1b",
+   "You are the great Sherlock Holmes.",
+   0.3,
+   null,
+   "w1"
+  ],
+  [
+   "w2b",
+   "The finest mind in England.",
+   0.35,
+   null,
+   "w2"
+  ],
+  [
+   "w3b",
+   "You owe me eleven pounds.",
+   0.9,
+   null,
+   "w3"
+  ],
+  [
+   "note",
+   "There is a note in my pocket.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "note2",
+   "Give the case to Watson. Nobody else.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "w1c",
+   "Then give it to me, old friend.",
+   0.3,
+   null,
+   "w1"
+  ],
+  [
+   "w2c",
+   "He means me.",
+   0.35,
+   null,
+   "w2"
+  ],
+  [
+   "w3c",
+   "Please be careful with that case.",
+   0.6,
+   null,
+   "w3"
+  ],
+  [
+   "check",
+   "I cannot check your answers. I do not remember them. So I will just ask, and watch.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "q1",
+   "What happened to my head?",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "w1d",
+   "You slipped, my dear fellow. The floor was wet.",
+   0.35,
+   null,
+   "w1"
+  ],
+  [
+   "w2d",
+   "A man hit you from behind. Then he ran.",
+   0.6,
+   null,
+   "w2"
+  ],
+  [
+   "w3d",
+   "It was me. I am so sorry.",
+   0.8,
+   null,
+   "w3"
+  ],
+  [
+   "w2e",
+   "There. He admits it.",
+   0.6,
+   null,
+   "w2"
+  ],
+  [
+   "q2",
+   "Do I play the violin?",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "w1e",
+   "Beautifully.",
+   0.3,
+   null,
+   "w1"
+  ],
+  [
+   "w2f",
+   "Like an angel.",
+   0.55,
+   null,
+   "w2"
+  ],
+  [
+   "w3e",
+   "The neighbours moved.",
+   0.8,
+   null,
+   "w3"
+  ],
+  [
+   "q3",
+   "Are we friends?",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "w1f",
+   "Closer than brothers.",
+   0.3,
+   null,
+   "w1"
+  ],
+  [
+   "w2g",
+   "I would die for you.",
+   0.6,
+   null,
+   "w2"
+  ],
+  [
+   "w3f",
+   "Not today.",
+   0.9,
+   null,
+   "w3"
+  ],
+  [
+   "chal",
+   "That is everything you need. Which one is Doctor Watson?",
+   6.4,
+   null,
+   "narrator"
+  ],
+  [
+   "slip",
+   "If I had slipped, the bump would be on the side. If a man hit me from behind, it would be on the back.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "top",
+   "It is on the very top.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "fell",
+   "Something fell on me.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "gap",
+   "There is one gap up there. It is exactly the size of this case.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "two",
+   "Two of you told me I am wonderful.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "one",
+   "One of you told me he dropped a case on my head, and that I ruined the violin.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "nobody",
+   "Nobody would pretend to be him.",
+   1.5,
+   null,
+   "holmes"
+  ],
+  [
+   "hello",
+   "Hello, Watson.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "hello2",
+   "Hello, Holmes.",
+   2.9,
+   null,
+   "w3"
+  ],
+  [
+   "run",
+   "They always run at that part.",
+   0.45,
+   null,
+   "w3"
+  ],
+  [
+   "always",
+   "Always?",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "fourth",
+   "This is the fourth time tonight.",
+   0.3,
+   null,
+   "w3"
+  ],
+  [
+   "back",
+   "They come back as soon as you forget.",
+   0.9,
+   null,
+   "w3"
+  ],
+  [
+   "what",
+   "What is in the case?",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "never",
+   "You never told me.",
+   0.4,
+   null,
+   "w3"
+  ],
+  [
+   "safe",
+   "I will put it somewhere safe.",
+   1.5,
+   null,
+   "w3"
+  ],
+  [
+   "where",
+   "Watson. Where did you put the case?",
+   1.0,
+   null,
+   "holmes"
+  ],
+  [
+   "ohno",
+   "Oh no.",
+   1.5,
+   null,
+   "w3"
+  ]
+ ]
+}
