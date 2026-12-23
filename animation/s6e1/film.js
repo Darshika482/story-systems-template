@@ -14,7 +14,7 @@ import { buildHolmesCast, buildPerson, applyPose, walkParts } from '../film/lib/
 import { buildRoom, BACK, FIRE_X, DESK, MANTEL_Y } from '../s3e4/lib/sets_221b.js';
 import { buildViolin } from '../ep3/lib/props3.js';
 import { buildTache } from '../s5e1/lib/set.js';
-import { dressGuest, longTie, buildTag, buildGilding, buildPortrait, buildFront, buildRain, buildPrints, DOORX, WINX } from './lib/props.js';
+import { dressGuest, longTie, buildTag, buildGilding, buildPortrait, buildFront, buildRain, buildPrints, holmesHair, DOORX, WINX } from './lib/props.js';
 
 const q = new URLSearchParams(location.search);
 const SCALE = +(q.get('scale') || 1);
@@ -58,8 +58,7 @@ for (const c of [TR, WA]) Object.assign(c.exprs, {
 });
 // his hat, on somebody else
 const HAT2 = HO.parts.hat.clone(true); TR.parts.headJ.add(HAT2); HAT2.position.set(0, 0.212, -0.004); HAT2.scale.setScalar(1.16); HAT2.visible = false;
-// without it: a full head of dark hair
-const HAIR = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24, 0, Math.PI * 2, 0, 1.62), toon('#1c1a20', { side: THREE.DoubleSide })); HO.parts.headJ.add(HAIR); HAIR.position.set(0, 0.118, -0.008); HAIR.rotation.x = -0.62; HAIR.scale.set(0.101, 0.116, 0.112); HAIR.castShadow = true;
+holmesHair(HO.parts.headJ);
 patchRim(scene);
 const prac = new Practicals(scene, 8);
 
@@ -160,7 +159,7 @@ const TAGS = [[6, 0.3, 0.1], [44, 0.27, -0.1], [22, 0.16, 0.06], [18, 0.27, -0.1
 let CAM = null;
 function pose(ts) {
   applyPose(HO, poseH(ts)); applyPose(TR, poseT(ts)); applyPose(WA, poseW(ts));
-  HO.parts.hat.visible = ts < SOLD; HAIR.visible = ts >= SOLD; HAT2.visible = ts >= WORE; HO.parts.magnifier.visible = ts > S('great') - 0.15 && ts < S('shoe') - 0.15; GTIE.visible = ts >= REVEAL;
+  HO.parts.hat.visible = ts < SOLD; HAT2.visible = ts >= WORE; HO.parts.magnifier.visible = ts > S('great') - 0.15 && ts < S('shoe') - 0.15; GTIE.visible = ts >= REVEAL;
   for (const T_ of TAGS) { const k = ts < T_.t ? 0 : clamp(spring(ts, T_.t, { freq: 4.2, damp: 0.42 }), 0, 1.35); T_.g.visible = k > 0.02 && ts < TURN; T_.g.scale.setScalar(Math.max(0.01, 1.5 * (2 - Math.min(1, (ts - T_.t) / 0.09)) * Math.min(k + 0.4, 1.06) * (T_.t >= RATE[3][0] ? 0.86 : 0.72))); T_.in_.rotation.z = 0.05 * Math.sin(ts * 3 + T_.t * 9); }
   gild(stageAt(ts)); PIC.visible = ts >= VGONE && ts < OUT0; VIO.visible = BOW.visible = ts < VGONE;
   const op = ez(ts, OPEN, OPEN + 0.42), rat = ts < OPEN ? KN.reduce((a, k) => a + (ts > k ? Math.exp(-(ts - k) * 16) * Math.sin((ts - k) * 90) : 0), 0) : 0; room.door.rotation.y = (100 * op + 0.9 * rat) * D2R; room.rainT.offset.y = (ts * 0.6) % 1;

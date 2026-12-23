@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { toon, makeCanvas, canvasTexture } from '../../src/toon.js';
 import { geo } from '../../src/rig.js';
+import { sculpt } from '../../src/characters.js';
 
 const rbox = (w, h, d, r = 0.02) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3));
 const SPH = new THREE.SphereGeometry(1, 28, 18);
@@ -99,4 +100,25 @@ export function buildRain(parent, n = 520) {
 }
 export function buildPrints(parent) {      // wet footprints from the door to where he stands
   const g = group(parent), m = flat({ color: '#2a1c18', transparent: true, opacity: 0.55 }); for (let i = 0; i < 9; i++) { const k = i / 8, x = -3.3 + 2.5 * k, z = 1.0 - 1.35 * k; for (const [dx, s] of [[0, 0.06], [-0.13, 0.04]]) add(g, new THREE.CircleGeometry(1, 18), m, [x + dx, 0.012, z + (i % 2 ? 0.09 : -0.09)], { rot: [-Math.PI / 2, 0, 0.4], scale: [s * 1.5, s, 1], cast: false }); } return g;
+}
+
+// ------------------------------------------------------------------ Holmes's hair: one head of it, the same with the hat and without
+// [degrees round from the nose, degrees up]: forehead, temple, sideburn, over the ear, nape
+const LINE = [[0, 39], [22, 42], [42, 43], [58, 31], [68, 8], [76, -3], [84, -2], [91, 13], [106, 13], [118, -10], [140, -25], [180, -28]];
+function lineAt(a) {
+  a = Math.abs(a); let i = 0; while (i < LINE.length - 2 && a > LINE[i + 1][0]) i++;
+  const [a0, e0] = LINE[i], [a1, e1] = LINE[i + 1], k = (a - a0) / (a1 - a0); return e0 + (e1 - e0) * k * k * (3 - 2 * k);
+}
+export function holmesHair(headJ) {
+  for (const c of headJ.children) if (c.isMesh && ((c.position.y === 0.104 && c.position.z === -0.006) || (c.position.y === 0.118 && c.position.z === 0.022))) c.visible = false;
+  const NA = 144, NV = 30, P = [], I = [], D = Math.PI / 180;
+  for (let j = 0; j <= NV + 1; j++) for (let i = 0; i < NA; i++) {
+    const a = -180 + 360 * i / NA, k = Math.min(1, j / NV), e = (90 - (90 - lineAt(a)) * k) * D;
+    const r = j > NV ? 0.97 : 1.03 + 0.05 * Math.sqrt(Math.max(0, 1 - k ** 5));                     // full on top, a clean edge, tucked in
+    P.push(Math.sin(a * D) * Math.cos(e) * r, Math.sin(e) * r, Math.cos(a * D) * Math.cos(e) * r);
+  }
+  for (let j = 0; j <= NV; j++) for (let i = 0; i < NA; i++) { const n = (i + 1) % NA, a = j * NA + i, b = j * NA + n, c = a + NA, d = b + NA; if (j) I.push(a, c, b); I.push(b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I);
+  sculpt(g, { taper: 0.34, chin: 1.1, back: 1.07 });
+  const m = new THREE.Mesh(g, toon('#2c2522')); m.position.set(0, 0.1, 0); m.scale.set(0.09, 0.13, 0.103); m.castShadow = m.receiveShadow = true; headJ.add(m); return m;
 }
