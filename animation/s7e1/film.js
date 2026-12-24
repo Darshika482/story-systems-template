@@ -106,7 +106,7 @@ function talker(c, who) {
 
 const talkH = talker(HO, 'holmes'), talkP = talker(PY, 'pym'), talkW = talker(WA, 'watson');
 const setHands = (c, l, r) => { c.hands.L.shape(l); c.hands.R.shape(r); };
-const FISTY = { c: [0.55, 0.6, 0.62, 0.66], s: 0.1, th: 0.35 }, POINTY = { c: [0, 1, 1, 1], s: 0, th: 0.9 }, GRIP = { c: [0.5, 0.55, 0.6, 0.62], s: 0.05, th: 0.25 };
+const AT_YOU = { c: [0, 1, 1, 1], s: 0, th: 0.1 }, FISTY = { c: [0.55, 0.6, 0.62, 0.66], s: 0.1, th: 0.35 }, POINTY = { c: [0, 1, 1, 1], s: 0, th: 0.9 }, GRIP = { c: [0.5, 0.55, 0.6, 0.62], s: 0.05, th: 0.25 };
 
 // a glass in a left hand: where its foot is and how far it is tipped towards the drinker, in root space; the hand goes where the glass is
 function holdCup(cup, P, foot, deg) {
@@ -182,8 +182,8 @@ function poseH(t) {
   const lens = yawTo(HP, EH), tn = ez(t, E('one') + 0.22, S('you') - 0.3);                                                                   // he turns round, in no hurry at all
   if (cup) {
     const low = ez(t, E('one') + 0.1, E('one') + 0.7), H = holdCup(CUP2, P, lerp3([0.035, 1.5 + 0.006 * Math.sin(t * 5), 0.27], [0.19, 1.13, 0.27], low), lerp(26, 4, low)); mixArm(P, 'L', L0, H, 1); P.yaw = lerp(36, lens + 6, ease.sineInOut(clamp(tn * 1.15 - 0.15, 0, 1))); hd = lerp3([13, 0, 0], [1, lens - P.yaw, 0], tn); ex = tn < 0.9 ? 'think' : 'hard';
-    // the finger points a little off the lens, or it is only a dot; and the hand grows as it comes
-    const p = clamp(spring(t, POINT, { freq: 3.8, damp: 0.6 }), 0, 1.1); if (p > 0) { const Lw = [-0.19, 1.525, 0.52], ew = add3(toLocal(HP, P.yaw, EH), [0.46, -0.34, 0]), big = 1.18 * (1 + 0.5 * p); R = { w: lerp3(R.w, Lw, p), f: lerp3([0.05, -0.2, 1], nrm(sub3(ew, Lw)), Math.min(1, p)), p: [0.55, -0.85, 0] }; sh = mixHand(EASY, POINTY, Math.min(1, p)); HO.hands.R.g.scale.setScalar(big); HO.hands.R.g.children[2].scale.y = 1 + 0.45 * Math.min(1, p); } else { HO.hands.R.g.scale.setScalar(1.18); HO.hands.R.g.children[2].scale.y = 1; }
+    // palm to the side, finger on top and coming straight out of the picture; the hand grows as it comes, and stops short of his face
+    const p = clamp(spring(t, POINT, { freq: 3.6, damp: 0.86 }), 0, 1.1); if (p > 0) { const Lw = [-0.13, 1.54, 0.58], ew = add3(toLocal(HP, P.yaw, EH), [0.08, -0.22, 0]), big = 1.18 * (1 + 0.6 * p); R = { w: lerp3(R.w, Lw, p), f: lerp3([0.05, -0.2, 1], nrm(sub3(ew, Lw)), Math.min(1, p)), p: [1, -0.3, 0] }; sh = mixHand(EASY, AT_YOU, Math.min(1, p)); HO.hands.R.g.scale.setScalar(big); HO.hands.R.g.children[2].scale.y = 1 + 0.7 * Math.min(1, p); } else { HO.hands.R.g.scale.setScalar(1.18); HO.hands.R.g.children[2].scale.y = 1; }
   } else {
     HO.hands.R.g.scale.setScalar(1.18); HO.hands.R.g.children[2].scale.y = 1; mixArm(P, 'L', L0, L0, 0);
     if (t < S('whole') - 0.12) { P.yaw = 52; hd = [3, 20, 0]; ex = 'flat'; }
@@ -251,7 +251,7 @@ SHOTS.forEach(([t0, A_, B_], i) => {
   const t1 = i < SHOTS.length - 1 ? SHOTS[i + 1][0] : DUR;
   if (i > 0) CUTS.push(t0);
   camKeys.push({ t: t0, ...A_, stop: true });
-  camKeys.push({ t: t1 - 0.002, ...B_, ease: S_ });
+  camKeys.push({ t: t1 - 1e-5, ...B_, ease: S_ });
 });
 const shotAt = (t) => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x[0]) s = x; return s; };
 const rig = new Rig(camKeys, { hand: [[-3, 0], [DUR + 3, 0]] });
