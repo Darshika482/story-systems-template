@@ -21,9 +21,10 @@ h1{font-size:clamp(36px,6vw,52px);font-weight:800}
 .lede{color:var(--pale);max-width:60ch;margin:14px 0 0}
 .when{display:grid;gap:10px}
 .slot{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:14px;padding:14px 18px}
-.slot b{font:800 30px/1 Poppins,sans-serif;color:var(--yel);white-space:nowrap}
+.slot b{flex:none;font:800 30px/1 Poppins,sans-serif;color:var(--yel);white-space:nowrap}
 .slot span{color:var(--pale);font-size:15px}
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:clamp(24px,3vw,36px)}
+.grp{font-size:22px;font-weight:600;margin-top:clamp(26px,3vw,38px)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:14px}
 .file{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:6px 18px 6px 6px;padding:16px 18px 18px;position:relative}
 .file:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .file .n{font:800 44px/1 Poppins,sans-serif}
@@ -68,14 +69,17 @@ footer{color:var(--pale);font-size:14px}
     <div class="top">
       <div>
         <h1>Beat Holmes casebook</h1>
-        <p class="lede">Every case in the series in one place: the answer, why it's right, the red herrings, the pinned comment, and the captions for Instagram and YouTube Shorts. Each text has a Copy button. A new case is added here when it's written.</p>
+        <p class="lede">Every case from both series in one place: the answer, why it's right, the traps, the pinned comments, and the captions for Instagram and YouTube Shorts. Each text has a Copy button. A new case is added here when it's written.</p>
       </div>
       <div class="when" aria-label="Posting times, India Standard Time">
-        <div class="slot"><b>6:00 PM</b><span>YouTube Shorts, IST</span></div>
-        <div class="slot"><b>7:30 PM</b><span>Instagram Reels, same day, IST</span></div>
+        <div class="slot"><b>10:30 PM</b><span>YouTube Shorts, IST (noon New York, 5 PM London)</span></div>
+        <div class="slot"><b>11:30 PM</b><span>Instagram Reels, IST, same day</span></div>
       </div>
     </div>
-    <nav class="board" id="board" aria-label="Cases"></nav>
+    <h2 class="grp">The Only Witness</h2>
+    <nav class="board" id="board7" aria-label="The Only Witness, cases"></nav>
+    <h2 class="grp">Beat Holmes</h2>
+    <nav class="board" id="board" aria-label="Beat Holmes, cases"></nav>
   </div>
 </header>
 
@@ -85,9 +89,9 @@ footer{color:var(--pale);font-size:14px}
   <div class="wrap">
     <h2 style="font-size:28px;margin-bottom:14px">Posting checklist, every case</h2>
     <ol class="steps">
-      <li><b>Upload the Short</b>At 6:00 PM IST, with the title, description and tags below.</li>
-      <li><b>Pin the answer</b>Post the pinned comment straight away and pin it.</li>
-      <li><b>Post the Reel</b>At 7:30 PM IST, with the Instagram caption.</li>
+      <li><b>Upload the Short</b>At 10:30 PM IST, with the title, description and tags above. An hour earlier when the US and UK are on summer time.</li>
+      <li><b>Pin a comment</b>The Only Witness: the hint first, the answer a day later. Beat Holmes: the answer straight away.</li>
+      <li><b>Post the Reel</b>At 11:30 PM IST, with the Instagram caption.</li>
       <li><b>Pin it there too</b>Same pinned comment on Instagram. Don't reply with the answer before people guess.</li>
     </ol>
   </div>
@@ -97,7 +101,7 @@ footer{color:var(--pale);font-size:14px}
 
 <script>
 {
-const TAGS_IG = '#beatholmes #sherlockholmes #whodunit #mysterypuzzle #detective #riddle #brainteaser #canyousolveit #puzzlereels #mysteryreels #logicpuzzle #3danimation #animatedshorts #reelsindia #trendingreels';
+const TAGS_IG = '#beatholmes #sherlockholmes #whodunit #mysterypuzzle #detective #riddle #brainteaser #canyousolveit #puzzlereels #mysteryreels #logicpuzzle #3danimation #animatedshorts';
 const TAGS_YT = 'beat holmes, sherlock holmes, whodunit, mystery puzzle, detective riddle, can you solve it, brain teaser, logic puzzle, murder mystery short, 3d animation, animated shorts, puzzle shorts';
 
 const CASES = [
@@ -229,6 +233,221 @@ const CASES = [
 }
 ];
 
+// The Only Witness: every case is a murder with exactly one witness, who is no help at all
+const WITNESS = [
+ {
+  "id": "witness-1",
+  "n": "1",
+  "title": "You",
+  "status": [
+   "done",
+   "Ready to post"
+  ],
+  "meta": "Lord Pym's staircase · a storm · a glass of champagne",
+  "who": "Number 3",
+  "whoRole": "The Colonel, in the red coat",
+  "clue": "He vanishes from the stairs while the hand is at the glass.",
+  "why": [
+   [
+    "The rule",
+    "Six guests stand on the stairs behind Lord Pym."
+   ],
+   [
+    "The break",
+    "The lights go out twice. Before the first time there are six guests. While the hand is at the glass there are five, and the gap is top right. He is back before the toast."
+   ],
+   [
+    "Second clue",
+    "In the line-up, number 3 is sweating, out of breath, and the last to put his hands up."
+   ],
+   [
+    "The glove",
+    "Trap: all six wear white gloves, so the hand proves nothing."
+   ],
+   [
+    "The butler",
+    "Red herring: he never leaves the stairs. He turns up in every case and he has never done it."
+   ],
+   [
+    "Number 6",
+    "Red herring: he is nearest the glass and he is nervous, but he is there the whole time."
+   ]
+  ],
+  "hint": "Stop looking at the hand. Count the guests.",
+  "pinned": "Answer: 3. The lights go out twice. Before the first time there are six guests on the stairs. While the hand is at the glass there are five. He is back before the toast, and out of breath for the rest of the evening.",
+  "ig": "You watched a man die and you were looking at his glass.\n\nSix guests. Twelve white gloves. One of them poisoned Lord Pym in front of everybody, and the only witness is you.\n\nHolmes will not tell you who did it. He will only tell you where not to look.\n\nThe first time, you miss it. The second time, you cannot believe you missed it.\n\n1, 2, 3, 4, 5 or 6. Put the number in the comments.\n\n#sherlockholmes #whodunnit #murdermystery #riddle #detective #mystery #puzzle #brainteaser #observationtest #canyousolveit #solvethecase #3danimation #animatedshorts #britishhumour #cluedo",
+  "ytTitle": "You just watched a murder. Who did it? #shorts",
+  "ytDesc": "Lord Pym raises a toast in front of six guests. A white glove poisons his glass. All six guests are wearing white gloves.\nThe only witness is you. Watch it once for the murder and once for the killer, then say the number.\nThe Only Witness, case 1, with Sherlock Holmes. Nobody in it tells you who did it.\n#shorts #sherlockholmes #whodunnit #murdermystery #riddle",
+  "ytTags": "sherlock holmes, murder mystery, whodunnit, whodunit, who is the killer, detective riddle, solve the crime, observation test, change blindness, spot the killer, can you solve it, brain teaser, crime puzzle, mystery animation, 3d animation, animated short"
+ },
+ {
+  "id": "witness-2",
+  "n": "2",
+  "title": "The Liar",
+  "status": [
+   "script",
+   "Script written"
+  ],
+  "meta": "A sofa · two feet · the largest cake in England",
+  "who": "Numbers 2 and 5",
+  "whoRole": "Together",
+  "clue": "Fibb lies about everything, including his first line: there was only one killer.",
+  "why": [
+   [
+    "The rule",
+    "Fibb the footman lies every time he opens his mouth. He denies the cake with his mouth full of it."
+   ],
+   [
+    "First answer",
+    "Believe him and it is number 4: a woman, no hat, no moustache."
+   ],
+   [
+    "Second answer",
+    "Turn it round and two men fit, with a hat and a moustache. That is 2 or 5."
+   ],
+   [
+    "The break",
+    "\"There was only one killer\" is a lie as well. In the first shot, behind him, 2 and 5 are shaking hands."
+   ]
+  ]
+ },
+ {
+  "id": "witness-3",
+  "n": "3",
+  "title": "The Mime",
+  "status": [
+   "script",
+   "Script written"
+  ],
+  "meta": "A locked dressing room · a strongman · a tin of red paint",
+  "who": "The mime",
+  "whoRole": "The witness himself",
+  "clue": "He acts out what happened inside a locked room with no window.",
+  "why": [
+   [
+    "The rule",
+    "The door was locked on the inside and there is no window. Nobody outside could have seen it."
+   ],
+   [
+    "The break",
+    "He knows every detail, so he was in the room. In the first shot he waves hello, and one glove is red with paint."
+   ],
+   [
+    "The clown",
+    "Red herring: the mime points at him, and so does everything he acts out."
+   ]
+  ]
+ },
+ {
+  "id": "witness-4",
+  "n": "4",
+  "title": "The Drawing",
+  "status": [
+   "script",
+   "Script written"
+  ],
+  "meta": "A banister · a crayon · a witness who is five",
+  "who": "Number 5",
+  "whoRole": "The lady with the enormous black hair",
+  "clue": "The drawing is upside down.",
+  "why": [
+   [
+    "The rule",
+    "Molly drew the person she saw run past: bald, with a huge black beard."
+   ],
+   [
+    "The break",
+    "She was hanging upside down from the banister. Turn the drawing over and it is a smiling face with huge black hair and no beard."
+   ],
+   [
+    "Number 2",
+    "Red herring: bald, black beard, sweating. He is exactly the drawing, the wrong way up."
+   ]
+  ]
+ },
+ {
+  "id": "witness-5",
+  "n": "5",
+  "title": "The Puppet",
+  "status": [
+   "script",
+   "Script written"
+  ],
+  "meta": "A small stage · five suspects · a glass of water",
+  "who": "Number 4",
+  "whoRole": "The one whose lips move",
+  "clue": "The puppet talks while his owner is drinking.",
+  "why": [
+   [
+    "The rule",
+    "A puppet says what somebody else is saying."
+   ],
+   [
+    "The break",
+    "His owner is drinking a glass of water, so somebody in the line-up is throwing the voice. In the first shot, the lips of number 4 move with every word."
+   ],
+   [
+    "The butler",
+    "Red herring: the puppet accuses him, which is what the killer wanted."
+   ]
+  ]
+ },
+ {
+  "id": "witness-6",
+  "n": "6",
+  "title": "The Blind Man",
+  "status": [
+   "script",
+   "Script written"
+  ],
+  "meta": "Five pairs of feet · one squeak",
+  "who": "Number 3",
+  "whoRole": "The one in tartan socks",
+  "clue": "He has no shoes on, because Watson is wearing them.",
+  "why": [
+   [
+    "The rule",
+    "The witness heard one shoe squeak. Nobody in the line-up squeaks."
+   ],
+   [
+    "The break",
+    "Watson does. His own shoes were wet, so he took a dry pair from the hall. They belong to the only person who came in without any."
+   ],
+   [
+    "Watson",
+    "Trap: the witness points at him, and he is right about the shoes."
+   ]
+  ]
+ },
+ {
+  "id": "witness-7",
+  "n": "7",
+  "title": "The Dead Man",
+  "status": [
+   "script",
+   "Script written"
+  ],
+  "meta": "An easel · a tall mirror · twins",
+  "who": "Number 5",
+  "whoRole": "The other twin",
+  "clue": "A man paints himself in a mirror, and a mirror swaps left and right.",
+  "why": [
+   [
+    "The rule",
+    "The painter was halfway through painting himself when the killer stepped in behind him, so the killer is in the picture."
+   ],
+   [
+    "The break",
+    "He was looking in a mirror, so the eyepatch in the painting is on the wrong side. The killer wears it on the other eye."
+   ],
+   [
+    "Number 2",
+    "Red herring: he matches the painting perfectly, which is why it is not him."
+   ]
+  ]
+ }
+];
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TEXTS = {};
 const box = (c, key, label, text, note, wide) => {
@@ -236,25 +455,27 @@ const box = (c, key, label, text, note, wide) => {
   return `<div class="box${wide ? ' wide' : ''}"><div class="bh"><div><h3>${esc(label)}</h3>${note ? `<div class="note">${esc(note)}</div>` : ''}</div><button type="button" id="copy-${k}" data-k="${k}">Copy</button></div><pre>${esc(text)}</pre></div>`;
 };
 
-document.getElementById('board').innerHTML = CASES.map(c =>
+const board = (id, list) => document.getElementById(id).innerHTML = list.map(c =>
   `<a class="file" href="#${c.id}"><span class="st ${c.status[0]}">${esc(c.status[1])}</span><div class="n">${c.n}</div><div class="t">${esc(c.title)}</div><div class="who">Answer: <mark>${esc(c.who)}</mark></div></a>`).join('');
+board('board7', WITNESS); board('board', CASES);
 
-document.getElementById('cases').innerHTML = CASES.map(c => `
+const S7 = new Set(WITNESS);
+document.getElementById('cases').innerHTML = [...WITNESS, ...CASES].map(c => `
 <section class="band case" id="${c.id}"><div class="wrap">
-  <div class="head"><h2>Case ${c.n}: ${esc(c.title)}</h2><span class="meta">${esc(c.meta)}</span></div>
+  <div class="head"><h2>${S7.has(c) ? 'The Only Witness, case' : 'Beat Holmes, case'} ${Number(c.n)}: ${esc(c.title)}</h2><span class="meta">${esc(c.meta)}</span></div>
   <div class="answer">
     <div class="big"><small>The answer</small><strong>${esc(c.who)}</strong><p>${esc(c.whoRole)}. ${esc(c.clue)}</p></div>
     <div class="why"><h3>Why it's right</h3><ul>${c.why.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul></div>
   </div>
-  <div class="grid">
-    ${box(c, 'pinned', 'Pinned comment', c.pinned, 'Post and pin on both platforms right after uploading', true)}
-    ${box(c, 'ig', 'Instagram caption', c.ig, '7:30 PM IST')}
+  ${!c.ig ? '' : `<div class="grid">
+    ${c.hint ? box(c, 'hint', 'Pinned comment, day one', c.hint, 'The hint. Pin it right after uploading') + box(c, 'pinned', 'Pinned comment, a day later', c.pinned, 'The answer. Swap it in for the hint') : box(c, 'pinned', 'Pinned comment', c.pinned, 'Post and pin on both platforms right after uploading', true)}
+    ${box(c, 'ig', 'Instagram caption', c.ig, '11:30 PM IST')}
     <div style="display:grid;gap:14px">
-      ${box(c, 'ytt', 'YouTube Shorts title', c.ytTitle, '6:00 PM IST')}
+      ${box(c, 'ytt', 'YouTube Shorts title', c.ytTitle, '10:30 PM IST')}
       ${box(c, 'ytd', 'YouTube description', c.ytDesc)}
       ${box(c, 'ytg', 'YouTube tags', c.ytTags)}
     </div>
-  </div>
+  </div>`}
 </div></section>`).join('');
 
 document.addEventListener('click', async e => {

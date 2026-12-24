@@ -1,0 +1,158 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.35,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 0.98,
+   "gain": 1.1
+  },
+  "pym": {
+   "voice": "bm_george",
+   "speed": 1.0,
+   "gain": 1.05
+  }
+ },
+ "chunks": [
+  [
+   "will",
+   "One of you is not in my will.",
+   0.75,
+   null,
+   "pym"
+  ],
+  [
+   "cheers",
+   "Cheers!",
+   2.45,
+   null,
+   "pym"
+  ],
+  [
+   "nobody",
+   "Nobody saw a thing, Holmes.",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "one",
+   "One person did.",
+   1.05,
+   null,
+   "holmes"
+  ],
+  [
+   "you",
+   "You.",
+   0.75,
+   null,
+   "holmes"
+  ],
+  [
+   "who",
+   "Who are you talking to?",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "witness",
+   "The witness.",
+   0.85,
+   null,
+   "holmes"
+  ],
+  [
+   "lord",
+   "Good Lord. How long have they been there?",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "whole",
+   "The whole time.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "watched",
+   "They watched it happen.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "hand",
+   "Then they saw the hand!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "glove",
+   "A white glove.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "please",
+   "Hands, please.",
+   0.95,
+   null,
+   "holmes"
+  ],
+  [
+   "oh",
+   "Oh.",
+   1.5,
+   null,
+   "watson"
+  ],
+  [
+   "butler",
+   "They think it was the butler.",
+   0.35,
+   null,
+   "watson"
+  ],
+  [
+   "always",
+   "They always do.",
+   0.55,
+   null,
+   "holmes"
+  ],
+  [
+   "looked",
+   "You looked at the hand.",
+   0.55,
+   null,
+   "holmes"
+  ],
+  [
+   "this",
+   "This time,",
+   0.28,
+   "This time,",
+   "holmes"
+  ],
+  [
+   "dont",
+   "don't.",
+   0.75,
+   "don't.",
+   "holmes"
+  ]
+ ]
+}
