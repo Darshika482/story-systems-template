@@ -1,0 +1,173 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.3,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "fibb": {
+   "voice": "bm_daniel",
+   "speed": 0.94,
+   "drop": 1.12,
+   "gain": 1.05
+  }
+ },
+ "chunks": [
+  [
+   "one",
+   "There was only one killer, sir.",
+   0.4,
+   null,
+   "fibb"
+  ],
+  [
+   "saw",
+   "So you saw the murder!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "nosir",
+   "No, sir.",
+   0.45,
+   null,
+   "fibb"
+  ],
+  [
+   "yes",
+   "That means yes, Watson.",
+   0.22,
+   null,
+   "holmes"
+  ],
+  [
+   "lies",
+   "Fibb lies about everything.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "donot",
+   "I do not.",
+   0.5,
+   null,
+   "fibb"
+  ],
+  [
+   "cake",
+   "Is that a cake?",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "nocake",
+   "No, sir.",
+   0.45,
+   null,
+   "fibb"
+  ],
+  [
+   "bday",
+   "That is the dead man's birthday cake!",
+   0.35,
+   null,
+   "watson"
+  ],
+  [
+   "could",
+   "He said I could.",
+   0.85,
+   null,
+   "fibb"
+  ],
+  [
+   "perfect",
+   "The perfect witness.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "believe",
+   "Just believe the opposite.",
+   0.8,
+   null,
+   "holmes"
+  ],
+  [
+   "man",
+   "The killer. Man or woman?",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "woman",
+   "A woman, sir.",
+   0.95,
+   null,
+   "fibb"
+  ],
+  [
+   "anyhat",
+   "Any hat?",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "nohat",
+   "No hat.",
+   0.95,
+   null,
+   "fibb"
+  ],
+  [
+   "tache",
+   "Moustache?",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "whisker",
+   "Not a whisker.",
+   1.5,
+   null,
+   "fibb"
+  ],
+  [
+   "two",
+   "That leaves two, Holmes! Which one is it?",
+   0.55,
+   null,
+   "watson"
+  ],
+  [
+   "listen",
+   "You were not listening.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "begin",
+   "Fibb. From the beginning.",
+   1.6,
+   null,
+   "holmes"
+  ]
+ ]
+}
