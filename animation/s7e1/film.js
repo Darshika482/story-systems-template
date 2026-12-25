@@ -2,32 +2,31 @@
 // The game: count the guests. While the white glove is in the picture there are only five people on the stairs. Nobody sees it the first
 // time, because everybody watches the glass; then Holmes winds the murder back, plays it again slower, and Watson counts out loud.
 // The hand is number 3's own arm: he really is standing there, just outside the picture. The film ends on the frame it starts with.
-import { boot, THREE, toon, clamp, lerp, ez, ease, spring, shake, add3, sub3, lerp3, nrm, bump, D2R, wpos, headOf, toLocal, yawTo, gaze, look, nudge, arm, pointAt, acting, bare, gloves, tint, EASY, PAPER, mixHand, GRIP, POINTY, drawTape } from '../witness/engine.js';
-import { buildHall, tread, buildPedestal, PED, buildGoblet, buildBottle, buildDrops, buildPuff, dressPym, dressButler, dressColonel, dressLady, ladyHat, pearls, goatee, bowTie, topKnot, buildSweat } from './lib/hall.js';
+import { boot, THREE, toon, clamp, lerp, ez, ease, spring, shake, add3, sub3, lerp3, nrm, bump, D2R, wpos, headOf, toLocal, yawTo, gaze, look, nudge, arm, pointAt, acting, bare, gloves, tint, EASY, PAPER, mixHand, GRIP, POINTY, SOFT, drawTape } from '../witness/engine.js';
+import { buildHall, tread, buildPedestal, PED, buildGoblet, buildBottle, buildDrops, dressPym, dressColonel, dressLady, ladyHat, pearls, goatee, topKnot } from './lib/hall.js';
 
-const K = await boot({ preset: { top: '#20283a', hor: '#39445a', sun: '#ffe8cc', sunI: 0.8, hemiS: '#ffe8cc', hemiG: '#5a5468', hemiI: 1.0, fog: '#1a2134', fogN: 16, fogF: 70 } });
+const K = await boot();
 const { T, TE, WD, DUR, scene } = K;
 
 // ------------------------------------------------------------------ the hall, the glass, the people
 const hall = buildHall(scene), PEDX = [0.455, 0, 0.02]; buildPedestal(scene, PEDX);
-const BOT = buildBottle(scene), DROPS = buildDrops(scene), PUFF = buildPuff(scene), PUFF2 = buildPuff(scene);
+const BOT = buildBottle(scene), DROPS = buildDrops(scene);
 const HO = K.holmes(), WA = K.watson();
-const PY = K.person({ name: 'pym', h: 1.0, belly: 1.4, skin: '#f0b292', hair: '#f4f0e6', hairStyle: 'bald', style: 'suit', top: '#2d4fa6', pants: '#20264a', tie: '#f0ece0', browColor: '#c4bcaa' }); dressPym(PY); bare(PY, '#f0b292');
-PY.root.traverse((o) => { if (o.isMesh && o.material.color && o.material.color.getHexString() === 'f0b292' && !PY.skinMats.includes(o.material)) PY.skinMats.push(o.material); });
+const PY = K.person({ name: 'pym', h: 1.0, belly: 1.16, skin: '#e2a88a', hair: '#cfcabd', hairStyle: 'bald', style: 'suit', top: '#1a2036', pants: '#12141f', suit: { cut: 'dinner', lapel: '#0f1220' }, browColor: '#a39c8c', years: { age: 1.2, lines: true } }); dressPym(PY); bare(PY, '#e2a88a', 1.16);
+PY.root.traverse((o) => { if (o.isMesh && o.material.color && o.material.color.getHexString() === 'e2a88a' && !PY.skinMats.includes(o.material)) PY.skinMats.push(o.material); });
 const CUP = buildGoblet(PY.root);
 const G = [
-  { name: 'butler', h: 1.065, belly: 0.88, skin: '#ecc8ae', hair: '#8f8a84', hairStyle: 'bald', style: 'shirt', top: '#191920', pants: '#191920', browColor: '#77716a' },
-  { name: 'widow', h: 0.98, skin: '#f4d2ba', hair: '#4a2a22', hairStyle: 'bun', top: '#7d3bb0', lipstick: true, browColor: '#4a2a22' },
-  { name: 'colonel', h: 1.04, belly: 1.42, skin: '#eda184', hair: '#f4f1ea', hairStyle: 'bald', style: 'shirt', top: '#d61f2c', pants: '#1b2040', browColor: '#eda184' },
-  { name: 'doctor', h: 1.0, belly: 0.98, skin: '#e2ae8a', hair: '#4a3222', hairStyle: 'short', style: 'suit', top: '#c8a56c', pants: '#a5875a', tie: '#2a6a5a', glasses: true, browColor: '#4a3222' },
-  { name: 'aunt', h: 0.95, skin: '#f6d6c0', hair: '#c04a28', hairStyle: 'bun', top: '#1c9fae', lipstick: true, browColor: '#8a3a20' },
-  { name: 'nephew', h: 1.02, belly: 0.92, skin: '#f0c4a2', hair: '#f2d070', hairStyle: 'curly', style: 'suit', top: '#e2a028', pants: '#7a3a5a', tie: '#7a3a5a', browColor: '#b8903a' },
+  { name: 'butler', h: 1.065, belly: 0.88, skin: '#dcb498', hair: '#77736c', hairStyle: 'bald', style: 'suit', suit: { cut: 'tails', square: false }, top: '#15151b', pants: '#15151b', browColor: '#66615a', years: { age: 1.25, lines: true } },
+  { name: 'widow', h: 0.98, skin: '#eccab2', hair: '#231614', hairStyle: 'bun', top: '#1d1520', lipstick: true, browColor: '#231614', years: { age: 0.8 } },
+  { name: 'colonel', h: 1.04, belly: 1.18, skin: '#d99a7e', hair: '#cfcabd', hairStyle: 'bald', style: 'shirt', top: '#5e1520', pants: '#14161f', browColor: '#d99a7e', years: { age: 1.25, lines: true } },
+  { name: 'doctor', h: 1.0, belly: 0.96, skin: '#d2a282', hair: '#2e211a', hairStyle: 'short', style: 'suit', top: '#363a42', pants: '#24272e', tie: '#16181d', glasses: true, browColor: '#2e211a', years: { age: 1.0, stubble: 0.6 } },
+  { name: 'aunt', h: 0.95, skin: '#ecccb6', hair: '#6e2c1c', hairStyle: 'bun', top: '#16423b', lipstick: true, browColor: '#4e2216', years: { age: 1.0 } },
+  { name: 'nephew', h: 1.02, belly: 0.92, skin: '#e4b896', hair: '#9a7a42', hairStyle: 'short', style: 'suit', suit: { cut: 'dinner', lapel: '#10162a', bow: '#5e1520' }, top: '#223054', pants: '#171d30', browColor: '#6e5630', years: { age: 0.7, stubble: 0.4 } },
 ].map((o) => K.person(o));
-dressButler(G[0]); dressLady(G[1], '#7d3bb0'); ladyHat(G[1], '#5e2a8a', '#f0c450', '#ff9ac8'); pearls(G[1]); dressColonel(G[2]); goatee(G[3], '#4a3222'); dressLady(G[4], '#1c9fae'); pearls(G[4], '#f0c450'); topKnot(G[4], '#c04a28'); bowTie(G[5], '#7a3a5a');
-for (const c of G) gloves(c);
-const LONG = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.058, 0.34, 20), G[2].gloveM); LONG.position.y = 0.17; G[2].parts.armL.wrist.add(LONG);   // the arm in the picture is all glove: the coat stays out of it
-const COAT = []; G[2].parts.armL.shoulder.traverse((o) => { if (o.isMesh && o.material.color?.getHexString() === 'd61f2c') COAT.push(o); });
-const SWEAT = buildSweat(G[2]), SWEAT6 = buildSweat(G[5]);
+dressLady(G[1], '#1d1520'); ladyHat(G[1], '#141016', '#4a1822', '#2a1e2c'); pearls(G[1]); dressColonel(G[2]); goatee(G[3], '#2e211a'); dressLady(G[4], '#16423b'); pearls(G[4], '#c79a4a'); topKnot(G[4], '#6e2c1c');
+for (const c of G) gloves(c, '#ece6da', 1.16);
+const LONG = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.053, 0.34, 20), G[2].gloveM); LONG.position.y = 0.17; G[2].parts.armL.wrist.add(LONG);   // the arm in the picture is all glove: the coat stays out of it
+const COAT = []; G[2].parts.armL.shoulder.traverse((o) => { if (o.isMesh && o.material.color?.getHexString() === '5e1520') COAT.push(o); });
 
 // ------------------------------------------------------------------ when things happen, in the murder's own time
 const FA = T('will') - 0.42, FB = TE('will') + 0.12, GONE = [FA + 0.13, FB + 0.13];                                                        // two flickers, and the three seconds between them
@@ -65,13 +64,13 @@ function poseP(t) {
   const Hc = holdCup(ft, a), g = ez(t, GRAB - 0.1, GRAB + 0.18); P.L = mixA(Lb, Hc, g);
   CUP.set(ez(t, TIP + 0.24, TIP + 0.34) * (1 - 0.86 * ez(t, UNTIP, UNTIP + 0.5)), 0.95 * (1 - ez(t, SIP + 0.1, GULP)));
   if (t > UP - 0.1) ex = 'grand'; hd = lerp3(hd, [-24, 0, 0], bump(t, SIP - 0.1, GULP + 0.16, 0.16)); if (t > SIP && t < GULP + 0.06) ex = 'closed'; if (t > GULP + 0.06) ex = 'jolt';
-  const h = bump(t, HIC, HIC + 0.2, 0.05); P.lift += 0.035 * h; hd = add3(hd, [-9 * h, 0, 0]);
+  const h = bump(t, HIC - 0.1, HIC + 0.3, 0.1); P.chest = [P.chest[0] + 7 * h, P.chest[1], 0]; hd = add3(hd, [8 * h, 0, 0]);                                   // it has reached him
   if (t > FALL) { const u = clamp((t - FALL) / (THUD - FALL)); P.pitch = -85 * u * u - (t > THUD ? 3.5 * Math.exp(-(t - THUD) * 9) * Math.sin((t - THUD) * 26) : 0); P.roll = 4 * u; }
-  tint(PY.skinMats, '#7fe05a', 0.72 * ez(t, GULP + 0.04, HIC + 0.05)); P.head = hd; P.ex = ex; return P;
+  tint(PY.skinMats, '#8a8f98', 0.5 * ez(t, GULP + 0.04, HIC + 0.05)); P.head = hd; P.ex = ex; return P;
 }
 
 // ------------------------------------------------------------------ six guests, twelve white gloves
-const GP = [[-0.95, 9], [0, 9], [0.95, 9], [-0.77, 4], [0, 4], [0.77, 4]], EXA = ['bored', 'neutral', 'boast', 'calm', 'neutral', 'sly'], EXB = ['bored', 'sorry', 'puff', 'sorry', 'sad', 'nervous'], EXL = ['bored', 'calm', 'puff', 'calm', 'hurt', 'nervous'], SIDEWAYS = [34, -30, -34, 32, 30, -34], POINTS = [['L', 1], ['L', 1], ['R', -1], ['L', 1], ['L', 1], ['R', -1]];
+const GP = [[-0.95, 9], [0, 9], [0.95, 9], [-0.77, 4], [0, 4], [0.77, 4]], EXA = ['bored', 'neutral', 'boast', 'calm', 'neutral', 'sly'], EXB = ['bored', 'calm', 'short', 'calm', 'sorry', 'calm'], EXL = ['bored', 'calm', 'short', 'calm', 'sorry', 'sly'], SIDEWAYS = [34, -30, -34, 32, 30, -34], POINTS = [['L', 1], ['L', 1], ['R', -1], ['L', 1], ['L', 1], ['R', -1]];
 const shakeNo = (t) => bump(t, BUT + 0.05, T('glass') + 0.05, 0.12) * 17 * Math.sin((t - BUT) * 11);
 function poseG(i, t) {
   const s = src(t), on = live(t), ln = t >= LINE0 && t < TAIL, [x, st] = GP[i], [y, z] = tread(st), id = K.idle(G[i], t), w0 = on ? 0.35 : 0.7;
@@ -79,23 +78,22 @@ function poseG(i, t) {
   const nod = (a, b, v, r = 0.18) => { hd = lerp3(hd, v, bump(s, a, b, r)); };
   // one of these six is a murderer: a look at the neighbours; and then, all together, straight at you
   if (on) {
-    nod(T('six') - 0.05 + 0.07 * i, MURD + 0.12, [3, SIDEWAYS[i], 0], 0.2); nod(MURD + 0.02, FA + 0.05, [-1, x * 14, 0], 0.13); if (s > T('six') + 0.12 + 0.07 * i && s < MURD + 0.06) ex = i % 2 ? 'puzz' : 'squint'; if (s >= MURD + 0.06 && s < FA + 0.06) ex = ['bored', 'jolt', 'calm', 'jolt', 'jolt', 'guilty'][i];
+    nod(T('six') - 0.05 + 0.07 * i, MURD + 0.12, [3, SIDEWAYS[i], 0], 0.2); nod(MURD + 0.02, FA + 0.05, [-1, x * 14, 0], 0.13); if (s > T('six') + 0.12 + 0.07 * i && s < MURD + 0.06) ex = i % 2 ? 'puzz' : 'squint'; if (s >= MURD + 0.06 && s < FA + 0.06) ex = ['bored', 'squint', 'calm', 'squint', 'puzz', 'sly'][i];
     for (const f of [FA, FB]) nod(f + 0.2 + i * 0.02, f + 0.8 + i * 0.05, [-17, i % 3 === 0 ? 14 : -10, 0]);                              // they look at the lamps. So did you
     if (i === 0) nod(T('will') + 1.1, TE('will') - 0.1, [3, 32, 0]); if (i === 1) nod(T('will') + 0.95, TE('will') - 0.05, [4, -34, 4]); if (i === 3) nod(T('will') + 1.05, TE('will') - 0.05, [3, 34, 0]); if (i === 4) nod(T('will') + 1.15, TE('will'), [2, -32, -4]);
   }
   const big = i === 2, c1 = on ? bump(s, -0.8, 1.9 + 0.03 * i, 0.2) : 0, c2 = on ? bump(s, T('cheers') + 0.12 + 0.03 * i, TE('cheers') + 0.42, 0.14) : 0, cl = Math.max(c1, c2), q = 0.5 + 0.5 * Math.cos((s - 0.02 * i) * 2 * Math.PI * 4.2);
-  const gs = on ? ez(s, THUD + 0.03 + 0.015 * i, THUD + 0.17 + 0.02 * i) : 1 - ez(t, CUT1 + 0.5, CUT1 + 0.9), pt = ln ? ez(t, T('which') - 0.1 + 0.05 * i, T('which') + 0.22 + 0.05 * i) * (1 - ez(t, C0 + 2.05 + 0.04 * i, C0 + 2.4 + 0.04 * i)) : 0;
+  const gs = on ? ez(s, THUD + 0.03 + 0.015 * i, THUD + 0.17 + 0.02 * i) : 1 - ez(t, CUT1 + 0.5, CUT1 + 0.9), pt = ln ? ez(t, T('which') - 0.1 + 0.05 * i, T('which') + 0.22 + 0.05 * i) * (1 - ez(t, C0 + 2.3 + 0.07 * i, C0 + 2.8 + 0.07 * i)) : 0;
   for (const [sd, sg] of [['R', -1], ['L', 1]]) {
     let B = { w: [sg * 0.075, 0.985, big ? 0.31 : 0.235], f: [-sg * 0.8, -0.42, 0.25], p: [-sg * 0.25, -0.1, -1], h: EASY };
-    if (cl > 0) B = mixA(B, { w: [sg * (0.045 + 0.055 * q), 1.14, big ? 0.34 : 0.27], f: [-sg * 0.15, 0.75, 0.65], p: [-sg, 0, 0.05], h: PAPER }, cl);
-    if (gs > 0.02) B = mixA(B, { w: [sg * 0.125, 1.545, big ? 0.2 : 0.17], f: [-sg * 0.96, 0.22, 0.02], p: [0, 0, -1], h: PAPER }, gs);
-    if (pt > 0.01 && POINTS[i][0] === sd) B = mixA(B, arm('side', sd, { w: [sg * 0.52, 1.34, 0.2] }), pt);                                 // it was them
+    if (cl > 0) B = mixA(B, { w: [sg * (0.04 + 0.04 * q), 1.07, big ? 0.36 : 0.29], f: [-sg * 0.2, 0.42, 0.85], p: [-sg, 0, 0.05], h: PAPER }, cl);
+    if (gs > 0.02 && sd === 'R' && i === 1) B = mixA(B, { w: [-0.105, 1.45, 0.19], f: [0.86, 0.45, -0.05], p: [0, 0.1, -1], h: SOFT }, gs); if (gs > 0.02 && sd === 'R' && i === 4) B = mixA(B, { w: [-0.1, 1.3, 0.16], f: [0.86, 0.35, 0.05], p: [0, 0, -1], h: SOFT }, gs); if (gs > 0.02 && sd === 'L' && i === 3) B = mixA(B, { w: [0.1, 1.2, 0.2], f: [-0.95, 0.2, 0.05], p: [0, 0, -1], h: SOFT }, gs);
     P[sd] = B;
   }
-  if (gs > 0.3) ex = 'shocked'; hd = lerp3(hd, [9, 0, 0], gs * (on ? 1 : 1)); if (!on && !ln) hd = add3(hd, [5 * (1 - gs), -x * 14, 0]);
+  if (gs > 0.3) ex = ['bored', 'sorry', 'short', 'squint', 'jolt', 'jolt'][i]; hd = lerp3(hd, [13, -x * 8, 0], gs); if (!on && !ln) hd = add3(hd, [5 * (1 - gs), -x * 14, 0]);
   if (i === 0 && !on && !ln) hd = [2, x * 10 + shakeNo(t), 0];                                                                              // it was not the butler
-  if (ln) { hd = lerp3(hd, [2, POINTS[i][1] * 34, 0], pt); if (pt > 0.5) ex = ['bored', 'sure', 'boast', 'sure', 'jolt', 'jolt'][i]; const f = ez(t, C0 + 2.9, C0 + 3.15); hd = lerp3(hd, [0, x * 14, 0], f); }
-  if (big) { const run = on ? s >= GONE[1] : true; if (run) { const k = on ? 1 : 0.62, w = Math.sin(t * 2 * Math.PI * 2.0); P.chest[0] += 4.2 * k * w; P.lift = 0.011 * k * w; hd = add3(hd, [-3 * k * w, 0, 0]); if (gs < 0.3 && pt < 0.5) ex = 'puff'; } if (away(t)) return theArm(s); }          // stairs
+  if (ln) { hd = lerp3(hd, [2, POINTS[i][1] * 38, 0], pt); if (pt > 0.5) ex = ['bored', 'squint', 'calm', 'squint', 'puzz', 'sly'][i]; const f = ez(t, C0 + 2.7 + 0.07 * i, C0 + 3.3 + 0.07 * i); hd = lerp3(hd, [1, x * 12, 0], f); if (f > 0.5 && ex !== 'short') ex = ['bored', 'calm', 'short', 'squint', 'calm', 'sly'][i]; }
+  if (big) { const run = on ? s >= GONE[1] : true; if (run) { const k = on ? 1 : 0.62, w = Math.sin(t * 2 * Math.PI * 2.0); P.chest[0] += 3.0 * k * w; P.lift = 0.008 * k * w; hd = add3(hd, [-2 * k * w, 0, 0]); if (gs < 0.3 && pt < 0.5) ex = 'short'; } if (away(t)) return theArm(s); }          // stairs
   P.head = hd; P.ex = ex; return P;
 }
 // number 3, where you were not looking: beside the pedestal, one step out of the picture
@@ -119,7 +117,7 @@ const hH = acting({ pos: HP, yaw: 24, L: arm('back', 'L'), R: arm('back', 'R') }
 ]);
 const wH = acting({ pos: WP, yaw: -34, L: arm('hang', 'L'), R: arm('hang', 'R') }, [
   [0, { ex: 'calm' }],
-  [CUT1, { pos: W2, yaw: -30, head: [28, -10, 4], R: arm('mouth', 'R'), ex: 'sorry' }, { cut: true }], [WD('who', 'who') + 0.1, { pos: W2, yaw: -26, head: [2, -34, 0], ex: 'sorry' }],
+  [CUT1, { pos: W2, yaw: -30, head: [28, -10, 4], ex: 'sorry' }, { cut: true }], [WD('who', 'who') + 0.1, { pos: W2, yaw: -26, head: [2, -34, 0], ex: 'sorry' }],
   [T('butler') - 0.13, { yaw: 14, head: [0, -20, 0], R: arm('hang', 'R'), ex: 'eager' }, { cut: true }], [T('butler') + 0.02, { yaw: 12, head: [-3, -4, -5], R: pointAt('R', [-1.0, 1.94, 0.1], 0.42), L: arm('hip', 'L'), ex: 'sure' }, { d: 0.22 }], [T('glass') - 0.12, { yaw: -34, head: [0, -20, 0], ex: 'sorry' }, { cut: true }],
   ...act.W,
 ]);
@@ -131,9 +129,9 @@ function pose(t) {
   // Lord Pym speaks in his own time: in the replay his lips move, and nothing comes out
   const pl = K.venv('pym', s); K.play(PY, t, poseP(s), mute ? { mute: true, open: s > T('will') - 0.05 && s < TE('cheers') + 0.05 && s < SIP ? pl : undefined, still: true } : { still: true });
   G.forEach((c, i) => K.play(c, t, poseG(i, t), { stare: on, still: i === 2 }));
-  const sw = t < TAIL && (on ? s >= GONE[1] : true); SWEAT(t, sw ? 1 : 0); SWEAT6(t + 0.4, on ? 0 : 1); LONG.visible = away(t); COAT.forEach((o) => { o.visible = !LONG.visible; }); BOT.visible = away(t); if (BOT.visible) { BOT.position.set(...GR); BOT.rotation.set(0, 0, TILT * D2R); }
+  LONG.visible = away(t); COAT.forEach((o) => { o.visible = !LONG.visible; }); BOT.visible = away(t); if (BOT.visible) { BOT.position.set(...GR); BOT.rotation.set(0, 0, TILT * D2R); }
   const a = 118 * D2R, m = add3(SPOT, [-0.072 * Math.sin(a), 0.072 * Math.cos(a), 0]); DROPS.forEach((d, i) => { const u = (s - TIP - 0.17 - i * 0.12) / 0.13; d.visible = on && u > 0 && u < 1; if (d.visible) d.position.set(m[0], lerp(m[1], PED + 0.13, u * u), m[2]); });
-  const w = on ? wpos(CUP.g, [0, 0.2, 0]) : [0, 0, 0]; PUFF.at(w, on ? (s - TIP - 0.3) / 1.0 : -1); PUFF2.at(add3(headOf(PY, 0.02), [0.1, 0, 0.14]), on ? (s - HIC) / 0.6 : -1); PUFF2.g.scale.setScalar(0.62);
+  const w = on ? wpos(CUP.g, [0, 0.2, 0]) : [0, 0, 0]; void w;
   const wc = t >= T('butler') - 0.13 && t < T('glass') - 0.12; HO.root.visible = !on && !wc && !(t >= LINE0 && t < CTA0); WA.root.visible = !on && !(t >= LINE0 && t < CTA0) && (t < T('glass') - 0.12 || t >= CTA0) && t < T('sure') - 0.12; for (const c of G) c.root.visible = !(t >= CTA0 && t < T('sure') - 0.12); hall.rainT.offset.y = (t * 0.75) % 1; hall.light(lampAt(t), flashAt(t));
 }
 const at_ = (t, fn) => { pose(t); return fn(); };
@@ -149,8 +147,8 @@ const shots = [
   [REW0, A, A], [REW1, A1, A2], [LINE0, LINE, nudge(LINE, 0.05)], [CTA0, D.cam, nudge(D.cam, 0.05)], [T('sure') - 0.12, HE, nudge(HE, 0.08)], [TAIL, A, A],
 ];
 function light(t, cs, prac) {
-  const f = flashAt(t); prac.put([0, 3.5, -1.3], '#ffd9a0', 1.7, 6, 1.4); for (const s of [-1, 1]) prac.put([s * 1.5, 4.3, -5.5], '#ffcf88', 1.3, 4.5, 1.5); prac.put([0.1, 3.4, 1.3], '#fff0dc', 0.6, 5, 1.4);
-  prac.put([0, 4.3, -5.6], '#a8c4ff', 0.5 + 9 * f, 9, 1.2); if (!live(t)) prac.put([cs.eye[0] - 0.7, 2.2, cs.eye[2] - 0.5], '#ffe8d0', t >= CTA0 ? 0.95 : 0.5, 3.8, 1.4); if (t > YOU && t < T('again')) prac.put([0.5, 2.2, 2.0], '#bcd0ff', 2.4 * f, 4, 1.2);
+  const f = flashAt(t), far = live(t) || (t >= LINE0 && t < CTA0); prac.put([-1.9, 3.7, -0.6], '#ffc27a', far ? 2.1 : 1.1, 7, 1.5); for (const s of [-1, 1]) prac.put([s * 1.6, 4.3, -5.5], '#ffb868', 0.75, 3.6, 1.6);
+  if (far) prac.put([-1.15, 2.5, 1.5], '#ffd6a0', 1.15, 3.6, 1.5); prac.put([0, 4.3, -5.6], '#9dbcff', 0.7 + 9 * f, 9, 1.2); if (!live(t)) prac.put([cs.eye[0] - 1.35, 2.35, cs.eye[2] - 0.9], '#ffd9a8', t >= CTA0 ? 1.0 : 0.8, 3.8, 1.5); if (t > YOU && t < T('again')) prac.put([0.5, 2.2, 2.0], '#bcd0ff', 2.0 * f, 4, 1.2);
 }
 
 // ------------------------------------------------------------------ the count: a tick on everybody Watson can see
@@ -158,8 +156,8 @@ const FIVE = [0, 1, 3, 4, 5], TICKS = ['one', 'two', 'three', 'four', 'five'].ma
 function overlay(t, X) {
   const { g, S, W, H, toScreen, shadow, noShadow } = X; if (rew(t)) drawTape(X, t, bump(t, REW0, REW1, 0.12), 'AGAIN', -1);
   if (t >= REW1 && t < FB2 + 0.08) FIVE.forEach((i, n) => {
-    const k = Math.min(spring(t, TICKS[n], { freq: 3.4, damp: 0.5 }), 1.15); if (k < 0.02) return; const [x, y] = toScreen(wpos(G[i].parts.chest, [0, 0.27, 0.2])); g.save(); g.translate(x, y); g.scale(k, k); shadow(16, 6, 0.5); g.fillStyle = '#2fb457'; g.beginPath(); g.arc(0, 0, 38 * S, 0, 7); g.fill(); noShadow(); g.lineWidth = 6 * S; g.strokeStyle = '#ffffff'; g.stroke();
-    g.lineWidth = 10 * S; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-16 * S, 1 * S); g.lineTo(-4 * S, 13 * S); g.lineTo(17 * S, -13 * S); g.stroke(); g.restore();
+    const k = X.fadeIn(t, TICKS[n] - 0.02, 0.2); if (k < 0.02) return; const [x, y] = toScreen(wpos(G[i].parts.chest, [0, 0.27, 0.2])); g.save(); g.globalAlpha = k; g.translate(x, y); shadow(16, 4, 0.7); g.fillStyle = 'rgba(9,11,17,0.9)'; g.beginPath(); g.arc(0, 0, 36 * S, 0, 7); g.fill(); noShadow(); g.lineWidth = 3.5 * S; g.strokeStyle = X.GOLD; g.beginPath(); g.arc(0, 0, 33 * S, 0, 7); g.stroke();
+    g.lineWidth = 7 * S; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-14 * S, 1 * S); g.lineTo(-4 * S, 11 * S); g.lineTo(15 * S, -11 * S); g.stroke(); g.restore();
   });
 }
 
@@ -167,12 +165,12 @@ await K.finish({
   pose, shots, light, overlay, tail: TAIL, movers: [CUP.g, BOT], jumps: [...AWAY.flat(), REW0, REW1],
   jolt: (t) => { const s = src(t); if (!live(t) || rew(t) || t >= REW1) return null; return s > THUD && s < THUD + 0.3 ? [0, 0.012 * shake(s, THUD, { dur: 0.3, freq: 9 }), 0] : null; },
   grade: (t, G0) => { const L = lampAt(t), f = flashAt(t), r = rew(t), sl = t >= REW1 && t < LINE0 ? 1 : 0; return { expo: G0.expo * (0.01 + 0.99 * L) * (1 + 0.5 * f * L), gain: lerp3(G0.gain, [0.94, 1.0, 1.12], Math.min(1, f + 0.6 * r + 0.25 * sl)), sat: G0.sat * (1 - 0.35 * r - 0.12 * sl) }; },
-  rim: [[0.15, 0.6, -0.75], '#a9c4ff', (t) => 0.5 + 0.9 * flashAt(t)],
+  rim: [[0.5, 0.5, -0.75], '#9dbcff', (t) => 0.85 + 0.9 * flashAt(t)],
   noFace: (c, t) => c === PY && (t < CUT1 || t >= TAIL ? src(t) > THUD : !live(t)), hot: /^(closely|murderer|will|cheers|who|butler|glass|you|again|guests|five|six|stairs|which|number|sherlock|watson|heard|sure)$/, proper: { lord: 'Lord' },
-  spk: { pym: ['LORD PYM', '#a4c6ff', 'rgba(10,20,50,0.9)', '#061028'] },
-  hooks: [[-1, FA - 0.05, ['One of these 6', 'is a killer.'], '#ff5a4a', 'killer.', 0.075, 84], [REW1 + 0.05, LINE0 - 0.02, ['Count the guests.'], '#ffd23f', 'Count', 0.085, 84], [LINE0 + 0.1, CTA0 - 0.02, ['Who left the stairs?'], '#ffd23f', 'Who', 0.075, 84]],
+  spk: { pym: ['LORD PYM', '#9fb4d8'] },
+  hooks: [[-1, FA - 0.05, ['One of these 6', 'is a killer.'], '#e2493c', 'killer.', 0.075, 92], [REW1 + 0.05, LINE0 - 0.02, ['Count the guests.'], '#e6b65c', 'Count', 0.085, 92], [LINE0 + 0.1, CTA0 - 0.02, ['Who left the stairs?'], '#e6b65c', 'Who', 0.075, 92]],
   suspects: G.map((c, i) => ({ c, n: i + 1, name: ['BUTLER', 'WIDOW', 'COLONEL', 'DOCTOR', 'AUNT', 'NEPHEW'][i], at: [0, [0.36, 0.36, 0.43][i] ?? 0.27, i === 2 ? 0.24 : 0.18] })), numbers: [[LINE0, CTA0, { delay: 0.12, step: 0.1, r: 44 }]], count: [C0, C1],
   comment: { a: T('comment') - 0.05, b: T('sure') - 0.14, text: 'It was number', roll: ['1', '2', '3', '4', '5', '6'] }, signs: { right: [HO, WD('right', 'sherlock') - 0.12], wrong: [WA, WD('wrong', 'watson') - 0.12], b: T('sure') - 0.14, y: 0.27 },
-  thumb: { t: TIP + 0.42, cam: look([0.1, 1.6, 2.86], [0.1, 1.83, 0], 47, 0.03, FAR), words: [['COUNT THEM.', 0.158, 138, '#ffd23e'], ['WHO DID IT?', 0.842, 142, '#ffffff']] },
+  thumb: { t: TIP + 0.42, cam: look([0.1, 1.6, 2.86], [0.1, 1.83, 0], 47, 0.03, FAR), words: [['Count them.', 0.15, 158, '#e6b65c'], ['Who did it?', 0.85, 158, '#f4ecdc']] },
   cues: { FA, FB, GONE, HIN, TIP, UNTIP, HOUT, GRAB, UP, SIP, GULP, HIC, FALL, THUD, CUT1, BUT, YOU, REW0, REW1, FA2, FB2, SLOW, LINE0, CTA0, TAIL, MURD, TICKS, POINTS: T('which') - 0.1 },
 });

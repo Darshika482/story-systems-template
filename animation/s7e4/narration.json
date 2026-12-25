@@ -14,11 +14,10 @@
    "speed": 1.0,
    "gain": 1.1
   },
-  "molly": {
-   "voice": "bf_lily",
-   "speed": 0.86,
-   "drop": 1.24,
-   "gain": 1.05
+  "kit": {
+   "voice": "bf_emma",
+   "speed": 1.0,
+   "gain": 1.08
   },
   "beard": {
    "voice": "am_onyx",
@@ -29,35 +28,35 @@
  "chunks": [
   [
    "drew",
-   "I drew the killer!",
-   0.9,
+   "I drew the killer.",
+   0.7,
    null,
-   "molly"
+   "kit"
   ],
   [
    "bald",
-   "Bald! Big black beard!",
-   0.45,
+   "Bald. Big black beard.",
+   0.4,
    null,
    "watson"
   ],
   [
    "numtwo",
    "Number two!",
-   0.6,
+   0.5,
    null,
    "watson"
   ],
   [
    "barber",
-   "I was at the barber!",
-   0.6,
+   "I was at the barber.",
+   0.8,
    null,
    "beard"
   ],
   [
    "isthat",
-   "Molly. Is that him?",
+   "Is that him?",
    0.4,
    null,
    "holmes"
@@ -65,23 +64,23 @@
   [
    "nope",
    "No.",
-   0.4,
+   0.35,
    null,
-   "molly"
+   "kit"
   ],
   [
    "exactly",
    "It is exactly him!",
-   0.5,
+   0.45,
    null,
    "watson"
   ],
   [
    "holding",
    "You are holding it wrong.",
-   1.0,
+   0.9,
    null,
-   "molly"
+   "kit"
   ],
   [
    "nothing",
@@ -121,21 +120,21 @@
   [
    "wrong",
    "Get it wrong, you're a Watson.",
-   0.35,
+   0.4,
    null,
    "holmes"
   ],
   [
    "still",
    "I still see a beard.",
-   0.6,
+   0.5,
    null,
    "watson"
   ],
   [
    "upthere",
-   "Molly. What were you doing up there?",
-   0.6,
+   "And what were you doing up there?",
+   0.7,
    null,
    "holmes"
   ]

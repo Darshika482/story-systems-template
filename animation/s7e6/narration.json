@@ -43,8 +43,8 @@
    "finch"
   ],
   [
-   "squeaked",
-   "One of his shoes squeaked.",
+   "creaked",
+   "The killer's shoes creaked.",
    0.45,
    null,
    "finch"
@@ -58,14 +58,14 @@
   ],
   [
    "nothing",
-   "Nothing! Not one squeak!",
+   "Nothing. Not one creak.",
    2.2,
    null,
    "watson"
   ],
   [
    "thats",
-   "That's him!",
+   "That's him.",
    0.8,
    null,
    "finch"

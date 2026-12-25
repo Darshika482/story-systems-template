@@ -16,8 +16,8 @@
   },
   "puppet": {
    "voice": "am_puck",
-   "speed": 0.92,
-   "drop": 1.26,
+   "speed": 0.9,
+   "drop": 1.13,
    "fx": "puppet",
    "gain": 1.05
   }
@@ -25,29 +25,29 @@
  "chunks": [
   [
    "know",
-   "I know who did it!",
-   0.25,
+   "I know who did it.",
+   0.3,
    null,
    "puppet"
   ],
   [
    "butler",
-   "It was the butler!",
+   "It was the butler.",
    0.5,
    null,
    "puppet"
   ],
   [
    "finally",
-   "Finally. A clear statement!",
+   "Finally. A clear statement.",
    0.35,
    null,
    "watson"
   ],
   [
    "ispup",
-   "Watson, that is a puppet.",
-   0.4,
+   "Watson. That is a puppet.",
+   0.45,
    null,
    "holmes"
   ],
@@ -74,8 +74,8 @@
   ],
   [
    "again",
-   "It was the butler!",
-   0.9,
+   "It was the butler.",
+   0.8,
    null,
    "puppet"
   ],
@@ -102,14 +102,14 @@
   ],
   [
    "wood",
-   "Not me! I am made of wood!",
-   0.4,
+   "Not me. I am made of wood.",
+   0.45,
    null,
    "puppet"
   ],
   [
    "look",
-   "Look at the butler! He has a guilty face!",
+   "Look at the butler. He has a guilty face.",
    0.8,
    null,
    "puppet"
@@ -137,7 +137,7 @@
   ],
   [
    "called",
-   "He called you a Watson!",
+   "He called you a Watson.",
    0.35,
    null,
    "puppet"

@@ -683,32 +683,81 @@ def dub(t0, t1, at, dur, back=False, gain=1.0, lo=40, hi=5000):     # play a str
         x = band(np.interp(u, np.arange(seg.shape[1]), seg[ch]), lo, hi) * e; i = int(at * SR); music[ch, i:i + n] += x[:music.shape[1] - i] * gain
 
 # ------------------------------------------------------------------ the game, the same in every case
-def numbers(k=0, g=0.11, base=(60, 62, 64, 67, 69, 72)):            # the numbers land on their chests, going up
+# ------------------------------------------------------------------ the dark end of the orchestra
+def felt(f, d=1.6):                                                 # a piano with a cloth over the strings
+    t = tt(d); x = np.zeros_like(t)
+    for k, a in enumerate((1, 0.42, 0.16, 0.07, 0.03), 1):
+        fk = f * k * (1 + 0.0004 * k * k)
+        if fk > 5000: break
+        x += a * np.sin(2 * np.pi * fk * t + 0.3 * k) * np.exp(-(1.4 + 1.1 * k + f / 900) * t)
+    x *= np.minimum(1, t / 0.006) * np.minimum(1, (d - t) / 0.05); h = band(noise(0.03), 120, 700) * env(0.03, 0.002, curve=7) * 0.1; x[:len(h)] += h; return x / 1.6
+def upright(f, d=0.8):                                              # a double bass, plucked
+    t = tt(d); x = np.zeros_like(t); ph = 2 * np.pi * np.cumsum(f * (1 + 0.012 * np.exp(-t * 30))) / SR
+    for k, a in enumerate((1, 0.6, 0.3, 0.14, 0.06), 1): x += a * np.sin(k * ph + 0.2 * k) * np.exp(-(1.8 + 1.3 * k) * t)
+    return x * np.minimum(1, t / 0.007) * np.minimum(1, (d - t) / 0.06) / 1.7
+def strings(ms, d, a=0.8, r=0.9, trem=0.0, soft=1.75):              # a section playing quietly, low down
+    t = tt(d); x = np.zeros_like(t)
+    for m in ms:
+        for v in range(3):
+            f = mtof(m) * (1 + (v - 1) * 0.0028 + rng.uniform(-0.0006, 0.0006)); ph = 2 * np.pi * np.cumsum(f * (1 + 0.0032 * np.sin(2 * np.pi * (4.6 + 0.35 * v) * t + rng.uniform(0, 6.28)) * np.minimum(1, t / 1.2))) / SR; p0 = rng.uniform(0, 6.28)
+            for k in range(1, 9):
+                if f * k > 2400: break
+                x += np.sin(k * ph + p0 * k) / k ** soft
+    e = np.clip(np.minimum(np.minimum(1, t / a), (d - t) / r), 0, 1) ** 1.4
+    if trem: e = e * (1 - 0.45 * trem * (0.5 + 0.5 * np.sin(2 * np.pi * 9.5 * t)))
+    x = x * e; return x / (np.abs(x).max() + 1e-9)
+def vibe(f, d=1.8):                                                 # a vibraphone in a bar that is about to close
+    t = tt(d); x = np.sin(2 * np.pi * f * t) * np.exp(-1.9 * t) + (0.2 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-7 * t) if f * 4 < 6000 else 0)
+    return x * np.minimum(1, t / 0.004) * np.minimum(1, (d - t) / 0.08) * (1 - 0.3 * (0.5 + 0.5 * np.sin(2 * np.pi * 4.3 * t)))
+def boom(d=1.7, f0=78, f1=33):                                      # something heavy, felt rather than heard
+    t = tt(d); f = f1 + (f0 - f1) * np.exp(-t * 9); x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-2.6 * t) * np.minimum(1, t / 0.004)
+    h = band(noise(0.12), 50, 260) * env(0.12, 0.001, curve=6) * 0.5; x[:len(h)] += h; return x
+def tick(hi=True): return norm(mix_(click(1900 if hi else 1450, 0.014), wood(1250 if hi else 980) * 0.5))
+def heart(t_, g=0.2): put(sfx, t_, thump(52, 0.2), g); put(sfx, t_ + 0.2, thump(46, 0.22), g * 0.72)
+def note(t_, m, g=0.07, d=1.6, pan=0.0): put(music, t_, felt(mtof(m), d), g, pan)
+def notes(t_, ms, g=0.05, d=2.0, spread=0.012): [note(t_ + i * spread, m, g, d, -0.3 + 0.6 * i / max(1, len(ms) - 1)) for i, m in enumerate(ms)]
+def bass(t_, m, g=0.12, d=0.7): put(music, t_, upright(mtof(m), d), g, -0.12)
+def hold(t0, t1, ms, g=0.05, a=0.8, r=0.9, trem=0.0, pan=0.0): put(music, t0, strings(ms, max(0.4, t1 - t0), min(a, (t1 - t0) * 0.45), min(r, (t1 - t0) * 0.45), trem), g, pan)
+def hit(t_, ms=(26, 38, 44, 50), g=0.09, b=0.4): put(sfx, t_, boom(), b); notes(t_, ms, g, 2.4, 0.004)
+# a small motif for whoever is thinking: four notes that never quite arrive
+def think(t0, t1, root=50, g=0.05, step=0.5, seq=(0, 3, 2, 7, 0, 3, 2, 8)):
+    k = 0
+    while t0 + k * step < t1 - 0.05: note(t0 + k * step, root + 12 + seq[k % len(seq)], g, 1.3, 0.25 if k % 2 else -0.25); k += 1
+# a walking bass with a late vibraphone: Holmes on his feet
+def walk(t0, t1, root=38, bpm=100, g=1.0, seq=(0, 3, 5, 6, 7, 6, 5, 3), vb=True):
+    b, k = 60 / bpm, 0
+    while t0 + k * b < t1 - 0.08:
+        t_ = t0 + k * b; bass(t_, root + seq[k % len(seq)], 0.115 * g, min(0.75, b * 1.25))
+        if k % 2: put(sfx, t_, tick(False), 0.022 * g, 0.3)
+        if vb and k % 4 == 1: [put(music, t_ + b * 0.64, vibe(mtof(root + m), 1.3), 0.026 * g, 0.35) for m in (27, 31, 34)]
+        if vb and k % 8 == 6: put(music, t_ + b * 0.64, vibe(mtof(root + 38), 1.4), 0.03 * g, 0.2)
+        k += 1
+
+def numbers(k=0, g=0.1, base=(62, 65, 69, 72, 74, 77)):             # the numbers light up on their chests: a clock, and a piano going up
     ts = C['NUMS'][k]
-    for i, t_ in enumerate(ts):
-        put(sfx, t_, pop(300 + 40 * i, 700 + 70 * i, 0.07), g, -0.5 + i / max(1, len(ts) - 1)); put(music, t_ + 0.02, marimba(mtof(base[i % len(base)]), 0.5), g * 0.75, -0.4 + 0.8 * i / max(1, len(ts) - 1))
-def countdown(root=38, g=1.0, seq=(0, 3, 7, 3)):                    # five seconds, each one a semitone more worrying than the last
+    for i, t_ in enumerate(ts): put(sfx, t_, tick(i % 2 == 0), g * 0.8, -0.5 + i / max(1, len(ts) - 1)); note(t_ + 0.01, base[i % len(base)], g * 0.62, 1.4, -0.4 + 0.8 * i / max(1, len(ts) - 1))
+def countdown(root=38, g=1.0, seq=None):                            # five seconds: a heart, a watch, and strings that climb a semitone at a time
     a, b = C['COUNT']; n = int(round(b - a))
     for s in range(n):
-        put(sfx, a + s, norm(mix_(wood(1050 if s % 2 == 0 else 880), thump(92, 0.14) * 0.9)), 0.17 * g); put(music, a + s, low(root + s, 0.9, 0.02, 0.2), 0.055 * g)
-        for q in range(4):
-            pz(a + s + q * 0.25, root + 24 + s + seq[q], (0.034 + 0.005 * s) * g, 0.24, 0.25 if q % 2 else -0.25)
-            if q == 2 or (s >= n - 2 and q % 2): put(sfx, a + s + q * 0.25, click(1500, 0.02), 0.05 * g, 0.2)
-    put(sfx, b, bell(mtof(root + 48), 1.2), 0.06 * g); put(sfx, b, mix_(thump(62, 0.4), 0.4 * wood(500)), 0.2 * g)
-def comment_(until, root=45, g=1.0, bpm=112):                       # the box, the typing, and a small walk with finger snaps under Holmes
-    a = C['COMMENT']; put(sfx, a, pop(260, 900, 0.09), 0.14 * g); b = 60 / bpm
-    for i in range(12): put(sfx, a + 0.22 + i / 26 * 1.0, click(rng.uniform(1300, 1900), 0.018), 0.035 * g, 0.1)
-    walk = (0, 0, 7, 9, 10, 9, 7, 3); k = 0
-    while a + 0.05 + k * b < until - 0.1:
-        t_ = a + 0.05 + k * b; pz(t_, root + walk[k % 8], 0.075 * g, 0.42, -0.15)
-        if k % 2: snapf(t_, 0.045 * g, 0.35)
-        if k % 4 == 2: put(music, t_ + b * 0.5, mix_(*[pluck(mtof(root + m), 0.18, 0.5) for m in (24, 27, 31)]), 0.03 * g, 0.3)
-        k += 1
+        heart(a + s, 0.24 * g); hold(a + s - 0.06, a + s + 1.12, (root + s, root + 12 + s, root + 19 + s), (0.042 + 0.011 * s) * g, 0.3, 0.25, 0.5 + 0.1 * s); note(a + s, root + 36 + s, (0.04 + 0.006 * s) * g, 1.1, 0.2)
+        for q in ((0, 0.5) if s < n - 2 else (0, 0.25, 0.5, 0.75)): put(sfx, a + s + q, tick(q == 0), (0.085 if q == 0 else 0.05) * g, 0.25 if q else -0.1)
+    put(sfx, b, boom(), 0.36 * g); notes(b, (root - 12, root, root + 6, root + 12), 0.075 * g, 2.0, 0.004)
+def comment_(until, root=38, g=1.0, bpm=100):                       # the box, the typing, and a bass that knows where it is going
+    a = C['COMMENT']; put(sfx, a, tick(), 0.07 * g)
+    for i in range(12): put(sfx, a + 0.22 + i / 26 * 1.0, click(rng.uniform(1100, 1500), 0.016), 0.026 * g, 0.1)
+    walk(a + 0.05, until, root, bpm, g)
 def signs(g=1.0):                                                   # RIGHT, and WRONG
-    put(sfx, C['RIGHT'], pop(420, 1100, 0.08), 0.13 * g); ding(C['RIGHT'] + 0.02, (79, 83, 86, 91), 0.05 * g, 0.06); put(sfx, C['WRONG'], pop(520, 240, 0.1), 0.15 * g); womp(C['WRONG'] + 0.03, g=0.07 * g)
+    [put(music, C['RIGHT'] + 0.03 + 0.09 * i, vibe(mtof(m), 1.6), 0.05 * g, 0.2) for i, m in enumerate((74, 78, 81))]; notes(C['WRONG'] + 0.03, (41, 42, 53), 0.07 * g, 1.6, 0.01)
 
 # ------------------------------------------------------------------ duck the music under the voice, fold the tail onto the start, write
-def finish(mg=0.8, sg=0.7, md=0.5, sd=0.35):
+def room(buf, wet=0.24, d=1.9, lo=160, hi=2600):                    # everything happens in the same large, dark house
+    r2 = np.random.default_rng(5); n = int(d * SR); out = np.zeros_like(buf); L = buf.shape[1] + n; nf = 1 << int(np.ceil(np.log2(L)))
+    for c in range(2):
+        ir = band(r2.standard_normal(n), lo, hi) * np.exp(-6.2 * np.linspace(0, 1, n)) * np.minimum(1, np.arange(n) / (0.012 * SR)); ir /= np.sqrt((ir ** 2).sum()); out[c] = np.fft.irfft(np.fft.rfft(buf[c], nf) * np.fft.rfft(ir, nf), nf)[:buf.shape[1]]
+    return buf + wet * out
+def finish(mg=0.8, sg=0.7, md=0.5, sd=0.35, wet=0.26):
+    global music, sfx
+    music = room(music, wet); sfx = room(sfx, wet * 0.5)
     vo = np.zeros(int(DUR * 100) + 1)
     for c in TL['chunks']: vo[int(c['start'] * 100):int(c['end'] * 100) + 1] = 1
     sm = np.zeros_like(vo); a_att, a_rel = 1 - np.exp(-1 / 4), 1 - np.exp(-1 / 30)

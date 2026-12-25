@@ -14,20 +14,19 @@
    "speed": 1.0,
    "gain": 1.1
   },
-  "fibb": {
+  "vale": {
    "voice": "bm_daniel",
-   "speed": 0.94,
-   "drop": 1.12,
-   "gain": 1.05
+   "speed": 0.95,
+   "gain": 1.08
   }
  },
  "chunks": [
   [
    "one",
-   "There was only one killer, sir.",
+   "There was only one killer.",
    0.35,
    null,
-   "fibb"
+   "vale"
   ],
   [
    "careful",
@@ -39,104 +38,104 @@
   [
    "donot",
    "I do not.",
-   0.45,
+   0.75,
    null,
-   "fibb"
+   "vale"
   ],
   [
-   "cake",
-   "Is that a cake?",
-   0.65,
+   "drink",
+   "Have you been drinking?",
+   0.55,
    null,
    "holmes"
   ],
   [
-   "nocake",
-   "No, sir.",
-   0.45,
+   "nodrop",
+   "Not a drop.",
+   0.55,
    null,
-   "fibb"
+   "vale"
   ],
   [
-   "bday",
-   "That is the dead man's birthday cake!",
+   "whisky",
+   "That is the dead man's whisky!",
    0.35,
    null,
    "watson"
   ],
   [
-   "could",
-   "He said I could.",
-   0.75,
+   "insisted",
+   "He insisted.",
+   0.5,
    null,
-   "fibb"
+   "vale"
   ],
   [
    "perfect",
    "Perfect. Just believe the opposite.",
-   0.6,
+   0.4,
    null,
    "holmes"
   ],
   [
    "man",
-   "Was it a man, or a woman?",
-   0.35,
+   "Was it a man or a woman?",
+   0.3,
    null,
    "holmes"
   ],
   [
    "woman",
-   "A woman, sir.",
-   0.95,
+   "A woman.",
+   0.85,
    null,
-   "fibb"
+   "vale"
   ],
   [
    "anyhat",
    "Any hat?",
-   0.3,
+   0.25,
    null,
    "holmes"
   ],
   [
    "nohat",
    "No hat.",
-   0.95,
+   0.85,
    null,
-   "fibb"
+   "vale"
   ],
   [
    "tache",
    "Moustache?",
-   0.35,
+   0.25,
    null,
    "holmes"
   ],
   [
    "whisker",
    "Not a whisker.",
-   1.35,
+   0.85,
    null,
-   "fibb"
+   "vale"
   ],
   [
    "two",
-   "That leaves two! Is it two, or five?",
-   0.45,
+   "That leaves two. Is it two, or five?",
+   0.35,
    null,
    "watson"
   ],
   [
-   "stuck",
-   "Watson is stuck.",
-   0.3,
+   "know",
+   "I know.",
+   0.25,
    null,
    "holmes"
   ],
   [
-   "areyou",
-   "Are you?",
+   "doyou",
+   "Do you?",
    5.5,
    null,
    "holmes"
@@ -158,21 +157,21 @@
   [
    "wrong",
    "Get it wrong, you're a Watson.",
-   0.35,
+   0.4,
    null,
    "holmes"
   ],
   [
    "always",
-   "I have always been a Watson.",
-   0.5,
+   "Does he always lie?",
+   0.35,
    null,
    "watson"
   ],
   [
    "begin",
-   "Fibb. From the beginning.",
-   0.9,
+   "Always. From the very first word.",
+   0.5,
    null,
    "holmes"
   ]

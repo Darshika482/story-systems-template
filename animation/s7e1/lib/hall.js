@@ -20,7 +20,7 @@ const noOutline = (m) => { m.userData.outlineParameters = { visible: false }; re
 const plane = (w, h) => new THREE.PlaneGeometry(w, h);
 const tex = (c, rx = 1, ry = 1) => { const t = canvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t; };
 const FLAT = [-Math.PI / 2, 0, 0], PI = Math.PI;
-const brass = toon('#d2a23c'), wood = toon('#4e2f1f'), woodL = toon('#6b4229'), stone = toon('#cdbfa8'), stoneD = toon('#b3a48c');
+const brass = toon('#a67c34'), wood = toon('#2c1a12'), woodL = toon('#3f2618'), stone = toon('#8c8274'), stoneD = toon('#756b5e');
 
 export const ST = { z0: -1.5, rise: 0.17, run: 0.3, n: 12, w: 2.95 };
 export const tread = (i) => [i * ST.rise, ST.z0 - (i - 0.5) * ST.run];               // height and depth of the middle of step i
@@ -29,13 +29,13 @@ export const LAND = [ST.n * ST.rise, ST.z0 - ST.n * ST.run], WALL_Z = LAND[1] - 
 // ---------------------------------------------------------------- pictures
 function marbleC() {
   const c = makeCanvas(256, 256), x = c.getContext('2d'), r = rng(4);
-  for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { x.fillStyle = (i + j) % 2 ? '#4b5060' : '#dcd3c0'; x.fillRect(i * 128, j * 128, 128, 128); }
+  for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { x.fillStyle = (i + j) % 2 ? '#23262f' : '#8d8576'; x.fillRect(i * 128, j * 128, 128, 128); }
   for (let i = 0; i < 12; i++) { x.strokeStyle = i % 2 ? 'rgba(255,255,255,0.12)' : 'rgba(60,50,40,0.14)'; x.lineWidth = 2; x.beginPath(); let px = r() * 256, py = r() * 256; x.moveTo(px, py); for (let k = 0; k < 4; k++) { px += (r() - 0.5) * 90; py += (r() - 0.5) * 90; x.lineTo(px, py); } x.stroke(); }
   return c;
 }
 function paperC() {                                         // a dusty blue damask
-  const c = makeCanvas(128, 128), x = c.getContext('2d'); x.fillStyle = '#40546c'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#4a607a';
-  for (const [cx, cy] of [[32, 32], [96, 96]]) { x.beginPath(); x.moveTo(cx, cy - 25); x.quadraticCurveTo(cx + 21, cy, cx, cy + 25); x.quadraticCurveTo(cx - 21, cy, cx, cy - 25); x.fill(); x.fillStyle = '#40546c'; x.beginPath(); x.ellipse(cx, cy, 4, 10, 0, 0, 7); x.fill(); x.fillStyle = '#4a607a'; }
+  const c = makeCanvas(128, 128), x = c.getContext('2d'); x.fillStyle = '#24343a'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#2b3e45';
+  for (const [cx, cy] of [[32, 32], [96, 96]]) { x.beginPath(); x.moveTo(cx, cy - 25); x.quadraticCurveTo(cx + 21, cy, cx, cy + 25); x.quadraticCurveTo(cx - 21, cy, cx, cy - 25); x.fill(); x.fillStyle = '#24343a'; x.beginPath(); x.ellipse(cx, cy, 4, 10, 0, 0, 7); x.fill(); x.fillStyle = '#2b3e45'; }
   return c;
 }
 const WW = 2.3, WH = 3.7;                                   // the big window
@@ -58,7 +58,7 @@ function portraitC(i) {                                     // the family. None 
   const c = makeCanvas(192, 240), x = c.getContext('2d'); x.fillStyle = ['#4a3424', '#2c3a30', '#3a2c3e', '#2a3644'][i % 4]; x.fillRect(0, 0, 192, 240);
   x.fillStyle = ['#8a2a2e', '#2a4a7a', '#4a3a2a', '#5a2a5a'][i % 4]; x.beginPath(); x.ellipse(96, 246, 78, 92, 0, 0, 7); x.fill(); x.fillStyle = '#e0b492'; x.beginPath(); x.ellipse(96, 104, 36, 46, 0, 0, 7); x.fill();
   x.fillStyle = ['#e8e4da', '#3a2a20', '#8a8680', '#5a3a20'][i % 4]; x.beginPath(); x.ellipse(96, 74, 40, 27, 0, PI, 0); x.fill(); if (i % 2 === 0) { x.beginPath(); x.ellipse(96, 128, 22, 8, 0, 0, 7); x.fill(); }
-  x.fillStyle = '#241812'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(96 + s * 14, 102, 4, 6, 0, 0, 7); x.fill(); x.save(); x.translate(96 + s * 14, 90); x.rotate(s * -0.3); x.fillRect(-9, -3, 18, 5); x.restore(); } x.fillRect(86, 141, 20, 3); return c;
+  x.fillStyle = '#241812'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(96 + s * 14, 102, 4, 6, 0, 0, 7); x.fill(); x.save(); x.translate(96 + s * 14, 90); x.rotate(s * 0.1); x.fillRect(-9, -3, 18, 4); x.restore(); } x.fillStyle = 'rgba(14,9,6,0.45)'; x.fillRect(0, 0, 192, 240); x.fillStyle = '#241812'; x.fillRect(86, 141, 20, 3); return c;
 }
 
 // ---------------------------------------------------------------- the hall
@@ -71,10 +71,10 @@ export function buildHall(scene) {
     const D = 12, w = group(R, [s * SIDE, 0, -0.6], -s * PI / 2); add(w, rbox(D, 1.05, 0.05, 0.01), wood, [0, 0.52, 0.02]); add(w, rbox(D, 0.06, 0.09, 0.01), woodL, [0, 1.08, 0.04]); add(w, rbox(D, 0.16, 0.08, 0.01), woodL, [0, 0.08, 0.04]);
     for (let i = 0; i < 12; i++) add(w, rbox(0.74, 0.66, 0.03, 0.02), woodL, [-5.5 + i, 0.58, 0.045]);
   }
-  add(R, plane(SIDE * 2, 12), toon('#cfc4ac', { outline: false }), [0, TOP, -0.6], { rot: [PI / 2, 0, 0], cast: false });
+  add(R, plane(SIDE * 2, 12), toon('#4a453c', { outline: false }), [0, TOP, -0.6], { rot: [PI / 2, 0, 0], cast: false });
 
   // the stairs: stone, a runner with gold edges, a brass rod in every corner
-  const green = toon('#1f5b49'), gold = toon('#d9b04c'), CW = 2.1;
+  const green = toon('#571420'), gold = toon('#8f6d30'), CW = 2.1;                                                         // an oxblood runner
   for (let i = 1; i <= ST.n; i++) {
     const [y, z] = tread(i); add(R, rbox(ST.w, 0.05, ST.run + 0.03, 0.012), stone, [0, y - 0.025, z + 0.012]); add(R, rbox(ST.w - 0.04, ST.rise, 0.05, 0.004), stoneD, [0, y - ST.rise / 2 - 0.02, z + ST.run / 2 - 0.03]);
     add(R, rbox(CW, 0.014, ST.run + 0.05, 0.005), green, [0, y + 0.004, z + 0.018], { cast: false }); add(R, rbox(CW, ST.rise, 0.014, 0.004), green, [0, y - ST.rise / 2, z + ST.run / 2 + 0.032], { cast: false });
@@ -97,9 +97,9 @@ export function buildHall(scene) {
   const basic = (o) => noOutline(new THREE.MeshBasicMaterial({ fog: false, ...o }));
   add(W, wg, basic({ map: tex(stormC(false)) }), [0, 0, 0.02], { cast: false }); const flash = add(W, wg, basic({ map: tex(stormC(true)), transparent: true, opacity: 0, depthWrite: false }), [0, 0, 0.026], { cast: false });
   const rainT = tex(rainC(), 2, 1.6), rain = add(W, wg, basic({ map: rainT, transparent: true, depthWrite: false }), [0, 0, 0.032], { cast: false }); void rain;
-  const lead = toon('#e4d9c2'); for (const x of [-r / 3, r / 3]) add(W, rbox(0.045, h0 + r * 0.92, 0.05, 0.01), lead, [x, (h0 + r * 0.92) / 2, 0.05]); for (const y of [0.62, 1.24, 1.86, h0]) add(W, rbox(WW, 0.045, 0.05, 0.01), lead, [0, y, 0.05]);
+  const lead = toon('#5d574c'); for (const x of [-r / 3, r / 3]) add(W, rbox(0.045, h0 + r * 0.92, 0.05, 0.01), lead, [x, (h0 + r * 0.92) / 2, 0.05]); for (const y of [0.62, 1.24, 1.86, h0]) add(W, rbox(WW, 0.045, 0.05, 0.01), lead, [0, y, 0.05]);
   add(W, new THREE.TorusGeometry(r + 0.05, 0.075, 12, 48, PI), stone, [0, h0, 0.05]); for (const s of [-1, 1]) add(W, rbox(0.15, h0, 0.15, 0.02), stone, [s * (r + 0.05), h0 / 2, 0.05]); add(W, rbox(WW + 0.5, 0.1, 0.28, 0.02), stone, [0, -0.05, 0.12]);
-  const cur = toon('#8a6a2c'), cur2 = toon('#745824'); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) add(W, geo.capsule(0.07, h0 + 0.9), i % 2 ? cur : cur2, [s * (r + 0.13 + i * 0.105), (h0 + 0.9) / 2 - 0.4, 0.17 + 0.02 * (i % 2)]);
+  const cur = toon('#4a141c'), cur2 = toon('#3a0f16'); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) add(W, geo.capsule(0.07, h0 + 0.9), i % 2 ? cur : cur2, [s * (r + 0.13 + i * 0.105), (h0 + 0.9) / 2 - 0.4, 0.17 + 0.02 * (i % 2)]);
   // lamps: brass arms and glass globes that share one light, so they all go out together
   const lampM = noOutline(toon('#fff2cc', { emissive: '#ffc868', emissiveIntensity: 1.15 })), LAMPS = [];
   const sconce = (p, ry) => { const g = group(R, p, ry); add(g, rbox(0.1, 0.24, 0.03, 0.02), brass, [0, 0, 0.015]); for (const s of [-1, 1]) { add(g, geo.tube([[0, -0.03, 0.03], [s * 0.05, -0.08, 0.09], [s * 0.13, -0.05, 0.11], [s * 0.14, 0.03, 0.11]], 0.011, 16), brass); add(g, geo.cyl(0.036, 0.022, 0.03, 16), brass, [s * 0.14, 0.04, 0.11]); add(g, SPH, lampM, [s * 0.14, 0.115, 0.11], { scale: [0.062, 0.07, 0.062], cast: false }); } LAMPS.push([p[0] + Math.sin(ry) * 0.3, p[1] + 0.1, p[2] + Math.cos(ry) * 0.3]); };
@@ -117,9 +117,9 @@ export function buildHall(scene) {
 // ---------------------------------------------------------------- the pedestal, the glass, the bottle
 export const PED = 1.06;                                    // the top of the tray
 export function buildPedestal(parent, pos) {
-  const g = group(parent, pos), m = toon('#e8dfcd'); add(g, rbox(0.36, 0.1, 0.36, 0.015), m, [0, 0.05, 0]); add(g, rbox(0.3, 0.05, 0.3, 0.015), m, [0, 0.12, 0]);
+  const g = group(parent, pos), m = toon('#8f8676'); add(g, rbox(0.36, 0.1, 0.36, 0.015), m, [0, 0.05, 0]); add(g, rbox(0.3, 0.05, 0.3, 0.015), m, [0, 0.12, 0]);
   add(g, geo.lathe([[0.125, 0.14], [0.1, 0.18], [0.086, 0.3], [0.08, 0.86], [0.1, 0.92], [0.12, 0.95]], 32), m); add(g, rbox(0.31, 0.055, 0.31, 0.015), m, [0, 0.98, 0]);
-  add(g, geo.cyl(0.155, 0.14, 0.014, 40), toon('#d9e0e8'), [0, 1.02, 0]); add(g, geo.torus(0.155, 0.008), toon('#eef2f6'), [0, 1.028, 0], { rot: [PI / 2, 0, 0], cast: false }); add(g, geo.cyl(0.1, 0.1, 0.004, 32), toon('#c4ccd6'), [0, 1.029, 0], { cast: false });
+  add(g, geo.cyl(0.155, 0.14, 0.014, 40), toon('#aeb4bd'), [0, 1.02, 0]); add(g, geo.torus(0.155, 0.008), toon('#c9ced6'), [0, 1.028, 0], { rot: [PI / 2, 0, 0], cast: false }); add(g, geo.cyl(0.1, 0.1, 0.004, 32), toon('#8f96a0'), [0, 1.029, 0], { cast: false });
   return g;
 }
 export function buildGoblet(parent) {                       // origin at the foot; the drink can change its mind about its colour
@@ -127,16 +127,14 @@ export function buildGoblet(parent) {                       // origin at the foo
   add(g, geo.cyl(0.036, 0.04, 0.007, 28), st, [0, 0.004, 0]); add(g, geo.cyl(0.006, 0.008, 0.085, 12), st, [0, 0.048, 0]);
   const liq = toon('#f3c33c', { outline: false, emissive: '#f3c33c', emissiveIntensity: 0.25 }), L = group(g, [0, 0.09, 0]); add(L, geo.lathe([[0.0, 0.0], [0.018, 0.004], [0.032, 0.022], [0.04, 0.052], [0.042, 0.075], [0.0, 0.075]], 28), liq, [0, 0, 0], { cast: false });
   add(g, geo.lathe([[0.0, 0.088], [0.02, 0.09], [0.036, 0.11], [0.044, 0.142], [0.045, 0.2]], 28), gl, [0, 0, 0], { cast: false }); add(g, geo.torus(0.045, 0.0026), st, [0, 0.2, 0], { rot: [PI / 2, 0, 0], cast: false });
-  const A = new THREE.Color('#f3c33c'), B = new THREE.Color('#58e04a');
+  const A = new THREE.Color('#e0a83e'), B = new THREE.Color('#6e0f1c');                                              // champagne, and then something else
   return { g, L, set(k, full = 1) { liq.color.copy(A).lerp(B, k); liq.emissive.copy(liq.color); liq.emissiveIntensity = 0.25 + 0.75 * k; L.visible = full > 0.03; L.scale.set(1, Math.max(full, 0.03), 1); } };
 }
 export function buildBottle(parent) {                       // origin at the grip; the mouth is at +y
-  const g = group(parent), m = toon('#2fb457', { emissive: '#1f8a3e', emissiveIntensity: 0.45 }), c = makeCanvas(128, 128), x = c.getContext('2d'); x.fillStyle = '#f6efd8'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#1a1410';
-  x.beginPath(); x.ellipse(64, 54, 34, 32, 0, 0, 7); x.fill(); x.fillRect(46, 72, 36, 26); x.fillStyle = '#f6efd8'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(64 + s * 13, 54, 8, 10, 0, 0, 7); x.fill(); } for (const k of [-9, 0, 9]) x.fillRect(62 + k, 84, 4, 14);
-  add(g, geo.lathe([[0.0, -0.05], [0.026, -0.048], [0.029, -0.03], [0.029, 0.012], [0.022, 0.028], [0.01, 0.038], [0.009, 0.062], [0.013, 0.064], [0.013, 0.072], [0.0, 0.072]], 24), m);
-  add(g, new THREE.CylinderGeometry(0.0296, 0.0296, 0.036, 24, 1, true, -0.75, 1.5), noOutline(toon('#ffffff', { map: tex(c) })), [0, -0.012, 0], { cast: false }); return g;
+  const g = group(parent), m = toon('#5a2a14', { emissive: '#3a1606', emissiveIntensity: 0.35 }), lip = toon('#7a4020');
+  add(g, geo.lathe([[0.0, -0.05], [0.02, -0.048], [0.023, -0.034], [0.023, 0.014], [0.018, 0.028], [0.009, 0.038], [0.008, 0.062], [0.012, 0.064], [0.012, 0.072], [0.0, 0.072]], 24), m); add(g, geo.torus(0.0105, 0.0025), lip, [0, 0.068, 0], { rot: [PI / 2, 0, 0], cast: false }); return g;
 }
-export function buildDrops(parent, n = 5) { const m = noOutline(toon('#58e04a', { emissive: '#58e04a', emissiveIntensity: 0.8 })), D = [...Array(n)].map(() => add(parent, SPH, m, [0, -9, 0], { scale: [0.0075, 0.013, 0.0075], cast: false })); return D; }
+export function buildDrops(parent, n = 5) { const m = noOutline(toon('#7a1220', { emissive: '#8a1626', emissiveIntensity: 0.55 })), D = [...Array(n)].map(() => add(parent, SPH, m, [0, -9, 0], { scale: [0.0075, 0.013, 0.0075], cast: false })); return D; }
 export function buildPuff(parent, col = '#7af060', n = 7) {  // a small green cloud with bad intentions
   const g = group(parent), m = noOutline(toon(col, { transparent: true, opacity: 0.5, emissive: col, emissiveIntensity: 0.4 })), B = [...Array(n)].map(() => add(g, SPH, m, [0, 0, 0], { cast: false }));
   return { g, at(p, u) { g.visible = u > 0 && u < 1; if (!g.visible) return; g.position.set(...p); m.opacity = 0.55 * (1 - u) ** 0.8; B.forEach((b, i) => { const a = i * 2.4, k = 0.3 + 0.7 * ((i * 0.37) % 1), s = (0.012 + 0.02 * k) * (0.5 + 1.1 * u); b.position.set(Math.cos(a) * 0.035 * u * (1 + k), 0.02 + 0.17 * u * k, Math.sin(a) * 0.03 * u); b.scale.setScalar(s); }); } };
@@ -156,21 +154,21 @@ export function whiteGloves(c, K = 1.32) {                  // both hands, with 
   const m = gloveM(); c.hands = {}; for (const s of ['L', 'R']) { const a = c.parts['arm' + s]; c.hands[s] = addHand(a.hand, m, K); add(a.wrist, geo.cyl(0.058, 0.05, 0.12, 20), m, [0, 0.022, 0]); } return c;
 }
 export function bareHands(c, skin, K = 1.24) { const m = toon(skin); c.hands = {}; for (const s of ['L', 'R']) c.hands[s] = addHand(c.parts['arm' + s].hand, m, K); return c; }
-export function dressPym(c) {                               // white whiskers, gold lapels, a sash, a man who has just had an idea
-  const h = c.parts.headJ, ch = c.parts.chest, w = toon('#f4f0e6'), gd = toon('#e2b440'); for (const s of [-1, 1]) { add(h, SPH, w, [s * 0.088, 0.055, 0.02], { rot: [0.1, 0, s * 0.2], scale: [0.022, 0.056, 0.036] }); add(h, SPH, w, [s * 0.078, 0.015, 0.05], { rot: [0.2, 0, s * 0.5], scale: [0.024, 0.036, 0.03] }); add(h, SPH, noOutline(toon('#f08a72', { transparent: true, opacity: 0.55 })), [s * 0.056, 0.058, 0.0885], { scale: [0.018, 0.012, 0.006], cast: false }); add(ch, SPH, gd, [s * 0.062, 0.47, 0.105], { rot: [0.12, 0, s * -0.32], scale: [0.027, 0.115, 0.018] }); }
-  add(h, SPH, toon('#ee9a80', { outlineScale: 0.4 }), [0, 0.074, 0.107], { scale: [0.0185, 0.0195, 0.017] }); add(h, geo.torus(0.029, 0.0036), gd, [0.032, 0.1, 0.104], { rot: [0, 0.24, 0], cast: false });
-  add(ch, geo.torus(0.232, 0.024), toon('#c8a23c'), [0, 0.21, 0], { rot: [PI / 2, 0, 0], scale: [1, 0.72, 1.7] });
+export function dressPym(c) {                               // white whiskers, a monocle, a cummerbund, a man who has just had an idea
+  const h = c.parts.headJ, ch = c.parts.chest, w = toon('#c9c3b6'), gd = toon('#a8842f'); for (const s of [-1, 1]) { add(h, SPH, w, [s * 0.09, 0.062, 0.012], { rot: [0.1, 0, s * 0.12], scale: [0.0165, 0.052, 0.03] }); add(h, SPH, w, [s * 0.083, 0.024, 0.04], { rot: [0.2, 0, s * 0.4], scale: [0.017, 0.032, 0.026] }); }
+  add(h, geo.torus(0.029, 0.0032), gd, [0.032, 0.1, 0.104], { rot: [0, 0.24, 0], cast: false });
+  add(ch, geo.torus(0.186, 0.012), toon('#4a1420'), [0, 0.12, 0], { rot: [PI / 2, 0, 0], scale: [1, 0.72, 2.6] });
 }
 export function dressButler(c) { addTailcoat(c); }
 export function dressColonel(c) {                           // scarlet, brass buttons, epaulettes, a moustache with a rank of its own
-  const h = c.parts.headJ, ch = c.parts.chest, gd = toon('#ecc03e'), w = toon('#f4f1ea');
+  const h = c.parts.headJ, ch = c.parts.chest, gd = toon('#a8842f'), w = toon('#cfcabd');
   for (const s of [-1, 1]) {
     const e = group(ch, [s * 0.198, 0.522, 0]); add(e, SPH, gd, [0, 0, 0], { scale: [0.074, 0.021, 0.066] }); for (let i = 0; i < 9; i++) { const a = -1.5 + i * 0.375; add(e, geo.capsule(0.0068, 0.032), gd, [s * 0.064 * Math.cos(a), -0.028, 0.058 * Math.sin(a)], { cast: false }); }
     add(h, SPH, w, [s * 0.034, 0.048, 0.106], { rot: [0, s * 0.35, -s * 0.42], scale: [0.043, 0.019, 0.017] }); add(h, SPH, w, [s * 0.075, 0.053, 0.084], { rot: [0, s * 0.7, s * 0.55], scale: [0.026, 0.0125, 0.0125] });
     add(h, SPH, w, [s * 0.034, 0.128, 0.0985], { rot: [0, s * 0.3, s * 0.18], scale: [0.0215, 0.0085, 0.0085] }); for (let i = 0; i < 5; i++) add(ch, SPH, gd, [s * (0.046 + 0.005 * i), 0.45 - i * 0.075, 0.121 + [0, 0.012, 0.028, 0.04, 0.045][i]], { scale: [0.0125, 0.0125, 0.007], cast: false });
   }
-  add(h, SPH, toon('#e88a72', { outlineScale: 0.4 }), [0, 0.074, 0.108], { scale: [0.0185, 0.02, 0.018] }); add(ch, geo.torus(0.079, 0.026), gd, [0, 0.583, 0.008], { rot: [PI / 2 - 0.25, 0, 0] });
-  ['#2a4a9a', '#2a8a5a', '#8a3a9a'].forEach((k, i) => { add(ch, rbox(0.026, 0.036, 0.008, 0.003), toon(k), [0.088 + i * 0.03, 0.4, 0.13 - i * 0.012]); add(ch, SPH, gd, [0.088 + i * 0.03, 0.367, 0.136 - i * 0.012], { scale: [0.0155, 0.0155, 0.007] }); });
+  add(h, SPH, toon('#cf8468', { outlineScale: 0.4 }), [0, 0.074, 0.107], { scale: [0.0155, 0.0185, 0.017] }); add(ch, geo.torus(0.079, 0.026), gd, [0, 0.583, 0.008], { rot: [PI / 2 - 0.25, 0, 0] });
+  ['#28365e', '#2a4a3a', '#5a2430'].forEach((k, i) => { add(ch, rbox(0.026, 0.036, 0.008, 0.003), toon(k), [0.088 + i * 0.03, 0.4, 0.13 - i * 0.012]); add(ch, SPH, gd, [0.088 + i * 0.03, 0.367, 0.136 - i * 0.012], { scale: [0.0155, 0.0155, 0.007] }); });
 }
 export function ladyHat(c, col, band, plume) {              // a hat you can see from the road
   const j = joint(c.parts.headJ, 'ladyhat', 0, 0.185, -0.012), m = toon(col); j.rotation.set(-0.12, 0, 0.12); add(j, geo.cyl(0.23, 0.235, 0.014, 48), m, [0, 0, 0], { scale: [1, 1, 0.92] }); add(j, geo.cyl(0.092, 0.108, 0.1, 32), m, [0, 0.055, 0]); add(j, geo.cyl(0.11, 0.111, 0.034, 32), toon(band), [0, 0.024, 0]);

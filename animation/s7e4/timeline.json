@@ -1,12 +1,12 @@
 {
- "duration": 35.5,
+ "duration": 33.967,
  "chunks": [
   {
    "key": "drew",
-   "who": "molly",
-   "text": "I drew the killer!",
+   "who": "kit",
+   "text": "I drew the killer.",
    "start": 1.1,
-   "end": 2.475,
+   "end": 2.166,
    "words": [
     {
      "w": "I",
@@ -14,40 +14,40 @@
     },
     {
      "w": "drew",
-     "t": 1.318
+     "t": 1.269
     },
     {
      "w": "the",
-     "t": 1.622
+     "t": 1.505
     },
     {
-     "w": "killer!",
-     "t": 1.897
+     "w": "killer.",
+     "t": 1.718
     }
    ]
   },
   {
    "key": "bald",
    "who": "watson",
-   "text": "Bald! Big black beard!",
-   "start": 3.375,
-   "end": 5.313,
+   "text": "Bald. Big black beard.",
+   "start": 2.866,
+   "end": 4.805,
    "words": [
     {
-     "w": "Bald!",
-     "t": 3.375
+     "w": "Bald.",
+     "t": 2.866
     },
     {
      "w": "Big",
-     "t": 3.87
+     "t": 3.362
     },
     {
      "w": "black",
-     "t": 4.28
+     "t": 3.772
     },
     {
-     "w": "beard!",
-     "t": 4.775
+     "w": "beard.",
+     "t": 4.267
     }
    ]
   },
@@ -55,83 +55,79 @@
    "key": "numtwo",
    "who": "watson",
    "text": "Number two!",
-   "start": 5.763,
-   "end": 6.775,
+   "start": 5.205,
+   "end": 6.216,
    "words": [
     {
      "w": "Number",
-     "t": 5.763
+     "t": 5.205
     },
     {
      "w": "two!",
-     "t": 6.415
+     "t": 5.857
     }
    ]
   },
   {
    "key": "barber",
    "who": "beard",
-   "text": "I was at the barber!",
-   "start": 7.375,
-   "end": 8.549,
+   "text": "I was at the barber.",
+   "start": 6.716,
+   "end": 7.874,
    "words": [
     {
      "w": "I",
-     "t": 7.375
+     "t": 6.716
     },
     {
      "w": "was",
-     "t": 7.535
+     "t": 6.875
     },
     {
      "w": "at",
-     "t": 7.738
+     "t": 7.075
     },
     {
      "w": "the",
-     "t": 7.92
+     "t": 7.254
     },
     {
-     "w": "barber!",
-     "t": 8.122
+     "w": "barber.",
+     "t": 7.453
     }
    ]
   },
   {
    "key": "isthat",
    "who": "holmes",
-   "text": "Molly. Is that him?",
-   "start": 9.149,
-   "end": 10.091,
+   "text": "Is that him?",
+   "start": 8.674,
+   "end": 9.368,
    "words": [
     {
-     "w": "Molly.",
-     "t": 9.149
-    },
-    {
      "w": "Is",
-     "t": 9.518
+     "t": 8.674
     },
     {
      "w": "that",
-     "t": 9.684
+     "t": 8.874
     },
     {
      "w": "him?",
-     "t": 9.888
+     "t": 9.121
     }
    ]
   },
   {
    "key": "nope",
-   "who": "molly",
+   "who": "kit",
    "text": "No.",
-   "start": 10.491,
-   "end": 11.074,
+   "start": 9.768,
+   "end": 10.169,
    "words": [
     {
      "w": "No.",
-     "t": 10.491
+     "t": 9.768
     }
    ]
   },
@@ -139,53 +135,53 @@
    "key": "exactly",
    "who": "watson",
    "text": "It is exactly him!",
-   "start": 11.474,
-   "end": 13.244,
+   "start": 10.519,
+   "end": 12.289,
    "words": [
     {
      "w": "It",
-     "t": 11.474
+     "t": 10.519
     },
     {
      "w": "is",
-     "t": 11.753
+     "t": 10.798
     },
     {
      "w": "exactly",
-     "t": 12.032
+     "t": 11.077
     },
     {
      "w": "him!",
-     "t": 12.901
+     "t": 11.946
     }
    ]
   },
   {
    "key": "holding",
-   "who": "molly",
+   "who": "kit",
    "text": "You are holding it wrong.",
-   "start": 13.744,
-   "end": 15.196,
+   "start": 12.739,
+   "end": 13.975,
    "words": [
     {
      "w": "You",
-     "t": 13.744
+     "t": 12.739
     },
     {
      "w": "are",
-     "t": 13.974
+     "t": 12.935
     },
     {
      "w": "holding",
-     "t": 14.204
+     "t": 13.131
     },
     {
      "w": "it",
-     "t": 14.689
+     "t": 13.543
     },
     {
      "w": "wrong.",
-     "t": 14.895
+     "t": 13.719
     }
    ]
   },
@@ -193,32 +189,32 @@
    "key": "nothing",
    "who": "watson",
    "text": "There is nothing on this side.",
-   "start": 16.197,
-   "end": 18.053,
+   "start": 14.875,
+   "end": 16.731,
    "words": [
     {
      "w": "There",
-     "t": 16.197
+     "t": 14.875
     },
     {
      "w": "is",
-     "t": 16.499
+     "t": 15.178
     },
     {
      "w": "nothing",
-     "t": 16.723
+     "t": 15.402
     },
     {
      "w": "on",
-     "t": 17.25
+     "t": 15.929
     },
     {
      "w": "this",
-     "t": 17.474
+     "t": 16.153
     },
     {
      "w": "side.",
-     "t": 17.75
+     "t": 16.429
     }
    ]
   },
@@ -226,16 +222,16 @@
    "key": "youtry",
    "who": "holmes",
    "text": "You try.",
-   "start": 18.653,
-   "end": 19.258,
+   "start": 17.331,
+   "end": 17.937,
    "words": [
     {
      "w": "You",
-     "t": 18.653
+     "t": 17.331
     },
     {
      "w": "try.",
-     "t": 18.94
+     "t": 17.619
     }
    ]
   },
@@ -243,28 +239,28 @@
    "key": "turn",
    "who": "holmes",
    "text": "Turn your phone upside down.",
-   "start": 19.558,
-   "end": 20.931,
+   "start": 18.237,
+   "end": 19.61,
    "words": [
     {
      "w": "Turn",
-     "t": 19.558
+     "t": 18.237
     },
     {
      "w": "your",
-     "t": 19.787
+     "t": 18.466
     },
     {
      "w": "phone",
-     "t": 20.016
+     "t": 18.695
     },
     {
      "w": "upside",
-     "t": 20.266
+     "t": 18.945
     },
     {
      "w": "down.",
-     "t": 20.681
+     "t": 19.36
     }
    ]
   },
@@ -272,20 +268,20 @@
    "key": "comment",
    "who": "holmes",
    "text": "Comment the number.",
-   "start": 26.931,
-   "end": 27.789,
+   "start": 25.61,
+   "end": 26.468,
    "words": [
     {
      "w": "Comment",
-     "t": 26.931
+     "t": 25.61
     },
     {
      "w": "the",
-     "t": 27.277
+     "t": 25.956
     },
     {
      "w": "number.",
-     "t": 27.442
+     "t": 26.121
     }
    ]
   },
@@ -293,32 +289,32 @@
    "key": "right",
    "who": "holmes",
    "text": "Get it right, you're a Sherlock.",
-   "start": 28.189,
-   "end": 29.353,
+   "start": 26.868,
+   "end": 28.032,
    "words": [
     {
      "w": "Get",
-     "t": 28.189
+     "t": 26.868
     },
     {
      "w": "it",
-     "t": 28.334
+     "t": 27.012
     },
     {
      "w": "right,",
-     "t": 28.463
+     "t": 27.142
     },
     {
      "w": "you're",
-     "t": 28.713
+     "t": 27.392
     },
     {
      "w": "a",
-     "t": 28.903
+     "t": 27.582
     },
     {
      "w": "Sherlock.",
-     "t": 29.018
+     "t": 27.697
     }
    ]
   },
@@ -326,32 +322,32 @@
    "key": "wrong",
    "who": "holmes",
    "text": "Get it wrong, you're a Watson.",
-   "start": 29.603,
-   "end": 30.783,
+   "start": 28.282,
+   "end": 29.461,
    "words": [
     {
      "w": "Get",
-     "t": 29.603
+     "t": 28.282
     },
     {
      "w": "it",
-     "t": 29.753
+     "t": 28.432
     },
     {
      "w": "wrong,",
-     "t": 29.889
+     "t": 28.567
     },
     {
      "w": "you're",
-     "t": 30.148
+     "t": 28.827
     },
     {
      "w": "a",
-     "t": 30.346
+     "t": 29.025
     },
     {
      "w": "Watson.",
-     "t": 30.465
+     "t": 29.144
     }
    ]
   },
@@ -359,65 +355,65 @@
    "key": "still",
    "who": "watson",
    "text": "I still see a beard.",
-   "start": 31.133,
-   "end": 32.779,
+   "start": 29.861,
+   "end": 31.508,
    "words": [
     {
      "w": "I",
-     "t": 31.133
+     "t": 29.861
     },
     {
      "w": "still",
-     "t": 31.388
+     "t": 30.117
     },
     {
      "w": "see",
-     "t": 31.778
+     "t": 30.507
     },
     {
      "w": "a",
-     "t": 32.1
+     "t": 30.829
     },
     {
      "w": "beard.",
-     "t": 32.356
+     "t": 31.085
     }
    ]
   },
   {
    "key": "upthere",
    "who": "holmes",
-   "text": "Molly. What were you doing up there?",
-   "start": 33.379,
-   "end": 34.896,
+   "text": "And what were you doing up there?",
+   "start": 32.008,
+   "end": 33.253,
    "words": [
     {
-     "w": "Molly.",
-     "t": 33.379
+     "w": "And",
+     "t": 32.008
     },
     {
-     "w": "What",
-     "t": 33.731
+     "w": "what",
+     "t": 32.172
     },
     {
      "w": "were",
-     "t": 33.925
+     "t": 32.352
     },
     {
      "w": "you",
-     "t": 34.119
+     "t": 32.532
     },
     {
      "w": "doing",
-     "t": 34.295
+     "t": 32.696
     },
     {
      "w": "up",
-     "t": 34.508
+     "t": 32.893
     },
     {
      "w": "there?",
-     "t": 34.665
+     "t": 33.039
     }
    ]
   }

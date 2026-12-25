@@ -1,5 +1,5 @@
 {
- "duration": 39.633,
+ "duration": 39.533,
  "chunks": [
   {
    "key": "tell",
@@ -93,31 +93,27 @@
    ]
   },
   {
-   "key": "squeaked",
+   "key": "creaked",
    "who": "finch",
-   "text": "One of his shoes squeaked.",
+   "text": "The killer's shoes creaked.",
    "start": 6.832,
-   "end": 8.143,
+   "end": 8.109,
    "words": [
     {
-     "w": "One",
+     "w": "The",
      "t": 6.832
     },
     {
-     "w": "of",
-     "t": 7.037
-    },
-    {
-     "w": "his",
-     "t": 7.22
+     "w": "killer's",
+     "t": 7.025
     },
     {
      "w": "shoes",
-     "t": 7.424
+     "t": 7.451
     },
     {
-     "w": "squeaked.",
-     "t": 7.671
+     "w": "creaked.",
+     "t": 7.684
     }
    ]
   },
@@ -125,58 +121,58 @@
    "key": "walk",
    "who": "holmes",
    "text": "Walk, please.",
-   "start": 8.593,
-   "end": 9.383,
+   "start": 8.559,
+   "end": 9.349,
    "words": [
     {
      "w": "Walk,",
-     "t": 8.593
+     "t": 8.559
     },
     {
      "w": "please.",
-     "t": 9.015
+     "t": 8.981
     }
    ]
   },
   {
    "key": "nothing",
    "who": "watson",
-   "text": "Nothing! Not one squeak!",
-   "start": 12.383,
-   "end": 14.335,
+   "text": "Nothing. Not one creak.",
+   "start": 12.349,
+   "end": 14.263,
    "words": [
     {
-     "w": "Nothing!",
-     "t": 12.383
+     "w": "Nothing.",
+     "t": 12.349
     },
     {
      "w": "Not",
-     "t": 13.149
+     "t": 13.115
     },
     {
      "w": "one",
-     "t": 13.497
+     "t": 13.462
     },
     {
-     "w": "squeak!",
-     "t": 13.844
+     "w": "creak.",
+     "t": 13.808
     }
    ]
   },
   {
    "key": "thats",
    "who": "finch",
-   "text": "That's him!",
-   "start": 16.535,
-   "end": 17.25,
+   "text": "That's him.",
+   "start": 16.463,
+   "end": 17.151,
    "words": [
     {
      "w": "That's",
-     "t": 16.535
+     "t": 16.463
     },
     {
-     "w": "him!",
-     "t": 16.923
+     "w": "him.",
+     "t": 16.836
     }
    ]
   },
@@ -184,48 +180,48 @@
    "key": "mine",
    "who": "watson",
    "text": "They are not mine! I found them in the hall!",
-   "start": 18.05,
-   "end": 20.496,
+   "start": 17.951,
+   "end": 20.397,
    "words": [
     {
      "w": "They",
-     "t": 18.05
+     "t": 17.951
     },
     {
      "w": "are",
-     "t": 18.306
+     "t": 18.207
     },
     {
      "w": "not",
-     "t": 18.539
+     "t": 18.44
     },
     {
      "w": "mine!",
-     "t": 18.772
+     "t": 18.672
     },
     {
      "w": "I",
-     "t": 19.052
+     "t": 18.953
     },
     {
      "w": "found",
-     "t": 19.237
+     "t": 19.138
     },
     {
      "w": "them",
-     "t": 19.518
+     "t": 19.418
     },
     {
      "w": "in",
-     "t": 19.774
+     "t": 19.675
     },
     {
      "w": "the",
-     "t": 19.983
+     "t": 19.884
     },
     {
      "w": "hall!",
-     "t": 20.215
+     "t": 20.116
     }
    ]
   },
@@ -233,36 +229,36 @@
    "key": "behind",
    "who": "holmes",
    "text": "So the killer left his shoes behind.",
-   "start": 20.996,
-   "end": 22.625,
+   "start": 20.897,
+   "end": 22.525,
    "words": [
     {
      "w": "So",
-     "t": 20.996
+     "t": 20.897
     },
     {
      "w": "the",
-     "t": 21.153
+     "t": 21.054
     },
     {
      "w": "killer",
-     "t": 21.328
+     "t": 21.229
     },
     {
      "w": "left",
-     "t": 21.678
+     "t": 21.578
     },
     {
      "w": "his",
-     "t": 21.871
+     "t": 21.771
     },
     {
      "w": "shoes",
-     "t": 22.045
+     "t": 21.946
     },
     {
      "w": "behind.",
-     "t": 22.257
+     "t": 22.157
     }
    ]
   },
@@ -270,24 +266,24 @@
    "key": "none",
    "who": "holmes",
    "text": "Somebody here has none.",
-   "start": 22.974,
-   "end": 24.058,
+   "start": 22.875,
+   "end": 23.959,
    "words": [
     {
      "w": "Somebody",
-     "t": 22.974
+     "t": 22.875
     },
     {
      "w": "here",
-     "t": 23.538
+     "t": 23.439
     },
     {
      "w": "has",
-     "t": 23.712
+     "t": 23.612
     },
     {
      "w": "none.",
-     "t": 23.869
+     "t": 23.769
     }
    ]
   },
@@ -295,32 +291,32 @@
    "key": "seen",
    "who": "holmes",
    "text": "And you have already seen who.",
-   "start": 24.508,
-   "end": 25.646,
+   "start": 24.409,
+   "end": 25.547,
    "words": [
     {
      "w": "And",
-     "t": 24.508
+     "t": 24.409
     },
     {
      "w": "you",
-     "t": 24.649
+     "t": 24.55
     },
     {
      "w": "have",
-     "t": 24.789
+     "t": 24.69
     },
     {
      "w": "already",
-     "t": 24.944
+     "t": 24.845
     },
     {
      "w": "seen",
-     "t": 25.336
+     "t": 25.237
     },
     {
      "w": "who.",
-     "t": 25.491
+     "t": 25.392
     }
    ]
   },
@@ -328,20 +324,20 @@
    "key": "comment",
    "who": "holmes",
    "text": "Comment the number.",
-   "start": 31.146,
-   "end": 32.004,
+   "start": 31.047,
+   "end": 31.905,
    "words": [
     {
      "w": "Comment",
-     "t": 31.146
+     "t": 31.047
     },
     {
      "w": "the",
-     "t": 31.493
+     "t": 31.394
     },
     {
      "w": "number.",
-     "t": 31.658
+     "t": 31.558
     }
    ]
   },
@@ -349,32 +345,32 @@
    "key": "right",
    "who": "holmes",
    "text": "Get it right, you're a Sherlock.",
-   "start": 32.404,
-   "end": 33.568,
+   "start": 32.305,
+   "end": 33.469,
    "words": [
     {
      "w": "Get",
-     "t": 32.404
+     "t": 32.305
     },
     {
      "w": "it",
-     "t": 32.549
+     "t": 32.45
     },
     {
      "w": "right,",
-     "t": 32.679
+     "t": 32.58
     },
     {
      "w": "you're",
-     "t": 32.929
+     "t": 32.829
     },
     {
      "w": "a",
-     "t": 33.118
+     "t": 33.019
     },
     {
      "w": "Sherlock.",
-     "t": 33.233
+     "t": 33.134
     }
    ]
   },
@@ -382,32 +378,32 @@
    "key": "wrong",
    "who": "holmes",
    "text": "Get it wrong, you're a Watson.",
-   "start": 33.818,
-   "end": 34.998,
+   "start": 33.719,
+   "end": 34.899,
    "words": [
     {
      "w": "Get",
-     "t": 33.818
+     "t": 33.719
     },
     {
      "w": "it",
-     "t": 33.969
+     "t": 33.87
     },
     {
      "w": "wrong,",
-     "t": 34.104
+     "t": 34.005
     },
     {
      "w": "you're",
-     "t": 34.364
+     "t": 34.265
     },
     {
      "w": "a",
-     "t": 34.561
+     "t": 34.462
     },
     {
      "w": "Watson.",
-     "t": 34.681
+     "t": 34.582
     }
    ]
   },
@@ -415,28 +411,28 @@
    "key": "keep",
    "who": "watson",
    "text": "Can I keep the shoes?",
-   "start": 35.348,
-   "end": 37.031,
+   "start": 35.249,
+   "end": 36.932,
    "words": [
     {
      "w": "Can",
-     "t": 35.348
+     "t": 35.249
     },
     {
      "w": "I",
-     "t": 35.671
+     "t": 35.572
     },
     {
      "w": "keep",
-     "t": 35.928
+     "t": 35.828
     },
     {
      "w": "the",
-     "t": 36.284
+     "t": 36.185
     },
     {
      "w": "shoes?",
-     "t": 36.608
+     "t": 36.508
     }
    ]
   },
@@ -444,24 +440,24 @@
    "key": "down",
    "who": "holmes",
    "text": "Not sure? Look down.",
-   "start": 37.931,
-   "end": 39.032,
+   "start": 37.832,
+   "end": 38.933,
    "words": [
     {
      "w": "Not",
-     "t": 37.931
+     "t": 37.832
     },
     {
      "w": "sure?",
-     "t": 38.175
+     "t": 38.076
     },
     {
      "w": "Look",
-     "t": 38.469
+     "t": 38.37
     },
     {
      "w": "down.",
-     "t": 38.738
+     "t": 38.639
     }
    ]
   }
