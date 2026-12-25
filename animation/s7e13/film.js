@@ -90,6 +90,7 @@ function poseG(n, t) {
   if (t < CB) { h = add3(hd(i, host), [0, 0, 0]); if (n === 4) { P.chest = [-9, 6, 0]; h = add3(h, [6, 0, 0]); } to(T('nobody') + 0.1 + 0.05 * n, CB + 1, wat, n === 0 ? 'bored' : 'puzz', 0.26); }
   if (inn(t, CE, CF)) to(T('spirits') + 0.3 + 0.1 * n, CF + 1, CEIL, null, 0.4);
   if (inn(t, CF, CG)) { h = hd(i, CEIL); to(KN[0] + 0.1 + 0.04 * n, CG + 1, BALL, 'shocked' in g.exprs ? 'shocked' : 'jolt', 0.12); }
+  if (n === 2 && h[0] < -13) h = [-13 + (h[0] + 13) * 0.12, h[1] * 0.8, h[2]];   // the veil hangs straight: she only lifts her chin
   if (inn(t, CG, CH)) { h = hd(i, CEIL); to(KN[1] + 0.16 + 0.05 * n, KN[2] + 0.12, wat, 'squint', 0.18); to(KN[2] + 0.12, CH + 1, CEIL, null, 0.24); if (t > KN[1] + 0.16 && t < KN[2] + 0.2) P.chest = [5, 0, (i === 1 ? -9 : i === 3 ? 9 : 0) * bump(t, KN[1] + 0.16, KN[2] + 0.3, 0.2)]; }
   if (inn(t, CI, CJ)) { h = hd(i, FLOOR); to(KN[4] + 0.04, CJ + 1, wat, 'squint', 0.1); }
   if (inn(t, E0, E1)) h = hd(i, BALL);
