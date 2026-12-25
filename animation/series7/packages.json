@@ -17,7 +17,7 @@
     "Stop looking at the glass.",
     "Answer: 3, the Colonel. While the glove is pouring there are only five people on the stairs, and the gap is top right. He is back before the toast."
    ],
-   "meta": "Lord Pym's staircase · a storm · a glass of champagne",
+   "meta": "Lord Pym's staircase \u00b7 a storm \u00b7 a glass of champagne",
    "who": "Number 3",
    "whoRole": "The Colonel, in the red coat",
    "clue": "He is missing from the stairs while the glove is at the glass.",
@@ -58,7 +58,7 @@
     "He lies about everything. Go back to the very first thing he says.",
     "Answer: 2 and 5, together. A man, with a hat, with a moustache: that leaves two of them. And \"there was only one killer\" was a lie as well."
    ],
-   "meta": "A private card club · after midnight · the dead man's whisky",
+   "meta": "A private card club \u00b7 after midnight \u00b7 the dead man's whisky",
    "who": "Numbers 2 and 5",
    "whoRole": "The banker and the bookmaker, together",
    "clue": "He lies about everything, including his first line: \"There was only one killer.\"",
@@ -99,7 +99,7 @@
     "Everybody is commenting a number. Not everybody in that theatre has one.",
     "Answer: the mime. The door was bolted on the inside, so whoever did it was still in there. And only one man knows exactly what happened in that room."
    ],
-   "meta": "An empty theatre · a bolted dressing room · one white face",
+   "meta": "An empty theatre \u00b7 a bolted dressing room \u00b7 one white face",
    "who": "The mime",
    "whoRole": "The witness himself, the only one without a number",
    "clue": "He acts out, in detail, what happened behind a door that was bolted on the inside.",
@@ -140,7 +140,7 @@
     "She said she was not standing. Nobody asked the next question.",
     "Answer: 1. She was hanging from the skylight, upside down, so the drawing is upside down as well. Turn your phone over and say hello to the Duchess."
    ],
-   "meta": "A museum after closing · an open skylight · a very good drawing",
+   "meta": "A museum after closing \u00b7 an open skylight \u00b7 a very good drawing",
    "who": "Number 1",
    "whoRole": "The Duchess, with the enormous black hair",
    "clue": "The witness was hanging upside down from a rope, so what she drew is upside down.",
@@ -167,36 +167,41 @@
    "n": 5,
    "title": "The Puppet",
    "ready": false,
-   "search": "ventriloquist theatre critic sandbag water",
-   "ig": "",
-   "ytTitle": "",
-   "ytDesc": "",
-   "ytTags": "",
+   "search": "puppet dummy ventriloquist workshop voice doctor widow butler niece captain lips",
+   "moretags": "#ventriloquist",
+   "ig": "He saw the murder. He even gave us a name.\n\nThere is one small problem with this witness. He is made of wood. The man who does his voice has a knife in his chest, and the puppet has not stopped talking.\n\nFive people on the back stairs. One of them is doing it.\n\nComment the number. Get it right, you're a Sherlock. Get it wrong, you're a Watson.",
+   "ytTitle": "The witness is a puppet. His owner is dead. #shorts",
+   "ytDesc": "A puppet says he saw the murder, and he would like it known that it was the butler. The man who does his voice is dead. So who is talking?\nComment the number. Right answers are a Sherlock. Wrong answers are a Watson.\nThe Only Witness, case 5.\n#shorts #sherlockholmes #whodunnit #murdermystery #riddle",
+   "ytTags": "sherlock holmes, murder mystery, whodunnit, whodunit, who is the killer, detective riddle, solve the crime, can you solve it, brain teaser, crime puzzle, riddle, mystery animation, 3d animation, animated short, observation test, ventriloquist, ventriloquist dummy, creepy puppet, talking puppet, who is talking",
    "pins": [
-    "",
-    "",
-    ""
+    "The puppet says it was the butler. Everybody else gets a reply. One word: Sherlock or Watson.",
+    "You have been watching the puppet. That is what he is for.",
+    "Answer: 4, the niece. You cannot say B, M or P without your lips touching. Butler, put him in prison, bye bye: hers is the only mouth that shuts on every one of those and opens again in between. Ventriloquists get round it by swapping in other sounds. She did not bother."
    ],
-   "meta": "A small stage · five suspects · a glass of water",
+   "meta": "A puppet maker's workshop \u00b7 five suspects \u00b7 one voice",
    "who": "Number 4",
-   "whoRole": "The one whose lips move with the words",
-   "clue": "The puppet goes on talking while his owner is drinking.",
+   "whoRole": "The niece, in the green dress",
+   "clue": "Her lips shut on every B, M and P the puppet says.",
    "why": [
     [
-     "The rule",
-     "A puppet says what somebody else is saying."
+     "The question",
+     "The puppet says it was the butler. The man who does his voice is dead. So one of the five people on the back stairs is doing it, and would like you to look at the butler."
     ],
     [
      "The break",
-     "His owner is drinking a glass of water, so somebody in the line-up is throwing the voice. Every mouth in the line-up is moving, but only number 4 moves with the words."
+     "Nobody can say B, M or P without their lips touching. While the puppet says butler, put him in prison, bye bye, number 4 shuts her mouth on every one of those sounds and opens it again in between."
+    ],
+    [
+     "What it teaches",
+     "Ventriloquists know all about B, M and P. They swap in sounds that work with the lips apart, such as D, N and T, and trust you not to notice. She did not bother."
+    ],
+    [
+     "The other mouths",
+     "Red herrings: the widow is whispering a prayer, the doctor has a pipe, and the captain's moustache has a life of its own. All of them move, and none of it fits the words."
     ],
     [
      "The butler",
-     "Red herring: the puppet accuses him, which is what the killer wanted."
-    ],
-    [
-     "Numbers 2 and 5",
-     "Red herrings: one is chewing and one is whistling."
+     "Red herring: the puppet names him twice. The butler never opens his mouth. He turns up in every case and he has never done it."
     ]
    ]
   },
@@ -214,7 +219,7 @@
     "",
     ""
    ],
-   "meta": "Five pairs of feet · one squeak",
+   "meta": "Five pairs of feet \u00b7 one squeak",
    "who": "Number 3",
    "whoRole": "The one in tartan socks",
    "clue": "One of them has no shoes on, because Watson is wearing them.",
@@ -237,32 +242,41 @@
    "n": 7,
    "title": "The Dead Man",
    "ready": false,
-   "search": "painter twins eyepatch mirror portrait",
-   "ig": "",
-   "ytTitle": "",
-   "ytDesc": "",
-   "ytTags": "",
+   "search": "painter twins eyepatch mirror portrait easel brother van gogh ear arles gallery",
+   "moretags": "#vangogh #arthistory",
+   "ig": "He had time for one more painting. He painted the man who killed him.\n\nThe portrait is still wet. Black hair, waxed moustache, red tie, eyepatch. Watson needs four seconds to find him in the line-up.\n\nThen his twin brother turns round.\n\nComment the number. Get it right, you're a Sherlock. Get it wrong, you're a Watson.",
+   "ytTitle": "He painted his killer. There are two of him. #shorts",
+   "ytDesc": "A painter is found dead at his easel. The portrait in front of him is still wet, and it is a perfect likeness of the man who did it. It is also a perfect likeness of his brother.\nNumber 2 or number 5. Watson has bet his house.\nComment the number. Right answers are a Sherlock. Wrong answers are a Watson.\nThe Only Witness, case 7.\n#shorts #sherlockholmes #whodunnit #murdermystery #riddle",
+   "ytTags": "sherlock holmes, murder mystery, whodunnit, whodunit, who is the killer, detective riddle, solve the crime, can you solve it, brain teaser, crime puzzle, riddle, mystery animation, 3d animation, animated short, twins riddle, which twin did it, eyepatch, van gogh, van gogh ear, art mystery, painting mystery",
    "pins": [
-    "",
-    "",
-    ""
+    "Two or five. Every answer gets one word back: Sherlock or Watson.",
+    "Van Gogh is not in this one for decoration.",
+    "Answer: 5, the brother. The painter had his back to him and painted what he saw in the mirror, so left and right are swapped. Van Gogh did the same. He cut off most of his left ear, and in the self portrait the bandage is on the right."
    ],
-   "meta": "An easel · a tall mirror · twins",
+   "meta": "A wet portrait \u00b7 twins \u00b7 one winter in Arles",
    "who": "Number 5",
-   "whoRole": "The other twin",
-   "clue": "A man paints himself in a mirror, and a mirror swaps left and right.",
+   "whoRole": "The brother",
+   "clue": "The painter had his back to him and painted what he saw in the mirror, so left and right are swapped.",
    "why": [
     [
      "The rule",
-     "The painter was halfway through painting himself when the killer stepped in behind him, so the killer is in the picture."
+     "The painter sat with his back to the man who killed him. The only place he could see him was the tall mirror next to the easel, so the portrait is a mirror image."
     ],
     [
      "The break",
-     "He was looking in a mirror, so the eyepatch in the painting is on the wrong side. The killer wears it on the other eye."
+     "A mirror swaps left and right. In the picture the patch is on the same side as number 2's, so the man who stood there wears it on the other eye. That is number 5."
     ],
     [
      "Number 2",
-     "Red herring: he matches the painting perfectly, which is why it is not him."
+     "Red herring: he matches the painting perfectly, which is exactly why it is not him. Watson bets his house on him."
+    ],
+    [
+     "What it teaches",
+     "Van Gogh cut off most of his left ear in Arles in December 1888. In Self-Portrait with Bandaged Ear, from January 1889, the bandage is on the right side of the face, because he painted himself from a mirror. The picture is in the Courtauld Gallery in London."
+    ],
+    [
+     "Where it hides",
+     "The mirror is in the very first shot, with Holmes and Watson standing in it. It hangs behind them again later, and nobody says a word about it."
     ]
    ]
   }

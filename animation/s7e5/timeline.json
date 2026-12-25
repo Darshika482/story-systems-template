@@ -1,12 +1,12 @@
 {
- "duration": 32.733,
+ "duration": 29.533,
  "chunks": [
   {
    "key": "know",
    "who": "puppet",
-   "text": "I know who did it.",
+   "text": "I know who killed him.",
    "start": 1.1,
-   "end": 1.983,
+   "end": 1.95,
    "words": [
     {
      "w": "I",
@@ -14,19 +14,19 @@
     },
     {
      "w": "know",
-     "t": 1.243
+     "t": 1.212
     },
     {
      "w": "who",
-     "t": 1.442
+     "t": 1.369
     },
     {
-     "w": "did",
-     "t": 1.623
+     "w": "killed",
+     "t": 1.51
     },
     {
-     "w": "it.",
-     "t": 1.803
+     "w": "him.",
+     "t": 1.793
     }
    ]
   },
@@ -34,24 +34,24 @@
    "key": "butler",
    "who": "puppet",
    "text": "It was the butler.",
-   "start": 2.283,
-   "end": 3.033,
+   "start": 2.3,
+   "end": 3.049,
    "words": [
     {
      "w": "It",
-     "t": 2.283
+     "t": 2.3
     },
     {
      "w": "was",
-     "t": 2.418
+     "t": 2.434
     },
     {
      "w": "the",
-     "t": 2.568
+     "t": 2.584
     },
     {
      "w": "butler.",
-     "t": 2.717
+     "t": 2.734
     }
    ]
   },
@@ -59,24 +59,24 @@
    "key": "finally",
    "who": "watson",
    "text": "Finally. A clear statement.",
-   "start": 3.533,
-   "end": 5.661,
+   "start": 3.499,
+   "end": 5.627,
    "words": [
     {
      "w": "Finally.",
-     "t": 3.533
+     "t": 3.499
     },
     {
      "w": "A",
-     "t": 4.303
+     "t": 4.27
     },
     {
      "w": "clear",
-     "t": 4.514
+     "t": 4.481
     },
     {
      "w": "statement.",
-     "t": 4.835
+     "t": 4.802
     }
    ]
   },
@@ -84,28 +84,28 @@
    "key": "ispup",
    "who": "holmes",
    "text": "Watson. That is a puppet.",
-   "start": 6.011,
-   "end": 7.13,
+   "start": 5.927,
+   "end": 7.046,
    "words": [
     {
      "w": "Watson.",
-     "t": 6.011
+     "t": 5.927
     },
     {
      "w": "That",
-     "t": 6.347
+     "t": 6.264
     },
     {
      "w": "is",
-     "t": 6.524
+     "t": 6.44
     },
     {
      "w": "a",
-     "t": 6.667
+     "t": 6.583
     },
     {
      "w": "puppet.",
-     "t": 6.794
+     "t": 6.71
     }
    ]
   },
@@ -113,32 +113,32 @@
    "key": "calling",
    "who": "puppet",
    "text": "Who are you calling a puppet?",
-   "start": 7.58,
-   "end": 8.563,
+   "start": 7.446,
+   "end": 8.43,
    "words": [
     {
      "w": "Who",
-     "t": 7.58
+     "t": 7.446
     },
     {
      "w": "are",
-     "t": 7.703
+     "t": 7.569
     },
     {
      "w": "you",
-     "t": 7.826
+     "t": 7.692
     },
     {
      "w": "calling",
-     "t": 7.949
+     "t": 7.815
     },
     {
      "w": "a",
-     "t": 8.207
+     "t": 8.074
     },
     {
      "w": "puppet?",
-     "t": 8.305
+     "t": 8.171
     }
    ]
   },
@@ -146,82 +146,53 @@
    "key": "good",
    "who": "watson",
    "text": "His owner is very good.",
-   "start": 9.013,
-   "end": 10.952,
+   "start": 8.83,
+   "end": 10.768,
    "words": [
     {
      "w": "His",
-     "t": 9.013
+     "t": 8.83
     },
     {
      "w": "owner",
-     "t": 9.299
+     "t": 9.115
     },
     {
      "w": "is",
-     "t": 9.84
+     "t": 9.656
     },
     {
      "w": "very",
-     "t": 10.096
+     "t": 9.912
     },
     {
      "w": "good.",
-     "t": 10.607
+     "t": 10.424
     }
    ]
   },
   {
-   "key": "water",
+   "key": "dead",
    "who": "holmes",
-   "text": "His owner is drinking water.",
-   "start": 11.352,
-   "end": 12.778,
+   "text": "His owner is dead.",
+   "start": 11.118,
+   "end": 12.033,
    "words": [
     {
      "w": "His",
-     "t": 11.352
+     "t": 11.118
     },
     {
      "w": "owner",
-     "t": 11.53
+     "t": 11.301
     },
     {
      "w": "is",
-     "t": 11.868
+     "t": 11.648
     },
     {
-     "w": "drinking",
-     "t": 12.028
-    },
-    {
-     "w": "water.",
-     "t": 12.422
-    }
-   ]
-  },
-  {
-   "key": "again",
-   "who": "puppet",
-   "text": "It was the butler.",
-   "start": 13.578,
-   "end": 14.328,
-   "words": [
-    {
-     "w": "It",
-     "t": 13.578
-    },
-    {
-     "w": "was",
-     "t": 13.713
-    },
-    {
-     "w": "the",
-     "t": 13.863
-    },
-    {
-     "w": "butler.",
-     "t": 14.012
+     "w": "dead.",
+     "t": 11.812
     }
    ]
   },
@@ -229,24 +200,24 @@
    "key": "talking",
    "who": "watson",
    "text": "Then who is talking?",
-   "start": 15.128,
-   "end": 16.768,
+   "start": 12.883,
+   "end": 14.523,
    "words": [
     {
      "w": "Then",
-     "t": 15.128
+     "t": 12.883
     },
     {
      "w": "who",
-     "t": 15.475
+     "t": 13.231
     },
     {
      "w": "is",
-     "t": 15.79
+     "t": 13.546
     },
     {
      "w": "talking?",
-     "t": 16.073
+     "t": 13.828
     }
    ]
   },
@@ -254,127 +225,98 @@
    "key": "ofive",
    "who": "holmes",
    "text": "One of these five.",
-   "start": 17.168,
-   "end": 18.024,
+   "start": 14.923,
+   "end": 15.779,
    "words": [
     {
      "w": "One",
-     "t": 17.168
+     "t": 14.923
     },
     {
      "w": "of",
-     "t": 17.366
+     "t": 15.122
     },
     {
      "w": "these",
-     "t": 17.544
+     "t": 15.3
     },
     {
      "w": "five.",
-     "t": 17.784
+     "t": 15.54
     }
    ]
   },
   {
-   "key": "mouths",
-   "who": "holmes",
-   "text": "Watch their mouths.",
-   "start": 18.274,
-   "end": 19.193,
+   "key": "whodid",
+   "who": "watson",
+   "text": "Who did it?",
+   "start": 16.329,
+   "end": 17.29,
    "words": [
     {
-     "w": "Watch",
-     "t": 18.274
+     "w": "Who",
+     "t": 16.329
     },
     {
-     "w": "their",
-     "t": 18.564
+     "w": "did",
+     "t": 16.65
     },
     {
-     "w": "mouths.",
-     "t": 18.854
+     "w": "it?",
+     "t": 16.97
     }
    ]
   },
   {
-   "key": "wood",
+   "key": "blame",
    "who": "puppet",
-   "text": "Not me. I am made of wood.",
-   "start": 19.893,
-   "end": 20.992,
+   "text": "The butler. I told you. Put him in prison. Bye bye.",
+   "start": 17.64,
+   "end": 20.005,
    "words": [
     {
-     "w": "Not",
-     "t": 19.893
-    },
-    {
-     "w": "me.",
-     "t": 20.053
-    },
-    {
-     "w": "I",
-     "t": 20.212
-    },
-    {
-     "w": "am",
-     "t": 20.338
-    },
-    {
-     "w": "made",
-     "t": 20.481
-    },
-    {
-     "w": "of",
-     "t": 20.657
-    },
-    {
-     "w": "wood.",
-     "t": 20.799
-    }
-   ]
-  },
-  {
-   "key": "look",
-   "who": "puppet",
-   "text": "Look at the butler. He has a guilty face.",
-   "start": 21.442,
-   "end": 23.157,
-   "words": [
-    {
-     "w": "Look",
-     "t": 21.442
-    },
-    {
-     "w": "at",
-     "t": 21.614
-    },
-    {
-     "w": "the",
-     "t": 21.753
+     "w": "The",
+     "t": 17.64
     },
     {
      "w": "butler.",
-     "t": 21.909
+     "t": 17.819
     },
     {
-     "w": "He",
-     "t": 22.237
+     "w": "I",
+     "t": 18.196
     },
     {
-     "w": "has",
-     "t": 22.377
+     "w": "told",
+     "t": 18.338
     },
     {
-     "w": "a",
-     "t": 22.533
+     "w": "you.",
+     "t": 18.536
     },
     {
-     "w": "guilty",
-     "t": 22.657
+     "w": "Put",
+     "t": 18.733
     },
     {
-     "w": "face.",
-     "t": 22.969
+     "w": "him",
+     "t": 18.912
+    },
+    {
+     "w": "in",
+     "t": 19.091
+    },
+    {
+     "w": "prison.",
+     "t": 19.252
+    },
+    {
+     "w": "Bye",
+     "t": 19.629
+    },
+    {
+     "w": "bye.",
+     "t": 19.808
     }
    ]
   },
@@ -382,20 +324,20 @@
    "key": "comment",
    "who": "holmes",
    "text": "Comment the number.",
-   "start": 23.957,
-   "end": 24.815,
+   "start": 21.205,
+   "end": 22.063,
    "words": [
     {
      "w": "Comment",
-     "t": 23.957
+     "t": 21.205
     },
     {
      "w": "the",
-     "t": 24.303
+     "t": 21.552
     },
     {
      "w": "number.",
-     "t": 24.468
+     "t": 21.717
     }
    ]
   },
@@ -403,32 +345,32 @@
    "key": "right",
    "who": "holmes",
    "text": "Get it right, you're a Sherlock.",
-   "start": 25.215,
-   "end": 26.379,
+   "start": 22.463,
+   "end": 23.627,
    "words": [
     {
      "w": "Get",
-     "t": 25.215
+     "t": 22.463
     },
     {
      "w": "it",
-     "t": 25.359
+     "t": 22.608
     },
     {
      "w": "right,",
-     "t": 25.489
+     "t": 22.738
     },
     {
      "w": "you're",
-     "t": 25.739
+     "t": 22.988
     },
     {
      "w": "a",
-     "t": 25.929
+     "t": 23.177
     },
     {
      "w": "Sherlock.",
-     "t": 26.044
+     "t": 23.292
     }
    ]
   },
@@ -436,32 +378,32 @@
    "key": "wrong",
    "who": "holmes",
    "text": "Get it wrong, you're a Watson.",
-   "start": 26.629,
-   "end": 27.808,
+   "start": 23.877,
+   "end": 25.057,
    "words": [
     {
      "w": "Get",
-     "t": 26.629
+     "t": 23.877
     },
     {
      "w": "it",
-     "t": 26.779
+     "t": 24.028
     },
     {
      "w": "wrong,",
-     "t": 26.914
+     "t": 24.163
     },
     {
      "w": "you're",
-     "t": 27.174
+     "t": 24.423
     },
     {
      "w": "a",
-     "t": 27.372
+     "t": 24.62
     },
     {
      "w": "Watson.",
-     "t": 27.491
+     "t": 24.74
     }
    ]
   },
@@ -469,28 +411,28 @@
    "key": "called",
    "who": "puppet",
    "text": "He called you a Watson.",
-   "start": 28.158,
-   "end": 29.115,
+   "start": 25.407,
+   "end": 26.364,
    "words": [
     {
      "w": "He",
-     "t": 28.158
+     "t": 25.407
     },
     {
      "w": "called",
-     "t": 28.285
+     "t": 25.533
     },
     {
      "w": "you",
-     "t": 28.566
+     "t": 25.815
     },
     {
      "w": "a",
-     "t": 28.707
+     "t": 25.956
     },
     {
      "w": "Watson.",
-     "t": 28.819
+     "t": 26.067
     }
    ]
   },
@@ -498,20 +440,20 @@
    "key": "said",
    "who": "watson",
    "text": "Who said that?",
-   "start": 29.465,
-   "end": 30.501,
+   "start": 26.664,
+   "end": 27.7,
    "words": [
     {
      "w": "Who",
-     "t": 29.465
+     "t": 26.664
     },
     {
      "w": "said",
-     "t": 29.778
+     "t": 26.977
     },
     {
      "w": "that?",
-     "t": 30.123
+     "t": 27.322
     }
    ]
   },
@@ -519,28 +461,28 @@
    "key": "ask",
    "who": "holmes",
    "text": "Ask him one more time.",
-   "start": 31.001,
-   "end": 32.11,
+   "start": 28.049,
+   "end": 29.158,
    "words": [
     {
      "w": "Ask",
-     "t": 31.001
+     "t": 28.049
     },
     {
      "w": "him",
-     "t": 31.21
+     "t": 28.258
     },
     {
      "w": "one",
-     "t": 31.419
+     "t": 28.467
     },
     {
      "w": "more",
-     "t": 31.627
+     "t": 28.676
     },
     {
      "w": "time.",
-     "t": 31.858
+     "t": 28.906
     }
    ]
   }

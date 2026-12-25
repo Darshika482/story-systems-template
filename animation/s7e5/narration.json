@@ -25,59 +25,52 @@
  "chunks": [
   [
    "know",
-   "I know who did it.",
-   0.3,
+   "I know who killed him.",
+   0.35,
    null,
    "puppet"
   ],
   [
    "butler",
    "It was the butler.",
-   0.5,
+   0.45,
    null,
    "puppet"
   ],
   [
    "finally",
    "Finally. A clear statement.",
-   0.35,
+   0.3,
    null,
    "watson"
   ],
   [
    "ispup",
    "Watson. That is a puppet.",
-   0.45,
+   0.4,
    null,
    "holmes"
   ],
   [
    "calling",
    "Who are you calling a puppet?",
-   0.45,
+   0.4,
    null,
    "puppet"
   ],
   [
    "good",
    "His owner is very good.",
-   0.4,
+   0.35,
    null,
    "watson"
   ],
   [
-   "water",
-   "His owner is drinking water.",
-   0.8,
+   "dead",
+   "His owner is dead.",
+   0.85,
    null,
    "holmes"
-  ],
-  [
-   "again",
-   "It was the butler.",
-   0.8,
-   null,
-   "puppet"
   ],
   [
    "talking",
@@ -89,28 +82,21 @@
   [
    "ofive",
    "One of these five.",
-   0.25,
+   0.55,
    null,
    "holmes"
   ],
   [
-   "mouths",
-   "Watch their mouths.",
-   0.7,
+   "whodid",
+   "Who did it?",
+   0.35,
    null,
-   "holmes"
+   "watson"
   ],
   [
-   "wood",
-   "Not me. I am made of wood.",
-   0.45,
-   null,
-   "puppet"
-  ],
-  [
-   "look",
-   "Look at the butler. He has a guilty face.",
-   0.8,
+   "blame",
+   "The butler. I told you. Put him in prison. Bye bye.",
+   1.2,
    null,
    "puppet"
   ],
@@ -138,21 +124,21 @@
   [
    "called",
    "He called you a Watson.",
-   0.35,
+   0.3,
    null,
    "puppet"
   ],
   [
    "said",
    "Who said that?",
-   0.5,
+   0.35,
    null,
    "watson"
   ],
   [
    "ask",
    "Ask him one more time.",
-   0.6,
+   0.35,
    null,
    "holmes"
   ]

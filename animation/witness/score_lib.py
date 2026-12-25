@@ -717,7 +717,9 @@ def heart(t_, g=0.2): put(sfx, t_, thump(52, 0.2), g); put(sfx, t_ + 0.2, thump(
 def note(t_, m, g=0.07, d=1.6, pan=0.0): put(music, t_, felt(mtof(m), d), g, pan)
 def notes(t_, ms, g=0.05, d=2.0, spread=0.012): [note(t_ + i * spread, m, g, d, -0.3 + 0.6 * i / max(1, len(ms) - 1)) for i, m in enumerate(ms)]
 def bass(t_, m, g=0.12, d=0.7): put(music, t_, upright(mtof(m), d), g, -0.12)
-def hold(t0, t1, ms, g=0.05, a=0.8, r=0.9, trem=0.0, pan=0.0): put(music, t0, strings(ms, max(0.4, t1 - t0), min(a, (t1 - t0) * 0.45), min(r, (t1 - t0) * 0.45), trem), g, pan)
+def hold(t0, t1, ms, g=0.05, a=0.8, r=0.9, trem=0.0, pan=0.0):
+    if t1 < t0: t1 += DUR                                           # it ends after the film has started again
+    put(music, t0, strings(ms, max(0.4, t1 - t0), min(a, (t1 - t0) * 0.45), min(r, (t1 - t0) * 0.45), trem), g, pan)
 def hit(t_, ms=(26, 38, 44, 50), g=0.09, b=0.4): put(sfx, t_, boom(), b); notes(t_, ms, g, 2.4, 0.004)
 # a small motif for whoever is thinking: four notes that never quite arrive
 def think(t0, t1, root=50, g=0.05, step=0.5, seq=(0, 3, 2, 7, 0, 3, 2, 8)):
