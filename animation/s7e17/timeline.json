@@ -1,0 +1,460 @@
+{
+ "duration": 36.1,
+ "chunks": [
+  {
+   "key": "first",
+   "who": "witness",
+   "text": "The first floor! He got out on the first floor!",
+   "start": 1.1,
+   "end": 3.343,
+   "words": [
+    {
+     "w": "The",
+     "t": 1.1
+    },
+    {
+     "w": "first",
+     "t": 1.307
+    },
+    {
+     "w": "floor!",
+     "t": 1.557
+    },
+    {
+     "w": "He",
+     "t": 1.829
+    },
+    {
+     "w": "got",
+     "t": 2.015
+    },
+    {
+     "w": "out",
+     "t": 2.222
+    },
+    {
+     "w": "on",
+     "t": 2.429
+    },
+    {
+     "w": "the",
+     "t": 2.615
+    },
+    {
+     "w": "first",
+     "t": 2.822
+    },
+    {
+     "w": "floor!",
+     "t": 3.072
+    }
+   ]
+  },
+  {
+   "key": "going",
+   "who": "liftboy",
+   "text": "Going up, sir?",
+   "start": 4.093,
+   "end": 5.04,
+   "words": [
+    {
+     "w": "Going",
+     "t": 4.093
+    },
+    {
+     "w": "up,",
+     "t": 4.4
+    },
+    {
+     "w": "sir?",
+     "t": 4.759
+    }
+   ]
+  },
+  {
+   "key": "depends",
+   "who": "holmes",
+   "text": "That depends how he lived.",
+   "start": 5.74,
+   "end": 6.895,
+   "words": [
+    {
+     "w": "That",
+     "t": 5.74
+    },
+    {
+     "w": "depends",
+     "t": 5.919
+    },
+    {
+     "w": "how",
+     "t": 6.262
+    },
+    {
+     "w": "he",
+     "t": 6.424
+    },
+    {
+     "w": "lived.",
+     "t": 6.57
+    }
+   ]
+  },
+  {
+   "key": "follow",
+   "who": "watson",
+   "text": "First floor! Follow me!",
+   "start": 7.345,
+   "end": 9.279,
+   "words": [
+    {
+     "w": "First",
+     "t": 7.345
+    },
+    {
+     "w": "floor!",
+     "t": 7.768
+    },
+    {
+     "w": "Follow",
+     "t": 8.228
+    },
+    {
+     "w": "me!",
+     "t": 8.928
+    }
+   ]
+  },
+  {
+   "key": "got",
+   "who": "watson",
+   "text": "Got you!",
+   "start": 10.029,
+   "end": 10.878,
+   "words": [
+    {
+     "w": "Got",
+     "t": 10.029
+    },
+    {
+     "w": "you!",
+     "t": 10.433
+    }
+   ]
+  },
+  {
+   "key": "tuesday",
+   "who": "colonel",
+   "text": "I have been in here since Tuesday.",
+   "start": 11.428,
+   "end": 13.6,
+   "words": [
+    {
+     "w": "I",
+     "t": 11.428
+    },
+    {
+     "w": "have",
+     "t": 11.633
+    },
+    {
+     "w": "been",
+     "t": 11.918
+    },
+    {
+     "w": "in",
+     "t": 12.203
+    },
+    {
+     "w": "here",
+     "t": 12.434
+    },
+    {
+     "w": "since",
+     "t": 12.719
+    },
+    {
+     "w": "Tuesday.",
+     "t": 13.031
+    }
+   ]
+  },
+  {
+   "key": "certain",
+   "who": "holmes",
+   "text": "You are quite certain, madam?",
+   "start": 14.35,
+   "end": 15.499,
+   "words": [
+    {
+     "w": "You",
+     "t": 14.35
+    },
+    {
+     "w": "are",
+     "t": 14.497
+    },
+    {
+     "w": "quite",
+     "t": 14.644
+    },
+    {
+     "w": "certain,",
+     "t": 14.821
+    },
+    {
+     "w": "madam?",
+     "t": 15.205
+    }
+   ]
+  },
+  {
+   "key": "count",
+   "who": "witness",
+   "text": "Honey, I can count.",
+   "start": 15.949,
+   "end": 17.036,
+   "words": [
+    {
+     "w": "Honey,",
+     "t": 15.949
+    },
+    {
+     "w": "I",
+     "t": 16.424
+    },
+    {
+     "w": "can",
+     "t": 16.58
+    },
+    {
+     "w": "count.",
+     "t": 16.777
+    }
+   ]
+  },
+  {
+   "key": "five",
+   "who": "holmes",
+   "text": "One guest on every floor. And nobody has moved.",
+   "start": 17.886,
+   "end": 20.465,
+   "words": [
+    {
+     "w": "One",
+     "t": 17.886
+    },
+    {
+     "w": "guest",
+     "t": 18.074
+    },
+    {
+     "w": "on",
+     "t": 18.301
+    },
+    {
+     "w": "every",
+     "t": 18.47
+    },
+    {
+     "w": "floor.",
+     "t": 18.958
+    },
+    {
+     "w": "And",
+     "t": 19.204
+    },
+    {
+     "w": "nobody",
+     "t": 19.393
+    },
+    {
+     "w": "has",
+     "t": 19.9
+    },
+    {
+     "w": "moved.",
+     "t": 20.088
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Who was in that lift?",
+   "start": 21.165,
+   "end": 22.191,
+   "words": [
+    {
+     "w": "So.",
+     "t": 21.165
+    },
+    {
+     "w": "Who",
+     "t": 21.33
+    },
+    {
+     "w": "was",
+     "t": 21.496
+    },
+    {
+     "w": "in",
+     "t": 21.661
+    },
+    {
+     "w": "that",
+     "t": 21.809
+    },
+    {
+     "w": "lift?",
+     "t": 21.992
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 27.791,
+   "end": 28.649,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 27.791
+    },
+    {
+     "w": "the",
+     "t": 28.138
+    },
+    {
+     "w": "number.",
+     "t": 28.303
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 29.049,
+   "end": 30.213,
+   "words": [
+    {
+     "w": "Get",
+     "t": 29.049
+    },
+    {
+     "w": "it",
+     "t": 29.194
+    },
+    {
+     "w": "right,",
+     "t": 29.324
+    },
+    {
+     "w": "you're",
+     "t": 29.574
+    },
+    {
+     "w": "a",
+     "t": 29.763
+    },
+    {
+     "w": "Sherlock.",
+     "t": 29.878
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 30.463,
+   "end": 31.643,
+   "words": [
+    {
+     "w": "Get",
+     "t": 30.463
+    },
+    {
+     "w": "it",
+     "t": 30.614
+    },
+    {
+     "w": "wrong,",
+     "t": 30.749
+    },
+    {
+     "w": "you're",
+     "t": 31.009
+    },
+    {
+     "w": "a",
+     "t": 31.206
+    },
+    {
+     "w": "Watson.",
+     "t": 31.326
+    }
+   ]
+  },
+  {
+   "key": "clean",
+   "who": "watson",
+   "text": "He is very clean, Holmes.",
+   "start": 31.993,
+   "end": 34.051,
+   "words": [
+    {
+     "w": "He",
+     "t": 31.993
+    },
+    {
+     "w": "is",
+     "t": 32.242
+    },
+    {
+     "w": "very",
+     "t": 32.491
+    },
+    {
+     "w": "clean,",
+     "t": 32.989
+    },
+    {
+     "w": "Holmes.",
+     "t": 33.467
+    }
+   ]
+  },
+  {
+   "key": "which",
+   "who": "holmes",
+   "text": "Once more, madam. Which floor?",
+   "start": 34.401,
+   "end": 35.89,
+   "words": [
+    {
+     "w": "Once",
+     "t": 34.401
+    },
+    {
+     "w": "more,",
+     "t": 34.628
+    },
+    {
+     "w": "madam.",
+     "t": 34.961
+    },
+    {
+     "w": "Which",
+     "t": 35.373
+    },
+    {
+     "w": "floor?",
+     "t": 35.621
+    }
+   ]
+  }
+ ]
+}

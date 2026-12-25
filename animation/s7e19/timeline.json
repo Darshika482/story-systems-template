@@ -1,0 +1,411 @@
+{
+ "duration": 36.233,
+ "chunks": [
+  {
+   "key": "know",
+   "who": "watson",
+   "text": "I know this one!",
+   "start": 1.95,
+   "end": 3.417,
+   "words": [
+    {
+     "w": "I",
+     "t": 1.95
+    },
+    {
+     "w": "know",
+     "t": 2.234
+    },
+    {
+     "w": "this",
+     "t": 2.628
+    },
+    {
+     "w": "one!",
+     "t": 3.023
+    }
+   ]
+  },
+  {
+   "key": "dead",
+   "who": "holmes",
+   "text": "He is dead, Watson.",
+   "start": 3.717,
+   "end": 4.697,
+   "words": [
+    {
+     "w": "He",
+     "t": 3.717
+    },
+    {
+     "w": "is",
+     "t": 3.876
+    },
+    {
+     "w": "dead,",
+     "t": 4.036
+    },
+    {
+     "w": "Watson.",
+     "t": 4.324
+    }
+   ]
+  },
+  {
+   "key": "three",
+   "who": "holmes",
+   "text": "He had time for three notes. He did not waste them.",
+   "start": 5.297,
+   "end": 7.885,
+   "words": [
+    {
+     "w": "He",
+     "t": 5.297
+    },
+    {
+     "w": "had",
+     "t": 5.483
+    },
+    {
+     "w": "time",
+     "t": 5.69
+    },
+    {
+     "w": "for",
+     "t": 5.918
+    },
+    {
+     "w": "three",
+     "t": 6.124
+    },
+    {
+     "w": "notes.",
+     "t": 6.374
+    },
+    {
+     "w": "He",
+     "t": 6.787
+    },
+    {
+     "w": "did",
+     "t": 6.973
+    },
+    {
+     "w": "not",
+     "t": 7.179
+    },
+    {
+     "w": "waste",
+     "t": 7.386
+    },
+    {
+     "w": "them.",
+     "t": 7.636
+    }
+   ]
+  },
+  {
+   "key": "pub",
+   "who": "watson",
+   "text": "Does anybody know this one?",
+   "start": 8.585,
+   "end": 10.624,
+   "words": [
+    {
+     "w": "Does",
+     "t": 8.585
+    },
+    {
+     "w": "anybody",
+     "t": 8.87
+    },
+    {
+     "w": "know",
+     "t": 9.769
+    },
+    {
+     "w": "this",
+     "t": 10.054
+    },
+    {
+     "w": "one?",
+     "t": 10.339
+    }
+   ]
+  },
+  {
+   "key": "da",
+   "who": "pub",
+   "text": "Da. Da. Dee!",
+   "start": 12.524,
+   "end": 13.828,
+   "words": [
+    {
+     "w": "Da.",
+     "t": 12.524
+    },
+    {
+     "w": "Da.",
+     "t": 12.944
+    },
+    {
+     "w": "Dee!",
+     "t": 13.364
+    }
+   ]
+  },
+  {
+   "key": "dee",
+   "who": "watson",
+   "text": "Dee! It was Dee!",
+   "start": 14.178,
+   "end": 15.511,
+   "words": [
+    {
+     "w": "Dee!",
+     "t": 14.178
+    },
+    {
+     "w": "It",
+     "t": 14.536
+    },
+    {
+     "w": "was",
+     "t": 14.828
+    },
+    {
+     "w": "Dee!",
+     "t": 15.152
+    }
+   ]
+  },
+  {
+   "key": "drums",
+   "who": "dee",
+   "text": "I play the drums.",
+   "start": 15.961,
+   "end": 17.18,
+   "words": [
+    {
+     "w": "I",
+     "t": 15.961
+    },
+    {
+     "w": "play",
+     "t": 16.191
+    },
+    {
+     "w": "the",
+     "t": 16.51
+    },
+    {
+     "w": "drums.",
+     "t": 16.8
+    }
+   ]
+  },
+  {
+   "key": "like",
+   "who": "watson",
+   "text": "It goes like this.",
+   "start": 18.03,
+   "end": 19.577,
+   "words": [
+    {
+     "w": "It",
+     "t": 18.03
+    },
+    {
+     "w": "goes",
+     "t": 18.352
+    },
+    {
+     "w": "like",
+     "t": 18.748
+    },
+    {
+     "w": "this.",
+     "t": 19.144
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Who killed him?",
+   "start": 21.977,
+   "end": 22.9,
+   "words": [
+    {
+     "w": "So.",
+     "t": 21.977
+    },
+    {
+     "w": "Who",
+     "t": 22.158
+    },
+    {
+     "w": "killed",
+     "t": 22.339
+    },
+    {
+     "w": "him?",
+     "t": 22.7
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 28.5,
+   "end": 29.357,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 28.5
+    },
+    {
+     "w": "the",
+     "t": 28.846
+    },
+    {
+     "w": "number.",
+     "t": 29.011
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 29.757,
+   "end": 30.921,
+   "words": [
+    {
+     "w": "Get",
+     "t": 29.757
+    },
+    {
+     "w": "it",
+     "t": 29.902
+    },
+    {
+     "w": "right,",
+     "t": 30.032
+    },
+    {
+     "w": "you're",
+     "t": 30.282
+    },
+    {
+     "w": "a",
+     "t": 30.472
+    },
+    {
+     "w": "Sherlock.",
+     "t": 30.587
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 31.171,
+   "end": 32.351,
+   "words": [
+    {
+     "w": "Get",
+     "t": 31.171
+    },
+    {
+     "w": "it",
+     "t": 31.322
+    },
+    {
+     "w": "wrong,",
+     "t": 31.457
+    },
+    {
+     "w": "you're",
+     "t": 31.717
+    },
+    {
+     "w": "a",
+     "t": 31.915
+    },
+    {
+     "w": "Watson.",
+     "t": 32.034
+    }
+   ]
+  },
+  {
+   "key": "head",
+   "who": "watson",
+   "text": "It has been in my head all night.",
+   "start": 32.701,
+   "end": 34.698,
+   "words": [
+    {
+     "w": "It",
+     "t": 32.701
+    },
+    {
+     "w": "has",
+     "t": 32.919
+    },
+    {
+     "w": "been",
+     "t": 33.163
+    },
+    {
+     "w": "in",
+     "t": 33.431
+    },
+    {
+     "w": "my",
+     "t": 33.649
+    },
+    {
+     "w": "head",
+     "t": 33.867
+    },
+    {
+     "w": "all",
+     "t": 34.136
+    },
+    {
+     "w": "night.",
+     "t": 34.379
+    }
+   ]
+  },
+  {
+   "key": "play",
+   "who": "holmes",
+   "text": "Play it again, Watson.",
+   "start": 35.048,
+   "end": 36.111,
+   "words": [
+    {
+     "w": "Play",
+     "t": 35.048
+    },
+    {
+     "w": "it",
+     "t": 35.228
+    },
+    {
+     "w": "again,",
+     "t": 35.374
+    },
+    {
+     "w": "Watson.",
+     "t": 35.768
+    }
+   ]
+  }
+ ]
+}

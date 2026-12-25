@@ -1,0 +1,571 @@
+{
+ "duration": 46.6,
+ "chunks": [
+  {
+   "key": "quiet",
+   "who": "librarian",
+   "text": "Quiet, please. He is dead.",
+   "start": 1.1,
+   "end": 2.973,
+   "words": [
+    {
+     "w": "Quiet,",
+     "t": 1.1
+    },
+    {
+     "w": "please.",
+     "t": 1.626
+    },
+    {
+     "w": "He",
+     "t": 2.058
+    },
+    {
+     "w": "is",
+     "t": 2.331
+    },
+    {
+     "w": "dead.",
+     "t": 2.605
+    }
+   ]
+  },
+  {
+   "key": "murder",
+   "who": "watson",
+   "text": "Murder!",
+   "start": 3.473,
+   "end": 4.191,
+   "words": [
+    {
+     "w": "Murder!",
+     "t": 3.473
+    }
+   ]
+  },
+  {
+   "key": "small",
+   "who": "watson",
+   "text": "Murder.",
+   "start": 4.941,
+   "end": 5.75,
+   "words": [
+    {
+     "w": "Murder.",
+     "t": 4.941
+    }
+   ]
+  },
+  {
+   "key": "want",
+   "who": "holmes",
+   "text": "Who would want to kill him?",
+   "start": 6.15,
+   "end": 7.175,
+   "words": [
+    {
+     "w": "Who",
+     "t": 6.15
+    },
+    {
+     "w": "would",
+     "t": 6.31
+    },
+    {
+     "w": "want",
+     "t": 6.503
+    },
+    {
+     "w": "to",
+     "t": 6.679
+    },
+    {
+     "w": "kill",
+     "t": 6.822
+    },
+    {
+     "w": "him?",
+     "t": 6.999
+    }
+   ]
+  },
+  {
+   "key": "ends",
+   "who": "librarian",
+   "text": "He told people the endings.",
+   "start": 7.525,
+   "end": 9.32,
+   "words": [
+    {
+     "w": "He",
+     "t": 7.525
+    },
+    {
+     "w": "told",
+     "t": 7.748
+    },
+    {
+     "w": "people",
+     "t": 8.023
+    },
+    {
+     "w": "the",
+     "t": 8.522
+    },
+    {
+     "w": "endings.",
+     "t": 8.771
+    }
+   ]
+  },
+  {
+   "key": "dust",
+   "who": "butler",
+   "text": "I was dusting, sir. I had reached the letter M.",
+   "start": 10.47,
+   "end": 13.16,
+   "words": [
+    {
+     "w": "I",
+     "t": 10.47
+    },
+    {
+     "w": "was",
+     "t": 10.631
+    },
+    {
+     "w": "dusting,",
+     "t": 10.833
+    },
+    {
+     "w": "sir.",
+     "t": 11.362
+    },
+    {
+     "w": "I",
+     "t": 11.585
+    },
+    {
+     "w": "had",
+     "t": 11.746
+    },
+    {
+     "w": "reached",
+     "t": 11.948
+    },
+    {
+     "w": "the",
+     "t": 12.373
+    },
+    {
+     "w": "letter",
+     "t": 12.575
+    },
+    {
+     "w": "M.",
+     "t": 12.979
+    }
+   ]
+  },
+  {
+   "key": "march",
+   "who": "student",
+   "text": "I have been on page one since March.",
+   "start": 13.56,
+   "end": 15.134,
+   "words": [
+    {
+     "w": "I",
+     "t": 13.56
+    },
+    {
+     "w": "have",
+     "t": 13.707
+    },
+    {
+     "w": "been",
+     "t": 13.911
+    },
+    {
+     "w": "on",
+     "t": 14.115
+    },
+    {
+     "w": "page",
+     "t": 14.28
+    },
+    {
+     "w": "one",
+     "t": 14.484
+    },
+    {
+     "w": "since",
+     "t": 14.669
+    },
+    {
+     "w": "March.",
+     "t": 14.892
+    }
+   ]
+  },
+  {
+   "key": "fire",
+   "who": "duchess",
+   "text": "I only came in for the fire.",
+   "start": 15.534,
+   "end": 17.143,
+   "words": [
+    {
+     "w": "I",
+     "t": 15.534
+    },
+    {
+     "w": "only",
+     "t": 15.698
+    },
+    {
+     "w": "came",
+     "t": 16.068
+    },
+    {
+     "w": "in",
+     "t": 16.296
+    },
+    {
+     "w": "for",
+     "t": 16.481
+    },
+    {
+     "w": "the",
+     "t": 16.687
+    },
+    {
+     "w": "fire.",
+     "t": 16.894
+    }
+   ]
+  },
+  {
+   "key": "mark",
+   "who": "judge",
+   "text": "I was reading. My bookmark is still between page 99 and page 100.",
+   "start": 17.543,
+   "end": 22.624,
+   "words": [
+    {
+     "w": "I",
+     "t": 17.543
+    },
+    {
+     "w": "was",
+     "t": 17.787
+    },
+    {
+     "w": "reading.",
+     "t": 18.095
+    },
+    {
+     "w": "My",
+     "t": 18.773
+    },
+    {
+     "w": "bookmark",
+     "t": 19.049
+    },
+    {
+     "w": "is",
+     "t": 19.728
+    },
+    {
+     "w": "still",
+     "t": 20.004
+    },
+    {
+     "w": "between",
+     "t": 20.375
+    },
+    {
+     "w": "page",
+     "t": 21.022
+    },
+    {
+     "w": "99",
+     "t": 21.362
+    },
+    {
+     "w": "and",
+     "t": 21.638
+    },
+    {
+     "w": "page",
+     "t": 21.945
+    },
+    {
+     "w": "100.",
+     "t": 22.285
+    }
+   ]
+  },
+  {
+   "key": "own",
+   "who": "novelist",
+   "text": "I was reading my own book. Somebody has to.",
+   "start": 23.024,
+   "end": 25.388,
+   "words": [
+    {
+     "w": "I",
+     "t": 23.024
+    },
+    {
+     "w": "was",
+     "t": 23.173
+    },
+    {
+     "w": "reading",
+     "t": 23.361
+    },
+    {
+     "w": "my",
+     "t": 23.756
+    },
+    {
+     "w": "own",
+     "t": 23.925
+    },
+    {
+     "w": "book.",
+     "t": 24.112
+    },
+    {
+     "w": "Somebody",
+     "t": 24.339
+    },
+    {
+     "w": "has",
+     "t": 25.012
+    },
+    {
+     "w": "to.",
+     "t": 25.2
+    }
+   ]
+  },
+  {
+   "key": "duch",
+   "who": "watson",
+   "text": "It was the Duchess!",
+   "start": 27.488,
+   "end": 29.539,
+   "words": [
+    {
+     "w": "It",
+     "t": 27.488
+    },
+    {
+     "w": "was",
+     "t": 27.848
+    },
+    {
+     "w": "the",
+     "t": 28.25
+    },
+    {
+     "w": "Duchess!",
+     "t": 28.652
+    }
+   ]
+  },
+  {
+   "key": "heard",
+   "who": "librarian",
+   "text": "We heard that.",
+   "start": 31.039,
+   "end": 31.854,
+   "words": [
+    {
+     "w": "We",
+     "t": 31.039
+    },
+    {
+     "w": "heard",
+     "t": 31.259
+    },
+    {
+     "w": "that.",
+     "t": 31.557
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Which one is lying?",
+   "start": 32.454,
+   "end": 33.493,
+   "words": [
+    {
+     "w": "So.",
+     "t": 32.454
+    },
+    {
+     "w": "Which",
+     "t": 32.646
+    },
+    {
+     "w": "one",
+     "t": 32.878
+    },
+    {
+     "w": "is",
+     "t": 33.07
+    },
+    {
+     "w": "lying?",
+     "t": 33.242
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 39.093,
+   "end": 39.951,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 39.093
+    },
+    {
+     "w": "the",
+     "t": 39.44
+    },
+    {
+     "w": "number.",
+     "t": 39.605
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 40.351,
+   "end": 41.515,
+   "words": [
+    {
+     "w": "Get",
+     "t": 40.351
+    },
+    {
+     "w": "it",
+     "t": 40.496
+    },
+    {
+     "w": "right,",
+     "t": 40.626
+    },
+    {
+     "w": "you're",
+     "t": 40.876
+    },
+    {
+     "w": "a",
+     "t": 41.065
+    },
+    {
+     "w": "Sherlock.",
+     "t": 41.18
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 41.765,
+   "end": 42.945,
+   "words": [
+    {
+     "w": "Get",
+     "t": 41.765
+    },
+    {
+     "w": "it",
+     "t": 41.916
+    },
+    {
+     "w": "wrong,",
+     "t": 42.051
+    },
+    {
+     "w": "you're",
+     "t": 42.311
+    },
+    {
+     "w": "a",
+     "t": 42.508
+    },
+    {
+     "w": "Watson.",
+     "t": 42.628
+    }
+   ]
+  },
+  {
+   "key": "end",
+   "who": "watson",
+   "text": "How does it end?",
+   "start": 43.295,
+   "end": 44.694,
+   "words": [
+    {
+     "w": "How",
+     "t": 43.295
+    },
+    {
+     "w": "does",
+     "t": 43.636
+    },
+    {
+     "w": "it",
+     "t": 44.012
+    },
+    {
+     "w": "end?",
+     "t": 44.318
+    }
+   ]
+  },
+  {
+   "key": "page",
+   "who": "holmes",
+   "text": "Go back to page one.",
+   "start": 45.044,
+   "end": 46.184,
+   "words": [
+    {
+     "w": "Go",
+     "t": 45.044
+    },
+    {
+     "w": "back",
+     "t": 45.244
+    },
+    {
+     "w": "to",
+     "t": 45.491
+    },
+    {
+     "w": "page",
+     "t": 45.691
+    },
+    {
+     "w": "one.",
+     "t": 45.937
+    }
+   ]
+  }
+ ]
+}

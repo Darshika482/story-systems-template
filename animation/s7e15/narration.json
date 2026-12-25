@@ -1,0 +1,219 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "butler": {
+   "voice": "bm_lewis",
+   "speed": 1.0,
+   "gain": 1.08
+  },
+  "boxer": {
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "gain": 1.12
+  },
+  "countess": {
+   "voice": "bf_isabella",
+   "speed": 1.0,
+   "gain": 1.06
+  },
+  "cook": {
+   "voice": "bf_lily",
+   "speed": 1.06,
+   "gain": 1.08
+  },
+  "vicar": {
+   "voice": "bm_george",
+   "speed": 1.02,
+   "gain": 1.06
+  },
+  "all": {
+   "voice": "bm_lewis",
+   "speed": 1.0,
+   "gain": 1.0,
+   "chorus": [
+    {
+     "voice": "am_onyx",
+     "speed": 1.0,
+     "delay": 0.04
+    },
+    {
+     "voice": "bf_isabella",
+     "speed": 1.0,
+     "delay": 0.0
+    },
+    {
+     "voice": "bf_lily",
+     "speed": 1.02,
+     "delay": 0.06
+    },
+    {
+     "voice": "bm_george",
+     "speed": 1.0,
+     "delay": 0.03
+    }
+   ]
+  }
+ },
+ "chunks": [
+  [
+   "say",
+   "Say the colour. Not the word.",
+   2.0,
+   null,
+   "holmes"
+  ],
+  [
+   "try",
+   "Red! No. Green! No!",
+   0.45,
+   null,
+   "watson"
+  ],
+  [
+   "now",
+   "Now try this one.",
+   0.75,
+   null,
+   "holmes"
+  ],
+  [
+   "latin",
+   "That's Latin. It's a dead language.",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "company",
+   "It has company.",
+   0.8,
+   null,
+   "holmes"
+  ],
+  [
+   "who",
+   "Which of you can read it?",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "notme",
+   "Not me.",
+   0.45,
+   null,
+   "all"
+  ],
+  [
+   "vicar",
+   "The vicar! Vicars know Latin!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "wedd",
+   "I mostly do weddings.",
+   0.7,
+   null,
+   "vicar"
+  ],
+  [
+   "again",
+   "Say the colour.",
+   0.62,
+   null,
+   "holmes"
+  ],
+  [
+   "c1",
+   "Blue, sir.",
+   1.75,
+   null,
+   "butler"
+  ],
+  [
+   "c2",
+   "Green.",
+   1.8,
+   null,
+   "boxer"
+  ],
+  [
+   "c3",
+   "Red.",
+   0.92,
+   null,
+   "countess"
+  ],
+  [
+   "c4",
+   "Yellow!",
+   0.92,
+   null,
+   "cook"
+  ],
+  [
+   "c5",
+   "Blue.",
+   0.7,
+   null,
+   "vicar"
+  ],
+  [
+   "sowho",
+   "So. Who killed him?",
+   5.6,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "nearly",
+   "I nearly had it that time.",
+   0.35,
+   null,
+   "watson"
+  ],
+  [
+   "oncemore",
+   "Once more, then.",
+   0.35,
+   null,
+   "holmes"
+  ]
+ ]
+}

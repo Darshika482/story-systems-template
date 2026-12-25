@@ -1,0 +1,154 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "butler": {
+   "voice": "bm_lewis",
+   "speed": 1.0,
+   "gain": 1.08
+  }
+ },
+ "chunks": [
+  [
+   "pick",
+   "Pick a door.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "one",
+   "One killer. Two goats. One chance.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "goats",
+   "Why goats?",
+   0.45,
+   null,
+   "watson"
+  ],
+  [
+   "trad",
+   "It is traditional, sir.",
+   1.1,
+   null,
+   "butler"
+  ],
+  [
+   "number1",
+   "Number one!",
+   0.35,
+   null,
+   "watson"
+  ],
+  [
+   "quiet",
+   "Quietly, Watson.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "hear",
+   "He can hear you.",
+   1.0,
+   null,
+   "holmes",
+   {
+    "fx": "muffled"
+   }
+  ],
+  [
+   "know",
+   "You know where he is.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "word",
+   "I gave him my word, sir.",
+   0.35,
+   null,
+   "butler"
+  ],
+  [
+   "open",
+   "Then open one of the others. Not his.",
+   1.7,
+   null,
+   "holmes"
+  ],
+  [
+   "goat",
+   "Goat, sir.",
+   0.8,
+   null,
+   "butler"
+  ],
+  [
+   "nodiff",
+   "Two doors left. It makes no difference!",
+   0.5,
+   null,
+   "watson"
+  ],
+  [
+   "sowhat",
+   "So. Stay with one, or switch to two?",
+   5.6,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "hat",
+   "Holmes. It is eating my hat.",
+   0.4,
+   null,
+   "watson"
+  ],
+  [
+   "last",
+   "Last chance, Watson.",
+   0.35,
+   null,
+   "holmes"
+  ]
+ ]
+}

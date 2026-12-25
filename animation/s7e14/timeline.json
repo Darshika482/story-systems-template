@@ -1,0 +1,668 @@
+{
+ "duration": 49.067,
+ "chunks": [
+  {
+   "key": "hello",
+   "who": "harriet",
+   "text": "Good evening. I'm Harriet. I saw everything.",
+   "start": 1.1,
+   "end": 3.212,
+   "words": [
+    {
+     "w": "Good",
+     "t": 1.1
+    },
+    {
+     "w": "evening.",
+     "t": 1.281
+    },
+    {
+     "w": "I'm",
+     "t": 1.755
+    },
+    {
+     "w": "Harriet.",
+     "t": 1.919
+    },
+    {
+     "w": "I",
+     "t": 2.28
+    },
+    {
+     "w": "saw",
+     "t": 2.41
+    },
+    {
+     "w": "everything.",
+     "t": 2.574
+    }
+   ]
+  },
+  {
+   "key": "whodid",
+   "who": "watson",
+   "text": "Who did it?",
+   "start": 3.512,
+   "end": 4.473,
+   "words": [
+    {
+     "w": "Who",
+     "t": 3.512
+    },
+    {
+     "w": "did",
+     "t": 3.832
+    },
+    {
+     "w": "it?",
+     "t": 4.153
+    }
+   ]
+  },
+  {
+   "key": "great",
+   "who": "harriet",
+   "text": "Great question!",
+   "start": 4.773,
+   "end": 5.587,
+   "words": [
+    {
+     "w": "Great",
+     "t": 4.773
+    },
+    {
+     "w": "question!",
+     "t": 5.052
+    }
+   ]
+  },
+  {
+   "key": "wasit",
+   "who": "watson",
+   "text": "Was it the butler?",
+   "start": 6.037,
+   "end": 7.568,
+   "words": [
+    {
+     "w": "Was",
+     "t": 6.037
+    },
+    {
+     "w": "it",
+     "t": 6.343
+    },
+    {
+     "w": "the",
+     "t": 6.618
+    },
+    {
+     "w": "butler?",
+     "t": 6.924
+    }
+   ]
+  },
+  {
+   "key": "right1",
+   "who": "harriet",
+   "text": "You're absolutely right!",
+   "start": 7.848,
+   "end": 8.969,
+   "words": [
+    {
+     "w": "You're",
+     "t": 7.848
+    },
+    {
+     "w": "absolutely",
+     "t": 8.055
+    },
+    {
+     "w": "right!",
+     "t": 8.763
+    }
+   ]
+  },
+  {
+   "key": "notbut",
+   "who": "holmes",
+   "text": "It was not the butler.",
+   "start": 9.569,
+   "end": 10.65,
+   "words": [
+    {
+     "w": "It",
+     "t": 9.569
+    },
+    {
+     "w": "was",
+     "t": 9.731
+    },
+    {
+     "w": "not",
+     "t": 9.911
+    },
+    {
+     "w": "the",
+     "t": 10.091
+    },
+    {
+     "w": "butler.",
+     "t": 10.271
+    }
+   ]
+  },
+  {
+   "key": "right2",
+   "who": "harriet",
+   "text": "You're absolutely right!",
+   "start": 10.93,
+   "end": 12.051,
+   "words": [
+    {
+     "w": "You're",
+     "t": 10.93
+    },
+    {
+     "w": "absolutely",
+     "t": 11.137
+    },
+    {
+     "w": "right!",
+     "t": 11.844
+    }
+   ]
+  },
+  {
+   "key": "memory",
+   "who": "holmes",
+   "text": "Where do you keep your memory?",
+   "start": 12.901,
+   "end": 13.978,
+   "words": [
+    {
+     "w": "Where",
+     "t": 12.901
+    },
+    {
+     "w": "do",
+     "t": 13.061
+    },
+    {
+     "w": "you",
+     "t": 13.181
+    },
+    {
+     "w": "keep",
+     "t": 13.314
+    },
+    {
+     "w": "your",
+     "t": 13.46
+    },
+    {
+     "w": "memory?",
+     "t": 13.607
+    }
+   ]
+  },
+  {
+   "key": "cloud",
+   "who": "harriet",
+   "text": "In the cloud.",
+   "start": 14.228,
+   "end": 14.866,
+   "words": [
+    {
+     "w": "In",
+     "t": 14.228
+    },
+    {
+     "w": "the",
+     "t": 14.407
+    },
+    {
+     "w": "cloud.",
+     "t": 14.606
+    }
+   ]
+  },
+  {
+   "key": "cantfind",
+   "who": "watson",
+   "text": "I can't find it, Holmes!",
+   "start": 15.616,
+   "end": 17.54,
+   "words": [
+    {
+     "w": "I",
+     "t": 15.616
+    },
+    {
+     "w": "can't",
+     "t": 15.847
+    },
+    {
+     "w": "find",
+     "t": 16.197
+    },
+    {
+     "w": "it,",
+     "t": 16.518
+    },
+    {
+     "w": "Holmes!",
+     "t": 16.929
+    }
+   ]
+  },
+  {
+   "key": "carried",
+   "who": "butler",
+   "text": "I carried her in tonight, sir. Nobody else has met her.",
+   "start": 18.24,
+   "end": 21.243,
+   "words": [
+    {
+     "w": "I",
+     "t": 18.24
+    },
+    {
+     "w": "carried",
+     "t": 18.394
+    },
+    {
+     "w": "her",
+     "t": 18.804
+    },
+    {
+     "w": "in",
+     "t": 18.999
+    },
+    {
+     "w": "tonight,",
+     "t": 19.174
+    },
+    {
+     "w": "sir.",
+     "t": 19.684
+    },
+    {
+     "w": "Nobody",
+     "t": 19.899
+    },
+    {
+     "w": "else",
+     "t": 20.423
+    },
+    {
+     "w": "has",
+     "t": 20.638
+    },
+    {
+     "w": "met",
+     "t": 20.833
+    },
+    {
+     "w": "her.",
+     "t": 21.028
+    }
+   ]
+  },
+  {
+   "key": "pool",
+   "who": "wife",
+   "text": "I was in the pool. Ask Gerald.",
+   "start": 21.643,
+   "end": 23.561,
+   "words": [
+    {
+     "w": "I",
+     "t": 21.643
+    },
+    {
+     "w": "was",
+     "t": 21.833
+    },
+    {
+     "w": "in",
+     "t": 22.073
+    },
+    {
+     "w": "the",
+     "t": 22.288
+    },
+    {
+     "w": "pool.",
+     "t": 22.528
+    },
+    {
+     "w": "Ask",
+     "t": 22.817
+    },
+    {
+     "w": "Gerald.",
+     "t": 23.057
+    }
+   ]
+  },
+  {
+   "key": "kitchen",
+   "who": "chef",
+   "text": "In the kitchen. Ask Colin.",
+   "start": 24.061,
+   "end": 25.693,
+   "words": [
+    {
+     "w": "In",
+     "t": 24.061
+    },
+    {
+     "w": "the",
+     "t": 24.267
+    },
+    {
+     "w": "kitchen.",
+     "t": 24.497
+    },
+    {
+     "w": "Ask",
+     "t": 25.004
+    },
+    {
+     "w": "Colin.",
+     "t": 25.234
+    }
+   ]
+  },
+  {
+   "key": "garage",
+   "who": "driver",
+   "text": "In the garage. Ask Harriet.",
+   "start": 26.193,
+   "end": 27.751,
+   "words": [
+    {
+     "w": "In",
+     "t": 26.193
+    },
+    {
+     "w": "the",
+     "t": 26.387
+    },
+    {
+     "w": "garage.",
+     "t": 26.603
+    },
+    {
+     "w": "Ask",
+     "t": 27.058
+    },
+    {
+     "w": "Harriet.",
+     "t": 27.274
+    }
+   ]
+  },
+  {
+   "key": "green",
+   "who": "gardener",
+   "text": "In the greenhouse. Ask Susan.",
+   "start": 28.251,
+   "end": 30.123,
+   "words": [
+    {
+     "w": "In",
+     "t": 28.251
+    },
+    {
+     "w": "the",
+     "t": 28.478
+    },
+    {
+     "w": "greenhouse.",
+     "t": 28.73
+    },
+    {
+     "w": "Ask",
+     "t": 29.366
+    },
+    {
+     "w": "Susan.",
+     "t": 29.618
+    }
+   ]
+  },
+  {
+   "key": "sawyou",
+   "who": "watson",
+   "text": "The machine saw you!",
+   "start": 30.773,
+   "end": 32.379,
+   "words": [
+    {
+     "w": "The",
+     "t": 30.773
+    },
+    {
+     "w": "machine",
+     "t": 31.081
+    },
+    {
+     "w": "saw",
+     "t": 31.73
+    },
+    {
+     "w": "you!",
+     "t": 32.038
+    }
+   ]
+  },
+  {
+   "key": "what",
+   "who": "all",
+   "text": "What machine?",
+   "start": 32.679,
+   "end": 33.868,
+   "words": [
+    {
+     "w": "What",
+     "t": 32.679
+    },
+    {
+     "w": "machine?",
+     "t": 33.075
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Which one did it?",
+   "start": 34.568,
+   "end": 35.566,
+   "words": [
+    {
+     "w": "So.",
+     "t": 34.568
+    },
+    {
+     "w": "Which",
+     "t": 34.759
+    },
+    {
+     "w": "one",
+     "t": 34.991
+    },
+    {
+     "w": "did",
+     "t": 35.183
+    },
+    {
+     "w": "it?",
+     "t": 35.375
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 41.166,
+   "end": 42.024,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 41.166
+    },
+    {
+     "w": "the",
+     "t": 41.513
+    },
+    {
+     "w": "number.",
+     "t": 41.678
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 42.424,
+   "end": 43.588,
+   "words": [
+    {
+     "w": "Get",
+     "t": 42.424
+    },
+    {
+     "w": "it",
+     "t": 42.569
+    },
+    {
+     "w": "right,",
+     "t": 42.699
+    },
+    {
+     "w": "you're",
+     "t": 42.949
+    },
+    {
+     "w": "a",
+     "t": 43.138
+    },
+    {
+     "w": "Sherlock.",
+     "t": 43.253
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 43.838,
+   "end": 45.018,
+   "words": [
+    {
+     "w": "Get",
+     "t": 43.838
+    },
+    {
+     "w": "it",
+     "t": 43.989
+    },
+    {
+     "w": "wrong,",
+     "t": 44.124
+    },
+    {
+     "w": "you're",
+     "t": 44.384
+    },
+    {
+     "w": "a",
+     "t": 44.581
+    },
+    {
+     "w": "Watson.",
+     "t": 44.701
+    }
+   ]
+  },
+  {
+   "key": "poem",
+   "who": "harriet",
+   "text": "Would you like that as a poem?",
+   "start": 45.368,
+   "end": 46.688,
+   "words": [
+    {
+     "w": "Would",
+     "t": 45.368
+    },
+    {
+     "w": "you",
+     "t": 45.586
+    },
+    {
+     "w": "like",
+     "t": 45.767
+    },
+    {
+     "w": "that",
+     "t": 45.966
+    },
+    {
+     "w": "as",
+     "t": 46.165
+    },
+    {
+     "w": "a",
+     "t": 46.327
+    },
+    {
+     "w": "poem?",
+     "t": 46.47
+    }
+   ]
+  },
+  {
+   "key": "offon",
+   "who": "holmes",
+   "text": "Turn it off and on again, Watson.",
+   "start": 47.038,
+   "end": 48.489,
+   "words": [
+    {
+     "w": "Turn",
+     "t": 47.038
+    },
+    {
+     "w": "it",
+     "t": 47.208
+    },
+    {
+     "w": "off",
+     "t": 47.347
+    },
+    {
+     "w": "and",
+     "t": 47.501
+    },
+    {
+     "w": "on",
+     "t": 47.655
+    },
+    {
+     "w": "again,",
+     "t": 47.793
+    },
+    {
+     "w": "Watson.",
+     "t": 48.165
+    }
+   ]
+  }
+ ]
+}

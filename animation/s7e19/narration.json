@@ -1,0 +1,150 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.95,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "dee": {
+   "voice": "af_sky",
+   "speed": 1.0,
+   "gain": 1.06
+  },
+  "pub": {
+   "voice": "am_onyx",
+   "speed": 0.95,
+   "gain": 1.0,
+   "chorus": [
+    {
+     "voice": "bm_lewis",
+     "speed": 0.95,
+     "delay": 0.02
+    },
+    {
+     "voice": "bm_daniel",
+     "speed": 0.94,
+     "delay": 0.05
+    },
+    {
+     "voice": "am_fenrir",
+     "speed": 0.95,
+     "delay": 0.0
+    },
+    {
+     "voice": "bf_lily",
+     "speed": 0.95,
+     "delay": 0.04
+    }
+   ]
+  }
+ },
+ "chunks": [
+  [
+   "know",
+   "I know this one!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "dead",
+   "He is dead, Watson.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "three",
+   "He had time for three notes. He did not waste them.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "pub",
+   "Does anybody know this one?",
+   1.9,
+   null,
+   "watson"
+  ],
+  [
+   "da",
+   "Da. Da. Dee!",
+   0.35,
+   null,
+   "pub"
+  ],
+  [
+   "dee",
+   "Dee! It was Dee!",
+   0.45,
+   null,
+   "watson"
+  ],
+  [
+   "drums",
+   "I play the drums.",
+   0.85,
+   null,
+   "dee"
+  ],
+  [
+   "like",
+   "It goes like this.",
+   2.4,
+   null,
+   "watson"
+  ],
+  [
+   "sowho",
+   "So. Who killed him?",
+   5.6,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "head",
+   "It has been in my head all night.",
+   0.35,
+   null,
+   "watson"
+  ],
+  [
+   "play",
+   "Play it again, Watson.",
+   0.1,
+   null,
+   "holmes"
+  ]
+ ]
+}

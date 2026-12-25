@@ -110,6 +110,27 @@ def main(model, voices, base=HERE):
             a2 = trim(a2.astype(np.float32))
             n = max(len(audio), len(a2))
             audio = 0.62 * np.pad(audio, (0, n - len(audio))) + 0.62 * np.pad(a2, (0, n - len(a2)))
+        if sp.get("chorus"):
+            # a whole room saying it: more voices on the same words, each a few hundredths of a second late
+            takes = [audio]
+            for d2 in sp["chorus"]:
+                x, _ = tts.create(phonemes(say, sp.get("lang")), voice=d2["voice"], speed=d2.get("speed", spd), lang="en-us", is_phonemes=True)
+                takes.append(np.concatenate([np.zeros(int(d2.get("delay", 0) * SR), np.float32), trim(x.astype(np.float32))]) * d2.get("gain", 1.0))
+            n = max(len(x) for x in takes)
+            mix = sum(np.pad(x / max(np.abs(x).max(), 1e-6), (0, n - len(x))) for x in takes)
+            audio = (mix / max(np.abs(mix).max(), 1e-6) * np.abs(audio).max()).astype(np.float32)
+        if sp.get("fx") == "muffled":
+            # heard through a closed door: only the bottom of the voice gets in
+            F = np.fft.rfft(audio); fr = np.fft.rfftfreq(len(audio), 1 / SR)
+            pk = np.abs(audio).max()
+            audio = np.fft.irfft(F * (0.03 + 1 / (1 + (fr / 620) ** 4)), len(audio)); audio = (audio * pk / max(np.abs(audio).max(), 1e-6)).astype(np.float32)
+        if sp.get("fx") == "echo":
+            # shouted at a street at night: the houses opposite say it back, twice, a little duller each time
+            out = np.pad(audio, (0, int(0.62 * SR)))
+            for dl, g, fc in ((0.27, 0.3, 2200), (0.55, 0.13, 1300)):
+                F = np.fft.rfft(audio); fr = np.fft.rfftfreq(len(audio), 1 / SR); e = np.fft.irfft(F / (1 + (fr / fc) ** 4), len(audio)); i = int(dl * SR)
+                out[i:i + len(e)] += (e * g)[:len(out) - i]
+            audio = out.astype(np.float32)
         if sp.get("fx") == "sheen":
             # a machine voice without changing its pitch: a faint 7 ms double (a comb shimmer) and a lighter low end
             d = int(0.007 * SR)

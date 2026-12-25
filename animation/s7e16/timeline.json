@@ -1,0 +1,499 @@
+{
+ "duration": 40.1,
+ "chunks": [
+  {
+   "key": "pick",
+   "who": "holmes",
+   "text": "Pick a door.",
+   "start": 1.1,
+   "end": 1.804,
+   "words": [
+    {
+     "w": "Pick",
+     "t": 1.1
+    },
+    {
+     "w": "a",
+     "t": 1.35
+    },
+    {
+     "w": "door.",
+     "t": 1.53
+    }
+   ]
+  },
+  {
+   "key": "one",
+   "who": "holmes",
+   "text": "One killer. Two goats. One chance.",
+   "start": 2.504,
+   "end": 4.495,
+   "words": [
+    {
+     "w": "One",
+     "t": 2.504
+    },
+    {
+     "w": "killer.",
+     "t": 2.758
+    },
+    {
+     "w": "Two",
+     "t": 3.293
+    },
+    {
+     "w": "goats.",
+     "t": 3.548
+    },
+    {
+     "w": "One",
+     "t": 3.881
+    },
+    {
+     "w": "chance.",
+     "t": 4.136
+    }
+   ]
+  },
+  {
+   "key": "goats",
+   "who": "watson",
+   "text": "Why goats?",
+   "start": 4.845,
+   "end": 5.78,
+   "words": [
+    {
+     "w": "Why",
+     "t": 4.845
+    },
+    {
+     "w": "goats?",
+     "t": 5.25
+    }
+   ]
+  },
+  {
+   "key": "trad",
+   "who": "butler",
+   "text": "It is traditional, sir.",
+   "start": 6.23,
+   "end": 7.683,
+   "words": [
+    {
+     "w": "It",
+     "t": 6.23
+    },
+    {
+     "w": "is",
+     "t": 6.408
+    },
+    {
+     "w": "traditional,",
+     "t": 6.587
+    },
+    {
+     "w": "sir.",
+     "t": 7.464
+    }
+   ]
+  },
+  {
+   "key": "number1",
+   "who": "watson",
+   "text": "Number one!",
+   "start": 8.783,
+   "end": 9.829,
+   "words": [
+    {
+     "w": "Number",
+     "t": 8.783
+    },
+    {
+     "w": "one!",
+     "t": 9.457
+    }
+   ]
+  },
+  {
+   "key": "quiet",
+   "who": "holmes",
+   "text": "Quietly, Watson.",
+   "start": 10.18,
+   "end": 11.143,
+   "words": [
+    {
+     "w": "Quietly,",
+     "t": 10.18
+    },
+    {
+     "w": "Watson.",
+     "t": 10.714
+    }
+   ]
+  },
+  {
+   "key": "hear",
+   "who": "holmes",
+   "text": "He can hear you.",
+   "start": 11.593,
+   "end": 12.348,
+   "words": [
+    {
+     "w": "He",
+     "t": 11.593
+    },
+    {
+     "w": "can",
+     "t": 11.758
+    },
+    {
+     "w": "hear",
+     "t": 11.942
+    },
+    {
+     "w": "you.",
+     "t": 12.145
+    }
+   ]
+  },
+  {
+   "key": "know",
+   "who": "holmes",
+   "text": "You know where he is.",
+   "start": 13.348,
+   "end": 14.35,
+   "words": [
+    {
+     "w": "You",
+     "t": 13.348
+    },
+    {
+     "w": "know",
+     "t": 13.541
+    },
+    {
+     "w": "where",
+     "t": 13.753
+    },
+    {
+     "w": "he",
+     "t": 13.985
+    },
+    {
+     "w": "is.",
+     "t": 14.158
+    }
+   ]
+  },
+  {
+   "key": "word",
+   "who": "butler",
+   "text": "I gave him my word, sir.",
+   "start": 14.6,
+   "end": 15.961,
+   "words": [
+    {
+     "w": "I",
+     "t": 14.6
+    },
+    {
+     "w": "gave",
+     "t": 14.766
+    },
+    {
+     "w": "him",
+     "t": 14.996
+    },
+    {
+     "w": "my",
+     "t": 15.205
+    },
+    {
+     "w": "word,",
+     "t": 15.392
+    },
+    {
+     "w": "sir.",
+     "t": 15.73
+    }
+   ]
+  },
+  {
+   "key": "open",
+   "who": "holmes",
+   "text": "Then open one of the others. Not his.",
+   "start": 16.311,
+   "end": 18.45,
+   "words": [
+    {
+     "w": "Then",
+     "t": 16.311
+    },
+    {
+     "w": "open",
+     "t": 16.547
+    },
+    {
+     "w": "one",
+     "t": 16.931
+    },
+    {
+     "w": "of",
+     "t": 17.144
+    },
+    {
+     "w": "the",
+     "t": 17.336
+    },
+    {
+     "w": "others.",
+     "t": 17.55
+    },
+    {
+     "w": "Not",
+     "t": 18.0
+    },
+    {
+     "w": "his.",
+     "t": 18.214
+    }
+   ]
+  },
+  {
+   "key": "goat",
+   "who": "butler",
+   "text": "Goat, sir.",
+   "start": 20.15,
+   "end": 20.78,
+   "words": [
+    {
+     "w": "Goat,",
+     "t": 20.15
+    },
+    {
+     "w": "sir.",
+     "t": 20.525
+    }
+   ]
+  },
+  {
+   "key": "nodiff",
+   "who": "watson",
+   "text": "Two doors left. It makes no difference!",
+   "start": 21.58,
+   "end": 24.118,
+   "words": [
+    {
+     "w": "Two",
+     "t": 21.58
+    },
+    {
+     "w": "doors",
+     "t": 21.826
+    },
+    {
+     "w": "left.",
+     "t": 22.123
+    },
+    {
+     "w": "It",
+     "t": 22.42
+    },
+    {
+     "w": "makes",
+     "t": 22.641
+    },
+    {
+     "w": "no",
+     "t": 23.108
+    },
+    {
+     "w": "difference!",
+     "t": 23.328
+    }
+   ]
+  },
+  {
+   "key": "sowhat",
+   "who": "holmes",
+   "text": "So. Stay with one, or switch to two?",
+   "start": 24.618,
+   "end": 26.256,
+   "words": [
+    {
+     "w": "So.",
+     "t": 24.618
+    },
+    {
+     "w": "Stay",
+     "t": 24.801
+    },
+    {
+     "w": "with",
+     "t": 25.004
+    },
+    {
+     "w": "one,",
+     "t": 25.206
+    },
+    {
+     "w": "or",
+     "t": 25.484
+    },
+    {
+     "w": "switch",
+     "t": 25.649
+    },
+    {
+     "w": "to",
+     "t": 25.889
+    },
+    {
+     "w": "two?",
+     "t": 26.054
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 31.856,
+   "end": 32.714,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 31.856
+    },
+    {
+     "w": "the",
+     "t": 32.203
+    },
+    {
+     "w": "number.",
+     "t": 32.368
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 33.114,
+   "end": 34.278,
+   "words": [
+    {
+     "w": "Get",
+     "t": 33.114
+    },
+    {
+     "w": "it",
+     "t": 33.259
+    },
+    {
+     "w": "right,",
+     "t": 33.389
+    },
+    {
+     "w": "you're",
+     "t": 33.639
+    },
+    {
+     "w": "a",
+     "t": 33.828
+    },
+    {
+     "w": "Sherlock.",
+     "t": 33.943
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 34.528,
+   "end": 35.708,
+   "words": [
+    {
+     "w": "Get",
+     "t": 34.528
+    },
+    {
+     "w": "it",
+     "t": 34.679
+    },
+    {
+     "w": "wrong,",
+     "t": 34.814
+    },
+    {
+     "w": "you're",
+     "t": 35.074
+    },
+    {
+     "w": "a",
+     "t": 35.271
+    },
+    {
+     "w": "Watson.",
+     "t": 35.391
+    }
+   ]
+  },
+  {
+   "key": "hat",
+   "who": "watson",
+   "text": "Holmes. It is eating my hat.",
+   "start": 36.058,
+   "end": 38.225,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 36.058
+    },
+    {
+     "w": "It",
+     "t": 36.635
+    },
+    {
+     "w": "is",
+     "t": 36.881
+    },
+    {
+     "w": "eating",
+     "t": 37.127
+    },
+    {
+     "w": "my",
+     "t": 37.676
+    },
+    {
+     "w": "hat.",
+     "t": 37.922
+    }
+   ]
+  },
+  {
+   "key": "last",
+   "who": "holmes",
+   "text": "Last chance, Watson.",
+   "start": 38.625,
+   "end": 39.737,
+   "words": [
+    {
+     "w": "Last",
+     "t": 38.625
+    },
+    {
+     "w": "chance,",
+     "t": 38.869
+    },
+    {
+     "w": "Watson.",
+     "t": 39.272
+    }
+   ]
+  }
+ ]
+}

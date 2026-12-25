@@ -1,0 +1,234 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "harriet": {
+   "voice": "af_heart",
+   "speed": 1.06,
+   "gain": 1.02,
+   "fx": "sheen"
+  },
+  "butler": {
+   "voice": "bm_lewis",
+   "speed": 1.0,
+   "gain": 1.08
+  },
+  "wife": {
+   "voice": "bf_isabella",
+   "speed": 1.0,
+   "gain": 1.06
+  },
+  "chef": {
+   "voice": "am_onyx",
+   "speed": 1.08,
+   "gain": 1.12
+  },
+  "driver": {
+   "voice": "bm_daniel",
+   "speed": 1.05,
+   "gain": 1.06
+  },
+  "gardener": {
+   "voice": "bf_lily",
+   "speed": 1.02,
+   "gain": 1.08
+  },
+  "all": {
+   "voice": "bm_daniel",
+   "speed": 1.0,
+   "gain": 1.0,
+   "chorus": [
+    {
+     "voice": "bf_isabella",
+     "speed": 1.0,
+     "delay": 0.03
+    },
+    {
+     "voice": "am_onyx",
+     "speed": 1.02,
+     "delay": 0.0
+    },
+    {
+     "voice": "bf_lily",
+     "speed": 1.0,
+     "delay": 0.05
+    }
+   ]
+  }
+ },
+ "chunks": [
+  [
+   "hello",
+   "Good evening. I'm Harriet. I saw everything.",
+   0.3,
+   null,
+   "harriet"
+  ],
+  [
+   "whodid",
+   "Who did it?",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "great",
+   "Great question!",
+   0.45,
+   null,
+   "harriet"
+  ],
+  [
+   "wasit",
+   "Was it the butler?",
+   0.28,
+   null,
+   "watson"
+  ],
+  [
+   "right1",
+   "You're absolutely right!",
+   0.6,
+   null,
+   "harriet"
+  ],
+  [
+   "notbut",
+   "It was not the butler.",
+   0.28,
+   null,
+   "holmes"
+  ],
+  [
+   "right2",
+   "You're absolutely right!",
+   0.85,
+   null,
+   "harriet"
+  ],
+  [
+   "memory",
+   "Where do you keep your memory?",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "cloud",
+   "In the cloud.",
+   0.75,
+   null,
+   "harriet"
+  ],
+  [
+   "cantfind",
+   "I can't find it, Holmes!",
+   0.7,
+   null,
+   "watson"
+  ],
+  [
+   "carried",
+   "I carried her in tonight, sir. Nobody else has met her.",
+   0.4,
+   null,
+   "butler"
+  ],
+  [
+   "pool",
+   "I was in the pool. Ask Gerald.",
+   0.5,
+   null,
+   "wife"
+  ],
+  [
+   "kitchen",
+   "In the kitchen. Ask Colin.",
+   0.5,
+   null,
+   "chef"
+  ],
+  [
+   "garage",
+   "In the garage. Ask Harriet.",
+   0.5,
+   null,
+   "driver"
+  ],
+  [
+   "green",
+   "In the greenhouse. Ask Susan.",
+   0.65,
+   null,
+   "gardener"
+  ],
+  [
+   "sawyou",
+   "The machine saw you!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "what",
+   "What machine?",
+   0.7,
+   null,
+   "all"
+  ],
+  [
+   "sowho",
+   "So. Which one did it?",
+   5.6,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "poem",
+   "Would you like that as a poem?",
+   0.35,
+   null,
+   "harriet"
+  ],
+  [
+   "offon",
+   "Turn it off and on again, Watson.",
+   0.55,
+   null,
+   "holmes"
+  ]
+ ]
+}

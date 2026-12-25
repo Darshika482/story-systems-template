@@ -2,6 +2,7 @@
 
 Every case is a murder, and every case has exactly one witness who is no help at all. You. A liar. A mime. A burglar. A puppet.
 A blind man. The dead man. A woman who speaks no English. A guard who saw nobody. A goldfish. Six wax figures. A mummy. A photograph.
+A machine that agrees with everybody. A blackboard. A butler who gave his word. A voice from New York. A librarian. A piano.
 
 **How a case is built** (the hook, the countdown, the spoken call to comment, the loop, and the rule that the film never explains itself) is
 in `FORMAT.md`. The code every case shares is `witness/engine.js` for the picture and `witness/score_lib.py` for the sound.
