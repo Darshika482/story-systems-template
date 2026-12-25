@@ -315,10 +315,10 @@ async function finish(K, cfg) {
   }
 
   // ---- five seconds: a thin ring that empties like a watch, a number inside it
-  const CR = 86;
+  const CR = 86, CAT = cfg.countAt || [0.5, 0.79];
   function drawCount(t) {
     if (!count || t < count[0] - 0.02 || t >= count[1] + 0.12) return; const [a, b] = count, n = Math.round(b - a), u = clamp((t - a) / (b - a)), left = Math.max(1, n - Math.floor(t - a + 1e-6)), f = (t - a) % 1, col = left <= 2 ? BLOOD : GOLD, k = said_(t, a - 0.02, 0.2) * (1 - ez(t, b, b + 0.12));
-    g.save(); g.globalAlpha = k; g.translate(W / 2, H * 0.79); shadow(26, 4, 0.7); g.fillStyle = 'rgba(8,10,15,0.9)'; g.beginPath(); g.arc(0, 0, CR * S, 0, 7); g.fill(); noShadow(); g.lineWidth = 4 * S; g.strokeStyle = 'rgba(244,236,220,0.2)'; g.beginPath(); g.arc(0, 0, (CR - 9) * S, 0, 7); g.stroke();
+    g.save(); g.globalAlpha = k; g.translate(W * CAT[0], H * CAT[1]); shadow(26, 4, 0.7); g.fillStyle = 'rgba(8,10,15,0.9)'; g.beginPath(); g.arc(0, 0, CR * S, 0, 7); g.fill(); noShadow(); g.lineWidth = 4 * S; g.strokeStyle = 'rgba(244,236,220,0.2)'; g.beginPath(); g.arc(0, 0, (CR - 9) * S, 0, 7); g.stroke();
     g.lineWidth = 7 * S; g.strokeStyle = col; g.beginPath(); g.arc(0, 0, (CR - 9) * S, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - u)); g.stroke(); const q = -Math.PI / 2 + 2 * Math.PI * (1 - u); g.fillStyle = col; g.beginPath(); g.arc(Math.cos(q) * (CR - 9) * S, Math.sin(q) * (CR - 9) * S, 8 * S, 0, 7); g.fill();
     const p = 1 + 0.16 * Math.exp(-f * 10); g.scale(p, p); g.font = serif(94); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = left <= 2 ? BLOOD : BONE; g.fillText(String(left), 0, -3 * S); g.restore();
   }
@@ -373,7 +373,7 @@ async function finish(K, cfg) {
   function textRects(t) {
     const R = []; seek(t); const L = capAt(t); if (L) { g.font = font(700, 78); const tw = g.measureText(capText(L).join(' ')).width + 40 * S; R.push(['caption', [W / 2 - tw / 2, CAP_Y - 100 * S, W / 2 + tw / 2, CAP_Y + 50 * S]]); }
     drawHooks(wt(t), true).forEach((r) => R.push(['hook', r])); drawNumbers(t, true).forEach((r) => R.push(['number', r])); drawSigns(t, true).forEach((r) => R.push(['sign', r])); drawComment(t, true).forEach((r) => R.push(['comment', r]));
-    if (count && t >= count[0] && t < count[1]) R.push(['countdown', [W / 2 - CR * S, H * 0.79 - CR * S, W / 2 + CR * S, H * 0.79 + CR * S]]); if (cfg.rects) cfg.rects(t, API).forEach((r) => R.push(r)); return R;
+    if (count && t >= count[0] && t < count[1]) R.push(['countdown', [W * CAT[0] - CR * S, H * CAT[1] - CR * S, W * CAT[0] + CR * S, H * CAT[1] + CR * S]]); if (cfg.rects) cfg.rects(t, API).forEach((r) => R.push(r)); return R;
   }
   function faceCheck(t) { const hits = [], ov = (a, b) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]), R = textRects(t); seek(t); for (const [nm, f] of faceBoxes(t)) for (const [rn, r] of R) if (ov(f, r)) hits.push(nm + ' under ' + rn); return hits; }
 

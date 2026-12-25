@@ -24,70 +24,70 @@
   [
    "painted",
    "The dead man painted his killer.",
-   0.4,
+   0.35,
    null,
    "watson"
   ],
   [
    "kind",
    "How thoughtful.",
-   0.5,
+   0.4,
    null,
    "holmes"
   ],
   [
    "patch",
-   "A man with an eyepatch!",
+   "A man with an eyepatch! Number two!",
    0.4,
-   null,
-   "watson"
-  ],
-  [
-   "two",
-   "Number two!",
-   0.5,
    null,
    "watson"
   ],
   [
    "brother",
    "What about my brother?",
-   0.9,
+   0.85,
    null,
    "twin"
   ],
   [
    "same",
    "But it is the same side. Look!",
-   0.8,
+   0.6,
    null,
    "watson"
   ],
   [
-   "match",
-   "A perfect match.",
+   "ear",
+   "Van Gogh cut his left ear.",
    0.35,
    null,
    "holmes"
   ],
   [
-   "problem",
-   "That is the problem.",
-   0.6,
+   "paint",
+   "But he painted the right.",
+   0.4,
    null,
    "holmes"
   ],
   [
-   "how",
-   "How does a man paint himself?",
-   0.6,
+   "wrongear",
+   "He painted the wrong ear?",
+   0.4,
+   null,
+   "watson"
+  ],
+  [
+   "saw",
+   "He painted what he saw.",
+   0.7,
    null,
    "holmes"
   ],
   [
    "twofive",
-   "Two, or five?",
-   5.5,
+   "So. Two, or five?",
+   5.6,
    null,
    "holmes"
   ],
@@ -113,16 +113,16 @@
    "holmes"
   ],
   [
-   "left",
-   "Left. Right. Left.",
-   0.6,
+   "bet",
+   "Two. I would bet my house.",
+   0.4,
    null,
    "watson"
   ],
   [
    "know",
    "What do we actually know, Watson?",
-   0.6,
+   0.4,
    null,
    "holmes"
   ]

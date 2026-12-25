@@ -1,48 +1,49 @@
 # Case 2: The Liar
 
-**The game:** turn the lies round.
+**The game:** he lies about everything. So what did he tell us?
 
-**Hook on screen:** The only witness lies about everything.
+**Hook on screen:** He lies about everything.
 
-**The crime:** Sir Toby, at his own birthday party. All that is left of him is two feet sticking up behind the sofa.
+**The crime:** a private card club, after midnight. The owner is face down on his own table with a very good hand: aces and eights.
 
-**The witness:** Fibb, a cheerful footman holding the largest cake in England. It is the dead man's birthday cake. Every time we see him
-there is less of it, and more of it on his face.
+**The witness:** Vale, a card sharp, drinking the dead man's whisky. He says he does not lie, and an ace falls out of his sleeve.
 
-**The clue, in plain sight:** he lies about *everything*, so the first thing he says is a lie as well. There was not only one killer.
+**The evidence, in plain sight:** he lies about *everything*, so the first thing he says is a lie as well. There was not only one killer.
+Behind him, in the first shot, 2 and 5 are shaking hands in the dark. His answers stay on the table as he gave them: "He says a woman."
+Nobody turns one over, nobody is ruled out, and nobody mentions the handshake.
 
 **The three answers**
 
 1. Believe him and it is 4: a woman, no hat, no moustache.
-2. Turn him round and it is 2 or 5. Two men, two hats, two moustaches, and people will fight about which.
-3. Turn round the first line too and it is both. Behind Fibb, in the opening shot, 2 and 5 are shaking hands.
+2. Turn his answers over and it is 2 or 5. Two men, two hats, two moustaches, and people will fight about which.
+3. Turn over the first line too and it is both.
 
 **Answer:** 2 and 5, together.
 
-**The line-up,** posed like a family photograph, three behind the sofa and three on it, with Sir Toby's feet still in the middle:
-1 a lady in a vast hat. 2 a tall man, top hat, handlebar moustache. 3 the butler, no hat, no moustache. 4 the cook, no hat.
-5 a round man, bowler, walrus moustache. 6 a vicar, wide hat, clean-shaven, sweating.
+**The line-up:** 1 the countess, in a large hat. 2 the banker, top hat, waxed moustache. 3 the butler. 4 the singer, no hat.
+5 the bookmaker, bowler, walrus moustache. 6 the gambler, wide hat, clean-shaven.
 
-**Loop:** Holmes asks for it from the beginning, and gets it. The butler hands Fibb a brand new cake.
+**Loop:** "Listen again." "There was only one killer."
 
 | Who | Line | On screen |
 | --- | --- | --- |
-| Fibb | There was only one killer, sir. | Fibb and the whole cake. Behind him, two feet stick up over a sofa and two men shake hands. |
+| Vale | There was only one killer. | Vale, his glass, the owner on the table. In the dark behind him, two men shake hands. |
 | Holmes | Careful. This man lies about everything. | He warns you, not Watson. |
-| Fibb | I do not. | One bite gone. |
-| Holmes | Is that a cake? | Three feet tall, with "Happy birthday, Sir Toby" on it. |
-| Fibb | No, sir. | His mouth is full. |
-| Watson | That is the dead man's birthday cake! | |
-| Fibb | He said I could. | The feet do not comment. |
-| Holmes | Perfect. Just believe the opposite. | |
-| Holmes | Was it a man or a woman? | The line-up. |
-| Fibb | A woman, sir. | The words turn over like a card: a man. |
+| Vale | I do not. | An ace leaves his sleeve. |
+| Holmes | Have you been drinking? | |
+| Vale | Not a drop. | He turns the empty glass over. One drop. |
+| Watson | That is the dead man's whisky! | |
+| Vale | He insisted. | He raises his glass to the owner. The owner's arm slides off the table. |
+| Holmes | Was it a man or a woman? | The line-up. Everybody looks at everybody. |
+| Vale | A woman. | A card: he says a woman. |
 | Holmes | Any hat? | |
-| Fibb | No hat. | The card turns over: a hat. |
+| Vale | No hat. | A card: he says no hat. |
 | Holmes | Moustache? | |
-| Fibb | Not a whisker. | He has a moustache made of icing. The card turns over: a moustache. |
-| Watson | That leaves two! Is it two, or five? | |
-| Holmes | Watson is stuck. Are you? | Into the lens. Five seconds. |
+| Vale | Not a whisker. | A card: he says no moustache. |
+| Holmes | Thank you. Case closed. | |
+| Watson | But he told us nothing! | |
+| Holmes | He told us everything. | Into the lens. |
+| Holmes | So who did it? | The line-up and his four statements. Five seconds. |
 | Holmes | Comment the number. Get it right, you're a Sherlock. Get it wrong, you're a Watson. | |
-| Watson | I have always been a Watson. | |
-| Holmes | Fibb. From the beginning. | A brand new cake. Fibb takes a breath. |
+| Watson | Did he say one true thing? | |
+| Holmes | Listen again. | Vale looks up from his glass. |

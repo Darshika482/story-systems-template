@@ -31,28 +31,28 @@
   [
    "careful",
    "Careful. This man lies about everything.",
-   0.3,
+   0.4,
    null,
    "holmes"
   ],
   [
    "donot",
    "I do not.",
-   0.75,
+   0.9,
    null,
    "vale"
   ],
   [
    "drink",
    "Have you been drinking?",
-   0.55,
+   0.45,
    null,
    "holmes"
   ],
   [
    "nodrop",
    "Not a drop.",
-   0.55,
+   0.75,
    null,
    "vale"
   ],
@@ -66,16 +66,9 @@
   [
    "insisted",
    "He insisted.",
-   0.5,
+   0.95,
    null,
    "vale"
-  ],
-  [
-   "perfect",
-   "Perfect. Just believe the opposite.",
-   0.4,
-   null,
-   "holmes"
   ],
   [
    "man",
@@ -87,7 +80,7 @@
   [
    "woman",
    "A woman.",
-   0.85,
+   0.55,
    null,
    "vale"
   ],
@@ -101,7 +94,7 @@
   [
    "nohat",
    "No hat.",
-   0.85,
+   0.55,
    null,
    "vale"
   ],
@@ -115,28 +108,35 @@
   [
    "whisker",
    "Not a whisker.",
-   0.85,
+   0.65,
    null,
    "vale"
   ],
   [
-   "two",
-   "That leaves two. Is it two, or five?",
+   "perfect",
+   "Thank you. Case closed.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "nothing",
+   "But he told us nothing!",
    0.35,
    null,
    "watson"
   ],
   [
-   "know",
-   "I know.",
-   0.25,
+   "told",
+   "He told us everything.",
+   0.45,
    null,
    "holmes"
   ],
   [
-   "doyou",
-   "Do you?",
-   5.5,
+   "sowho",
+   "So who did it?",
+   5.6,
    null,
    "holmes"
   ],
@@ -157,21 +157,21 @@
   [
    "wrong",
    "Get it wrong, you're a Watson.",
-   0.4,
+   0.35,
    null,
    "holmes"
   ],
   [
    "always",
-   "Does he always lie?",
+   "Did he say one true thing?",
    0.35,
    null,
    "watson"
   ],
   [
    "begin",
-   "Always. From the very first word.",
-   0.5,
+   "Listen again.",
+   0.45,
    null,
    "holmes"
   ]

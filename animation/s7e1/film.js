@@ -1,8 +1,8 @@
 // THE ONLY WITNESS, case 1: YOU. A perception test. Lord Pym is poisoned in front of six guests and one viewer.
-// The game: count the guests. While the white glove is in the picture there are only five people on the stairs. Nobody sees it the first
-// time, because everybody watches the glass; then Holmes winds the murder back, plays it again slower, and Watson counts out loud.
+// The game: who did it? While the white glove is in the picture there are only five people on the stairs, and nobody in the film ever says so.
+// Everybody watches the glass. Then all six tell Holmes they were on the stairs, and one of them is lying to a witness: you.
 // The hand is number 3's own arm: he really is standing there, just outside the picture. The film ends on the frame it starts with.
-import { boot, THREE, toon, clamp, lerp, ez, ease, spring, shake, add3, sub3, lerp3, nrm, bump, D2R, wpos, headOf, toLocal, yawTo, gaze, look, nudge, arm, pointAt, acting, bare, gloves, tint, EASY, PAPER, mixHand, GRIP, POINTY, SOFT, drawTape } from '../witness/engine.js';
+import { boot, THREE, toon, clamp, lerp, ez, ease, spring, shake, add3, sub3, lerp3, nrm, bump, D2R, wpos, headOf, toLocal, yawTo, gaze, look, nudge, arm, pointAt, acting, bare, gloves, tint, EASY, PAPER, mixHand, GRIP, POINTY, SOFT } from '../witness/engine.js';
 import { buildHall, tread, buildPedestal, PED, buildGoblet, buildBottle, buildDrops, dressPym, dressColonel, dressLady, ladyHat, pearls, goatee, topKnot } from './lib/hall.js';
 
 const K = await boot();
@@ -32,17 +32,14 @@ const COAT = []; G[2].parts.armL.shoulder.traverse((o) => { if (o.isMesh && o.ma
 const FA = T('will') - 0.42, FB = TE('will') + 0.12, GONE = [FA + 0.13, FB + 0.13];                                                        // two flickers, and the three seconds between them
 const HIN = FA + 0.62, TIP = HIN + 0.5, UNTIP = TIP + 0.8, HOUT = UNTIP + 0.2, GRAB = FB + 0.12, UP = T('cheers') - 0.02, SIP = TE('cheers') + 0.12, GULP = SIP + 0.5, HIC = GULP + 0.24, FALL = HIC + 0.3, THUD = FALL + 0.36, MURD = WD('six', 'murderer');
 // ... and in the film's
-const CUT1 = T('who') - 0.17, BUT = TE('butler') - 0.1, YOU = WD('sowere', 'you') - 0.1, REW0 = TE('count') + 0.1, REW1 = REW0 + 1.5, LINE0 = T('left') - 0.15, CTA0 = T('comment') - 0.13, TAIL = TE('sure') + 0.33, C0 = TE('which') + 0.2, C1 = C0 + 5;
-const SRC0 = FA - 0.36, FB2 = TE('where') + 0.12, SLOW = (FB - SRC0) / (FB2 - REW1), FA2 = REW1 + (FA - SRC0) / SLOW, REWF = THUD + 0.45;
-const src = (t) => (t >= TAIL ? t - DUR : t < CUT1 ? t : t < REW0 ? THUD + 9 : t < REW1 ? lerp(REWF, SRC0, ease.sineInOut(clamp((t - REW0) / (REW1 - REW0)))) : t < LINE0 ? SRC0 + (t - REW1) * SLOW : THUD + 9);
-const live = (t) => t < CUT1 || (t >= REW0 && t < LINE0) || t >= TAIL;                                                                       // the murder is on the screen
-const rew = (t) => (t >= REW0 && t < REW1 ? 1 : 0), REWT = (s) => { let a = REW0, b = REW1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (src(m) > s) a = m; else b = m; } return a; };
+const CUT1 = T('who') - 0.17, BUT = TE('butler') - 0.1, YOU = WD('sowere', 'you') - 0.1, ASK0 = T('where') - 0.14, AL = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'].map((k) => T(k) - 0.07), LIE0 = T('lied') - 0.18, LINE0 = TE('lied') + 0.16, CTA0 = T('comment') - 0.13, BG0 = T('again') - 0.12, TAIL = TE('again') + 0.3, C0 = LINE0 + 0.08, C1 = C0 + 5;
+const src = (t) => (t >= TAIL ? t - DUR : t < CUT1 ? t : THUD + 9), live = (t) => t < CUT1 || t >= TAIL, alibi = (t) => (t >= AL[0] && t < LIE0 ? AL.findLastIndex((a) => t >= a) : -1);                 // the murder is on the screen; who is being asked
 // (one flash and one blackout at a time, never a strobe: under three flashes in any second)
-const FLASH = [[0, 0.55], [FA, 0.95], [FB, 0.95], [YOU, 0.9], [FA2, 0.9], [FB2, 0.9], [DUR, 0.55]], OUTAGE = [[FA + 0.06, 0.17], [FB + 0.06, 0.17], [FA2 + 0.06, 0.17], [FB2 + 0.06, 0.17], [TAIL - 0.2, 0.2]];
+const FLASH = [[0, 0.55], [FA, 0.95], [FB, 0.95], [YOU, 0.9], [DUR, 0.55]], OUTAGE = [[FA + 0.06, 0.17], [FB + 0.06, 0.17], [TAIL - 0.2, 0.2]];
 const flashAt = (t) => { let k = 0; for (const [a, v] of FLASH) { const x = t - a; if (x >= 0 && x < 0.7) k = Math.max(k, v * Math.exp(-x * 9)); } return k; };
 const lampAt = (t) => { for (const [a, d] of OUTAGE) { const x = t - a; if (x >= 0 && x < d) return 0; if (x >= d && x < d + 0.24) return [0.3, 0.55, 0.45, 0.7, 0.82, 0.92, 0.97][Math.floor((x - d) * 30 + 1e-6)] ?? 1; } return 1; };
-// the Colonel leaves the stairs in the dark: in the film's time, the moments when he changes places
-const AWAY = [[GONE[0], GONE[1]], [REWT(GONE[1]), REWT(GONE[0])], [FA2 + 0.13, FB2 + 0.13]], away = (t) => AWAY.some(([a, b]) => t >= a && t < b);
+// the Colonel leaves the stairs in the dark
+const AWAY = [[GONE[0], GONE[1]]], away = (t) => AWAY.some(([a, b]) => t >= a && t < b);
 
 // ------------------------------------------------------------------ Lord Pym: a toast, a drink, a hiccup, the floor
 const PP = [-0.12, 0, 0], RESTC = [PEDX[0] - PP[0], PED - 0.03, PEDX[2]], MOUTHY = [0, 1.642, 0.118];
@@ -83,7 +80,7 @@ function poseG(i, t) {
     if (i === 0) nod(T('will') + 1.1, TE('will') - 0.1, [3, 32, 0]); if (i === 1) nod(T('will') + 0.95, TE('will') - 0.05, [4, -34, 4]); if (i === 3) nod(T('will') + 1.05, TE('will') - 0.05, [3, 34, 0]); if (i === 4) nod(T('will') + 1.15, TE('will'), [2, -32, -4]);
   }
   const big = i === 2, c1 = on ? bump(s, -0.8, 1.9 + 0.03 * i, 0.2) : 0, c2 = on ? bump(s, T('cheers') + 0.12 + 0.03 * i, TE('cheers') + 0.42, 0.14) : 0, cl = Math.max(c1, c2), q = 0.5 + 0.5 * Math.cos((s - 0.02 * i) * 2 * Math.PI * 4.2);
-  const gs = on ? ez(s, THUD + 0.03 + 0.015 * i, THUD + 0.17 + 0.02 * i) : 1 - ez(t, CUT1 + 0.5, CUT1 + 0.9), pt = ln ? ez(t, T('which') - 0.1 + 0.05 * i, T('which') + 0.22 + 0.05 * i) * (1 - ez(t, C0 + 2.3 + 0.07 * i, C0 + 2.8 + 0.07 * i)) : 0;
+  const gs = on ? ez(s, THUD + 0.03 + 0.015 * i, THUD + 0.17 + 0.02 * i) : 1 - ez(t, CUT1 + 0.5, CUT1 + 0.9), pt = ln ? ez(t, C0 + 0.4 + 0.05 * i, C0 + 0.72 + 0.05 * i) * (1 - ez(t, C0 + 2.3 + 0.07 * i, C0 + 2.8 + 0.07 * i)) : 0;
   for (const [sd, sg] of [['R', -1], ['L', 1]]) {
     let B = { w: [sg * 0.075, 0.985, big ? 0.31 : 0.235], f: [-sg * 0.8, -0.42, 0.25], p: [-sg * 0.25, -0.1, -1], h: EASY };
     if (cl > 0) B = mixA(B, { w: [sg * (0.04 + 0.04 * q), 1.07, big ? 0.36 : 0.29], f: [-sg * 0.2, 0.42, 0.85], p: [-sg, 0, 0.05], h: PAPER }, cl);
@@ -103,36 +100,48 @@ function theArm(t) {
   return { pos: CPOS, yaw: -90, chest: [6, 0, 0], head: [6, 0, 0], hipL: [0, 0, 3], hipR: [0, 0, -3], L: { w: toLocal(CPOS, -90, add3(GR, [0.142, 0.036, 0.004])), f: nrm([0.02, -0.24, 1]), p: nrm([-0.35, -1, -0.2]), h: { c: [0.42, 0.45, 0.5, 0.55], s: 0.1, th: 0.55 }, pole: [0.8, -0.8, -0.2] }, R: { w: [-0.2, 0.95, 0.12], f: [0, -1, 0.2], p: [1, 0, 0], h: EASY }, ex: 'squint' };
 }
 
+// ------------------------------------------------------------------ six people, one lamp, one question
+const VOID = [60, 0, 0], VH = [1.72, 1.585, 1.68, 1.615, 1.53, 1.65], VS = (i) => (i % 2 ? 1 : -1), VE = (i) => [60 + VS(i) * 0.42, VH[i] + 0.02, 1.5];
+{ const w = new THREE.Mesh(new THREE.PlaneGeometry(7, 4), toon('#1a2126', { outline: false })); w.position.set(60, 1.9, -1.5); scene.add(w); }
+function poseA(i, t) {
+  const u = t - AL[i], yaw = VS(i) * -9, g = gaze(VOID, yaw, VE(i), VH[i]), a = ez(u, 0.05, 0.34), P = { pos: VOID, yaw, pitch: 0, roll: 0, lift: 0, chest: [1, 0, 0], hipL: [0, 0, 2], hipR: [0, 0, -2], L: arm('hang', 'L'), R: arm('hang', 'R') }, look_ = (from, add = [0, 0, 0]) => add3(lerp3(from, g, a), add);
+  if (i === 0) { P.head = look_([12, 0, 0], [-5 * a, 0, 0]); P.ex = 'bored'; } if (i === 1) { P.head = look_([20, -14, 0], [2, 0, 4]); P.R = { w: [-0.115, 1.4, 0.17], f: [0.86, 0.42, 0.02], p: [0, 0.05, -1], h: SOFT }; P.ex = 'calm'; } if (i === 2) { const w = Math.sin(t * 2 * Math.PI * 1.9); P.head = look_([2, 26, 0], [-1.5 * w, 0, 0]); P.chest = [1 + 2.2 * w, 0, 0]; P.ex = 'calm'; }
+  if (i === 3) { P.head = look_([10, 10, 0]); P.R = { w: lerp3([-0.12, 1.36, 0.26], [-0.09, 1.52, 0.22], a), f: [0.4, 0.9, -0.1], p: [0.5, 0, -0.8], h: POINTY }; P.ex = 'squint'; } if (i === 4) { P.head = look_([6, -18, 0], [0, 0, -4]); P.R = { w: [-0.1, 1.3, 0.16], f: [0.86, 0.35, 0.05], p: [0, 0, -1], h: SOFT }; P.ex = 'sorry'; } if (i === 5) { P.head = look_([4, 20, 0], [0, 0, 7 * a]); P.lift = 0.012 * a; P.L = arm('open', 'L'); P.R = arm('open', 'R'); P.ex = 'sly'; }
+  return P;
+}
+
 // ------------------------------------------------------------------ Holmes and Watson
 const HP = [-0.44, 0, 0.5], WP = [0.47, 0, 0.55], H2 = [-0.33, 0, 0.42], W2 = [0.36, 0, 0.46], EH = [-0.3, 1.72, 2.3], EW = [0.74, 1.6, 2.5], TWOE = [0, 1.55, 3.2], hy = yawTo(HP, EH), D = K.duo([0, 0, 0.42], 0, { gap: 0.62, dist: 2.42, y: 1.56, ty: 1.42 });
-const act = K.pitch(D, { last: 'heard', lastEx: 'hurt' }), HF = [HP[0], HP[1], HP[2]];
+const act = K.pitch(D, { last: 'heard', lastEx: 'hurt' }), HA = [-0.47, 0, 0.86], WA_ = [0.5, 0, 0.9];
 const hH = acting({ pos: HP, yaw: 24, L: arm('back', 'L'), R: arm('back', 'R') }, [
   [0, { ex: 'think' }],
   [CUT1, { pos: H2, yaw: 24, head: [26, 14, 0], ex: 'think' }, { cut: true }], [WD('who', 'who') - 0.14, { pos: H2, yaw: 16, head: gaze(H2, 16, TWOE, 1.72), ex: 'hard' }, { d: 0.3 }],
   [T('glass') - 0.12, { yaw: 52, head: [3, 22, 0], ex: 'flat' }, { cut: true }],
   [T('sowere') - 0.14, { yaw: hy + 6, head: [2, 24, 0], ex: 'flat' }, { cut: true }], [T('sowere') + 0.02, { yaw: hy + 6, head: [1, -6, 0], ex: 'hard' }, { d: 0.26 }],
-  [T('again') - 0.14, { yaw: hy + 5, head: [2, -5, 0], ex: 'hard' }, { cut: true }], [T('count') - 0.05, { yaw: hy + 5, head: [1, -5, -3], R: arm('up', 'R', { w: [-0.165, 1.37, 0.3] }), ex: 'know' }],
+  [ASK0, { pos: HA, yaw: 170, head: [-7, 4, 0], R: arm('up', 'R', { w: [-0.2, 1.42, 0.3] }), ex: 'hard' }, { cut: true }], [TE('where') - 0.3, { pos: HA, yaw: 170, head: [-7, -12, 0], R: arm('up', 'R', { w: [-0.2, 1.42, 0.3] }), ex: 'hard' }, { d: 0.5 }],
+  [LIE0, { yaw: hy + 5, head: [2, 20, 0], ex: 'hard' }, { cut: true }], [T('lied') + 0.06, { yaw: hy + 5, head: [2, -5, 0], ex: 'hard' }, { d: 0.26 }], [WD('lied', 'your') - 0.05, { yaw: hy + 5, head: [1, -5, -3], ex: 'know' }, { d: 0.26 }],
   ...act.H,
-  [T('sure') - 0.12, { pos: [0, 0, 0.42], yaw: 4, head: [6, -3, 5], ex: 'proud' }, { cut: true }],
+  [BG0, { pos: [0, 0, 0.42], yaw: 4, head: [6, -3, 5], ex: 'proud' }, { cut: true }],
 ]);
 const wH = acting({ pos: WP, yaw: -34, L: arm('hang', 'L'), R: arm('hang', 'R') }, [
   [0, { ex: 'calm' }],
   [CUT1, { pos: W2, yaw: -30, head: [28, -10, 4], ex: 'sorry' }, { cut: true }], [WD('who', 'who') + 0.1, { pos: W2, yaw: -26, head: [2, -34, 0], ex: 'sorry' }],
   [T('butler') - 0.13, { yaw: 14, head: [0, -20, 0], R: arm('hang', 'R'), ex: 'eager' }, { cut: true }], [T('butler') + 0.02, { yaw: 12, head: [-3, -4, -5], R: pointAt('R', [-1.0, 1.94, 0.1], 0.42), L: arm('hip', 'L'), ex: 'sure' }, { d: 0.22 }], [T('glass') - 0.12, { yaw: -34, head: [0, -20, 0], ex: 'sorry' }, { cut: true }],
+  [ASK0, { pos: WA_, yaw: 194, head: [-8, 6, 0], ex: 'calm' }, { cut: true }],
   ...act.W,
 ]);
 
 // ------------------------------------------------------------------ pose(t)
+let COVER = false;                                                              // the cover shows the glass and the glove, and not who is missing
 function pose(t) {
-  const s = src(t), on = live(t), mute = t > CUT1 && t < TAIL; let P = hH(t); const you = clamp(spring(t, YOU, { freq: 3.6, damp: 0.86 }) * (1 - ez(t, T('again') - 0.16, T('again') - 0.14)), 0, 1.1);
+  const s = src(t), on = live(t), mute = t > CUT1 && t < TAIL; let P = hH(t); const you = clamp(spring(t, YOU, { freq: 3.6, damp: 0.86 }) * (1 - ez(t, ASK0 - 0.02, ASK0)), 0, 1.1);
   P = K.atYou(HO, P, EH, you); K.play(HO, t, P); K.play(WA, t, wH(t));
-  // Lord Pym speaks in his own time: in the replay his lips move, and nothing comes out
-  const pl = K.venv('pym', s); K.play(PY, t, poseP(s), mute ? { mute: true, open: s > T('will') - 0.05 && s < TE('cheers') + 0.05 && s < SIP ? pl : undefined, still: true } : { still: true });
-  G.forEach((c, i) => K.play(c, t, poseG(i, t), { stare: on, still: i === 2 }));
+  const al = alibi(t); K.play(PY, t, poseP(s), { mute, still: true });
+  G.forEach((c, i) => { c.root.visible = al < 0 ? !(t >= CTA0 && t < BG0) && !(COVER && i < 2) : i === al; if (c.root.visible) K.play(c, t, i === al ? poseA(i, t) : poseG(i, t), { stare: on || al >= 0, still: i === 2 }); });
   LONG.visible = away(t); COAT.forEach((o) => { o.visible = !LONG.visible; }); BOT.visible = away(t); if (BOT.visible) { BOT.position.set(...GR); BOT.rotation.set(0, 0, TILT * D2R); }
   const a = 118 * D2R, m = add3(SPOT, [-0.072 * Math.sin(a), 0.072 * Math.cos(a), 0]); DROPS.forEach((d, i) => { const u = (s - TIP - 0.17 - i * 0.12) / 0.13; d.visible = on && u > 0 && u < 1; if (d.visible) d.position.set(m[0], lerp(m[1], PED + 0.13, u * u), m[2]); });
   const w = on ? wpos(CUP.g, [0, 0.2, 0]) : [0, 0, 0]; void w;
-  const wc = t >= T('butler') - 0.13 && t < T('glass') - 0.12; HO.root.visible = !on && !wc && !(t >= LINE0 && t < CTA0); WA.root.visible = !on && !(t >= LINE0 && t < CTA0) && (t < T('glass') - 0.12 || t >= CTA0) && t < T('sure') - 0.12; for (const c of G) c.root.visible = !(t >= CTA0 && t < T('sure') - 0.12); hall.rainT.offset.y = (t * 0.75) % 1; hall.light(lampAt(t), flashAt(t));
+  const wc = t >= T('butler') - 0.13 && t < T('glass') - 0.12; const two = !on && al < 0 && !(t >= LINE0 && t < CTA0); HO.root.visible = two && !wc; WA.root.visible = two && (t < T('glass') - 0.12 || (t >= ASK0 && t < LIE0) || t >= CTA0) && t < BG0; PY.root.visible = al < 0; hall.rainT.offset.y = (t * 0.75) % 1; hall.light(lampAt(t), flashAt(t));
 }
 const at_ = (t, fn) => { pose(t); return fn(); };
 
@@ -140,37 +149,28 @@ const at_ = (t, fn) => { pose(t); return fn(); };
 const FAR = { lit: { focus: [0, 1.8, -1.6], shadow: 4.6 } };
 const A = look([0.05, 1.62, 2.74], [0.05, 1.622, 0], 44, 0.05, FAR), A2 = look([0.03, 1.8, 2.74], [0.0, 1.99, -1.2], 36.5, 1.5, { ...FAR, focus: 5.7 }), A1 = { ...A, focus: 5.7, ap: 0.5 };
 const TWO = look(TWOE, [0, 1.38, 0.3], 46, 0.25), hh = at_(YOU + 0.4, () => headOf(HO, 0.06)), wh = at_(T('butler') + 0.5, () => headOf(WA, 0.06)), bh = at_(BUT + 0.1, () => headOf(G[0], 0.06));
-const HC = look(EH, add3(hh, [0.02, -0.05, 0]), 42, 0.5), HX = look([EH[0] - 0.02, 1.69, 1.92], add3(hh, [0, -0.1, 0]), 40, 0.6), WC = look(EW, [0.13, 1.72, 0.55], 47, 0.3), HQ = look([HP[0] + 1.26, 1.68, HP[2] + 0.88], [HP[0] + 0.06, 1.62, HP[2] - 0.02], 42, 0.35);
+const HC = look(EH, add3(hh, [0.02, -0.05, 0]), 42, 0.5), HX = look([EH[0] - 0.02, 1.69, 1.92], add3(hh, [0, -0.1, 0]), 40, 0.6), AK = look([0.03, 1.86, 2.95], [0.0, 1.72, -1.6], 45, 0.12, FAR), VC = VH.map((h, i) => look(VE(i), [60, h - 0.09, 0], 37, 0.5, { lit: { focus: [60, h, 0], shadow: 2 } })), WC = look(EW, [0.13, 1.72, 0.55], 47, 0.3), HQ = look([HP[0] + 1.26, 1.68, HP[2] + 0.88], [HP[0] + 0.06, 1.62, HP[2] - 0.02], 42, 0.35);
 const BC = look(add3(bh, [0.22, 0.02, 1.62]), add3(bh, [0, -0.07, 0]), 40, 0.5, { lit: { focus: bh, shadow: 2 } }), LINE = look([0, 2.16, 2.62], [0, 2.0, -3.2], 45.5, 0.03, FAR), HE = look([0.02, 1.69, 1.96], [0, 1.6, 0.42], 40, 0.6);
 const shots = [
-  [0, A, nudge(A, 0.05)], [CUT1, TWO, nudge(TWO, 0.05)], [T('butler') - 0.13, WC, nudge(WC, 0.05)], [BUT, BC, nudge(BC, 0.05)], [T('glass') - 0.12, HQ, nudge(HQ, 0.05)], [T('sowere') - 0.14, HC, nudge(HC, 0.05)], [T('again') - 0.14, HX, nudge(HX, 0.1)],
-  [REW0, A, A], [REW1, A1, A2], [LINE0, LINE, nudge(LINE, 0.05)], [CTA0, D.cam, nudge(D.cam, 0.05)], [T('sure') - 0.12, HE, nudge(HE, 0.08)], [TAIL, A, A],
+  [0, A, nudge(A, 0.05)], [CUT1, TWO, nudge(TWO, 0.05)], [T('butler') - 0.13, WC, nudge(WC, 0.05)], [BUT, BC, nudge(BC, 0.05)], [T('glass') - 0.12, HQ, nudge(HQ, 0.05)], [T('sowere') - 0.14, HC, nudge(HC, 0.05)], [ASK0, AK, nudge(AK, 0.05)], ...VC.map((c, i) => [AL[i], c, nudge(c, 0.07)]), [LIE0, HX, nudge(HX, 0.1)],
+  [LINE0, LINE, nudge(LINE, 0.05)], [CTA0, D.cam, nudge(D.cam, 0.05)], [BG0, HE, nudge(HE, 0.08)], [TAIL, A, A],
 ];
 function light(t, cs, prac) {
-  const f = flashAt(t), far = live(t) || (t >= LINE0 && t < CTA0); prac.put([-1.9, 3.7, -0.6], '#ffc27a', far ? 2.1 : 1.1, 7, 1.5); for (const s of [-1, 1]) prac.put([s * 1.6, 4.3, -5.5], '#ffb868', 0.75, 3.6, 1.6);
-  if (far) prac.put([-1.15, 2.5, 1.5], '#ffd6a0', 1.15, 3.6, 1.5); prac.put([0, 4.3, -5.6], '#9dbcff', 0.7 + 9 * f, 9, 1.2); if (!live(t)) prac.put([cs.eye[0] - 1.35, 2.35, cs.eye[2] - 0.9], '#ffd9a8', t >= CTA0 ? 1.0 : 0.8, 3.8, 1.5); if (t > YOU && t < T('again')) prac.put([0.5, 2.2, 2.0], '#bcd0ff', 2.0 * f, 4, 1.2);
+  const f = flashAt(t), far = live(t) || (t >= LINE0 && t < CTA0) || (t >= ASK0 && t < AL[0]), al = alibi(t); if (al >= 0) { prac.put([60 - VS(al) * 0.75, 2.35, 0.75], '#ffd6a2', 2.3, 3.2, 1.4); prac.put([60 + VS(al) * 1.2, 1.7, -0.6], '#8fb0ff', 0.7, 2.6, 1.4); prac.put([60 - VS(al) * 0.5, 1.9, -1.1], '#ffb26a', 0.4, 1.7, 1.5); return; } prac.put([-1.9, 3.7, -0.6], '#ffc27a', far ? 2.1 : 1.1, 7, 1.5); for (const s of [-1, 1]) prac.put([s * 1.6, 4.3, -5.5], '#ffb868', 0.75, 3.6, 1.6);
+  if (far) prac.put([-1.15, 2.5, 1.5], '#ffd6a0', 1.15, 3.6, 1.5); prac.put([0, 4.3, -5.6], '#9dbcff', 0.7 + 9 * f, 9, 1.2); if (!live(t)) prac.put([cs.eye[0] - 1.35, 2.35, cs.eye[2] - 0.9], '#ffd9a8', t >= CTA0 ? 1.0 : 0.8, 3.8, 1.5); if (t > YOU && t < ASK0) prac.put([0.5, 2.2, 2.0], '#bcd0ff', 2.0 * f, 4, 1.2);
 }
 
-// ------------------------------------------------------------------ the count: a tick on everybody Watson can see
-const FIVE = [0, 1, 3, 4, 5], TICKS = ['one', 'two', 'three', 'four', 'five'].map((w) => WD('five', w));
-function overlay(t, X) {
-  const { g, S, W, H, toScreen, shadow, noShadow } = X; if (rew(t)) drawTape(X, t, bump(t, REW0, REW1, 0.12), 'AGAIN', -1);
-  if (t >= REW1 && t < FB2 + 0.08) FIVE.forEach((i, n) => {
-    const k = X.fadeIn(t, TICKS[n] - 0.02, 0.2); if (k < 0.02) return; const [x, y] = toScreen(wpos(G[i].parts.chest, [0, 0.27, 0.2])); g.save(); g.globalAlpha = k; g.translate(x, y); shadow(16, 4, 0.7); g.fillStyle = 'rgba(9,11,17,0.9)'; g.beginPath(); g.arc(0, 0, 36 * S, 0, 7); g.fill(); noShadow(); g.lineWidth = 3.5 * S; g.strokeStyle = X.GOLD; g.beginPath(); g.arc(0, 0, 33 * S, 0, 7); g.stroke();
-    g.lineWidth = 7 * S; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-14 * S, 1 * S); g.lineTo(-4 * S, 11 * S); g.lineTo(15 * S, -11 * S); g.stroke(); g.restore();
-  });
-}
-
+const BONE_ = '#cfc6b4';
 await K.finish({
-  pose, shots, light, overlay, tail: TAIL, movers: [CUP.g, BOT], jumps: [...AWAY.flat(), REW0, REW1],
-  jolt: (t) => { const s = src(t); if (!live(t) || rew(t) || t >= REW1) return null; return s > THUD && s < THUD + 0.3 ? [0, 0.012 * shake(s, THUD, { dur: 0.3, freq: 9 }), 0] : null; },
-  grade: (t, G0) => { const L = lampAt(t), f = flashAt(t), r = rew(t), sl = t >= REW1 && t < LINE0 ? 1 : 0; return { expo: G0.expo * (0.01 + 0.99 * L) * (1 + 0.5 * f * L), gain: lerp3(G0.gain, [0.94, 1.0, 1.12], Math.min(1, f + 0.6 * r + 0.25 * sl)), sat: G0.sat * (1 - 0.35 * r - 0.12 * sl) }; },
+  pose, shots, light, tail: TAIL, movers: [CUP.g, BOT], jumps: AWAY.flat(),
+  jolt: (t) => { const s = src(t); if (!live(t)) return null; return s > THUD && s < THUD + 0.3 ? [0, 0.012 * shake(s, THUD, { dur: 0.3, freq: 9 }), 0] : null; },
+  grade: (t, G0) => { const L = lampAt(t), f = alibi(t) >= 0 ? 0 : flashAt(t); return { expo: G0.expo * (0.01 + 0.99 * L) * (1 + 0.5 * f * L), gain: lerp3(G0.gain, [0.94, 1.0, 1.12], Math.min(1, f)), sat: G0.sat }; },
   rim: [[0.5, 0.5, -0.75], '#9dbcff', (t) => 0.85 + 0.9 * flashAt(t)],
-  noFace: (c, t) => c === PY && (t < CUT1 || t >= TAIL ? src(t) > THUD : !live(t)), hot: /^(closely|murderer|will|cheers|who|butler|glass|you|again|guests|five|six|stairs|which|number|sherlock|watson|heard|sure)$/, proper: { lord: 'Lord' },
-  spk: { pym: ['LORD PYM', '#9fb4d8'] },
-  hooks: [[-1, FA - 0.05, ['One of these 6', 'is a killer.'], '#e2493c', 'killer.', 0.075, 92], [REW1 + 0.05, LINE0 - 0.02, ['Count the guests.'], '#e6b65c', 'Count', 0.085, 92], [LINE0 + 0.1, CTA0 - 0.02, ['Who left the stairs?'], '#e6b65c', 'Who', 0.075, 92]],
+  noFace: (c, t) => c === PY && (t < CUT1 || t >= TAIL ? src(t) > THUD : !live(t)), hot: /^(closely|murderer|will|cheers|who|butler|glass|you|lights|stairs|same|lied|again|number|sherlock|watson|heard)$/, proper: { lord: 'Lord' },
+  spk: { pym: ['LORD PYM', '#9fb4d8'], butler: ['BUTLER', BONE_], widow: ['WIDOW', BONE_], colonel: ['COLONEL', BONE_], doctor: ['DOCTOR', BONE_], aunt: ['AUNT', BONE_], nephew: ['NEPHEW', BONE_] },
+  hooks: [[-1, FA - 0.05, ['One of these 6', 'is a killer.'], '#e2493c', 'killer.', 0.075, 92], [LINE0 + 0.1, CTA0 - 0.02, ['Who did it?'], '#e6b65c', 'Who', 0.075, 96]],
   suspects: G.map((c, i) => ({ c, n: i + 1, name: ['BUTLER', 'WIDOW', 'COLONEL', 'DOCTOR', 'AUNT', 'NEPHEW'][i], at: [0, [0.36, 0.36, 0.43][i] ?? 0.27, i === 2 ? 0.24 : 0.18] })), numbers: [[LINE0, CTA0, { delay: 0.12, step: 0.1, r: 44 }]], count: [C0, C1],
-  comment: { a: T('comment') - 0.05, b: T('sure') - 0.14, text: 'It was number', roll: ['1', '2', '3', '4', '5', '6'] }, signs: { right: [HO, WD('right', 'sherlock') - 0.12], wrong: [WA, WD('wrong', 'watson') - 0.12], b: T('sure') - 0.14, y: 0.27 },
-  thumb: { t: TIP + 0.42, cam: look([0.1, 1.6, 2.86], [0.1, 1.83, 0], 47, 0.03, FAR), words: [['Count them.', 0.15, 158, '#e6b65c'], ['Who did it?', 0.85, 158, '#f4ecdc']] },
-  cues: { FA, FB, GONE, HIN, TIP, UNTIP, HOUT, GRAB, UP, SIP, GULP, HIC, FALL, THUD, CUT1, BUT, YOU, REW0, REW1, FA2, FB2, SLOW, LINE0, CTA0, TAIL, MURD, TICKS, POINTS: T('which') - 0.1 },
+  comment: { a: T('comment') - 0.05, b: BG0 - 0.02, text: 'It was number', roll: ['1', '2', '3', '4', '5', '6'] }, signs: { right: [HO, WD('right', 'sherlock') - 0.12], wrong: [WA, WD('wrong', 'watson') - 0.12], b: BG0 - 0.02, y: 0.27 },
+  thumb: { t: TIP + 0.42, cam: look([0.17, 1.6, 2.3], [0.17, 1.47, 0], 44, 0.25, { focus: 2.25, lit: { focus: [0, 1.4, 0], shadow: 3 } }), before: () => { COVER = true; }, after: () => { COVER = false; }, words: [['You will miss it.', 0.105, 128, '#e6b65c'], ['Who did it?', 0.88, 158, '#f4ecdc']] },
+  cues: { FA, FB, GONE, HIN, TIP, UNTIP, HOUT, GRAB, UP, SIP, GULP, HIC, FALL, THUD, CUT1, BUT, YOU, ASK0, AL, LIE0, LINE0, CTA0, BG0, TAIL, MURD },
 });

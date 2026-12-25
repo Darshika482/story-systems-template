@@ -109,3 +109,15 @@ export function handlebar(c, col) {                         // waxed, and proud 
   const h = c.parts.headJ, m = toon(col); for (const s of [-1, 1]) { add(h, SPH, m, [s * 0.026, 0.05, 0.111], { rot: [0, s * 0.3, -s * 0.18], scale: [0.036, 0.0145, 0.0145] }); add(h, geo.tube([[s * 0.05, 0.046, 0.105], [s * 0.088, 0.044, 0.095], [s * 0.112, 0.062, 0.084], [s * 0.106, 0.084, 0.084], [s * 0.09, 0.08, 0.09]], 0.0078, 20), m); }
 }
 export function walrus(c, col) { const h = c.parts.headJ, m = toon(col); for (const s of [-1, 1]) { add(h, SPH, m, [s * 0.027, 0.04, 0.11], { rot: [0.1, s * 0.3, -s * 0.5], scale: [0.042, 0.022, 0.02] }); add(h, SPH, m, [s * 0.058, 0.012, 0.096], { rot: [0.1, s * 0.6, -s * 1.15], scale: [0.034, 0.018, 0.017] }); } add(h, SPH, m, [0, 0.043, 0.116], { scale: [0.022, 0.02, 0.016] }); }
+
+// ------------------------------------------------------------------ hair for close-ups: combed straight back, and a waved bob
+const onSkull = (az, el, k = 1.05) => { const a = az * PI / 180, e = el * PI / 180; return [Math.sin(a) * Math.cos(e) * 0.098 * k, 0.095 + Math.sin(e) * 0.116 * k, Math.cos(a) * Math.cos(e) * 0.104 * k]; };
+export function slick(c, col, o = {}) {
+  const h = c.parts.headJ, m = toon(col); c.parts.hair.rotation.x = o.tilt ?? -0.2; const n = 13;
+  for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * 2 - 1, x = u * 0.086, s = Math.sqrt(1 - (x / 0.1) ** 2), t0 = 47 + 24 * Math.abs(Math.abs(u) - 0.42) * (Math.abs(u) < 0.42 ? -0.55 : 0.75) + (Math.abs(u) < 0.42 ? 11 : 11), P = []; for (let k = 0; k <= 9; k++) { const th = (t0 + (196 - t0) * k / 9) * PI / 180, b = 0.985 + 0.095 * Math.sin(Math.min(1, k / 2) * PI / 2); P.push([x * (1 - 0.1 * k / 9), 0.095 + 0.116 * b * s * Math.sin(th), 0.104 * b * s * Math.cos(th)]); } add(h, geo.tube(P, 0.0112, 40), m); }
+  for (const s of [-1, 1]) add(h, SPH, m, [s * 0.093, 0.095, 0.022], { rot: [0.1, 0, 0], scale: [0.01, 0.034, 0.014] });
+}
+export function waves(c, col, o = {}) {
+  const h = c.parts.headJ, m = toon(col); c.parts.hair.rotation.x = o.tilt ?? -0.1;
+  for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const az = 50 + k * 24, low = [-26, -36, -42, -44, -44, -42][k], P = []; for (let j = 0; j <= 12; j++) { const u = j / 12, el = 82 + (low - 82) * u, a = az * Math.min(1, 0.35 + u * 1.6) + 7.5 * Math.sin(u * PI * 3.1 + k * 0.5) * Math.min(1, u * 3); P.push(onSkull(s * a, el, 1.09 + 0.06 * Math.sin(u * PI) + (u > 0.8 ? (u - 0.8) * 0.35 : 0))); } add(h, geo.tube(P, 0.0185, 44), m); }
+}

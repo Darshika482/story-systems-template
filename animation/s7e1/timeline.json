@@ -1,5 +1,5 @@
 {
- "duration": 42.067,
+ "duration": 39.067,
  "chunks": [
   {
    "key": "watch",
@@ -206,152 +206,210 @@
    ]
   },
   {
-   "key": "again",
-   "who": "holmes",
-   "text": "Look again.",
-   "start": 16.678,
-   "end": 17.371,
-   "words": [
-    {
-     "w": "Look",
-     "t": 16.678
-    },
-    {
-     "w": "again.",
-     "t": 16.924
-    }
-   ]
-  },
-  {
-   "key": "count",
-   "who": "holmes",
-   "text": "This time, count the guests.",
-   "start": 17.571,
-   "end": 18.891,
-   "words": [
-    {
-     "w": "This",
-     "t": 17.571
-    },
-    {
-     "w": "time,",
-     "t": 17.8
-    },
-    {
-     "w": "count",
-     "t": 18.137
-    },
-    {
-     "w": "the",
-     "t": 18.388
-    },
-    {
-     "w": "guests.",
-     "t": 18.596
-    }
-   ]
-  },
-  {
-   "key": "five",
-   "who": "watson",
-   "text": "One, two, three, four, five.",
-   "start": 21.641,
-   "end": 23.891,
-   "words": [
-    {
-     "w": "One,",
-     "t": 21.641
-    },
-    {
-     "w": "two,",
-     "t": 22.091
-    },
-    {
-     "w": "three,",
-     "t": 22.541
-    },
-    {
-     "w": "four,",
-     "t": 23.052
-    },
-    {
-     "w": "five.",
-     "t": 23.533
-    }
-   ]
-  },
-  {
    "key": "where",
-   "who": "watson",
-   "text": "Where is number six?",
-   "start": 24.391,
-   "end": 25.914,
+   "who": "holmes",
+   "text": "Where were you when the lights went out?",
+   "start": 16.728,
+   "end": 18.197,
    "words": [
     {
      "w": "Where",
-     "t": 24.391
+     "t": 16.728
     },
     {
-     "w": "is",
-     "t": 24.744
+     "w": "were",
+     "t": 16.926
     },
     {
-     "w": "number",
-     "t": 25.006
+     "w": "you",
+     "t": 17.108
     },
     {
-     "w": "six?",
-     "t": 25.591
-    }
-   ]
-  },
-  {
-   "key": "left",
-   "who": "holmes",
-   "text": "One of them left the stairs.",
-   "start": 27.164,
-   "end": 28.47,
-   "words": [
-    {
-     "w": "One",
-     "t": 27.164
-    },
-    {
-     "w": "of",
-     "t": 27.364
-    },
-    {
-     "w": "them",
-     "t": 27.544
-    },
-    {
-     "w": "left",
-     "t": 27.765
+     "w": "when",
+     "t": 17.273
     },
     {
      "w": "the",
-     "t": 27.986
+     "t": 17.454
     },
     {
-     "w": "stairs.",
-     "t": 28.187
+     "w": "lights",
+     "t": 17.619
+    },
+    {
+     "w": "went",
+     "t": 17.834
+    },
+    {
+     "w": "out?",
+     "t": 18.016
     }
    ]
   },
   {
-   "key": "which",
-   "who": "holmes",
-   "text": "Which one?",
-   "start": 28.77,
-   "end": 29.377,
+   "key": "a1",
+   "who": "butler",
+   "text": "On the stairs, sir.",
+   "start": 18.497,
+   "end": 19.534,
    "words": [
     {
-     "w": "Which",
-     "t": 28.77
+     "w": "On",
+     "t": 18.497
     },
     {
-     "w": "one?",
-     "t": 29.087
+     "w": "the",
+     "t": 18.69
+    },
+    {
+     "w": "stairs,",
+     "t": 18.905
+    },
+    {
+     "w": "sir.",
+     "t": 19.297
+    }
+   ]
+  },
+  {
+   "key": "a2",
+   "who": "widow",
+   "text": "On the stairs.",
+   "start": 19.654,
+   "end": 20.547,
+   "words": [
+    {
+     "w": "On",
+     "t": 19.654
+    },
+    {
+     "w": "the",
+     "t": 19.896
+    },
+    {
+     "w": "stairs.",
+     "t": 20.166
+    }
+   ]
+  },
+  {
+   "key": "a3",
+   "who": "colonel",
+   "text": "On the stairs!",
+   "start": 20.667,
+   "end": 21.7,
+   "words": [
+    {
+     "w": "On",
+     "t": 20.667
+    },
+    {
+     "w": "the",
+     "t": 20.947
+    },
+    {
+     "w": "stairs!",
+     "t": 21.259
+    }
+   ]
+  },
+  {
+   "key": "a4",
+   "who": "doctor",
+   "text": "On the stairs.",
+   "start": 21.82,
+   "end": 22.608,
+   "words": [
+    {
+     "w": "On",
+     "t": 21.82
+    },
+    {
+     "w": "the",
+     "t": 22.033
+    },
+    {
+     "w": "stairs.",
+     "t": 22.271
+    }
+   ]
+  },
+  {
+   "key": "a5",
+   "who": "aunt",
+   "text": "On the stairs, dear.",
+   "start": 22.728,
+   "end": 23.813,
+   "words": [
+    {
+     "w": "On",
+     "t": 22.728
+    },
+    {
+     "w": "the",
+     "t": 22.925
+    },
+    {
+     "w": "stairs,",
+     "t": 23.145
+    },
+    {
+     "w": "dear.",
+     "t": 23.548
+    }
+   ]
+  },
+  {
+   "key": "a6",
+   "who": "nephew",
+   "text": "Same.",
+   "start": 23.933,
+   "end": 24.309,
+   "words": [
+    {
+     "w": "Same.",
+     "t": 23.933
+    }
+   ]
+  },
+  {
+   "key": "lied",
+   "who": "holmes",
+   "text": "One of them just lied to your face.",
+   "start": 24.809,
+   "end": 26.478,
+   "words": [
+    {
+     "w": "One",
+     "t": 24.809
+    },
+    {
+     "w": "of",
+     "t": 25.007
+    },
+    {
+     "w": "them",
+     "t": 25.185
+    },
+    {
+     "w": "just",
+     "t": 25.404
+    },
+    {
+     "w": "lied",
+     "t": 25.623
+    },
+    {
+     "w": "to",
+     "t": 25.842
+    },
+    {
+     "w": "your",
+     "t": 26.02
+    },
+    {
+     "w": "face.",
+     "t": 26.239
     }
    ]
   },
@@ -359,20 +417,20 @@
    "key": "comment",
    "who": "holmes",
    "text": "Comment the number.",
-   "start": 34.877,
-   "end": 35.734,
+   "start": 32.178,
+   "end": 33.036,
    "words": [
     {
      "w": "Comment",
-     "t": 34.877
+     "t": 32.178
     },
     {
      "w": "the",
-     "t": 35.223
+     "t": 32.525
     },
     {
      "w": "number.",
-     "t": 35.388
+     "t": 32.689
     }
    ]
   },
@@ -380,32 +438,32 @@
    "key": "right",
    "who": "holmes",
    "text": "Get it right, you're a Sherlock.",
-   "start": 36.134,
-   "end": 37.298,
+   "start": 33.436,
+   "end": 34.6,
    "words": [
     {
      "w": "Get",
-     "t": 36.134
+     "t": 33.436
     },
     {
      "w": "it",
-     "t": 36.279
+     "t": 33.581
     },
     {
      "w": "right,",
-     "t": 36.409
+     "t": 33.711
     },
     {
      "w": "you're",
-     "t": 36.659
+     "t": 33.96
     },
     {
      "w": "a",
-     "t": 36.849
+     "t": 34.15
     },
     {
      "w": "Sherlock.",
-     "t": 36.964
+     "t": 34.265
     }
    ]
   },
@@ -413,32 +471,32 @@
    "key": "wrong",
    "who": "holmes",
    "text": "Get it wrong, you're a Watson.",
-   "start": 37.548,
-   "end": 38.728,
+   "start": 34.85,
+   "end": 36.03,
    "words": [
     {
      "w": "Get",
-     "t": 37.548
+     "t": 34.85
     },
     {
      "w": "it",
-     "t": 37.699
+     "t": 35.001
     },
     {
      "w": "wrong,",
-     "t": 37.834
+     "t": 35.136
     },
     {
      "w": "you're",
-     "t": 38.094
+     "t": 35.396
     },
     {
      "w": "a",
-     "t": 38.292
+     "t": 35.593
     },
     {
      "w": "Watson.",
-     "t": 38.411
+     "t": 35.713
     }
    ]
   },
@@ -446,37 +504,37 @@
    "key": "heard",
    "who": "watson",
    "text": "I heard that.",
-   "start": 39.078,
-   "end": 40.142,
+   "start": 36.38,
+   "end": 37.443,
    "words": [
     {
      "w": "I",
-     "t": 39.078
+     "t": 36.38
     },
     {
      "w": "heard",
-     "t": 39.341
+     "t": 36.643
     },
     {
      "w": "that.",
-     "t": 39.742
+     "t": 37.043
     }
    ]
   },
   {
-   "key": "sure",
+   "key": "again",
    "who": "holmes",
-   "text": "Not sure?",
-   "start": 40.642,
-   "end": 41.304,
+   "text": "Look again.",
+   "start": 37.893,
+   "end": 38.586,
    "words": [
     {
-     "w": "Not",
-     "t": 40.642
+     "w": "Look",
+     "t": 37.893
     },
     {
-     "w": "sure?",
-     "t": 40.942
+     "w": "again.",
+     "t": 38.14
     }
    ]
   }

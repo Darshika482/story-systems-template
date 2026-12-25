@@ -736,12 +736,12 @@ def walk(t0, t1, root=38, bpm=100, g=1.0, seq=(0, 3, 5, 6, 7, 6, 5, 3), vb=True)
 def numbers(k=0, g=0.1, base=(62, 65, 69, 72, 74, 77)):             # the numbers light up on their chests: a clock, and a piano going up
     ts = C['NUMS'][k]
     for i, t_ in enumerate(ts): put(sfx, t_, tick(i % 2 == 0), g * 0.8, -0.5 + i / max(1, len(ts) - 1)); note(t_ + 0.01, base[i % len(base)], g * 0.62, 1.4, -0.4 + 0.8 * i / max(1, len(ts) - 1))
-def countdown(root=38, g=1.0, seq=None):                            # five seconds: a heart, a watch, and strings that climb a semitone at a time
+def countdown(root=38, g=1.0, last=1.0):                            # five seconds: a heart, a watch, and strings that climb a semitone at a time
     a, b = C['COUNT']; n = int(round(b - a))
     for s in range(n):
         heart(a + s, 0.24 * g); hold(a + s - 0.06, a + s + 1.12, (root + s, root + 12 + s, root + 19 + s), (0.042 + 0.011 * s) * g, 0.3, 0.25, 0.5 + 0.1 * s); note(a + s, root + 36 + s, (0.04 + 0.006 * s) * g, 1.1, 0.2)
         for q in ((0, 0.5) if s < n - 2 else (0, 0.25, 0.5, 0.75)): put(sfx, a + s + q, tick(q == 0), (0.085 if q == 0 else 0.05) * g, 0.25 if q else -0.1)
-    put(sfx, b, boom(), 0.36 * g); notes(b, (root - 12, root, root + 6, root + 12), 0.075 * g, 2.0, 0.004)
+    put(sfx, b, boom(0.75), 0.27 * g * last); notes(b, (root - 12, root, root + 6, root + 12), 0.055 * g * last, 0.9, 0.004)      # short: the next thing anybody hears is "Comment"
 def comment_(until, root=38, g=1.0, bpm=100):                       # the box, the typing, and a bass that knows where it is going
     a = C['COMMENT']; put(sfx, a, tick(), 0.07 * g)
     for i in range(12): put(sfx, a + 0.22 + i / 26 * 1.0, click(rng.uniform(1100, 1500), 0.016), 0.026 * g, 0.1)

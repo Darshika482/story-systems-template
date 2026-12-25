@@ -1,36 +1,36 @@
 # Case 3: The Mime
 
-**The game:** charades.
+**The game:** read the mime.
 
-**Hook on screen:** The only witness is a mime.
+**Hook on screen:** What is he telling you?
 
-**The crime:** a circus strongman, flattened by a tin of red paint in his own dressing room. The door was bolted on the inside. There is no
-window.
+**The crime:** the owner of a theatre, found dead in a dressing room after midnight. The door was bolted on the inside.
 
-**The clue, in plain sight:** the mime acts the murder out in perfect detail. Nobody outside that room could have seen it. In the first
-shot he waves hello, and the palm of one white glove is red.
+**The evidence, in plain sight:** the mime shows them a room, a bolt and a blow, in perfect detail. Nobody outside that room could have seen
+any of it. On the dead man's back there is a faint white hand. In the line-up there is a seventh face in the dark behind the six, and it has
+no number. Nobody mentions either.
 
-**The trap:** he points at the clown, and so does everything he acts out.
+**The trap:** the magician. Watson says he can walk through walls.
 
-**Answer:** the mime. He is the one with no number.
+**Answer:** the mime himself.
 
-**Loop:** Watson asks how anybody could know that. "Only one person saw this murder." The second time you hear it, it is the solution.
+**Loop:** Watson asks how anybody can be so sure. "Only one person saw this murder." The second time you hear it, it is the solution.
 
 | Who | Line | On screen |
 | --- | --- | --- |
-| Holmes | Only one person saw this murder. | The mime waves. |
-| Watson | And he is a mime. | |
-| Holmes | Tell us what happened. | The mime feels his way along an invisible wall. |
-| Watson | He cleans windows! | |
-| Holmes | It is a room, Watson. | He pulls a bolt. He pulls the handle. It does not move. |
-| Watson | He is milking a cow! | |
-| Holmes | The door was locked. | He lifts something heavy. He drops it. He covers his ears. |
-| Watson | A very heavy baby! | |
-| Holmes | A tin of paint. | Big nose. Big shoes. He points with both hands. |
-| Watson | The clown! Number four! | The clown's nose honks. |
-| Holmes | Locked from the inside. No window. | The bolt. The bare wall. |
-| Holmes | So who killed him? | Into the lens. Five seconds. |
+| Holmes | Only one person saw this murder. | A white face in the only light on the stage. |
+| Watson | And he is a mime. | The two of them, alone in the stalls. |
+| Holmes | Show us what happened. | Over the mime's shoulder: a thousand empty seats and two men. |
+| Watson | He cleans windows. | A wall. Another wall. A corner. |
+| Holmes | It is a room, Watson. | The room lights up around him in thin gold lines. |
+| Watson | He is pulling a pint. | Something with a handle that goes down. |
+| Holmes | He is locking the door. | A bolt. |
+| Watson | He is chopping wood. | Something heavy, and a swing. |
+| Holmes | That is the murder, Watson. | |
+| Watson | A locked room? The magician! Number four! | The line-up. |
+| Holmes | Locked from the inside. | The dressing room, and the bolt under Holmes's finger. |
+| Holmes | So who killed him? | The body, a lamp, a hammer. Then the line-up. Five seconds. |
 | Holmes | Comment the killer. Get it right, you're a Sherlock. Get it wrong, you're a Watson. | |
-| Watson | I say it was the clown. | |
+| Watson | I still say the magician. | |
 | Holmes | Definitely a Watson. | |
-| Watson | But how can you be so sure? | |
+| Watson | But how can you be so sure? | The mime puts his hands back on the wall. |

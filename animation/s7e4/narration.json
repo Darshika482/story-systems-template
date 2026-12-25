@@ -29,21 +29,21 @@
   [
    "drew",
    "I drew the killer.",
-   0.7,
+   0.55,
    null,
    "kit"
   ],
   [
    "bald",
    "Bald. Big black beard.",
-   0.4,
+   0.3,
    null,
    "watson"
   ],
   [
    "numtwo",
    "Number two!",
-   0.5,
+   0.45,
    null,
    "watson"
   ],
@@ -57,7 +57,7 @@
   [
    "isthat",
    "Is that him?",
-   0.4,
+   0.35,
    null,
    "holmes"
   ],
@@ -76,30 +76,37 @@
    "watson"
   ],
   [
-   "holding",
-   "You are holding it wrong.",
-   0.9,
+   "saw",
+   "It is exactly what I saw.",
+   0.75,
    null,
    "kit"
   ],
   [
-   "nothing",
-   "There is nothing on this side.",
-   0.6,
-   null,
-   "watson"
-  ],
-  [
-   "youtry",
-   "You try.",
-   0.3,
+   "where",
+   "Where were you standing?",
+   0.5,
    null,
    "holmes"
   ],
   [
-   "turn",
-   "Turn your phone upside down.",
-   6.0,
+   "notstand",
+   "I was not standing.",
+   0.8,
+   null,
+   "kit"
+  ],
+  [
+   "enough",
+   "Thank you. That will do.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "sowho",
+   "So who did it?",
+   5.6,
    null,
    "holmes"
   ],
@@ -120,21 +127,21 @@
   [
    "wrong",
    "Get it wrong, you're a Watson.",
-   0.4,
+   0.35,
    null,
    "holmes"
   ],
   [
    "still",
    "I still see a beard.",
-   0.5,
+   0.4,
    null,
    "watson"
   ],
   [
-   "upthere",
-   "And what were you doing up there?",
-   0.7,
+   "whodrew",
+   "Who drew this?",
+   0.4,
    null,
    "holmes"
   ]

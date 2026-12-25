@@ -1,5 +1,5 @@
 {
- "duration": 33.367,
+ "duration": 35.0,
  "chunks": [
   {
    "key": "painted",
@@ -38,62 +38,53 @@
    "key": "kind",
    "who": "holmes",
    "text": "How thoughtful.",
-   "start": 3.778,
-   "end": 4.507,
+   "start": 3.728,
+   "end": 4.457,
    "words": [
     {
      "w": "How",
-     "t": 3.778
+     "t": 3.728
     },
     {
      "w": "thoughtful.",
-     "t": 3.986
+     "t": 3.936
     }
    ]
   },
   {
    "key": "patch",
    "who": "watson",
-   "text": "A man with an eyepatch!",
-   "start": 5.007,
-   "end": 6.457,
+   "text": "A man with an eyepatch! Number two!",
+   "start": 4.857,
+   "end": 7.274,
    "words": [
     {
      "w": "A",
-     "t": 5.007
+     "t": 4.857
     },
     {
      "w": "man",
-     "t": 5.196
+     "t": 5.065
     },
     {
      "w": "with",
-     "t": 5.433
+     "t": 5.328
     },
     {
      "w": "an",
-     "t": 5.695
+     "t": 5.618
     },
     {
      "w": "eyepatch!",
-     "t": 5.908
-    }
-   ]
-  },
-  {
-   "key": "two",
-   "who": "watson",
-   "text": "Number two!",
-   "start": 6.857,
-   "end": 7.868,
-   "words": [
+     "t": 5.853
+    },
     {
      "w": "Number",
-     "t": 6.857
+     "t": 6.46
     },
     {
      "w": "two!",
-     "t": 7.509
+     "t": 6.985
     }
    ]
   },
@@ -101,24 +92,24 @@
    "key": "brother",
    "who": "twin",
    "text": "What about my brother?",
-   "start": 8.368,
-   "end": 9.521,
+   "start": 7.674,
+   "end": 8.827,
    "words": [
     {
      "w": "What",
-     "t": 8.368
+     "t": 7.674
     },
     {
      "w": "about",
-     "t": 8.577
+     "t": 7.883
     },
     {
      "w": "my",
-     "t": 8.935
+     "t": 8.241
     },
     {
      "w": "brother?",
-     "t": 9.104
+     "t": 8.41
     }
    ]
   },
@@ -126,136 +117,181 @@
    "key": "same",
    "who": "watson",
    "text": "But it is the same side. Look!",
-   "start": 10.421,
-   "end": 12.754,
+   "start": 9.677,
+   "end": 12.01,
    "words": [
     {
      "w": "But",
-     "t": 10.421
+     "t": 9.677
     },
     {
      "w": "it",
-     "t": 10.74
+     "t": 9.996
     },
     {
      "w": "is",
-     "t": 11.026
+     "t": 10.282
     },
     {
      "w": "the",
-     "t": 11.312
+     "t": 10.568
     },
     {
      "w": "same",
-     "t": 11.631
+     "t": 10.887
     },
     {
      "w": "side.",
-     "t": 11.984
+     "t": 11.24
     },
     {
      "w": "Look!",
-     "t": 12.369
+     "t": 11.625
     }
    ]
   },
   {
-   "key": "match",
+   "key": "ear",
    "who": "holmes",
-   "text": "A perfect match.",
-   "start": 13.554,
-   "end": 14.501,
+   "text": "Van Gogh cut his left ear.",
+   "start": 12.61,
+   "end": 13.933,
    "words": [
     {
-     "w": "A",
-     "t": 13.554
+     "w": "Van",
+     "t": 12.61
     },
     {
-     "w": "perfect",
-     "t": 13.732
+     "w": "Gogh",
+     "t": 12.82
     },
     {
-     "w": "match.",
-     "t": 14.206
+     "w": "cut",
+     "t": 13.051
+    },
+    {
+     "w": "his",
+     "t": 13.261
+    },
+    {
+     "w": "left",
+     "t": 13.47
+    },
+    {
+     "w": "ear.",
+     "t": 13.702
     }
    ]
   },
   {
-   "key": "problem",
+   "key": "paint",
    "who": "holmes",
-   "text": "That is the problem.",
-   "start": 14.851,
-   "end": 15.875,
+   "text": "But he painted the right.",
+   "start": 14.283,
+   "end": 15.27,
    "words": [
     {
-     "w": "That",
-     "t": 14.851
+     "w": "But",
+     "t": 14.283
     },
     {
-     "w": "is",
-     "t": 15.068
+     "w": "he",
+     "t": 14.44
+    },
+    {
+     "w": "painted",
+     "t": 14.58
     },
     {
      "w": "the",
-     "t": 15.244
+     "t": 14.909
     },
     {
-     "w": "problem.",
-     "t": 15.441
+     "w": "right.",
+     "t": 15.065
     }
    ]
   },
   {
-   "key": "how",
-   "who": "holmes",
-   "text": "How does a man paint himself?",
-   "start": 16.475,
-   "end": 17.828,
+   "key": "wrongear",
+   "who": "watson",
+   "text": "He painted the wrong ear?",
+   "start": 15.67,
+   "end": 17.648,
    "words": [
     {
-     "w": "How",
-     "t": 16.475
+     "w": "He",
+     "t": 15.67
     },
     {
-     "w": "does",
-     "t": 16.66
+     "w": "painted",
+     "t": 15.951
     },
     {
-     "w": "a",
-     "t": 16.865
+     "w": "the",
+     "t": 16.61
     },
     {
-     "w": "man",
-     "t": 17.011
+     "w": "wrong",
+     "t": 16.924
     },
     {
-     "w": "paint",
-     "t": 17.196
+     "w": "ear?",
+     "t": 17.302
+    }
+   ]
+  },
+  {
+   "key": "saw",
+   "who": "holmes",
+   "text": "He painted what he saw.",
+   "start": 18.048,
+   "end": 19.16,
+   "words": [
+    {
+     "w": "He",
+     "t": 18.048
     },
     {
-     "w": "himself?",
-     "t": 17.42
+     "w": "painted",
+     "t": 18.211
+    },
+    {
+     "w": "what",
+     "t": 18.595
+    },
+    {
+     "w": "he",
+     "t": 18.796
+    },
+    {
+     "w": "saw.",
+     "t": 18.959
     }
    ]
   },
   {
    "key": "twofive",
    "who": "holmes",
-   "text": "Two, or five?",
-   "start": 18.428,
-   "end": 19.157,
+   "text": "So. Two, or five?",
+   "start": 19.86,
+   "end": 20.782,
    "words": [
     {
+     "w": "So.",
+     "t": 19.86
+    },
+    {
      "w": "Two,",
-     "t": 18.428
+     "t": 20.06
     },
     {
      "w": "or",
-     "t": 18.734
+     "t": 20.362
     },
     {
      "w": "five?",
-     "t": 18.914
+     "t": 20.541
     }
    ]
   },
@@ -263,20 +299,20 @@
    "key": "comment",
    "who": "holmes",
    "text": "Comment the number.",
-   "start": 24.657,
-   "end": 25.515,
+   "start": 26.382,
+   "end": 27.239,
    "words": [
     {
      "w": "Comment",
-     "t": 24.657
+     "t": 26.382
     },
     {
      "w": "the",
-     "t": 25.004
+     "t": 26.728
     },
     {
      "w": "number.",
-     "t": 25.168
+     "t": 26.893
     }
    ]
   },
@@ -284,32 +320,32 @@
    "key": "right",
    "who": "holmes",
    "text": "Get it right, you're a Sherlock.",
-   "start": 25.915,
-   "end": 27.079,
+   "start": 27.639,
+   "end": 28.803,
    "words": [
     {
      "w": "Get",
-     "t": 25.915
+     "t": 27.639
     },
     {
      "w": "it",
-     "t": 26.06
+     "t": 27.784
     },
     {
      "w": "right,",
-     "t": 26.19
+     "t": 27.914
     },
     {
      "w": "you're",
-     "t": 26.439
+     "t": 28.164
     },
     {
      "w": "a",
-     "t": 26.629
+     "t": 28.354
     },
     {
      "w": "Sherlock.",
-     "t": 26.744
+     "t": 28.469
     }
    ]
   },
@@ -317,53 +353,65 @@
    "key": "wrong",
    "who": "holmes",
    "text": "Get it wrong, you're a Watson.",
-   "start": 27.329,
-   "end": 28.509,
+   "start": 29.053,
+   "end": 30.233,
    "words": [
     {
      "w": "Get",
-     "t": 27.329
+     "t": 29.053
     },
     {
      "w": "it",
-     "t": 27.48
+     "t": 29.204
     },
     {
      "w": "wrong,",
-     "t": 27.615
+     "t": 29.339
     },
     {
      "w": "you're",
-     "t": 27.875
+     "t": 29.599
     },
     {
      "w": "a",
-     "t": 28.072
+     "t": 29.797
     },
     {
      "w": "Watson.",
-     "t": 28.192
+     "t": 29.916
     }
    ]
   },
   {
-   "key": "left",
+   "key": "bet",
    "who": "watson",
-   "text": "Left. Right. Left.",
-   "start": 28.859,
-   "end": 30.609,
+   "text": "Two. I would bet my house.",
+   "start": 30.583,
+   "end": 32.642,
    "words": [
     {
-     "w": "Left.",
-     "t": 28.859
+     "w": "Two.",
+     "t": 30.583
     },
     {
-     "w": "Right.",
-     "t": 29.426
+     "w": "I",
+     "t": 30.943
     },
     {
-     "w": "Left.",
-     "t": 30.041
+     "w": "would",
+     "t": 31.202
+    },
+    {
+     "w": "bet",
+     "t": 31.596
+    },
+    {
+     "w": "my",
+     "t": 31.922
+    },
+    {
+     "w": "house.",
+     "t": 32.214
     }
    ]
   },
@@ -371,32 +419,32 @@
    "key": "know",
    "who": "holmes",
    "text": "What do we actually know, Watson?",
-   "start": 31.209,
-   "end": 32.741,
+   "start": 33.042,
+   "end": 34.574,
    "words": [
     {
      "w": "What",
-     "t": 31.209
+     "t": 33.042
     },
     {
      "w": "do",
-     "t": 31.386
+     "t": 33.219
     },
     {
      "w": "we",
-     "t": 31.531
+     "t": 33.364
     },
     {
      "w": "actually",
-     "t": 31.675
+     "t": 33.508
     },
     {
      "w": "know,",
-     "t": 32.141
+     "t": 33.975
     },
     {
      "w": "Watson?",
-     "t": 32.402
+     "t": 34.235
     }
    ]
   }

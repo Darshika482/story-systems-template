@@ -18,6 +18,31 @@
    "voice": "bm_george",
    "speed": 1.0,
    "gain": 1.05
+  },
+  "butler": {
+   "voice": "bm_lewis",
+   "speed": 1.05
+  },
+  "widow": {
+   "voice": "bf_isabella",
+   "speed": 1.05
+  },
+  "colonel": {
+   "voice": "bm_daniel",
+   "speed": 1.05,
+   "gain": 1.05
+  },
+  "doctor": {
+   "voice": "am_onyx",
+   "speed": 1.12
+  },
+  "aunt": {
+   "voice": "bf_emma",
+   "speed": 1.08
+  },
+  "nephew": {
+   "voice": "am_puck",
+   "speed": 1.12
   }
  },
  "chunks": [
@@ -73,49 +98,63 @@
   [
    "sowere",
    "So were you.",
-   0.6,
+   0.65,
    null,
    "holmes"
-  ],
-  [
-   "again",
-   "Look again.",
-   0.2,
-   null,
-   "holmes"
-  ],
-  [
-   "count",
-   "This time, count the guests.",
-   2.75,
-   null,
-   "holmes"
-  ],
-  [
-   "five",
-   "One, two, three, four, five.",
-   0.5,
-   null,
-   "watson"
   ],
   [
    "where",
-   "Where is number six?",
-   1.25,
-   null,
-   "watson"
-  ],
-  [
-   "left",
-   "One of them left the stairs.",
+   "Where were you when the lights went out?",
    0.3,
    null,
    "holmes"
   ],
   [
-   "which",
-   "Which one?",
-   5.5,
+   "a1",
+   "On the stairs, sir.",
+   0.12,
+   null,
+   "butler"
+  ],
+  [
+   "a2",
+   "On the stairs.",
+   0.12,
+   null,
+   "widow"
+  ],
+  [
+   "a3",
+   "On the stairs!",
+   0.12,
+   null,
+   "colonel"
+  ],
+  [
+   "a4",
+   "On the stairs.",
+   0.12,
+   null,
+   "doctor"
+  ],
+  [
+   "a5",
+   "On the stairs, dear.",
+   0.12,
+   null,
+   "aunt"
+  ],
+  [
+   "a6",
+   "Same.",
+   0.5,
+   null,
+   "nephew"
+  ],
+  [
+   "lied",
+   "One of them just lied to your face.",
+   5.7,
    null,
    "holmes"
   ],
@@ -143,14 +182,14 @@
   [
    "heard",
    "I heard that.",
-   0.5,
+   0.45,
    null,
    "watson"
   ],
   [
-   "sure",
-   "Not sure?",
-   0.75,
+   "again",
+   "Look again.",
+   0.45,
    null,
    "holmes"
   ]

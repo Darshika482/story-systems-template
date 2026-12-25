@@ -32,14 +32,14 @@
   ],
   [
    "tell",
-   "Tell us what happened.",
+   "Show us what happened.",
    1.9,
    null,
    "holmes"
   ],
   [
    "windows",
-   "He cleans windows!",
+   "He cleans windows.",
    0.3,
    null,
    "watson"
@@ -52,51 +52,44 @@
    "holmes"
   ],
   [
-   "cow",
-   "He is milking a cow!",
+   "pint",
+   "He is pulling a pint.",
    0.3,
    null,
    "watson"
   ],
   [
    "locked",
-   "The door was locked.",
-   2.4,
-   null,
-   "holmes"
-  ],
-  [
-   "baby",
-   "A very heavy baby!",
-   0.3,
-   null,
-   "watson"
-  ],
-  [
-   "paint",
-   "A tin of paint.",
+   "He is locking the door.",
    2.3,
    null,
    "holmes"
   ],
   [
-   "clown",
-   "The clown! Number four!",
-   1.0,
+   "wood",
+   "He is chopping wood.",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "murder",
+   "That is the murder, Watson.",
+   1.9,
+   null,
+   "holmes"
+  ],
+  [
+   "magic",
+   "A locked room? The magician! Number four!",
+   0.9,
    null,
    "watson"
   ],
   [
    "inside",
    "Locked from the inside.",
-   0.3,
-   null,
-   "holmes"
-  ],
-  [
-   "nowin",
-   "No window.",
-   0.5,
+   0.85,
    null,
    "holmes"
   ],
@@ -130,7 +123,7 @@
   ],
   [
    "say",
-   "I say it was the clown.",
+   "I still say the magician.",
    0.35,
    null,
    "watson"

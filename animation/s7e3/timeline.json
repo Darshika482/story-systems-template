@@ -1,5 +1,5 @@
 {
- "duration": 45.9,
+ "duration": 46.233,
  "chunks": [
   {
    "key": "only",
@@ -66,46 +66,46 @@
   {
    "key": "tell",
    "who": "holmes",
-   "text": "Tell us what happened.",
+   "text": "Show us what happened.",
    "start": 5.244,
-   "end": 6.231,
+   "end": 6.26,
    "words": [
     {
-     "w": "Tell",
+     "w": "Show",
      "t": 5.244
     },
     {
      "w": "us",
-     "t": 5.422
+     "t": 5.428
     },
     {
      "w": "what",
-     "t": 5.567
+     "t": 5.577
     },
     {
      "w": "happened.",
-     "t": 5.746
+     "t": 5.761
     }
    ]
   },
   {
    "key": "windows",
    "who": "watson",
-   "text": "He cleans windows!",
-   "start": 8.131,
-   "end": 9.732,
+   "text": "He cleans windows.",
+   "start": 8.16,
+   "end": 9.736,
    "words": [
     {
      "w": "He",
-     "t": 8.131
+     "t": 8.16
     },
     {
      "w": "cleans",
-     "t": 8.456
+     "t": 8.48
     },
     {
-     "w": "windows!",
-     "t": 8.932
+     "w": "windows.",
+     "t": 8.948
     }
    ]
   },
@@ -113,157 +113,177 @@
    "key": "room",
    "who": "holmes",
    "text": "It is a room, Watson.",
-   "start": 10.032,
-   "end": 11.122,
+   "start": 10.036,
+   "end": 11.126,
    "words": [
     {
      "w": "It",
-     "t": 10.032
+     "t": 10.036
     },
     {
      "w": "is",
-     "t": 10.187
+     "t": 10.191
     },
     {
      "w": "a",
-     "t": 10.342
+     "t": 10.346
     },
     {
      "w": "room,",
-     "t": 10.479
+     "t": 10.483
     },
     {
      "w": "Watson.",
-     "t": 10.759
+     "t": 10.763
     }
    ]
   },
   {
-   "key": "cow",
+   "key": "pint",
    "who": "watson",
-   "text": "He is milking a cow!",
-   "start": 13.222,
-   "end": 14.93,
+   "text": "He is pulling a pint.",
+   "start": 13.226,
+   "end": 14.981,
    "words": [
     {
      "w": "He",
-     "t": 13.222
+     "t": 13.226
     },
     {
      "w": "is",
-     "t": 13.486
+     "t": 13.493
     },
     {
-     "w": "milking",
-     "t": 13.751
+     "w": "pulling",
+     "t": 13.76
     },
     {
      "w": "a",
-     "t": 14.371
+     "t": 14.386
     },
     {
-     "w": "cow!",
-     "t": 14.605
+     "w": "pint.",
+     "t": 14.622
     }
    ]
   },
   {
    "key": "locked",
    "who": "holmes",
-   "text": "The door was locked.",
-   "start": 15.23,
-   "end": 16.214,
+   "text": "He is locking the door.",
+   "start": 15.281,
+   "end": 16.355,
    "words": [
     {
-     "w": "The",
-     "t": 15.23
+     "w": "He",
+     "t": 15.281
     },
     {
-     "w": "door",
-     "t": 15.419
+     "w": "is",
+     "t": 15.439
     },
     {
-     "w": "was",
-     "t": 15.627
+     "w": "locking",
+     "t": 15.596
     },
     {
-     "w": "locked.",
-     "t": 15.816
+     "w": "the",
+     "t": 15.966
+    },
+    {
+     "w": "door.",
+     "t": 16.142
     }
    ]
   },
   {
-   "key": "baby",
+   "key": "wood",
    "who": "watson",
-   "text": "A very heavy baby!",
-   "start": 18.614,
-   "end": 20.237,
+   "text": "He is chopping wood.",
+   "start": 18.655,
+   "end": 20.201,
    "words": [
     {
-     "w": "A",
-     "t": 18.614
+     "w": "He",
+     "t": 18.655
     },
     {
-     "w": "very",
-     "t": 18.815
+     "w": "is",
+     "t": 18.921
     },
     {
-     "w": "heavy",
-     "t": 19.272
+     "w": "chopping",
+     "t": 19.187
     },
     {
-     "w": "baby!",
-     "t": 19.755
+     "w": "wood.",
+     "t": 19.842
     }
    ]
   },
   {
-   "key": "paint",
+   "key": "murder",
    "who": "holmes",
-   "text": "A tin of paint.",
-   "start": 20.537,
-   "end": 21.345,
+   "text": "That is the murder, Watson.",
+   "start": 20.501,
+   "end": 21.749,
    "words": [
     {
-     "w": "A",
-     "t": 20.537
+     "w": "That",
+     "t": 20.501
     },
     {
-     "w": "tin",
-     "t": 20.697
+     "w": "is",
+     "t": 20.681
     },
     {
-     "w": "of",
-     "t": 20.899
+     "w": "the",
+     "t": 20.828
     },
     {
-     "w": "paint.",
-     "t": 21.08
+     "w": "murder,",
+     "t": 20.992
+    },
+    {
+     "w": "Watson.",
+     "t": 21.405
     }
    ]
   },
   {
-   "key": "clown",
+   "key": "magic",
    "who": "watson",
-   "text": "The clown! Number four!",
-   "start": 23.645,
-   "end": 25.475,
+   "text": "A locked room? The magician! Number four!",
+   "start": 23.649,
+   "end": 26.402,
    "words": [
     {
-     "w": "The",
-     "t": 23.645
+     "w": "A",
+     "t": 23.649
     },
     {
-     "w": "clown!",
-     "t": 23.977
+     "w": "locked",
+     "t": 23.844
+    },
+    {
+     "w": "room?",
+     "t": 24.335
+    },
+    {
+     "w": "The",
+     "t": 24.632
+    },
+    {
+     "w": "magician!",
+     "t": 24.877
     },
     {
      "w": "Number",
-     "t": 24.411
+     "t": 25.614
     },
     {
      "w": "four!",
-     "t": 25.075
+     "t": 26.105
     }
    ]
   },
@@ -271,41 +291,24 @@
    "key": "inside",
    "who": "holmes",
    "text": "Locked from the inside.",
-   "start": 26.475,
-   "end": 27.494,
+   "start": 27.302,
+   "end": 28.321,
    "words": [
     {
      "w": "Locked",
-     "t": 26.475
+     "t": 27.302
     },
     {
      "w": "from",
-     "t": 26.804
+     "t": 27.63
     },
     {
      "w": "the",
-     "t": 26.985
+     "t": 27.811
     },
     {
      "w": "inside.",
-     "t": 27.149
-    }
-   ]
-  },
-  {
-   "key": "nowin",
-   "who": "holmes",
-   "text": "No window.",
-   "start": 27.794,
-   "end": 28.475,
-   "words": [
-    {
-     "w": "No",
-     "t": 27.794
-    },
-    {
-     "w": "window.",
-     "t": 27.998
+     "t": 27.975
     }
    ]
   },
@@ -313,24 +316,24 @@
    "key": "sowho",
    "who": "holmes",
    "text": "So who killed him?",
-   "start": 28.975,
-   "end": 29.856,
+   "start": 29.171,
+   "end": 30.052,
    "words": [
     {
      "w": "So",
-     "t": 28.975
+     "t": 29.171
     },
     {
      "w": "who",
-     "t": 29.133
+     "t": 29.329
     },
     {
      "w": "killed",
-     "t": 29.309
+     "t": 29.505
     },
     {
      "w": "him?",
-     "t": 29.662
+     "t": 29.857
     }
    ]
   },
@@ -338,20 +341,20 @@
    "key": "comment",
    "who": "holmes",
    "text": "Comment the killer.",
-   "start": 35.356,
-   "end": 36.249,
+   "start": 35.552,
+   "end": 36.445,
    "words": [
     {
      "w": "Comment",
-     "t": 35.356
+     "t": 35.552
     },
     {
      "w": "the",
-     "t": 35.717
+     "t": 35.913
     },
     {
      "w": "killer.",
-     "t": 35.889
+     "t": 36.084
     }
    ]
   },
@@ -359,32 +362,32 @@
    "key": "right",
    "who": "holmes",
    "text": "Get it right, you're a Sherlock.",
-   "start": 36.649,
-   "end": 37.813,
+   "start": 36.845,
+   "end": 38.009,
    "words": [
     {
      "w": "Get",
-     "t": 36.649
+     "t": 36.845
     },
     {
      "w": "it",
-     "t": 36.794
+     "t": 36.99
     },
     {
      "w": "right,",
-     "t": 36.924
+     "t": 37.12
     },
     {
      "w": "you're",
-     "t": 37.174
+     "t": 37.369
     },
     {
      "w": "a",
-     "t": 37.364
+     "t": 37.559
     },
     {
      "w": "Sherlock.",
-     "t": 37.479
+     "t": 37.674
     }
    ]
   },
@@ -392,65 +395,61 @@
    "key": "wrong",
    "who": "holmes",
    "text": "Get it wrong, you're a Watson.",
-   "start": 38.063,
-   "end": 39.243,
+   "start": 38.259,
+   "end": 39.439,
    "words": [
     {
      "w": "Get",
-     "t": 38.063
+     "t": 38.259
     },
     {
      "w": "it",
-     "t": 38.214
+     "t": 38.41
     },
     {
      "w": "wrong,",
-     "t": 38.349
+     "t": 38.545
     },
     {
      "w": "you're",
-     "t": 38.609
+     "t": 38.805
     },
     {
      "w": "a",
-     "t": 38.806
+     "t": 39.002
     },
     {
      "w": "Watson.",
-     "t": 38.926
+     "t": 39.122
     }
    ]
   },
   {
    "key": "say",
    "who": "watson",
-   "text": "I say it was the clown.",
-   "start": 39.593,
-   "end": 41.446,
+   "text": "I still say the magician.",
+   "start": 39.789,
+   "end": 41.777,
    "words": [
     {
      "w": "I",
-     "t": 39.593
+     "t": 39.789
+    },
+    {
+     "w": "still",
+     "t": 40.014
     },
     {
      "w": "say",
-     "t": 39.838
-    },
-    {
-     "w": "it",
-     "t": 40.147
-    },
-    {
-     "w": "was",
-     "t": 40.424
+     "t": 40.357
     },
     {
      "w": "the",
-     "t": 40.732
+     "t": 40.641
     },
     {
-     "w": "clown.",
-     "t": 41.041
+     "w": "magician.",
+     "t": 40.925
     }
    ]
   },
@@ -458,20 +457,20 @@
    "key": "def",
    "who": "holmes",
    "text": "Definitely a Watson.",
-   "start": 41.796,
-   "end": 42.823,
+   "start": 42.127,
+   "end": 43.154,
    "words": [
     {
      "w": "Definitely",
-     "t": 41.796
+     "t": 42.127
     },
     {
      "w": "a",
-     "t": 42.42
+     "t": 42.751
     },
     {
      "w": "Watson.",
-     "t": 42.53
+     "t": 42.862
     }
    ]
   },
@@ -479,36 +478,36 @@
    "key": "how",
    "who": "watson",
    "text": "But how can you be so sure?",
-   "start": 43.273,
-   "end": 45.334,
+   "start": 43.604,
+   "end": 45.666,
    "words": [
     {
      "w": "But",
-     "t": 43.273
+     "t": 43.604
     },
     {
      "w": "how",
-     "t": 43.567
+     "t": 43.899
     },
     {
      "w": "can",
-     "t": 43.862
+     "t": 44.193
     },
     {
      "w": "you",
-     "t": 44.156
+     "t": 44.488
     },
     {
      "w": "be",
-     "t": 44.451
+     "t": 44.782
     },
     {
      "w": "so",
-     "t": 44.715
+     "t": 45.047
     },
     {
      "w": "sure?",
-     "t": 44.979
+     "t": 45.311
     }
    ]
   }
