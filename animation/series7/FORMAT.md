@@ -55,8 +55,8 @@ Every one of these was caught late at least once, so look for them early.
 The renderer can lose one big piece of a wall or a floor for a single frame. In the film that is a flash, and a contact sheet
 does not show it.
 
-- `python3 film/odd_frames.py s7eN` lists every frame that differs from both its neighbours. Look at the ones that stand alone
-  and cover more than about 2% of the picture. A pulsing lamp is fine. A grey corner is not.
+- `python3 film/odd_frames.py s7eN` lists every frame that differs from both its neighbours. Look at the ones it marks,
+  next to the frames before and after. A pulsing lamp is fine. A grey corner is not.
 - `node film/one_frame.cjs film=s7eN out=/tmp/try 657.06 657.15` draws the same moment a few milliseconds later. Take the first
   one that matches the frames before and after, copy it over the broken one, and run `s7eN/encode.sh` again.
 - Do this before the film is sent to anybody, not after.
