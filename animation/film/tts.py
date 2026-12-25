@@ -123,6 +123,12 @@ def main(model, voices, base=HERE):
             audio = np.tanh(3.0 * audio / max(np.abs(audio).max(), 1e-6)) * np.abs(audio).max()
             lp = np.convolve(audio, np.ones(40) / 40, mode="same")
             audio = (audio - 0.6 * lp).astype(np.float32)
+        if sp.get("fx") == "puppet":
+            # a wooden head: the pitch already raised by "drop"; pinched through the nose, no low end
+            F = np.fft.rfft(audio); fr = np.fft.rfftfreq(len(audio), 1 / SR)
+            shape_ = (1 + 1.1 * np.exp(-((fr - 1250) / 330) ** 2) - 0.5 * np.exp(-((fr - 620) / 170) ** 2)) / (1 + (230 / np.maximum(fr, 1)) ** 4)
+            pk = np.abs(audio).max()
+            audio = np.fft.irfft(F * shape_, len(audio)); audio = (audio * pk / max(np.abs(audio).max(), 1e-6)).astype(np.float32)
         audio = audio * sp.get("gain", 1.0)
         dur = len(audio) / SR
         words = show.split()

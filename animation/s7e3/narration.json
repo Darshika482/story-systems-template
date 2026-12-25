@@ -1,0 +1,153 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "only",
+   "Only one person saw this murder.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "mime",
+   "And he is a mime.",
+   0.5,
+   null,
+   "watson"
+  ],
+  [
+   "tell",
+   "Tell us what happened.",
+   1.9,
+   null,
+   "holmes"
+  ],
+  [
+   "windows",
+   "He cleans windows!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "room",
+   "It is a room, Watson.",
+   2.1,
+   null,
+   "holmes"
+  ],
+  [
+   "cow",
+   "He is milking a cow!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "locked",
+   "The door was locked.",
+   2.4,
+   null,
+   "holmes"
+  ],
+  [
+   "baby",
+   "A very heavy baby!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "paint",
+   "A tin of paint.",
+   2.3,
+   null,
+   "holmes"
+  ],
+  [
+   "clown",
+   "The clown! Number four!",
+   1.0,
+   null,
+   "watson"
+  ],
+  [
+   "inside",
+   "Locked from the inside.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "nowin",
+   "No window.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "sowho",
+   "So who killed him?",
+   5.5,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the killer.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "say",
+   "I say it was the clown.",
+   0.35,
+   null,
+   "watson"
+  ],
+  [
+   "def",
+   "Definitely a Watson.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "how",
+   "But how can you be so sure?",
+   0.55,
+   null,
+   "watson"
+  ]
+ ]
+}

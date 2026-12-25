@@ -1,0 +1,425 @@
+{
+ "duration": 35.5,
+ "chunks": [
+  {
+   "key": "drew",
+   "who": "molly",
+   "text": "I drew the killer!",
+   "start": 1.1,
+   "end": 2.475,
+   "words": [
+    {
+     "w": "I",
+     "t": 1.1
+    },
+    {
+     "w": "drew",
+     "t": 1.318
+    },
+    {
+     "w": "the",
+     "t": 1.622
+    },
+    {
+     "w": "killer!",
+     "t": 1.897
+    }
+   ]
+  },
+  {
+   "key": "bald",
+   "who": "watson",
+   "text": "Bald! Big black beard!",
+   "start": 3.375,
+   "end": 5.313,
+   "words": [
+    {
+     "w": "Bald!",
+     "t": 3.375
+    },
+    {
+     "w": "Big",
+     "t": 3.87
+    },
+    {
+     "w": "black",
+     "t": 4.28
+    },
+    {
+     "w": "beard!",
+     "t": 4.775
+    }
+   ]
+  },
+  {
+   "key": "numtwo",
+   "who": "watson",
+   "text": "Number two!",
+   "start": 5.763,
+   "end": 6.775,
+   "words": [
+    {
+     "w": "Number",
+     "t": 5.763
+    },
+    {
+     "w": "two!",
+     "t": 6.415
+    }
+   ]
+  },
+  {
+   "key": "barber",
+   "who": "beard",
+   "text": "I was at the barber!",
+   "start": 7.375,
+   "end": 8.549,
+   "words": [
+    {
+     "w": "I",
+     "t": 7.375
+    },
+    {
+     "w": "was",
+     "t": 7.535
+    },
+    {
+     "w": "at",
+     "t": 7.738
+    },
+    {
+     "w": "the",
+     "t": 7.92
+    },
+    {
+     "w": "barber!",
+     "t": 8.122
+    }
+   ]
+  },
+  {
+   "key": "isthat",
+   "who": "holmes",
+   "text": "Molly. Is that him?",
+   "start": 9.149,
+   "end": 10.091,
+   "words": [
+    {
+     "w": "Molly.",
+     "t": 9.149
+    },
+    {
+     "w": "Is",
+     "t": 9.518
+    },
+    {
+     "w": "that",
+     "t": 9.684
+    },
+    {
+     "w": "him?",
+     "t": 9.888
+    }
+   ]
+  },
+  {
+   "key": "nope",
+   "who": "molly",
+   "text": "No.",
+   "start": 10.491,
+   "end": 11.074,
+   "words": [
+    {
+     "w": "No.",
+     "t": 10.491
+    }
+   ]
+  },
+  {
+   "key": "exactly",
+   "who": "watson",
+   "text": "It is exactly him!",
+   "start": 11.474,
+   "end": 13.244,
+   "words": [
+    {
+     "w": "It",
+     "t": 11.474
+    },
+    {
+     "w": "is",
+     "t": 11.753
+    },
+    {
+     "w": "exactly",
+     "t": 12.032
+    },
+    {
+     "w": "him!",
+     "t": 12.901
+    }
+   ]
+  },
+  {
+   "key": "holding",
+   "who": "molly",
+   "text": "You are holding it wrong.",
+   "start": 13.744,
+   "end": 15.196,
+   "words": [
+    {
+     "w": "You",
+     "t": 13.744
+    },
+    {
+     "w": "are",
+     "t": 13.974
+    },
+    {
+     "w": "holding",
+     "t": 14.204
+    },
+    {
+     "w": "it",
+     "t": 14.689
+    },
+    {
+     "w": "wrong.",
+     "t": 14.895
+    }
+   ]
+  },
+  {
+   "key": "nothing",
+   "who": "watson",
+   "text": "There is nothing on this side.",
+   "start": 16.197,
+   "end": 18.053,
+   "words": [
+    {
+     "w": "There",
+     "t": 16.197
+    },
+    {
+     "w": "is",
+     "t": 16.499
+    },
+    {
+     "w": "nothing",
+     "t": 16.723
+    },
+    {
+     "w": "on",
+     "t": 17.25
+    },
+    {
+     "w": "this",
+     "t": 17.474
+    },
+    {
+     "w": "side.",
+     "t": 17.75
+    }
+   ]
+  },
+  {
+   "key": "youtry",
+   "who": "holmes",
+   "text": "You try.",
+   "start": 18.653,
+   "end": 19.258,
+   "words": [
+    {
+     "w": "You",
+     "t": 18.653
+    },
+    {
+     "w": "try.",
+     "t": 18.94
+    }
+   ]
+  },
+  {
+   "key": "turn",
+   "who": "holmes",
+   "text": "Turn your phone upside down.",
+   "start": 19.558,
+   "end": 20.931,
+   "words": [
+    {
+     "w": "Turn",
+     "t": 19.558
+    },
+    {
+     "w": "your",
+     "t": 19.787
+    },
+    {
+     "w": "phone",
+     "t": 20.016
+    },
+    {
+     "w": "upside",
+     "t": 20.266
+    },
+    {
+     "w": "down.",
+     "t": 20.681
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 26.931,
+   "end": 27.789,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 26.931
+    },
+    {
+     "w": "the",
+     "t": 27.277
+    },
+    {
+     "w": "number.",
+     "t": 27.442
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 28.189,
+   "end": 29.353,
+   "words": [
+    {
+     "w": "Get",
+     "t": 28.189
+    },
+    {
+     "w": "it",
+     "t": 28.334
+    },
+    {
+     "w": "right,",
+     "t": 28.463
+    },
+    {
+     "w": "you're",
+     "t": 28.713
+    },
+    {
+     "w": "a",
+     "t": 28.903
+    },
+    {
+     "w": "Sherlock.",
+     "t": 29.018
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 29.603,
+   "end": 30.783,
+   "words": [
+    {
+     "w": "Get",
+     "t": 29.603
+    },
+    {
+     "w": "it",
+     "t": 29.753
+    },
+    {
+     "w": "wrong,",
+     "t": 29.889
+    },
+    {
+     "w": "you're",
+     "t": 30.148
+    },
+    {
+     "w": "a",
+     "t": 30.346
+    },
+    {
+     "w": "Watson.",
+     "t": 30.465
+    }
+   ]
+  },
+  {
+   "key": "still",
+   "who": "watson",
+   "text": "I still see a beard.",
+   "start": 31.133,
+   "end": 32.779,
+   "words": [
+    {
+     "w": "I",
+     "t": 31.133
+    },
+    {
+     "w": "still",
+     "t": 31.388
+    },
+    {
+     "w": "see",
+     "t": 31.778
+    },
+    {
+     "w": "a",
+     "t": 32.1
+    },
+    {
+     "w": "beard.",
+     "t": 32.356
+    }
+   ]
+  },
+  {
+   "key": "upthere",
+   "who": "holmes",
+   "text": "Molly. What were you doing up there?",
+   "start": 33.379,
+   "end": 34.896,
+   "words": [
+    {
+     "w": "Molly.",
+     "t": 33.379
+    },
+    {
+     "w": "What",
+     "t": 33.731
+    },
+    {
+     "w": "were",
+     "t": 33.925
+    },
+    {
+     "w": "you",
+     "t": 34.119
+    },
+    {
+     "w": "doing",
+     "t": 34.295
+    },
+    {
+     "w": "up",
+     "t": 34.508
+    },
+    {
+     "w": "there?",
+     "t": 34.665
+    }
+   ]
+  }
+ ]
+}

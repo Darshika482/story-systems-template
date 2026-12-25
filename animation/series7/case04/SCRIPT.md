@@ -1,28 +1,32 @@
 # Case 4: The Drawing
 
-**Hook:** The only witness is five. She drew the killer.
+**The game:** turn your phone over.
 
-**The clue, in plain sight:** the crayon drawing shows a bald man with a big black beard. Turned over it shows a smiling person with big
-black hair and no beard. In the first frame Molly is hanging upside down from the banister by her knees, with the crayon in her hand.
+**Hook on screen:** She is five. She drew the killer.
+
+**The clue, in plain sight:** the crayon drawing shows a bald man with a big black beard. Turned over it is a smiling lady with big black
+hair and a red bow. In the first shot Molly is hanging upside down from the banister by her knees, and she drew what she saw.
 
 **The trap:** number 2 is bald with a big black beard, and he is sweating.
 
-**Answer:** 5, the lady with the enormous black hair. Viewers turn their phones over to check.
+**Answer:** 5, the lady with the enormous black hair and the red bow. The video never shows the drawing turned over. The viewer has to do it.
 
-**Loop:** Molly says she wasn't sitting, and the first shot shows what she was doing.
+**Loop:** "Molly. What were you doing up there?" "I drew the killer!"
 
 **Care:** Molly saw somebody run past, not the murder. She is pleased with her drawing and nothing frightens her.
 
 | Who | Line | On screen |
 | --- | --- | --- |
-| Watson | The only witness is five. | A small girl, a banister, a crayon. |
-| Holmes | Five what? | |
-| Watson | Five years old. She drew the killer. | The drawing, held still for a second. |
-| Holmes | Bald. Enormous beard. | |
+| Molly | I drew the killer! | She is upside down. Then the drawing, filling the screen. |
+| Watson | Bald! Big black beard! | |
 | Watson | Number two! | The line-up. Number 2 is exactly the drawing. |
 | Number 2 | I was at the barber! | |
 | Holmes | Molly. Is that him? | |
 | Molly | No. | |
-| Watson | It is exactly him! | He holds the drawing next to number 2. It is exactly him. |
-| Holmes | Where were you sitting, Molly? | |
-| Molly | I wasn't sitting. | |
+| Watson | It is exactly him! | The drawing next to number 2. It is exactly him. |
+| Molly | You are holding it wrong. | |
+| Watson | There is nothing on this side. | He has turned it to the back. |
+| Holmes | You try. Turn your phone upside down. | The drawing fills the screen. Five seconds. |
+| Holmes | Comment the number. Get it right, you're a Sherlock. Get it wrong, you're a Watson. | |
+| Watson | I still see a beard. | He is bent over double, looking at it through his own knees. |
+| Holmes | Molly. What were you doing up there? | |

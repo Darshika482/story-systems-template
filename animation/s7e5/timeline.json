@@ -1,0 +1,548 @@
+{
+ "duration": 31.867,
+ "chunks": [
+  {
+   "key": "know",
+   "who": "puppet",
+   "text": "I know who did it!",
+   "start": 1.1,
+   "end": 1.879,
+   "words": [
+    {
+     "w": "I",
+     "t": 1.1
+    },
+    {
+     "w": "know",
+     "t": 1.226
+    },
+    {
+     "w": "who",
+     "t": 1.402
+    },
+    {
+     "w": "did",
+     "t": 1.561
+    },
+    {
+     "w": "it!",
+     "t": 1.72
+    }
+   ]
+  },
+  {
+   "key": "butler",
+   "who": "puppet",
+   "text": "It was the butler!",
+   "start": 2.129,
+   "end": 2.781,
+   "words": [
+    {
+     "w": "It",
+     "t": 2.129
+    },
+    {
+     "w": "was",
+     "t": 2.246
+    },
+    {
+     "w": "the",
+     "t": 2.377
+    },
+    {
+     "w": "butler!",
+     "t": 2.507
+    }
+   ]
+  },
+  {
+   "key": "finally",
+   "who": "watson",
+   "text": "Finally. A clear statement!",
+   "start": 3.281,
+   "end": 5.385,
+   "words": [
+    {
+     "w": "Finally.",
+     "t": 3.281
+    },
+    {
+     "w": "A",
+     "t": 4.043
+    },
+    {
+     "w": "clear",
+     "t": 4.251
+    },
+    {
+     "w": "statement!",
+     "t": 4.569
+    }
+   ]
+  },
+  {
+   "key": "ispup",
+   "who": "holmes",
+   "text": "Watson, that is a puppet.",
+   "start": 5.735,
+   "end": 6.943,
+   "words": [
+    {
+     "w": "Watson,",
+     "t": 5.735
+    },
+    {
+     "w": "that",
+     "t": 6.145
+    },
+    {
+     "w": "is",
+     "t": 6.325
+    },
+    {
+     "w": "a",
+     "t": 6.471
+    },
+    {
+     "w": "puppet.",
+     "t": 6.6
+    }
+   ]
+  },
+  {
+   "key": "calling",
+   "who": "puppet",
+   "text": "Who are you calling a puppet?",
+   "start": 7.343,
+   "end": 8.225,
+   "words": [
+    {
+     "w": "Who",
+     "t": 7.343
+    },
+    {
+     "w": "are",
+     "t": 7.453
+    },
+    {
+     "w": "you",
+     "t": 7.563
+    },
+    {
+     "w": "calling",
+     "t": 7.674
+    },
+    {
+     "w": "a",
+     "t": 7.906
+    },
+    {
+     "w": "puppet?",
+     "t": 7.993
+    }
+   ]
+  },
+  {
+   "key": "good",
+   "who": "watson",
+   "text": "His owner is very good.",
+   "start": 8.675,
+   "end": 10.613,
+   "words": [
+    {
+     "w": "His",
+     "t": 8.675
+    },
+    {
+     "w": "owner",
+     "t": 8.96
+    },
+    {
+     "w": "is",
+     "t": 9.501
+    },
+    {
+     "w": "very",
+     "t": 9.757
+    },
+    {
+     "w": "good.",
+     "t": 10.269
+    }
+   ]
+  },
+  {
+   "key": "water",
+   "who": "holmes",
+   "text": "His owner is drinking water.",
+   "start": 11.013,
+   "end": 12.44,
+   "words": [
+    {
+     "w": "His",
+     "t": 11.013
+    },
+    {
+     "w": "owner",
+     "t": 11.192
+    },
+    {
+     "w": "is",
+     "t": 11.53
+    },
+    {
+     "w": "drinking",
+     "t": 11.69
+    },
+    {
+     "w": "water.",
+     "t": 12.083
+    }
+   ]
+  },
+  {
+   "key": "again",
+   "who": "puppet",
+   "text": "It was the butler!",
+   "start": 13.24,
+   "end": 13.892,
+   "words": [
+    {
+     "w": "It",
+     "t": 13.24
+    },
+    {
+     "w": "was",
+     "t": 13.357
+    },
+    {
+     "w": "the",
+     "t": 13.487
+    },
+    {
+     "w": "butler!",
+     "t": 13.618
+    }
+   ]
+  },
+  {
+   "key": "talking",
+   "who": "watson",
+   "text": "Then who is talking?",
+   "start": 14.792,
+   "end": 16.432,
+   "words": [
+    {
+     "w": "Then",
+     "t": 14.792
+    },
+    {
+     "w": "who",
+     "t": 15.139
+    },
+    {
+     "w": "is",
+     "t": 15.454
+    },
+    {
+     "w": "talking?",
+     "t": 15.737
+    }
+   ]
+  },
+  {
+   "key": "ofive",
+   "who": "holmes",
+   "text": "One of these five.",
+   "start": 16.832,
+   "end": 17.688,
+   "words": [
+    {
+     "w": "One",
+     "t": 16.832
+    },
+    {
+     "w": "of",
+     "t": 17.03
+    },
+    {
+     "w": "these",
+     "t": 17.208
+    },
+    {
+     "w": "five.",
+     "t": 17.448
+    }
+   ]
+  },
+  {
+   "key": "mouths",
+   "who": "holmes",
+   "text": "Watch their mouths.",
+   "start": 17.938,
+   "end": 18.857,
+   "words": [
+    {
+     "w": "Watch",
+     "t": 17.938
+    },
+    {
+     "w": "their",
+     "t": 18.228
+    },
+    {
+     "w": "mouths.",
+     "t": 18.518
+    }
+   ]
+  },
+  {
+   "key": "wood",
+   "who": "puppet",
+   "text": "Not me! I am made of wood!",
+   "start": 19.557,
+   "end": 20.482,
+   "words": [
+    {
+     "w": "Not",
+     "t": 19.557
+    },
+    {
+     "w": "me!",
+     "t": 19.692
+    },
+    {
+     "w": "I",
+     "t": 19.826
+    },
+    {
+     "w": "am",
+     "t": 19.932
+    },
+    {
+     "w": "made",
+     "t": 20.052
+    },
+    {
+     "w": "of",
+     "t": 20.2
+    },
+    {
+     "w": "wood!",
+     "t": 20.32
+    }
+   ]
+  },
+  {
+   "key": "look",
+   "who": "puppet",
+   "text": "Look at the butler! He has a guilty face!",
+   "start": 20.882,
+   "end": 22.421,
+   "words": [
+    {
+     "w": "Look",
+     "t": 20.882
+    },
+    {
+     "w": "at",
+     "t": 21.037
+    },
+    {
+     "w": "the",
+     "t": 21.162
+    },
+    {
+     "w": "butler!",
+     "t": 21.302
+    },
+    {
+     "w": "He",
+     "t": 21.596
+    },
+    {
+     "w": "has",
+     "t": 21.722
+    },
+    {
+     "w": "a",
+     "t": 21.862
+    },
+    {
+     "w": "guilty",
+     "t": 21.973
+    },
+    {
+     "w": "face!",
+     "t": 22.252
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 23.221,
+   "end": 24.079,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 23.221
+    },
+    {
+     "w": "the",
+     "t": 23.568
+    },
+    {
+     "w": "number.",
+     "t": 23.732
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 24.479,
+   "end": 25.643,
+   "words": [
+    {
+     "w": "Get",
+     "t": 24.479
+    },
+    {
+     "w": "it",
+     "t": 24.624
+    },
+    {
+     "w": "right,",
+     "t": 24.754
+    },
+    {
+     "w": "you're",
+     "t": 25.003
+    },
+    {
+     "w": "a",
+     "t": 25.193
+    },
+    {
+     "w": "Sherlock.",
+     "t": 25.308
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 25.893,
+   "end": 27.073,
+   "words": [
+    {
+     "w": "Get",
+     "t": 25.893
+    },
+    {
+     "w": "it",
+     "t": 26.044
+    },
+    {
+     "w": "wrong,",
+     "t": 26.179
+    },
+    {
+     "w": "you're",
+     "t": 26.439
+    },
+    {
+     "w": "a",
+     "t": 26.636
+    },
+    {
+     "w": "Watson.",
+     "t": 26.756
+    }
+   ]
+  },
+  {
+   "key": "called",
+   "who": "puppet",
+   "text": "He called you a Watson!",
+   "start": 27.423,
+   "end": 28.255,
+   "words": [
+    {
+     "w": "He",
+     "t": 27.423
+    },
+    {
+     "w": "called",
+     "t": 27.533
+    },
+    {
+     "w": "you",
+     "t": 27.778
+    },
+    {
+     "w": "a",
+     "t": 27.9
+    },
+    {
+     "w": "Watson!",
+     "t": 27.997
+    }
+   ]
+  },
+  {
+   "key": "said",
+   "who": "watson",
+   "text": "Who said that?",
+   "start": 28.605,
+   "end": 29.641,
+   "words": [
+    {
+     "w": "Who",
+     "t": 28.605
+    },
+    {
+     "w": "said",
+     "t": 28.918
+    },
+    {
+     "w": "that?",
+     "t": 29.263
+    }
+   ]
+  },
+  {
+   "key": "ask",
+   "who": "holmes",
+   "text": "Ask him one more time.",
+   "start": 30.141,
+   "end": 31.25,
+   "words": [
+    {
+     "w": "Ask",
+     "t": 30.141
+    },
+    {
+     "w": "him",
+     "t": 30.35
+    },
+    {
+     "w": "one",
+     "t": 30.558
+    },
+    {
+     "w": "more",
+     "t": 30.767
+    },
+    {
+     "w": "time.",
+     "t": 30.998
+    }
+   ]
+  }
+ ]
+}

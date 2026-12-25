@@ -1,132 +1,69 @@
 {
- "duration": 38.667,
+ "duration": 44.533,
  "chunks": [
   {
    "key": "one",
    "who": "fibb",
    "text": "There was only one killer, sir.",
-   "start": 1.3,
-   "end": 2.789,
+   "start": 1.1,
+   "end": 2.589,
    "words": [
     {
      "w": "There",
-     "t": 1.3
+     "t": 1.1
     },
     {
      "w": "was",
-     "t": 1.508
+     "t": 1.308
     },
     {
      "w": "only",
-     "t": 1.681
+     "t": 1.481
     },
     {
      "w": "one",
-     "t": 1.991
+     "t": 1.791
     },
     {
      "w": "killer,",
-     "t": 2.163
+     "t": 1.963
     },
     {
      "w": "sir.",
-     "t": 2.598
+     "t": 2.398
     }
    ]
   },
   {
-   "key": "saw",
-   "who": "watson",
-   "text": "So you saw the murder!",
-   "start": 3.189,
-   "end": 4.862,
-   "words": [
-    {
-     "w": "So",
-     "t": 3.189
-    },
-    {
-     "w": "you",
-     "t": 3.439
-    },
-    {
-     "w": "saw",
-     "t": 3.718
-    },
-    {
-     "w": "the",
-     "t": 3.997
-    },
-    {
-     "w": "murder!",
-     "t": 4.276
-    }
-   ]
-  },
-  {
-   "key": "nosir",
-   "who": "fibb",
-   "text": "No, sir.",
-   "start": 5.162,
-   "end": 5.987,
-   "words": [
-    {
-     "w": "No,",
-     "t": 5.162
-    },
-    {
-     "w": "sir.",
-     "t": 5.626
-    }
-   ]
-  },
-  {
-   "key": "yes",
+   "key": "careful",
    "who": "holmes",
-   "text": "That means yes, Watson.",
-   "start": 6.437,
-   "end": 7.577,
+   "text": "Careful. This man lies about everything.",
+   "start": 2.939,
+   "end": 4.938,
    "words": [
     {
-     "w": "That",
-     "t": 6.437
+     "w": "Careful.",
+     "t": 2.939
     },
     {
-     "w": "means",
-     "t": 6.649
+     "w": "This",
+     "t": 3.425
     },
     {
-     "w": "yes,",
-     "t": 6.881
-    },
-    {
-     "w": "Watson.",
-     "t": 7.173
-    }
-   ]
-  },
-  {
-   "key": "lies",
-   "who": "holmes",
-   "text": "Fibb lies about everything.",
-   "start": 7.797,
-   "end": 9.186,
-   "words": [
-    {
-     "w": "Fibb",
-     "t": 7.797
+     "w": "man",
+     "t": 3.611
     },
     {
      "w": "lies",
-     "t": 7.989
+     "t": 3.779
     },
     {
      "w": "about",
-     "t": 8.18
+     "t": 3.965
     },
     {
      "w": "everything.",
-     "t": 8.51
+     "t": 4.283
     }
    ]
   },
@@ -134,20 +71,20 @@
    "key": "donot",
    "who": "fibb",
    "text": "I do not.",
-   "start": 9.486,
-   "end": 10.322,
+   "start": 5.238,
+   "end": 6.074,
    "words": [
     {
      "w": "I",
-     "t": 9.486
+     "t": 5.238
     },
     {
      "w": "do",
-     "t": 9.724
+     "t": 5.476
     },
     {
      "w": "not.",
-     "t": 9.992
+     "t": 5.744
     }
    ]
   },
@@ -155,24 +92,24 @@
    "key": "cake",
    "who": "holmes",
    "text": "Is that a cake?",
-   "start": 10.822,
-   "end": 11.552,
+   "start": 6.524,
+   "end": 7.254,
    "words": [
     {
      "w": "Is",
-     "t": 10.822
+     "t": 6.524
     },
     {
      "w": "that",
-     "t": 10.986
+     "t": 6.688
     },
     {
      "w": "a",
-     "t": 11.187
+     "t": 6.889
     },
     {
      "w": "cake?",
-     "t": 11.332
+     "t": 7.034
     }
    ]
   },
@@ -180,16 +117,16 @@
    "key": "nocake",
    "who": "fibb",
    "text": "No, sir.",
-   "start": 12.152,
-   "end": 12.976,
+   "start": 7.904,
+   "end": 8.728,
    "words": [
     {
      "w": "No,",
-     "t": 12.152
+     "t": 7.904
     },
     {
      "w": "sir.",
-     "t": 12.615
+     "t": 8.367
     }
    ]
   },
@@ -197,36 +134,36 @@
    "key": "bday",
    "who": "watson",
    "text": "That is the dead man's birthday cake!",
-   "start": 13.426,
-   "end": 16.02,
+   "start": 9.178,
+   "end": 11.772,
    "words": [
     {
      "w": "That",
-     "t": 13.426
+     "t": 9.178
     },
     {
      "w": "is",
-     "t": 13.754
+     "t": 9.506
     },
     {
      "w": "the",
-     "t": 14.021
+     "t": 9.773
     },
     {
      "w": "dead",
-     "t": 14.318
+     "t": 10.07
     },
     {
      "w": "man's",
-     "t": 14.646
+     "t": 10.398
     },
     {
      "w": "birthday",
-     "t": 15.005
+     "t": 10.757
     },
     {
      "w": "cake!",
-     "t": 15.662
+     "t": 11.413
     }
    ]
   },
@@ -234,99 +171,90 @@
    "key": "could",
    "who": "fibb",
    "text": "He said I could.",
-   "start": 16.37,
-   "end": 17.454,
+   "start": 12.122,
+   "end": 13.206,
    "words": [
     {
      "w": "He",
-     "t": 16.37
+     "t": 12.122
     },
     {
      "w": "said",
-     "t": 16.607
+     "t": 12.359
     },
     {
      "w": "I",
-     "t": 16.898
+     "t": 12.65
     },
     {
      "w": "could.",
-     "t": 17.108
+     "t": 12.86
     }
    ]
   },
   {
    "key": "perfect",
    "who": "holmes",
-   "text": "The perfect witness.",
-   "start": 18.304,
-   "end": 19.331,
+   "text": "Perfect. Just believe the opposite.",
+   "start": 13.956,
+   "end": 15.538,
    "words": [
     {
-     "w": "The",
-     "t": 18.304
+     "w": "Perfect.",
+     "t": 13.956
     },
-    {
-     "w": "perfect",
-     "t": 18.497
-    },
-    {
-     "w": "witness.",
-     "t": 18.904
-    }
-   ]
-  },
-  {
-   "key": "believe",
-   "who": "holmes",
-   "text": "Just believe the opposite.",
-   "start": 19.631,
-   "end": 20.847,
-   "words": [
     {
      "w": "Just",
-     "t": 19.631
+     "t": 14.327
     },
     {
      "w": "believe",
-     "t": 19.817
+     "t": 14.512
     },
     {
      "w": "the",
-     "t": 20.172
+     "t": 14.866
     },
     {
      "w": "opposite.",
-     "t": 20.341
+     "t": 15.034
     }
    ]
   },
   {
    "key": "man",
    "who": "holmes",
-   "text": "The killer. Man or woman?",
-   "start": 21.647,
-   "end": 22.906,
+   "text": "Was it a man, or a woman?",
+   "start": 16.138,
+   "end": 17.382,
    "words": [
     {
-     "w": "The",
-     "t": 21.647
+     "w": "Was",
+     "t": 16.138
     },
     {
-     "w": "killer.",
-     "t": 21.827
+     "w": "it",
+     "t": 16.296
     },
     {
-     "w": "Man",
-     "t": 22.205
+     "w": "a",
+     "t": 16.437
+    },
+    {
+     "w": "man,",
+     "t": 16.562
     },
     {
      "w": "or",
-     "t": 22.385
+     "t": 16.801
+    },
+    {
+     "w": "a",
+     "t": 16.942
     },
     {
      "w": "woman?",
-     "t": 22.547
+     "t": 17.067
     }
    ]
   },
@@ -334,20 +262,20 @@
    "key": "woman",
    "who": "fibb",
    "text": "A woman, sir.",
-   "start": 23.256,
-   "end": 24.216,
+   "start": 17.732,
+   "end": 18.692,
    "words": [
     {
      "w": "A",
-     "t": 23.256
+     "t": 17.732
     },
     {
      "w": "woman,",
-     "t": 23.433
+     "t": 17.908
     },
     {
      "w": "sir.",
-     "t": 23.97
+     "t": 18.446
     }
    ]
   },
@@ -355,16 +283,16 @@
    "key": "anyhat",
    "who": "holmes",
    "text": "Any hat?",
-   "start": 25.166,
-   "end": 25.782,
+   "start": 19.642,
+   "end": 20.257,
    "words": [
     {
      "w": "Any",
-     "t": 25.166
+     "t": 19.642
     },
     {
      "w": "hat?",
-     "t": 25.539
+     "t": 20.014
     }
    ]
   },
@@ -372,16 +300,16 @@
    "key": "nohat",
    "who": "fibb",
    "text": "No hat.",
-   "start": 26.082,
-   "end": 26.909,
+   "start": 20.557,
+   "end": 21.384,
    "words": [
     {
      "w": "No",
-     "t": 26.082
+     "t": 20.557
     },
     {
      "w": "hat.",
-     "t": 26.452
+     "t": 20.928
     }
    ]
   },
@@ -389,12 +317,12 @@
    "key": "tache",
    "who": "holmes",
    "text": "Moustache?",
-   "start": 27.859,
-   "end": 28.501,
+   "start": 22.334,
+   "end": 22.977,
    "words": [
     {
      "w": "Moustache?",
-     "t": 27.859
+     "t": 22.334
     }
    ]
   },
@@ -402,86 +330,219 @@
    "key": "whisker",
    "who": "fibb",
    "text": "Not a whisker.",
-   "start": 28.801,
-   "end": 29.836,
+   "start": 23.327,
+   "end": 24.362,
    "words": [
     {
      "w": "Not",
-     "t": 28.801
+     "t": 23.327
     },
     {
      "w": "a",
-     "t": 29.06
+     "t": 23.585
     },
     {
      "w": "whisker.",
-     "t": 29.265
+     "t": 23.791
     }
    ]
   },
   {
    "key": "two",
    "who": "watson",
-   "text": "That leaves two, Holmes! Which one is it?",
-   "start": 31.336,
-   "end": 33.904,
+   "text": "That leaves two! Is it two, or five?",
+   "start": 25.712,
+   "end": 28.215,
    "words": [
     {
      "w": "That",
-     "t": 31.336
+     "t": 25.712
     },
     {
      "w": "leaves",
-     "t": 31.598
+     "t": 25.999
+    },
+    {
+     "w": "two!",
+     "t": 26.519
+    },
+    {
+     "w": "Is",
+     "t": 26.807
+    },
+    {
+     "w": "it",
+     "t": 27.04
     },
     {
      "w": "two,",
-     "t": 32.072
+     "t": 27.273
     },
     {
-     "w": "Holmes!",
-     "t": 32.432
+     "w": "or",
+     "t": 27.668
     },
     {
-     "w": "Which",
-     "t": 32.931
-    },
-    {
-     "w": "one",
-     "t": 33.217
-    },
-    {
-     "w": "is",
-     "t": 33.455
-    },
-    {
-     "w": "it?",
-     "t": 33.667
+     "w": "five?",
+     "t": 27.901
     }
    ]
   },
   {
-   "key": "listen",
+   "key": "stuck",
    "who": "holmes",
-   "text": "You were not listening.",
-   "start": 34.454,
-   "end": 35.394,
+   "text": "Watson is stuck.",
+   "start": 28.665,
+   "end": 29.495,
    "words": [
     {
-     "w": "You",
-     "t": 34.454
+     "w": "Watson",
+     "t": 28.665
     },
     {
-     "w": "were",
-     "t": 34.606
+     "w": "is",
+     "t": 29.06
     },
     {
-     "w": "not",
-     "t": 34.773
+     "w": "stuck.",
+     "t": 29.236
+    }
+   ]
+  },
+  {
+   "key": "areyou",
+   "who": "holmes",
+   "text": "Are you?",
+   "start": 29.795,
+   "end": 30.299,
+   "words": [
+    {
+     "w": "Are",
+     "t": 29.795
     },
     {
-     "w": "listening.",
-     "t": 34.924
+     "w": "you?",
+     "t": 30.034
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 35.799,
+   "end": 36.656,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 35.799
+    },
+    {
+     "w": "the",
+     "t": 36.145
+    },
+    {
+     "w": "number.",
+     "t": 36.31
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 37.056,
+   "end": 38.22,
+   "words": [
+    {
+     "w": "Get",
+     "t": 37.056
+    },
+    {
+     "w": "it",
+     "t": 37.201
+    },
+    {
+     "w": "right,",
+     "t": 37.331
+    },
+    {
+     "w": "you're",
+     "t": 37.581
+    },
+    {
+     "w": "a",
+     "t": 37.771
+    },
+    {
+     "w": "Sherlock.",
+     "t": 37.886
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 38.47,
+   "end": 39.65,
+   "words": [
+    {
+     "w": "Get",
+     "t": 38.47
+    },
+    {
+     "w": "it",
+     "t": 38.621
+    },
+    {
+     "w": "wrong,",
+     "t": 38.756
+    },
+    {
+     "w": "you're",
+     "t": 39.016
+    },
+    {
+     "w": "a",
+     "t": 39.214
+    },
+    {
+     "w": "Watson.",
+     "t": 39.333
+    }
+   ]
+  },
+  {
+   "key": "always",
+   "who": "watson",
+   "text": "I have always been a Watson.",
+   "start": 40.0,
+   "end": 42.073,
+   "words": [
+    {
+     "w": "I",
+     "t": 40.0
+    },
+    {
+     "w": "have",
+     "t": 40.208
+    },
+    {
+     "w": "always",
+     "t": 40.498
+    },
+    {
+     "w": "been",
+     "t": 41.023
+    },
+    {
+     "w": "a",
+     "t": 41.313
+    },
+    {
+     "w": "Watson.",
+     "t": 41.521
     }
    ]
   },
@@ -489,24 +550,24 @@
    "key": "begin",
    "who": "holmes",
    "text": "Fibb. From the beginning.",
-   "start": 35.994,
-   "end": 37.038,
+   "start": 42.573,
+   "end": 43.617,
    "words": [
     {
      "w": "Fibb.",
-     "t": 35.994
+     "t": 42.573
     },
     {
      "w": "From",
-     "t": 36.19
+     "t": 42.77
     },
     {
      "w": "the",
-     "t": 36.37
+     "t": 42.949
     },
     {
      "w": "beginning.",
-     "t": 36.532
+     "t": 43.112
     }
    ]
   }

@@ -1,0 +1,404 @@
+{
+ "duration": 33.367,
+ "chunks": [
+  {
+   "key": "painted",
+   "who": "watson",
+   "text": "The dead man painted his killer.",
+   "start": 1.1,
+   "end": 3.378,
+   "words": [
+    {
+     "w": "The",
+     "t": 1.1
+    },
+    {
+     "w": "dead",
+     "t": 1.374
+    },
+    {
+     "w": "man",
+     "t": 1.677
+    },
+    {
+     "w": "painted",
+     "t": 1.951
+    },
+    {
+     "w": "his",
+     "t": 2.528
+    },
+    {
+     "w": "killer.",
+     "t": 2.802
+    }
+   ]
+  },
+  {
+   "key": "kind",
+   "who": "holmes",
+   "text": "How thoughtful.",
+   "start": 3.778,
+   "end": 4.507,
+   "words": [
+    {
+     "w": "How",
+     "t": 3.778
+    },
+    {
+     "w": "thoughtful.",
+     "t": 3.986
+    }
+   ]
+  },
+  {
+   "key": "patch",
+   "who": "watson",
+   "text": "A man with an eyepatch!",
+   "start": 5.007,
+   "end": 6.457,
+   "words": [
+    {
+     "w": "A",
+     "t": 5.007
+    },
+    {
+     "w": "man",
+     "t": 5.196
+    },
+    {
+     "w": "with",
+     "t": 5.433
+    },
+    {
+     "w": "an",
+     "t": 5.695
+    },
+    {
+     "w": "eyepatch!",
+     "t": 5.908
+    }
+   ]
+  },
+  {
+   "key": "two",
+   "who": "watson",
+   "text": "Number two!",
+   "start": 6.857,
+   "end": 7.868,
+   "words": [
+    {
+     "w": "Number",
+     "t": 6.857
+    },
+    {
+     "w": "two!",
+     "t": 7.509
+    }
+   ]
+  },
+  {
+   "key": "brother",
+   "who": "twin",
+   "text": "What about my brother?",
+   "start": 8.368,
+   "end": 9.521,
+   "words": [
+    {
+     "w": "What",
+     "t": 8.368
+    },
+    {
+     "w": "about",
+     "t": 8.577
+    },
+    {
+     "w": "my",
+     "t": 8.935
+    },
+    {
+     "w": "brother?",
+     "t": 9.104
+    }
+   ]
+  },
+  {
+   "key": "same",
+   "who": "watson",
+   "text": "But it is the same side. Look!",
+   "start": 10.421,
+   "end": 12.754,
+   "words": [
+    {
+     "w": "But",
+     "t": 10.421
+    },
+    {
+     "w": "it",
+     "t": 10.74
+    },
+    {
+     "w": "is",
+     "t": 11.026
+    },
+    {
+     "w": "the",
+     "t": 11.312
+    },
+    {
+     "w": "same",
+     "t": 11.631
+    },
+    {
+     "w": "side.",
+     "t": 11.984
+    },
+    {
+     "w": "Look!",
+     "t": 12.369
+    }
+   ]
+  },
+  {
+   "key": "match",
+   "who": "holmes",
+   "text": "A perfect match.",
+   "start": 13.554,
+   "end": 14.501,
+   "words": [
+    {
+     "w": "A",
+     "t": 13.554
+    },
+    {
+     "w": "perfect",
+     "t": 13.732
+    },
+    {
+     "w": "match.",
+     "t": 14.206
+    }
+   ]
+  },
+  {
+   "key": "problem",
+   "who": "holmes",
+   "text": "That is the problem.",
+   "start": 14.851,
+   "end": 15.875,
+   "words": [
+    {
+     "w": "That",
+     "t": 14.851
+    },
+    {
+     "w": "is",
+     "t": 15.068
+    },
+    {
+     "w": "the",
+     "t": 15.244
+    },
+    {
+     "w": "problem.",
+     "t": 15.441
+    }
+   ]
+  },
+  {
+   "key": "how",
+   "who": "holmes",
+   "text": "How does a man paint himself?",
+   "start": 16.475,
+   "end": 17.828,
+   "words": [
+    {
+     "w": "How",
+     "t": 16.475
+    },
+    {
+     "w": "does",
+     "t": 16.66
+    },
+    {
+     "w": "a",
+     "t": 16.865
+    },
+    {
+     "w": "man",
+     "t": 17.011
+    },
+    {
+     "w": "paint",
+     "t": 17.196
+    },
+    {
+     "w": "himself?",
+     "t": 17.42
+    }
+   ]
+  },
+  {
+   "key": "twofive",
+   "who": "holmes",
+   "text": "Two, or five?",
+   "start": 18.428,
+   "end": 19.157,
+   "words": [
+    {
+     "w": "Two,",
+     "t": 18.428
+    },
+    {
+     "w": "or",
+     "t": 18.734
+    },
+    {
+     "w": "five?",
+     "t": 18.914
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 24.657,
+   "end": 25.515,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 24.657
+    },
+    {
+     "w": "the",
+     "t": 25.004
+    },
+    {
+     "w": "number.",
+     "t": 25.168
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 25.915,
+   "end": 27.079,
+   "words": [
+    {
+     "w": "Get",
+     "t": 25.915
+    },
+    {
+     "w": "it",
+     "t": 26.06
+    },
+    {
+     "w": "right,",
+     "t": 26.19
+    },
+    {
+     "w": "you're",
+     "t": 26.439
+    },
+    {
+     "w": "a",
+     "t": 26.629
+    },
+    {
+     "w": "Sherlock.",
+     "t": 26.744
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 27.329,
+   "end": 28.509,
+   "words": [
+    {
+     "w": "Get",
+     "t": 27.329
+    },
+    {
+     "w": "it",
+     "t": 27.48
+    },
+    {
+     "w": "wrong,",
+     "t": 27.615
+    },
+    {
+     "w": "you're",
+     "t": 27.875
+    },
+    {
+     "w": "a",
+     "t": 28.072
+    },
+    {
+     "w": "Watson.",
+     "t": 28.192
+    }
+   ]
+  },
+  {
+   "key": "left",
+   "who": "watson",
+   "text": "Left. Right. Left.",
+   "start": 28.859,
+   "end": 30.609,
+   "words": [
+    {
+     "w": "Left.",
+     "t": 28.859
+    },
+    {
+     "w": "Right.",
+     "t": 29.426
+    },
+    {
+     "w": "Left.",
+     "t": 30.041
+    }
+   ]
+  },
+  {
+   "key": "know",
+   "who": "holmes",
+   "text": "What do we actually know, Watson?",
+   "start": 31.209,
+   "end": 32.741,
+   "words": [
+    {
+     "w": "What",
+     "t": 31.209
+    },
+    {
+     "w": "do",
+     "t": 31.386
+    },
+    {
+     "w": "we",
+     "t": 31.531
+    },
+    {
+     "w": "actually",
+     "t": 31.675
+    },
+    {
+     "w": "know,",
+     "t": 32.141
+    },
+    {
+     "w": "Watson?",
+     "t": 32.402
+    }
+   ]
+  }
+ ]
+}

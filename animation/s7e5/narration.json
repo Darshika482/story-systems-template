@@ -1,0 +1,160 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "puppet": {
+   "voice": "am_puck",
+   "speed": 0.92,
+   "drop": 1.26,
+   "fx": "puppet",
+   "gain": 1.05
+  }
+ },
+ "chunks": [
+  [
+   "know",
+   "I know who did it!",
+   0.25,
+   null,
+   "puppet"
+  ],
+  [
+   "butler",
+   "It was the butler!",
+   0.5,
+   null,
+   "puppet"
+  ],
+  [
+   "finally",
+   "Finally. A clear statement!",
+   0.35,
+   null,
+   "watson"
+  ],
+  [
+   "ispup",
+   "Watson, that is a puppet.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "calling",
+   "Who are you calling a puppet?",
+   0.45,
+   null,
+   "puppet"
+  ],
+  [
+   "good",
+   "His owner is very good.",
+   0.4,
+   null,
+   "watson"
+  ],
+  [
+   "water",
+   "His owner is drinking water.",
+   0.8,
+   null,
+   "holmes"
+  ],
+  [
+   "again",
+   "It was the butler!",
+   0.9,
+   null,
+   "puppet"
+  ],
+  [
+   "talking",
+   "Then who is talking?",
+   0.4,
+   null,
+   "watson"
+  ],
+  [
+   "ofive",
+   "One of these five.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "mouths",
+   "Watch their mouths.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "wood",
+   "Not me! I am made of wood!",
+   0.4,
+   null,
+   "puppet"
+  ],
+  [
+   "look",
+   "Look at the butler! He has a guilty face!",
+   0.8,
+   null,
+   "puppet"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "called",
+   "He called you a Watson!",
+   0.35,
+   null,
+   "puppet"
+  ],
+  [
+   "said",
+   "Who said that?",
+   0.5,
+   null,
+   "watson"
+  ],
+  [
+   "ask",
+   "Ask him one more time.",
+   0.6,
+   null,
+   "holmes"
+  ]
+ ]
+}

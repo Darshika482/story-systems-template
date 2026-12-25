@@ -1,0 +1,137 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "finch": {
+   "voice": "bm_lewis",
+   "speed": 0.98,
+   "gain": 1.08
+  }
+ },
+ "chunks": [
+  [
+   "tell",
+   "I can tell you who did it.",
+   0.4,
+   null,
+   "finch"
+  ],
+  [
+   "blind",
+   "But sir, you are blind.",
+   0.4,
+   null,
+   "watson"
+  ],
+  [
+   "deaf",
+   "I am not deaf.",
+   0.6,
+   null,
+   "finch"
+  ],
+  [
+   "squeaked",
+   "One of his shoes squeaked.",
+   0.45,
+   null,
+   "finch"
+  ],
+  [
+   "walk",
+   "Walk, please.",
+   3.0,
+   null,
+   "holmes"
+  ],
+  [
+   "nothing",
+   "Nothing! Not one squeak!",
+   2.2,
+   null,
+   "watson"
+  ],
+  [
+   "thats",
+   "That's him!",
+   0.8,
+   null,
+   "finch"
+  ],
+  [
+   "mine",
+   "They are not mine! I found them in the hall!",
+   0.5,
+   null,
+   "watson"
+  ],
+  [
+   "behind",
+   "So the killer left his shoes behind.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "none",
+   "Somebody here has none.",
+   0.45,
+   null,
+   "holmes"
+  ],
+  [
+   "seen",
+   "And you have already seen who.",
+   5.5,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "keep",
+   "Can I keep the shoes?",
+   0.9,
+   null,
+   "watson"
+  ],
+  [
+   "down",
+   "Not sure? Look down.",
+   0.6,
+   null,
+   "holmes"
+  ]
+ ]
+}

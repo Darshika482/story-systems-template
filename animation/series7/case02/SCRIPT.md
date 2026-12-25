@@ -1,8 +1,10 @@
 # Case 2: The Liar
 
-**Hook:** The only witness lies about everything.
+**The game:** turn the lies round.
 
-**The murder:** Sir Toby, at his own birthday party. All that is left of him is two feet sticking up behind the sofa.
+**Hook on screen:** The only witness lies about everything.
+
+**The crime:** Sir Toby, at his own birthday party. All that is left of him is two feet sticking up behind the sofa.
 
 **The witness:** Fibb, a cheerful footman holding the largest cake in England. It is the dead man's birthday cake. Every time we see him
 there is less of it, and more of it on his face.
@@ -21,28 +23,26 @@ there is less of it, and more of it on his face.
 1 a lady in a vast hat. 2 a tall man, top hat, handlebar moustache. 3 the butler, no hat, no moustache. 4 the cook, no hat.
 5 a round man, bowler, walrus moustache. 6 a vicar, wide hat, clean-shaven, sweating.
 
-**The butler:** brings Fibb a brand new cake at the end. He has never done it.
-
-**Loop:** Holmes asks for it from the beginning, and gets it.
+**Loop:** Holmes asks for it from the beginning, and gets it. The butler hands Fibb a brand new cake.
 
 | Who | Line | On screen |
 | --- | --- | --- |
 | Fibb | There was only one killer, sir. | Fibb and the whole cake. Behind him, two feet stick up over a sofa and two men shake hands. |
-| Watson | So you saw the murder! | |
-| Fibb | No, sir. | One bite gone. |
-| Holmes | That means yes, Watson. Fibb lies about everything. | |
-| Fibb | I do not. | A tier gone. |
+| Holmes | Careful. This man lies about everything. | He warns you, not Watson. |
+| Fibb | I do not. | One bite gone. |
 | Holmes | Is that a cake? | Three feet tall, with "Happy birthday, Sir Toby" on it. |
 | Fibb | No, sir. | His mouth is full. |
 | Watson | That is the dead man's birthday cake! | |
 | Fibb | He said I could. | The feet do not comment. |
-| Holmes | The perfect witness. Just believe the opposite. | |
-| Holmes | The killer. Man or woman? | The line-up. |
+| Holmes | Perfect. Just believe the opposite. | |
+| Holmes | Was it a man or a woman? | The line-up. |
 | Fibb | A woman, sir. | The words turn over like a card: a man. |
 | Holmes | Any hat? | |
 | Fibb | No hat. | The card turns over: a hat. |
 | Holmes | Moustache? | |
-| Fibb | Not a whisker. | He has a moustache made of icing. The card turns over: a moustache. The line-up, held. |
-| Watson | That leaves two, Holmes! Which one is it? | |
-| Holmes | You were not listening. | Into the lens. |
-| Holmes | Fibb. From the beginning. | The butler takes the empty plate and hands Fibb a brand new cake. Fibb takes a breath. |
+| Fibb | Not a whisker. | He has a moustache made of icing. The card turns over: a moustache. |
+| Watson | That leaves two! Is it two, or five? | |
+| Holmes | Watson is stuck. Are you? | Into the lens. Five seconds. |
+| Holmes | Comment the number. Get it right, you're a Sherlock. Get it wrong, you're a Watson. | |
+| Watson | I have always been a Watson. | |
+| Holmes | Fibb. From the beginning. | A brand new cake. Fibb takes a breath. |

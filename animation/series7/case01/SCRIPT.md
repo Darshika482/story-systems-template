@@ -1,35 +1,37 @@
 # Case 1: You
 
-**Hook:** You will see a murder. You will miss the killer.
+**The game:** count the guests.
 
-**The murder:** Lord Pym gives a toast in front of six guests on his staircase. Lightning, and the lights flicker. A white glove slides in
-from the side and tips a green bottle into his glass. The lights flicker again. He drinks. He drops.
+**Hook on screen:** One of these 6 is a killer. Watch closely.
 
-**The clue, in plain sight:** before the first flicker there are six guests behind him. While the hand is at the glass there are five. The
-Colonel, the biggest and reddest man in the room, is gone. After the second flicker he is back, sweating and out of breath, and in the
-line-up he is the last to put his hands up. Listen to the silence after "Oh.": somebody is panting.
+**The crime:** Lord Pym raises a toast in front of six guests. The lights go out twice. In between, a white glove pours something green into
+his glass.
 
-**The trap:** everybody watches the hand. All six guests wear white gloves, so the hand proves nothing.
+**The clue, in plain sight:** while the glove is in the picture there are only five guests on the stairs. The first time nobody sees it,
+because everybody is watching the glass. Then Holmes winds the murder back and plays it again.
+
+**The traps:** the butler, because Watson says so. Number 6, because he is sweating.
 
 **Answer:** 3, the Colonel.
 
-**Loop:** Holmes tells you not to look at the hand, and the toast starts again.
+**Loop:** "Not sure?" is finished by the first line: "Watch closely. One of these six is a murderer."
 
 | Who | Line | On screen |
 | --- | --- | --- |
-| Pym | One of you is not in my will. | Six guests on the stairs. A flicker. The hand. A flicker. |
-| Pym | Cheers! | He drinks, hiccups, goes over like a plank. Six white gloves over six mouths. |
-| Watson | Nobody saw a thing, Holmes. | |
-| Holmes | One person did. | He turns round, slowly, until he is looking into the lens. |
-| Holmes | You. | He points at you. |
-| Watson | Who are you talking to? | He looks at Holmes, then past you, then behind you. |
-| Holmes | The witness. | |
-| Watson | Good Lord. How long have they been there? | He leans right into the lens. |
-| Holmes | The whole time. They watched it happen. | |
-| Watson | Then they saw the hand! | |
-| Holmes | A white glove. Hands, please. | The line-up, numbered. Twelve white gloves go up at once. |
-| Watson | Oh. | |
-| Watson | They think it was the butler. | He is reading your face. |
-| Holmes | They always do. | |
-| Holmes | You looked at the hand. | Close, straight into the lens. |
-| Holmes | This time, don't. | All six numbers behind him, hands up. The lights go out, and it is the toast again. |
+| Holmes, unseen | Watch closely. One of these six is a murderer. | Lightning. Six guests on a staircase, Lord Pym and his glass in front. |
+| Pym | One of you is not in my will. | The lights go out. The glove comes in, pours, and goes. The lights go out. |
+| Pym | Cheers! | He drinks, turns green, hiccups, and goes over like a plank. |
+| Holmes | So. Who did it? | He steps into the picture and asks you. |
+| Watson | The butler! | The butler shakes his head. |
+| Holmes | You were watching the glass, Watson. | |
+| Holmes | So were you. | Straight into the lens. |
+| Holmes | Look again. This time, count the guests. | |
+| | | The murder runs backwards. Lord Pym stands up like a door closing. |
+| Watson, unseen | One, two, three, four, five. | The same shot, slower. The glass is out of focus and the stairs are sharp. |
+| Watson, unseen | Where is number six? | The lights go out, and there are six. |
+| Holmes | One of them left the stairs. Which one? | The line-up. The numbers drop into place. |
+| | | Five seconds. |
+| Holmes | Comment the number. | |
+| Holmes | Get it right, you're a Sherlock. Get it wrong, you're a Watson. | The two of them, side by side, with a sign each. |
+| Watson | I heard that. | |
+| Holmes | Not sure? | The lights go out, and it is the toast again. |

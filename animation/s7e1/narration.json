@@ -1,7 +1,7 @@
 {
  "voice": "am_michael",
  "speed": 1.15,
- "lead_in": 1.35,
+ "lead_in": 1.1,
  "tail": 0.0,
  "align_fps": 30,
  "speakers": {
@@ -11,7 +11,7 @@
   },
   "watson": {
    "voice": "bm_fable",
-   "speed": 0.98,
+   "speed": 1.0,
    "gain": 1.1
   },
   "pym": {
@@ -22,6 +22,20 @@
  },
  "chunks": [
   [
+   "watch",
+   "Watch closely.",
+   0.32,
+   null,
+   "holmes"
+  ],
+  [
+   "six",
+   "One of these six is a murderer.",
+   0.62,
+   null,
+   "holmes"
+  ],
+  [
    "will",
    "One of you is not in my will.",
    0.75,
@@ -31,127 +45,113 @@
   [
    "cheers",
    "Cheers!",
-   2.45,
+   2.5,
    null,
    "pym"
   ],
   [
-   "nobody",
-   "Nobody saw a thing, Holmes.",
-   0.3,
-   null,
-   "watson"
-  ],
-  [
-   "one",
-   "One person did.",
-   1.05,
-   null,
-   "holmes"
-  ],
-  [
-   "you",
-   "You.",
-   0.75,
-   null,
-   "holmes"
-  ],
-  [
    "who",
-   "Who are you talking to?",
-   0.3,
-   null,
-   "watson"
-  ],
-  [
-   "witness",
-   "The witness.",
-   0.85,
-   null,
-   "holmes"
-  ],
-  [
-   "lord",
-   "Good Lord. How long have they been there?",
-   0.3,
-   null,
-   "watson"
-  ],
-  [
-   "whole",
-   "The whole time.",
-   0.3,
-   null,
-   "holmes"
-  ],
-  [
-   "watched",
-   "They watched it happen.",
+   "So. Who did it?",
    0.25,
    null,
    "holmes"
   ],
   [
-   "hand",
-   "Then they saw the hand!",
+   "butler",
+   "The butler!",
+   0.5,
+   null,
+   "watson"
+  ],
+  [
+   "glass",
+   "You were watching the glass, Watson.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "sowere",
+   "So were you.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "again",
+   "Look again.",
+   0.2,
+   null,
+   "holmes"
+  ],
+  [
+   "count",
+   "This time, count the guests.",
+   2.75,
+   null,
+   "holmes"
+  ],
+  [
+   "five",
+   "One, two, three, four, five.",
+   0.5,
+   null,
+   "watson"
+  ],
+  [
+   "where",
+   "Where is number six?",
+   1.25,
+   null,
+   "watson"
+  ],
+  [
+   "left",
+   "One of them left the stairs.",
    0.3,
    null,
-   "watson"
+   "holmes"
   ],
   [
-   "glove",
-   "A white glove.",
+   "which",
+   "Which one?",
+   5.5,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
    0.35,
    null,
    "holmes"
   ],
   [
-   "please",
-   "Hands, please.",
-   0.95,
-   null,
-   "holmes"
-  ],
-  [
-   "oh",
-   "Oh.",
-   1.5,
+   "heard",
+   "I heard that.",
+   0.5,
    null,
    "watson"
   ],
   [
-   "butler",
-   "They think it was the butler.",
-   0.35,
-   null,
-   "watson"
-  ],
-  [
-   "always",
-   "They always do.",
-   0.55,
-   null,
-   "holmes"
-  ],
-  [
-   "looked",
-   "You looked at the hand.",
-   0.55,
-   null,
-   "holmes"
-  ],
-  [
-   "this",
-   "This time,",
-   0.28,
-   "This time,",
-   "holmes"
-  ],
-  [
-   "dont",
-   "don't.",
+   "sure",
+   "Not sure?",
    0.75,
-   "don't.",
+   null,
    "holmes"
   ]
  ]

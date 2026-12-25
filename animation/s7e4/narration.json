@@ -1,0 +1,143 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "molly": {
+   "voice": "bf_lily",
+   "speed": 0.86,
+   "drop": 1.24,
+   "gain": 1.05
+  },
+  "beard": {
+   "voice": "am_onyx",
+   "speed": 1.08,
+   "gain": 1.05
+  }
+ },
+ "chunks": [
+  [
+   "drew",
+   "I drew the killer!",
+   0.9,
+   null,
+   "molly"
+  ],
+  [
+   "bald",
+   "Bald! Big black beard!",
+   0.45,
+   null,
+   "watson"
+  ],
+  [
+   "numtwo",
+   "Number two!",
+   0.6,
+   null,
+   "watson"
+  ],
+  [
+   "barber",
+   "I was at the barber!",
+   0.6,
+   null,
+   "beard"
+  ],
+  [
+   "isthat",
+   "Molly. Is that him?",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "nope",
+   "No.",
+   0.4,
+   null,
+   "molly"
+  ],
+  [
+   "exactly",
+   "It is exactly him!",
+   0.5,
+   null,
+   "watson"
+  ],
+  [
+   "holding",
+   "You are holding it wrong.",
+   1.0,
+   null,
+   "molly"
+  ],
+  [
+   "nothing",
+   "There is nothing on this side.",
+   0.6,
+   null,
+   "watson"
+  ],
+  [
+   "youtry",
+   "You try.",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "turn",
+   "Turn your phone upside down.",
+   6.0,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "still",
+   "I still see a beard.",
+   0.6,
+   null,
+   "watson"
+  ],
+  [
+   "upthere",
+   "Molly. What were you doing up there?",
+   0.6,
+   null,
+   "holmes"
+  ]
+ ]
+}

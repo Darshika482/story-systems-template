@@ -1,44 +1,98 @@
 {
- "duration": 36.2,
+ "duration": 42.067,
  "chunks": [
+  {
+   "key": "watch",
+   "who": "holmes",
+   "text": "Watch closely.",
+   "start": 1.1,
+   "end": 1.94,
+   "words": [
+    {
+     "w": "Watch",
+     "t": 1.1
+    },
+    {
+     "w": "closely.",
+     "t": 1.347
+    }
+   ]
+  },
+  {
+   "key": "six",
+   "who": "holmes",
+   "text": "One of these six is a murderer.",
+   "start": 2.26,
+   "end": 3.872,
+   "words": [
+    {
+     "w": "One",
+     "t": 2.26
+    },
+    {
+     "w": "of",
+     "t": 2.443
+    },
+    {
+     "w": "these",
+     "t": 2.608
+    },
+    {
+     "w": "six",
+     "t": 2.829
+    },
+    {
+     "w": "is",
+     "t": 3.012
+    },
+    {
+     "w": "a",
+     "t": 3.177
+    },
+    {
+     "w": "murderer.",
+     "t": 3.322
+    }
+   ]
+  },
   {
    "key": "will",
    "who": "pym",
    "text": "One of you is not in my will.",
-   "start": 1.35,
-   "end": 3.653,
+   "start": 4.492,
+   "end": 6.796,
    "words": [
     {
      "w": "One",
-     "t": 1.35
+     "t": 4.492
     },
     {
      "w": "of",
-     "t": 1.646
+     "t": 4.788
     },
     {
      "w": "you",
-     "t": 1.911
+     "t": 5.053
     },
     {
      "w": "is",
-     "t": 2.206
+     "t": 5.349
     },
     {
      "w": "not",
-     "t": 2.471
+     "t": 5.614
     },
     {
      "w": "in",
-     "t": 2.767
+     "t": 5.909
     },
     {
      "w": "my",
-     "t": 3.032
+     "t": 6.174
     },
     {
      "w": "will.",
-     "t": 3.297
+     "t": 6.439
     }
    ]
   },
@@ -46,401 +100,383 @@
    "key": "cheers",
    "who": "pym",
    "text": "Cheers!",
-   "start": 4.403,
-   "end": 5.153,
+   "start": 7.546,
+   "end": 8.295,
    "words": [
     {
      "w": "Cheers!",
-     "t": 4.403
-    }
-   ]
-  },
-  {
-   "key": "nobody",
-   "who": "watson",
-   "text": "Nobody saw a thing, Holmes.",
-   "start": 7.603,
-   "end": 9.887,
-   "words": [
-    {
-     "w": "Nobody",
-     "t": 7.603
-    },
-    {
-     "w": "saw",
-     "t": 8.342
-    },
-    {
-     "w": "a",
-     "t": 8.617
-    },
-    {
-     "w": "thing,",
-     "t": 8.835
-    },
-    {
-     "w": "Holmes.",
-     "t": 9.309
-    }
-   ]
-  },
-  {
-   "key": "one",
-   "who": "holmes",
-   "text": "One person did.",
-   "start": 10.187,
-   "end": 11.095,
-   "words": [
-    {
-     "w": "One",
-     "t": 10.187
-    },
-    {
-     "w": "person",
-     "t": 10.408
-    },
-    {
-     "w": "did.",
-     "t": 10.85
-    }
-   ]
-  },
-  {
-   "key": "you",
-   "who": "holmes",
-   "text": "You.",
-   "start": 12.145,
-   "end": 12.535,
-   "words": [
-    {
-     "w": "You.",
-     "t": 12.145
+     "t": 7.546
     }
    ]
   },
   {
    "key": "who",
-   "who": "watson",
-   "text": "Who are you talking to?",
-   "start": 13.285,
-   "end": 14.881,
+   "who": "holmes",
+   "text": "So. Who did it?",
+   "start": 10.795,
+   "end": 11.577,
    "words": [
+    {
+     "w": "So.",
+     "t": 10.795
+    },
     {
      "w": "Who",
-     "t": 13.285
+     "t": 10.991
     },
     {
-     "w": "are",
-     "t": 13.547
+     "w": "did",
+     "t": 11.186
     },
     {
-     "w": "you",
-     "t": 13.808
-    },
-    {
-     "w": "talking",
-     "t": 14.07
-    },
-    {
-     "w": "to?",
-     "t": 14.62
-    }
-   ]
-  },
-  {
-   "key": "witness",
-   "who": "holmes",
-   "text": "The witness.",
-   "start": 15.181,
-   "end": 15.887,
-   "words": [
-    {
-     "w": "The",
-     "t": 15.181
-    },
-    {
-     "w": "witness.",
-     "t": 15.402
-    }
-   ]
-  },
-  {
-   "key": "lord",
-   "who": "watson",
-   "text": "Good Lord. How long have they been there?",
-   "start": 16.737,
-   "end": 19.268,
-   "words": [
-    {
-     "w": "Good",
-     "t": 16.737
-    },
-    {
-     "w": "Lord.",
-     "t": 17.046
-    },
-    {
-     "w": "How",
-     "t": 17.384
-    },
-    {
-     "w": "long",
-     "t": 17.665
-    },
-    {
-     "w": "have",
-     "t": 17.974
-    },
-    {
-     "w": "they",
-     "t": 18.283
-    },
-    {
-     "w": "been",
-     "t": 18.592
-    },
-    {
-     "w": "there?",
-     "t": 18.901
-    }
-   ]
-  },
-  {
-   "key": "whole",
-   "who": "holmes",
-   "text": "The whole time.",
-   "start": 19.568,
-   "end": 20.369,
-   "words": [
-    {
-     "w": "The",
-     "t": 19.568
-    },
-    {
-     "w": "whole",
-     "t": 19.763
-    },
-    {
-     "w": "time.",
-     "t": 20.133
-    }
-   ]
-  },
-  {
-   "key": "watched",
-   "who": "holmes",
-   "text": "They watched it happen.",
-   "start": 20.669,
-   "end": 21.644,
-   "words": [
-    {
-     "w": "They",
-     "t": 20.669
-    },
-    {
-     "w": "watched",
-     "t": 20.843
-    },
-    {
-     "w": "it",
-     "t": 21.173
-    },
-    {
-     "w": "happen.",
-     "t": 21.314
-    }
-   ]
-  },
-  {
-   "key": "hand",
-   "who": "watson",
-   "text": "Then they saw the hand!",
-   "start": 21.894,
-   "end": 23.477,
-   "words": [
-    {
-     "w": "Then",
-     "t": 21.894
-    },
-    {
-     "w": "they",
-     "t": 22.217
-    },
-    {
-     "w": "saw",
-     "t": 22.54
-    },
-    {
-     "w": "the",
-     "t": 22.832
-    },
-    {
-     "w": "hand!",
-     "t": 23.124
-    }
-   ]
-  },
-  {
-   "key": "glove",
-   "who": "holmes",
-   "text": "A white glove.",
-   "start": 23.777,
-   "end": 24.49,
-   "words": [
-    {
-     "w": "A",
-     "t": 23.777
-    },
-    {
-     "w": "white",
-     "t": 23.948
-    },
-    {
-     "w": "glove.",
-     "t": 24.208
-    }
-   ]
-  },
-  {
-   "key": "please",
-   "who": "holmes",
-   "text": "Hands, please.",
-   "start": 24.84,
-   "end": 25.696,
-   "words": [
-    {
-     "w": "Hands,",
-     "t": 24.84
-    },
-    {
-     "w": "please.",
-     "t": 25.311
-    }
-   ]
-  },
-  {
-   "key": "oh",
-   "who": "watson",
-   "text": "Oh.",
-   "start": 26.646,
-   "end": 27.159,
-   "words": [
-    {
-     "w": "Oh.",
-     "t": 26.646
+     "w": "it?",
+     "t": 11.382
     }
    ]
   },
   {
    "key": "butler",
    "who": "watson",
-   "text": "They think it was the butler.",
-   "start": 28.659,
-   "end": 30.717,
+   "text": "The butler!",
+   "start": 11.827,
+   "end": 12.793,
    "words": [
     {
-     "w": "They",
-     "t": 28.659
+     "w": "The",
+     "t": 11.827
     },
     {
-     "w": "think",
-     "t": 28.97
-    },
-    {
-     "w": "it",
-     "t": 29.31
-    },
-    {
-     "w": "was",
-     "t": 29.562
-    },
-    {
-     "w": "the",
-     "t": 29.844
-    },
-    {
-     "w": "butler.",
-     "t": 30.125
+     "w": "butler!",
+     "t": 12.138
     }
    ]
   },
   {
-   "key": "always",
+   "key": "glass",
    "who": "holmes",
-   "text": "They always do.",
-   "start": 31.067,
-   "end": 31.914,
-   "words": [
-    {
-     "w": "They",
-     "t": 31.067
-    },
-    {
-     "w": "always",
-     "t": 31.295
-    },
-    {
-     "w": "do.",
-     "t": 31.708
-    }
-   ]
-  },
-  {
-   "key": "looked",
-   "who": "holmes",
-   "text": "You looked at the hand.",
-   "start": 32.464,
-   "end": 33.459,
+   "text": "You were watching the glass, Watson.",
+   "start": 13.293,
+   "end": 14.788,
    "words": [
     {
      "w": "You",
-     "t": 32.464
+     "t": 13.293
     },
     {
-     "w": "looked",
-     "t": 32.627
+     "w": "were",
+     "t": 13.457
     },
     {
-     "w": "at",
-     "t": 32.953
+     "w": "watching",
+     "t": 13.637
     },
     {
      "w": "the",
-     "t": 33.099
+     "t": 13.998
     },
     {
-     "w": "hand.",
-     "t": 33.262
+     "w": "glass,",
+     "t": 14.162
+    },
+    {
+     "w": "Watson.",
+     "t": 14.444
     }
    ]
   },
   {
-   "key": "this",
+   "key": "sowere",
    "who": "holmes",
-   "text": "This time,",
-   "start": 34.009,
-   "end": 34.666,
+   "text": "So were you.",
+   "start": 15.388,
+   "end": 16.078,
+   "words": [
+    {
+     "w": "So",
+     "t": 15.388
+    },
+    {
+     "w": "were",
+     "t": 15.587
+    },
+    {
+     "w": "you.",
+     "t": 15.832
+    }
+   ]
+  },
+  {
+   "key": "again",
+   "who": "holmes",
+   "text": "Look again.",
+   "start": 16.678,
+   "end": 17.371,
+   "words": [
+    {
+     "w": "Look",
+     "t": 16.678
+    },
+    {
+     "w": "again.",
+     "t": 16.924
+    }
+   ]
+  },
+  {
+   "key": "count",
+   "who": "holmes",
+   "text": "This time, count the guests.",
+   "start": 17.571,
+   "end": 18.891,
    "words": [
     {
      "w": "This",
-     "t": 34.009
+     "t": 17.571
     },
     {
      "w": "time,",
-     "t": 34.275
+     "t": 17.8
+    },
+    {
+     "w": "count",
+     "t": 18.137
+    },
+    {
+     "w": "the",
+     "t": 18.388
+    },
+    {
+     "w": "guests.",
+     "t": 18.596
     }
    ]
   },
   {
-   "key": "dont",
-   "who": "holmes",
-   "text": "don't.",
-   "start": 34.946,
-   "end": 35.427,
+   "key": "five",
+   "who": "watson",
+   "text": "One, two, three, four, five.",
+   "start": 21.641,
+   "end": 23.891,
    "words": [
     {
-     "w": "don't.",
-     "t": 34.946
+     "w": "One,",
+     "t": 21.641
+    },
+    {
+     "w": "two,",
+     "t": 22.091
+    },
+    {
+     "w": "three,",
+     "t": 22.541
+    },
+    {
+     "w": "four,",
+     "t": 23.052
+    },
+    {
+     "w": "five.",
+     "t": 23.533
+    }
+   ]
+  },
+  {
+   "key": "where",
+   "who": "watson",
+   "text": "Where is number six?",
+   "start": 24.391,
+   "end": 25.914,
+   "words": [
+    {
+     "w": "Where",
+     "t": 24.391
+    },
+    {
+     "w": "is",
+     "t": 24.744
+    },
+    {
+     "w": "number",
+     "t": 25.006
+    },
+    {
+     "w": "six?",
+     "t": 25.591
+    }
+   ]
+  },
+  {
+   "key": "left",
+   "who": "holmes",
+   "text": "One of them left the stairs.",
+   "start": 27.164,
+   "end": 28.47,
+   "words": [
+    {
+     "w": "One",
+     "t": 27.164
+    },
+    {
+     "w": "of",
+     "t": 27.364
+    },
+    {
+     "w": "them",
+     "t": 27.544
+    },
+    {
+     "w": "left",
+     "t": 27.765
+    },
+    {
+     "w": "the",
+     "t": 27.986
+    },
+    {
+     "w": "stairs.",
+     "t": 28.187
+    }
+   ]
+  },
+  {
+   "key": "which",
+   "who": "holmes",
+   "text": "Which one?",
+   "start": 28.77,
+   "end": 29.377,
+   "words": [
+    {
+     "w": "Which",
+     "t": 28.77
+    },
+    {
+     "w": "one?",
+     "t": 29.087
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 34.877,
+   "end": 35.734,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 34.877
+    },
+    {
+     "w": "the",
+     "t": 35.223
+    },
+    {
+     "w": "number.",
+     "t": 35.388
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 36.134,
+   "end": 37.298,
+   "words": [
+    {
+     "w": "Get",
+     "t": 36.134
+    },
+    {
+     "w": "it",
+     "t": 36.279
+    },
+    {
+     "w": "right,",
+     "t": 36.409
+    },
+    {
+     "w": "you're",
+     "t": 36.659
+    },
+    {
+     "w": "a",
+     "t": 36.849
+    },
+    {
+     "w": "Sherlock.",
+     "t": 36.964
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 37.548,
+   "end": 38.728,
+   "words": [
+    {
+     "w": "Get",
+     "t": 37.548
+    },
+    {
+     "w": "it",
+     "t": 37.699
+    },
+    {
+     "w": "wrong,",
+     "t": 37.834
+    },
+    {
+     "w": "you're",
+     "t": 38.094
+    },
+    {
+     "w": "a",
+     "t": 38.292
+    },
+    {
+     "w": "Watson.",
+     "t": 38.411
+    }
+   ]
+  },
+  {
+   "key": "heard",
+   "who": "watson",
+   "text": "I heard that.",
+   "start": 39.078,
+   "end": 40.142,
+   "words": [
+    {
+     "w": "I",
+     "t": 39.078
+    },
+    {
+     "w": "heard",
+     "t": 39.341
+    },
+    {
+     "w": "that.",
+     "t": 39.742
+    }
+   ]
+  },
+  {
+   "key": "sure",
+   "who": "holmes",
+   "text": "Not sure?",
+   "start": 40.642,
+   "end": 41.304,
+   "words": [
+    {
+     "w": "Not",
+     "t": 40.642
+    },
+    {
+     "w": "sure?",
+     "t": 40.942
     }
    ]
   }

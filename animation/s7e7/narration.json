@@ -1,0 +1,130 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "twin": {
+   "voice": "am_onyx",
+   "speed": 1.05,
+   "gain": 1.05
+  }
+ },
+ "chunks": [
+  [
+   "painted",
+   "The dead man painted his killer.",
+   0.4,
+   null,
+   "watson"
+  ],
+  [
+   "kind",
+   "How thoughtful.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "patch",
+   "A man with an eyepatch!",
+   0.4,
+   null,
+   "watson"
+  ],
+  [
+   "two",
+   "Number two!",
+   0.5,
+   null,
+   "watson"
+  ],
+  [
+   "brother",
+   "What about my brother?",
+   0.9,
+   null,
+   "twin"
+  ],
+  [
+   "same",
+   "But it is the same side. Look!",
+   0.8,
+   null,
+   "watson"
+  ],
+  [
+   "match",
+   "A perfect match.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "problem",
+   "That is the problem.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "how",
+   "How does a man paint himself?",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "twofive",
+   "Two, or five?",
+   5.5,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "left",
+   "Left. Right. Left.",
+   0.6,
+   null,
+   "watson"
+  ],
+  [
+   "know",
+   "What do we actually know, Watson?",
+   0.6,
+   null,
+   "holmes"
+  ]
+ ]
+}
