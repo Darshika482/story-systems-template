@@ -209,32 +209,45 @@
    "n": 6,
    "title": "The Blind Man",
    "ready": false,
-   "search": "finch squeak shoes socks feet",
-   "ig": "",
-   "ytTitle": "",
-   "ytDesc": "",
-   "ytTags": "",
+   "search": "finch hotel corridor blind creak creaked shoes socks feet banker carpet cane headphones",
+   "moretags": "#sounddesign",
+   "ig": "The only witness is blind. He is also the only one who noticed anything.\n\nA hotel after midnight, a body upstairs, and a killer who walked straight past Mr. Finch's chair. Five people are asked to walk down the same carpet. Not one creak.\n\nThen Watson takes a step.\n\nHeadphones in, then comment the number. Get it right, you're a Sherlock. Get it wrong, you're a Watson.",
+   "ytTitle": "The blind man heard the killer. Did you? #shorts",
+   "ytDesc": "A killer walks down a hotel corridor after midnight, straight past the only witness. The witness is blind. He heard the shoes, so Sherlock Holmes would like five people to take a walk.\nHeadphones help. Comment the number. Right answers are a Sherlock. Wrong answers are a Watson.\nThe Only Witness, case 6.\n#shorts #sherlockholmes #whodunnit #murdermystery #riddle",
+   "ytTags": "sherlock holmes, murder mystery, whodunnit, whodunit, who is the killer, detective riddle, solve the crime, can you solve it, brain teaser, crime puzzle, riddle, mystery animation, 3d animation, animated short, observation test, blind witness, hotel mystery, footsteps in the dark, headphones recommended, sound puzzle",
    "pins": [
-    "",
-    "",
-    ""
+    "Every answer gets a reply. One word: Sherlock or Watson.",
+    "Mr. Finch could not see it. What is your excuse?",
+    "Answer: 3, the Banker. Watson found the creaking shoes in the hall, so the killer had stepped out of them. Watch the feet go by again: one of the five is in his socks."
    ],
-   "meta": "Five pairs of feet \u00b7 one squeak",
+   "meta": "A grand hotel after midnight \u00b7 five pairs of feet \u00b7 one creak",
    "who": "Number 3",
-   "whoRole": "The one in tartan socks",
-   "clue": "One of them has no shoes on, because Watson is wearing them.",
+   "whoRole": "The Banker, in the plum suit",
+   "clue": "He is the one who walks the carpet in his socks.",
    "why": [
     [
-     "The rule",
-     "The witness heard one shoe squeak. Nobody in the line-up squeaks."
+     "The question",
+     "The killer walked past Mr. Finch in the dark, and the shoes creaked. Five people walk the same carpet and nothing creaks. Then Watson takes two steps, and it is the same sound."
     ],
     [
      "The break",
-     "Watson does. His own shoes were wet, so he took a dry pair from the hall. They belong to the only person who came in without any."
+     "Watson found those shoes in the hall, so the killer had stepped out of them. One of the five has no shoes on. When the feet go by, number 3 is in tartan socks, and his are the only steps you cannot hear."
+    ],
+    [
+     "The way back",
+     "In the line-up a desk hides everybody's feet. The plum trousers with the turn-ups are enough: there is only one plum suit."
     ],
     [
      "Watson",
-     "Trap: the witness points at him, and he is right about the shoes."
+     "Trap: the witness points at him, and he is right about the shoes. He is only wrong about who was in them."
+    ],
+    [
+     "What it teaches",
+     "When a clue disappears, ask where it went. The creak never stopped. It changed feet."
+    ],
+    [
+     "The butler",
+     "Red herring: he goes first and he looks the part. He turns up in every case and he has never done it."
     ]
    ]
   },

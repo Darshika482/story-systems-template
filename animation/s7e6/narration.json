@@ -22,79 +22,79 @@
  },
  "chunks": [
   [
-   "tell",
-   "I can tell you who did it.",
-   0.4,
+   "close",
+   "Close your eyes.",
+   0.3,
+   null,
+   "finch"
+  ],
+  [
+   "past",
+   "The killer just walked past you.",
+   2.4,
    null,
    "finch"
   ],
   [
    "blind",
    "But sir, you are blind.",
-   0.4,
+   0.3,
    null,
    "watson"
   ],
   [
    "deaf",
    "I am not deaf.",
-   0.6,
+   0.5,
    null,
    "finch"
   ],
   [
    "creaked",
-   "The killer's shoes creaked.",
-   0.45,
+   "I heard the shoes. They creaked.",
+   0.4,
    null,
    "finch"
   ],
   [
    "walk",
    "Walk, please.",
-   3.0,
+   3.6,
    null,
    "holmes"
   ],
   [
    "nothing",
    "Nothing. Not one creak.",
-   2.2,
+   2.0,
    null,
    "watson"
   ],
   [
    "thats",
    "That's him.",
-   0.8,
+   0.7,
    null,
    "finch"
   ],
   [
    "mine",
    "They are not mine! I found them in the hall!",
-   0.5,
+   0.4,
    null,
    "watson"
   ],
   [
-   "behind",
-   "So the killer left his shoes behind.",
-   0.35,
+   "ofcourse",
+   "Of course you did.",
+   0.6,
    null,
    "holmes"
   ],
   [
-   "none",
-   "Somebody here has none.",
-   0.45,
-   null,
-   "holmes"
-  ],
-  [
-   "seen",
-   "And you have already seen who.",
-   5.5,
+   "sowho",
+   "So who did it?",
+   5.6,
    null,
    "holmes"
   ],
@@ -122,16 +122,16 @@
   [
    "keep",
    "Can I keep the shoes?",
-   0.9,
+   0.6,
    null,
    "watson"
   ],
   [
-   "down",
-   "Not sure? Look down.",
-   0.6,
+   "still",
+   "You are still not listening.",
+   0.35,
    null,
-   "holmes"
+   "finch"
   ]
  ]
 }
