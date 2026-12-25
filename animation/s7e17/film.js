@@ -145,9 +145,9 @@ function pose(t0) {
 // ------------------------------------------------------------------ the camera
 const lit = (focus, shadow, sun) => ({ lit: { focus, shadow, sun } }), LIFT = lit([0, 1.1, -0.2], 2.4, [-0.42, 0.62, 0.72]);
 const SA = look(EA, [NX + 0.05, 1.47, 0.75], 41, 0.1, lit([NX, 1.2, 0.7], 2.2, [-0.75, 0.5, 0.62])), SB = look(EL, [0, 1.56, 0], 46, 0.04, LIFT), SC = look(E3, [0.06, 1.55, 0.5], 40, 0.5, lit([0, 1.2, 0], 2.4, [0.5, 0.7, -0.35])), SD = look(E4, [-2.22, 1.28, 1.0], 46, 0.08, lit([-2.3, 1.0, 0.9], 2.6, [0.5, 0.7, 0.62])), SD2 = look([LX + 0.56, 1.38, 2.84], [LX + 0.35, 1.26, -0.8], 47, 0.05, lit([LX + 0.1, 0.9, -0.6], 2.4, [0.5, 0.75, 0.55]));
-const SE = look([BX - 0.2, 1.68, -2.02], [BX - 0.06, 1.24, 1.6], 47, 0.22, { focus: 3.5, ...lit([BX, 0.9, 1.2], 2.4, [0.3, 0.75, -0.6]) }), SF = look([BX + 0.42, 1.46, 2.02], [BX - 0.27, 0.87, -0.55], 44, 0.06, lit([BX - 0.2, 0.6, -0.5], 2.0, [0.72, 0.7, 0.42])), SG = look(EH, [1.2, 1.44, 1.45], 46, 0.14, lit([1.2, 1.1, 1.3], 2.4, [-0.3, 0.7, 0.75])), SH = look(EE, [NX + 0.1, 1.98, 0], 48, 0.03, lit([NX, 1.0, 0.4], 2.4, [-0.75, 0.5, 0.62]));
+const SE = look([BX - 0.2, 1.68, -2.02], [BX - 0.06, 1.24, 1.6], 47, 0.22, { focus: 3.5, ...lit([BX, 0.9, 1.2], 2.4, [0.3, 0.75, -0.6]) }), SF = look([BX + 0.42, 1.46, 2.02], [BX - 0.27, 0.87, -0.55], 44, 0.06, lit([BX - 0.2, 0.6, -0.5], 2.0, [0.72, 0.7, 0.42])), SG = look(EH, [1.11, 1.46, 1.45], 47, 0.14, lit([1.2, 1.1, 1.3], 2.4, [-0.3, 0.7, 0.75])), SH = look(EE, [NX + 0.1, 1.98, 0], 48, 0.03, lit([NX, 1.0, 0.4], 2.4, [-0.75, 0.5, 0.62]));
 const HSUN = [-0.2, 0.0, 0.95], ZR = 7.4, rise = (y) => look([HX, y, ZR], [HX, y - 0.02, -0.9], 40, 0.03, lit([HX, y, -0.8], 3.4, HSUN)), R0 = 0.62, R1 = 9.66, riseY = (t) => { const T_ = C11 - C10, u = clamp((t - C10) / T_), s = 0.13; const f = (x) => (x < s ? x * x / (2 * s) : x > 1 - s ? 1 - s - (1 - x) * (1 - x) / (2 * s) : x - s / 2); return lerp(R0, R1, f(u) / (1 - s)); };
-const SI_ = { ...rise(R0), eye: (t) => [HX, riseY(U(t)), ZR], look: (t) => [HX, riseY(U(t)) - 0.02, -0.9], lit: { shadow: 3.4, sun: HSUN } }, WIDE = (y, z) => look([HX, y + 0.2, z], [HX, y, 0], 34.5, 0.01, lit([HX, 5.2, -0.8], 7.4, HSUN)), SJ = WIDE(3.95, 28), SJ2 = WIDE(4.7, 25.4), SK = look(E12, [-0.28, 1.42, 1.9], 43, 0.16, LIFT), SM = look(lerp3(EH, [1.2, 1.44, 1.45], 0.1), [1.2, 1.46, 1.45], 45, 0.16, lit([1.2, 1.1, 1.3], 2.4, [-0.3, 0.7, 0.75]));
+const SI_ = { ...rise(R0), eye: (t) => [HX, riseY(U(t)), ZR], look: (t) => [HX, riseY(U(t)) - 0.02, -0.9], lit: { shadow: 3.4, sun: HSUN } }, WIDE = (y, z) => look([HX, y + 0.2, z], [HX, y, 0], 34.5, 0.01, lit([HX, 5.2, -0.8], 7.4, HSUN)), SJ = WIDE(3.95, 28), SJ2 = WIDE(4.7, 25.4), SK = look(E12, [-0.28, 1.42, 1.9], 43, 0.16, LIFT), SM = look(lerp3(EH, [1.2, 1.44, 1.45], 0.08), [1.1, 1.48, 1.45], 46, 0.16, lit([1.2, 1.1, 1.3], 2.4, [-0.3, 0.7, 0.75]));
 const DU = { ...DD.cam, ...LIFT, ap: 0.12 };
 const shots = [[0, SA, nudge(SA, 0.05)], [C2, SB, nudge(SB, 0.05)], [C3, SC, nudge(SC, 0.03)], [C4, SD, nudge(SD, 0.04)], [C5, SD2, nudge(SD2, 0.03)], [C6, SE, nudge(SE, 0.04)], [C7, SF, nudge(SF, 0.05)], [C8, SG, nudge(SG, 0.04)], [C9, SH, nudge(SH, 0.035)], [C10, SI_, SI_], [C11, SJ, SJ2], [CTA0, DU, nudge(DU, 0.05)], [E0, SK, nudge(SK, 0.04)], [E1, SM, nudge(SM, 0.04)], [TAIL, SA, SA]];
 
@@ -161,11 +161,14 @@ function light(t0, cs, prac) {
   P(0, 2.38, -0.8, '#ffdca4', 1.5, 2.6, 1.1); P(-0.95, 2.05, 0.6, '#ffc27a', 0.7, 1.9, 1.3); P(0.95, 2.05, 0.6, '#ffc27a', 0.7, 1.9, 1.3); P(3.1, 1.5, 1.25, '#ffd08a', 0.8, 2.0, 1.3); P(-1.62, 1.6, 1.0, '#ffc27a', 0.5, 2.2, 1.3); P(-2.6, 3.0, -2.2, '#9fc0f4', 1.5, 3.2, 1.2); P(0, 3.0, 3.4, '#ffd9a0', 0.9, 4.0, 1.2);
 }
 
+// letters on white foam, letters on fur: in those two shots the light falls off a little towards the bottom
+function under(t0, { g, W, H }) { const t = U(t0), m = t < C2 ? 1.1 : inn(t, C7, C8) ? 1 : 0; if (!m) return; const k = g.createLinearGradient(0, H * 0.6, 0, H); for (const [q, a] of [[0, 0], [0.2, 0.2], [0.36, 0.42], [1, 0.46]]) k.addColorStop(q, `rgba(8,8,9,${a * m})`); g.save(); g.fillStyle = k; g.fillRect(0, H * 0.6, W, H * 0.4); g.restore(); }
+
 await K.finish({
-  pose, shots, light, tail: TAIL, movers: [STICK, NY.taxi.g, IRON], rim: [[0.45, 0.5, -0.75], '#a8bcff', (t) => (inn(U(t), C10, CTA0) ? 0.25 : 0.7)], noFace: (c, t) => inn(U(t), C10, C11),
+  pose, shots, light, under, tail: TAIL, movers: [STICK, NY.taxi.g, IRON], rim: [[0.45, 0.5, -0.75], '#a8bcff', (t) => (inn(U(t), C10, CTA0) ? 0.25 : 0.7)], noFace: (c, t) => inn(U(t), C10, C11),
   grade: (t, G0) => { const u = U(t); return { sat: inn(u, C9, C10) || u < C2 ? 1.0 : 0.94, vig: inn(u, C11, CTA0) ? 0.25 : 0.42, expo: G0.expo * (inn(u, C10, CTA0) ? 1.14 : 1.04) }; },
-  hot: /^(first|floor|up|depends|lived|follow|got|tuesday|certain|count|every|nobody|moved|who|lift|which|number|sherlock|watson|clean|holmes|madam)$/,
-  spk: { witness: ['THE WITNESS', '#e59ab0'], liftboy: ['THE LIFT BOY', '#d8a27e'], colonel: ['THE COLONEL', '#a9c0a4'] },
+  proper: { tuesday: 'Tuesday' }, hot: /^(first|floor|up|depends|lived|follow|got|tuesday|certain|count|every|nobody|moved|who|lift|which|number|sherlock|watson|clean|holmes|madam)$/,
+  spk: { witness: ['THE WITNESS', '#ffc9d6'], liftboy: ['THE LIFT BOY', '#d8a27e'], colonel: ['THE COLONEL', '#cfe6c8'] },
   hooks: [[-1, C2 - 0.02, ['He got out on', 'the first floor.'], '#e2493c', 'first', 0.066, 96]],
   suspects: GUESTS.map((c, i) => ({ c: { parts: { chest: ANCHOR(i) } }, n: i + 1, name: ['SINGER', 'BUTLER', 'WIDOW', 'COLONEL', 'BANKER'][i], at: [0, 0, 0] })), numbers: [[C11, CTA0, { delay: 0.12, step: 0.08, r: 37 }]], count: [C0, C0 + 5], countAt: [0.1125, 0.36],
   comment: { a: T('comment') - 0.05, b: E0 - 0.02, text: 'It was number', roll: ['1', '2', '3', '4', '5'] }, signs: { right: [HO, WD('right', 'sherlock') - 0.12], wrong: [WA, WD('wrong', 'watson') - 0.12], b: E0 - 0.02, y: 0.2 },

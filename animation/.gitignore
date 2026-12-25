@@ -1,0 +1,5 @@
+# Rendered files stay on the machine that made them. This covers every film folder, including ones that do not exist yet.
+*/frames/
+*/stills/
+*/out/
+*/audio/bed.wav

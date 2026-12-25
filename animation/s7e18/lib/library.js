@@ -81,7 +81,7 @@ function tallWindow(parent, M, at, ry, w, h, map, { nv = 4, nh = 7, drape = true
 
 // ------------------------------------------------------------------ paper
 const PAPER = '#e2d6b6', words = (x, r, x0, x1, y, lh, a = 0.62) => { let q = x0; x.fillStyle = `rgba(52,40,30,${a})`; while (q < x1 - 8) { const w = Math.min(x1 - q, 14 + 44 * r()); x.fillRect(q, y, w, lh * 0.32); q += w + 9; } };
-// a printed page. side: -1 left, 1 right. no: the number in the outer bottom corner
+// a printed page. side: -1 left, 1 right. no: the number in the outer bottom corner; a first page has it in the middle of the foot
 const FONT = 'Playfair, Georgia, serif';
 function pageC(side, no, { seed = 2, cap = true, plate = false, title = '' } = {}) {
   return cv(768, 1040, (x, W, H) => {
@@ -89,7 +89,7 @@ function pageC(side, no, { seed = 2, cap = true, plate = false, title = '' } = {
     else { words(x, r, W / 2 - 110, W / 2 + 110, 58, 26, 0.5); }
     if (plate) { x.strokeStyle = 'rgba(52,40,30,0.7)'; x.lineWidth = 3; x.strokeRect(x0 + 40, y, x1 - x0 - 80, 330); x.lineWidth = 2; for (let i = 0; i < 46; i++) { x.beginPath(); x.moveTo(x0 + 50 + i * ((x1 - x0 - 100) / 46), y + 320); x.lineTo(x0 + 50 + i * ((x1 - x0 - 100) / 46), y + 210 - 90 * Math.sin(i * 0.31) * Math.sin(i * 0.12)); x.stroke(); } y += 372; }
     if (cap) { x.fillStyle = '#7a2420'; x.fillRect(x0, y, 88, 88); x.fillStyle = PAPER; x.font = `700 78px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('T', x0 + 44, y + 48); } while (y < H - 150) { const ind = cap && k < 3 ? 104 : 0, end = r() > 0.86 ? x0 + (x1 - x0) * (0.3 + 0.5 * r()) : x1; words(x, r, x0 + ind, end, y, 30); y += 30; k++; }
-    if (no) { x.fillStyle = '#2a1d14'; x.font = `700 74px ${FONT}`; x.textAlign = side < 0 ? 'left' : 'right'; x.textBaseline = 'alphabetic'; x.fillText(String(no), side < 0 ? 46 : W - 46, H - 40); }
+    if (no) { x.fillStyle = '#2a1d14'; x.font = `700 74px ${FONT}`; x.textAlign = title ? 'center' : side < 0 ? 'left' : 'right'; x.textBaseline = 'alphabetic'; x.fillText(String(no), title ? W / 2 : side < 0 ? 46 : W - 46, H - 40); }
   });
 }
 const plateC = () => cv(384, 540, (x, W, H) => { const r = rng(77); x.fillStyle = '#6d5a3c'; x.fillRect(0, 0, W, H); x.lineWidth = 5; for (let i = 0; i < 60; i++) { x.strokeStyle = ['#7d6a48', '#5c4a30', '#4f5a48', '#7a4a38'][i % 4]; x.beginPath(); let y = i * 9.4 - 10; x.moveTo(0, y); for (let q = 0; q <= W; q += 24) { x.lineTo(q, y + 10 * Math.sin(q * 0.03 + i * 0.5) + 6 * r()); } x.stroke(); } x.fillStyle = '#ddd0ae'; x.fillRect(96, 150, 192, 236); x.strokeStyle = '#4a3a28'; x.lineWidth = 4; x.strokeRect(106, 160, 172, 216); x.fillStyle = '#3a2a1c'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 26px ${FONT}`; x.fillText('EX LIBRIS', W / 2, 196); x.beginPath(); x.moveTo(140, 262); x.quadraticCurveTo(168, 244, 192, 262); x.quadraticCurveTo(216, 244, 244, 262); x.lineTo(244, 306); x.quadraticCurveTo(216, 290, 192, 306); x.quadraticCurveTo(168, 290, 140, 306); x.closePath(); x.fill(); x.font = `600 17px ${FONT}`; x.fillText('to be returned', W / 2, 332); x.fillText('in silence', W / 2, 352); });
