@@ -181,7 +181,7 @@ await K.finish({
   hooks: [[-1, BLK, ['The only witness', 'is blind.'], '#e6b65c', 'blind.', 0.066, 92]],
   suspects: G.map((c, i) => ({ c, n: i + 1, name: ['BUTLER', 'SINGER', 'BANKER', 'CAPTAIN', 'COUNTESS'][i], at: [0, [0.24, 0.24, 0.27, 0.27, 0.365][i], 0.2] })),
   numbers: [[LC, CTA0, { delay: 0.04, step: 0.05, r: 40 }]], count: [C0, C1],
-  comment: { a: T('comment') - 0.05, b: E0 - 0.02, text: 'It was the ', roll: ['captain', 'butler', 'countess', 'banker', 'singer'], step: 0.34, px: 56 }, signs: { right: [HO, WD('right', 'sherlock') - 0.12], wrong: [WA, WD('wrong', 'watson') - 0.12], b: E0 - 0.02, y: 0.24 },
+  comment: { a: T('comment') - 0.05, b: E0 - 0.02, text: 'It was number', roll: ['1', '2', '3', '4', '5'] }, signs: { right: [HO, WD('right', 'sherlock') - 0.12], wrong: [WA, WD('wrong', 'watson') - 0.12], b: E0 - 0.02, y: 0.24 },
   thumb: { t: 0.4, cam: look(fw(0.12, 1.36, 1.3), fw(0, 1.29, 0.04), 40, 0.12), words: [['He heard it.', 0.105, 150, '#e6b65c'], ['Who did it?', 0.88, 158, '#f4ecdc']], before() { COVER = true; }, after() { COVER = false; } },
   cues: { BLK, OPN, STEPS: STEP.map((s) => [s.t, s.p[0], s.p[2], s.creak ? 1 : 0]), C2, C3, C4, W0, WALKS, N0, K1, K2, G0, F0, M0, M1, O0, LC, CTA0, E0, TAIL, C0 },
 });

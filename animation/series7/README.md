@@ -17,6 +17,6 @@ from the animation folder. It rewrites the Season 7 cards in `captions.html` and
 | 2 | a liar | a card club after midnight | "Listen again." | 2 and 5, together |
 | 3 | a mime | an empty theatre | "But how can you be so sure?" | The mime, who has no number |
 | 4 | a burglar | a museum with the roof open | "Who drew this?" | 1, the Duchess |
-| 5 | a puppet | a music hall, a dressing room, a cell | "Ask him one more time." | 4 |
-| 6 | blind | a house in the dark | "You are still not listening." | 3 |
+| 5 | a puppet | a workshop full of dummies, a stage, the back stairs | "Ask him one more time." | 4 |
+| 6 | blind | a hotel corridor, in the dark and then with the lights on | "You are still not listening." | 3 |
 | 7 | the dead man | a studio, a gallery, Arles | "What do we actually know, Watson?" | 5, the other twin |
