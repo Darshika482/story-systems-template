@@ -148,12 +148,20 @@ function pose(t0) {
   const hc = HO.root.visible && (inn(t, P4, F0) || t >= CTA0); cup(C_H, hc, hc && palm(HO, inn(t, P4, F0) ? 'L' : 'R'), 0.6); const wcup = WA.root.visible && (pl === 3 || t >= CTA0); cup(C_W, wcup, wcup && (pl === 3 ? palm(WA, 'L', -0.02, 0.085) : palm(WA, 'R')), pl === 3 ? 2.6 : -0.4);
   const gc = GU.root.visible && t >= P5; cup(C_G, gc, gc && palm(GU, 'L'), 0.4); BISC.visible = gc; if (gc) { BISC.position.set(...wpos(GU.parts.armR.hand, [0, -0.108, 0.018])); BISC.quaternion.copy(GU.parts.armR.hand.getWorldQuaternion(new THREE.Quaternion())); BISC.rotateZ(Math.PI / 2); }
   // weather, fire and smoke
-  STU.at(t); STU.lamp.visible = !inn(t, S2, P2) && !inn(t, F0, P5); RAIN.at(t, inn(t, L2, P3) ? [LX - 0.4, 0.4, 0.9] : [LX + 1.3, 0.4, 1.0], pl === 2 ? 1 : 0, 2.3);
+  STU.at(t); STU.lamp.visible = !inn(t, S2, P2) && !inn(t, F0, P5); RAIN.at(t, pl === 3 ? [RX, 0.4, t < R2 ? -1.6 : -2.3] : inn(t, L2, P3) ? [LX - 0.4, 0.4, 0.9] : [LX + 1.3, 0.4, 1.0], pl === 2 || pl === 3 ? 1 : 0, 2.3);
   SMOKE.g.visible = pl === 3; if (pl === 3) for (let i = 0; i < 12; i++) { const k = ((t * 0.11 + i / 12) % 1 + 1) % 1; SMOKE.set(i, [RX + 1.2 + 2.3 * k + 0.16 * Math.sin(k * 9 + i), 3.0 + 3.3 * k, -4.5 - 0.6 * k], 0.45 + 1.9 * k, 0.34 * Math.sin(Math.PI * Math.min(1, k * 1.1 + 0.06)), CQ, i); }
   const pf = t - PUF; PUFF.g.visible = pl === 3 && pf > 0 && pf < 2.6; if (PUFF.g.visible) for (let i = 0; i < 18; i++) { const h = ((i * 0.618) % 1), d = 0.26 * h, q = pf - d; if (q <= 0) { PUFF.set(i, [0, 0, 0], 0.01, 0, CQ); continue; } const e = 1 - Math.exp(-q / 0.24), a = i * 2.4, r = 0.055 + 0.2 * h; PUFF.set(i, [RX + POT[0] - 0.05 * e + r * Math.cos(a) * e, POT[1] + 0.04 + (0.3 + 0.16 * h) * e + 0.16 * q, POT[2] + 0.05 * e + r * Math.sin(a) * e * 0.7], 0.14 + 0.34 * e + 0.12 * q, 0.86 * Math.exp(-Math.max(0, q - 0.12) / 0.42), CQ, i); }
-  const soot = pl === 3 ? ez(t, PUF + 0.1, PUF + 0.3) : inn(t, F0, P5) ? 0.42 : 0; tint(SOOT, '#4c4a4e', soot * 0.9); tint(HERS, '#171310', u != null ? [0.44, 0.48, 0.16, 0.16][pl] : 0);
+  const soot = pl === 3 ? ez(t, PUF + 0.1, PUF + 0.3) : inn(t, F0, P5) ? 0.42 : 0; tint(SOOT, '#4c4a4e', soot * (pl === 3 ? 0.16 : 0.9)); SMUDGE.visible = pl === 3 && soot > 0.01; SMUDGE.material.opacity = soot; tint(HERS, '#171310', u != null ? [0.44, 0.48, 0.16, 0.16][pl] : 0);
 }
 const SOOT = [WA.parts.head.material];
+// what a chimney does to a man who looks into it: a few grey smudges on forehead, cheeks and chin, never a whole face
+const SMUDGE = (() => {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1024; const x = c.getContext('2d');
+  const blot = (u, v, rw, rh, k, rot = 0) => { x.save(); x.translate(u * 1024, v * 1024); x.rotate(rot); x.scale(rw * 1024, rh * 1024); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(44,43,48,${k})`); g.addColorStop(0.62, `rgba(44,43,48,${k * 0.62})`); g.addColorStop(1, 'rgba(44,43,48,0)'); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); };
+  for (const [az, el, rw, rh, k, r = 0] of [[-17, 32, 16, 7, 0.72, -0.18], [-7, 27, 9, 4, 0.5, 0.2], [21, 26, 8, 4, 0.5, 0.25], [-34, -7, 14, 9, 0.8, 0.35], [-27, -13, 8, 6, 0.55, -0.2], [32, -12, 11, 6, 0.74, -0.3], [39, -5, 6, 4, 0.5, 0.2], [52, 14, 8, 11, 0.5, 0.15], [9, -43, 11, 4.5, 0.7, 0.12], [-30, -35, 8, 5, 0.5, 0.45], [-49, 17, 4, 5, 0.5], [2, 37, 3, 2, 0.5], [45, 4, 2.4, 1.8, 0.6], [-41, 3, 2, 1.6, 0.6], [24, -34, 2.6, 1.8, 0.55]]) blot((az + 85) / 170, (60 - el) / 124, rw / 170, rh / 124, k, r);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; const fm = WA.parts.face.mesh, m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, opacity: 0 }); m.userData.outlineParameters = { visible: false };
+  const o = new THREE.Mesh(fm.geometry, m); o.renderOrder = 1; o.visible = false; fm.parent.add(o); return o;
+})();
 // close to the lens she is half in shadow; in the line-up she is lit like everybody else
 const HERS = (() => { const mine = new Set(), rest = new Set(); scene.traverse((o) => { if (!o.material) return; let p = o; while (p && p !== MA.root) p = p.parent; for (const m of [].concat(o.material)) (p ? mine : rest).add(m); }); return [...mine].filter((m) => m.color && !rest.has(m)); })();
 
