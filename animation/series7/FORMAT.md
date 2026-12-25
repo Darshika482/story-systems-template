@@ -1,7 +1,7 @@
 # The Only Witness: the format
 
 Version 3. The first build of Case 1 never asked the viewer for anything, so it got rebuilt. The second build counted the guests out loud and
-answered its own question, so it got rebuilt again. These rules now apply to all seven cases, and `witness/engine.js` enforces most of them.
+answered its own question, so it got rebuilt again. These rules now apply to every case, and `witness/engine.js` enforces most of them.
 
 ## The one rule that matters
 
