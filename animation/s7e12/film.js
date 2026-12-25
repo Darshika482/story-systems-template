@@ -55,7 +55,7 @@ const hH = acting({ pos: HA, yaw: HYA, L: LAMPH, R: arm('back', 'R') }, [
   [CC, { pos: HC, yaw: HYC, chest: [8, 0, 0], head: [8, 0, 0], L: LAMPL, ex: 'think' }, { cut: true }],
   [CH, { pos: HH, yaw: HYH, head: [0, 34, 0], L: arm('back', 'L'), R: arm('back', 'R'), ex: 'flat' }, { cut: true }], [WD('everybody', 'watson') - 0.06, { pos: HH, yaw: HYH, head: [2, 38, 4], ex: 'tired', L: arm('back', 'L') }, { d: 0.26 }], [WD('everybody', 'he') - 0.1, { pos: HH, yaw: HYH, head: add3(hg(HH, HYH, EH), [1, 0, -2]), L: arm('open', 'L', { w: [0.28, 1.14, 0.26] }), ex: 'think' }, { d: 0.3 }],
   [CK, { pos: HK, yaw: HYK, head: add3(hg(HK, HYK, EK), [1, 8, 0]), L: arm('back', 'L'), R: arm('back', 'R'), ex: 'think' }, { cut: true }], [WD('sowho', 'who') - 0.1, { pos: HK, yaw: HYK, head: add3(hg(HK, HYK, EK), [-2, 0, 3]), L: arm('back', 'L'), R: arm('lapel', 'R'), ex: 'hard' }, { d: 0.26 }],
-  ...act.H,
+  ...act.H.filter((k) => k[0] < E0 - 0.05),
 ]);
 const WB = [0.6, 0, 0.12], EB = [0.42, 1.58, 1.95], WYB = yawTo(WB, EB) - 6, ED = [0.3, 1.52, 1.62], WD_ = [DX + 0.4, 0, -0.6], ED2 = [DX + 0.02, 1.4, 2.02], WFp = [0.24, 0, 0.42], EF = [0.02, 1.14, 1.92], WYF = yawTo(WFp, EF), WH = [0.6, 0, -0.04], WYH = yawTo(WH, EH) - 8, WI = [QX + 0.86, 0, -0.42], EI = [QX + 0.5, 1.48, 2.2], WYI = yawTo(WI, EI) - 4, WN = [0.55, 0, -0.42], EN = [0.22, 1.52, 1.2];
 const BOOKH = { L: { w: [0.12, 1.2, 0.3], f: [-0.5, 0.75, 0.3], p: [-0.2, 0.2, -1], h: GRIP }, R: { w: [-0.3, 1.24, 0.3], f: [-0.75, 0.3, 0.55], p: [0.1, 1, 0.2], h: PAPER } };
@@ -67,7 +67,7 @@ const wH = acting({ pos: WB, yaw: WYB }, [
   [CF, { pos: WFp, yaw: WYF, chest: [-3, 0, 0], head: wg(WFp, WYF, EF), L: arm('stop', 'L', { w: [0.27, 1.3, 0.3] }), R: arm('stop', 'R', { w: [-0.27, 1.3, 0.3] }), ex: 'jolt' }, { cut: true }], [WD('curse', 'curse') - 0.08, { pos: WFp, yaw: WYF, chest: [4, 0, 0], head: add3(wg(WFp, WYF, EF), [3, 0, 0]), L: arm('stop', 'L', { w: [0.31, 1.42, 0.34] }), R: arm('stop', 'R', { w: [-0.31, 1.42, 0.34] }), ex: 'eager' }, { d: 0.18 }],
   [CH, { pos: WH, yaw: WYH, head: [0, -30, 0], ex: 'jolt' }, { cut: true }], [WD('everybody', 'watson') + 0.1, { pos: WH, yaw: WYH, head: [4, -26, 0], ex: 'hurt' }, { d: 0.3 }], [WD('everybody', 'help') + 0.02, { pos: WH, yaw: WYH, head: [6, -48, 0], ex: 'puzz' }, { d: 0.3 }],
   [CI, { pos: WI, yaw: WYI, head: [2, -40, 0], ex: 'squint' }, { cut: true }], [T('nurse') - 0.02, { pos: WI, yaw: WYI, chest: [2, 0, 0], head: add3(wg(WI, WYI, EI), [0, -10, 0]), R: arm('side', 'R', { w: [-0.4, 1.3, 0.22], f: [-1, -0.12, 0.0] }), ex: 'eager' }, { d: 0.24 }], [WD('nurse', 'look') - 0.05, { pos: WI, yaw: WYI, chest: [3, 0, 0], head: add3(wg(WI, WYI, EI), [1, 2, -4]), R: arm('side', 'R', { w: [-0.4, 1.24, 0.24], f: [-1, -0.2, 0.05] }), L: arm('open', 'L'), ex: 'sure' }, { d: 0.28 }],
-  ...act.W,
+  ...act.W.filter((k) => k[0] < E0 - 0.05),
   [E0, { pos: WN, yaw: 4, chest: [6, 0, 19], head: [0, 6, 12], L: arm('stop', 'L', { w: [0.22, 1.1, 0.3] }), R: arm('hang', 'R'), lift: -0.03, ex: 'calm' }, { cut: true }], [T('ticking') + 0.28, { pos: WN, yaw: 4, chest: [6, 0, 19], head: [0, 8, 14], L: arm('stop', 'L', { w: [0.22, 1.1, 0.3] }), R: arm('hang', 'R'), lift: -0.03, ex: 'squint' }, { d: 0.26 }], [WD('ticking', 'why') - 0.05, { pos: WN, yaw: 4, chest: [6, 0, 19], head: [-2, 12, 16], L: arm('up', 'L', { w: [0.2, 1.22, 0.3] }), R: arm('hang', 'R'), lift: -0.03, ex: 'puzz' }, { d: 0.26 }],
 ]);
 

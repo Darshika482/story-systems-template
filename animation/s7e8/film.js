@@ -92,7 +92,7 @@ const hH = acting({ pos: HP, yaw: 178, chest: [1, 0, 0], L: arm('back', 'L'), R:
   [-9, { head: hg([0, 1.55, 0]), ex: 'think' }], [WD('english', 'speaks') - 0.1, { head: add3(hg([0, 1.55, 0]), [2, 0, 5]), ex: 'think' }, { d: 0.4 }],
   [C2B, { head: add3(hg([0.2, 1.55, 0]), [0, 0, 0]), ex: 'flat' }, { cut: true }], [T('speak') - 0.05, { head: hg(S2BE), ex: 'hard' }, { d: 0.24 }], [WD('speak', 'spanish') - 0.05, { head: add3(hg(S2BE), [-3, 0, 4]), ex: 'think' }, { d: 0.3 }],
   [C9, { pos: BALC, yaw: BY, chest: [9, 0, 0], head: [30, 46, 0], L: RAIL('L'), R: RAIL('R'), ex: 'flat' }, { cut: true }], [T('floor') + 0.3, { pos: BALC, yaw: BY, chest: [5, 0, 0], head: bg(add3(VE, [VX, 0, 0])), L: RAIL('L'), R: RAIL('R'), ex: 'flat' }, { d: 0.5 }],
-  ...act.H,
+  ...act.H.filter((k) => k[0] < TH - 0.05),
   [E0, { pos: HE, yaw: 0, head: [2, 26, 0], ex: 'flat' }, { cut: true }], [T('problem') - 0.02, { pos: HE, yaw: 0, head: gaze(HE, 0, EH, 1.72), ex: 'hard' }, { d: 0.3 }], [WD('problem', 'problem') - 0.05, { pos: HE, yaw: 0, head: add3(gaze(HE, 0, EH, 1.72), [-2, 0, 4]), ex: 'think' }, { d: 0.32 }],
 ]);
 const BOOK = { w: [0.17, 1.25, 0.25], f: [-0.93, 0.12, 0.34], p: [0.02, 0.93, 0.36], h: { c: [0.08, 0.1, 0.12, 0.14], s: 0.15, th: 0.4 } }, WRITE = { w: [-0.05, 1.42, 0.3], f: [0.5, -0.8, 0.12], p: [-0.35, -0.3, -0.9], h: { c: [0.45, 0.52, 0.66, 0.74], s: 0.04, th: 0.75 } }, WLAP = arm('lapel', 'R', { w: [-0.11, 1.22, 0.21] });
@@ -100,7 +100,7 @@ const wH = acting({ pos: WP, yaw: 184, chest: [2, 0, 0], L: BOOK, R: arm('hang',
   [-9, { head: wg([0, 1.55, 0]), ex: 'warm' }], [WD('english', 'no') - 0.1, { head: add3(wg([0, 1.55, 0]), [5, 0, -4]), ex: 'warm' }, { d: 0.32 }], [C2B, { head: wg([0, 1.55, 0]), ex: 'warm' }, { cut: true }],
   [C8, { head: [24, -6, 0], chest: [5, 0, 0], R: WRITE, ex: 'calm' }, { cut: true }], [TE('three') - 0.18, { head: add3(wg(S8E), [2, 0, 4]), chest: [3, 0, 0], R: WRITE, ex: 'eager' }, { d: 0.3 }],
   [C14, { yaw: 180, head: add3(wg(S14E, WP, 180), [2, 0, 0]), R: WLAP, ex: 'eager' }, { cut: true }], [T('two') + 0.02, { yaw: 180, head: add3(wg(S14E, WP, 180), [-4, 0, 3]), chest: [-3, 0, 0], R: arm('up', 'R', { w: [-0.16, 1.47, 0.3] }), ex: 'grand' }, { d: 0.26 }], [WD('two', 'green') - 0.06, { yaw: 180, head: add3(wg(S14E, WP, 180), [1, 0, -3]), chest: [4, 0, 0], R: arm('point', 'R', { w: [-0.11, 1.41, 0.42], f: [-0.25, 0.05, 1] }), ex: 'grand' }, { d: 0.2 }],
-  ...act.W,
+  ...act.W.filter((k) => k[0] < TH - 0.05),
   [TH, { pos: WHP, yaw: WHY, head: [2, 5, 0], chest: [4, 0, 0], R: wl(0, 0), L: arm('hang', 'L'), ex: 'warm' }, { cut: true }], [WD('thank', 'interpreter') - 0.05, { pos: WHP, yaw: WHY, head: [4, 6, 3], chest: [6, 0, 0], R: wl(0, 0), L: arm('hang', 'L'), ex: 'eager' }, { d: 0.3 }],
 ]);
 

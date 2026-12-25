@@ -79,7 +79,7 @@ const hH = acting({ pos: HE, yaw: HY, L: arm('back', 'L'), R: arm('back', 'R') }
   [CE, { head: [2, -36, 0], ex: 'flat' }, { cut: true }], [T('isthat') - 0.02, { head: [1, -30, 0], R: pointAt('R', [-0.62, 1.42, 0.62], 0.42), ex: 'think' }, { d: 0.26 }], [WD('isthat', 'him') + 0.1, { head: [3, 34, 0], R: pointAt('R', [-0.62, 1.42, 0.62], 0.42), ex: 'think' }, { d: 0.26 }], [TE('nope') + 0.04, { head: [3, 34, 3], R: arm('back', 'R'), ex: 'know' }, { d: 0.3 }],
   [CH, { pos: HH, yaw: HYH, head: add3(hg(HH, HYH, EH), [2, 16, 0]), ex: 'flat' }, { cut: true }], [T('where') + 0.06, { pos: HH, yaw: HYH, head: add3(hg(HH, HYH, EH), [0, 7, 0]), L: arm('up', 'L', { w: [0.13, 1.36, 0.3] }), ex: 'think' }, { d: 0.3 }], [TE('where') + 0.02, { pos: HH, yaw: HYH, head: add3(hg(HH, HYH, EH), [1, 7, 3]), ex: 'flat' }, { d: 0.32 }],
   [CJ, { pos: HJ, yaw: HYJ, head: [-4, -44, 0], ex: 'think' }, { cut: true }], [T('enough') + 0.02, { pos: HJ, yaw: HYJ, head: [4, -34, 0], ex: 'proud' }, { d: 0.3 }], [WD('enough', 'that') + 0.04, { pos: HJ, yaw: HYJ, head: add3(hg(HJ, HYJ, EJ), [-4, 0, 0]), L: arm('lapel', 'L'), ex: 'proud' }, { d: 0.32 }],
-  ...act.H,
+  ...act.H.filter((k) => k[0] < CK - 0.05),
   [CL, { pos: HL, yaw: 0, head: [17, 0, 0], ex: 'flat' }, { cut: true }], [T('whodrew') + 0.02, { pos: HL, yaw: 0, head: hg(HL, 0, EL), ex: 'flat' }, { d: 0.18 }],
 ]);
 const WB = [0.4, 0, 1.25], EB = [0.02, 1.64, 2.92], WK = [0.02, 0, 1.35], EKK = [0.04, 1.56, 2.86];
@@ -88,7 +88,7 @@ const wH = acting({ pos: WB, yaw: 180, L: arm('hang', 'L'), R: arm('hang', 'R') 
   [-9, { ex: 'calm' }],
   [CB, { head: [0, 26, 0], ex: 'puzz' }, { cut: true }], [DROP + 0.1, { head: [0, 26, 0], ex: 'puzz' }], [DROP + 0.4, { head: [-3, 18, 0], ex: 'jolt' }, { d: 0.2 }],
   [CF, { pos: WF, yaw: -6, head: [2, -44, 0], ex: 'calm' }, { cut: true }], [T('exactly') + 0.02, { pos: WF, yaw: -6, head: [2, -50, 0], ex: 'jolt' }, { d: 0.22 }], [WD('exactly', 'him') - 0.1, { pos: WF, yaw: -6, chest: [2, 0, 0], head: add3(gaze(WF, -6, EF, 1.58), [0, 0, 2]), ex: 'eager' }, { d: 0.26 }],
-  ...act.W,
+  ...act.W.filter((k) => k[0] < CK - 0.05),
   [CK, { pos: WK, yaw: 0, chest: [5, 0, 0], head: [9, 0, 0], ex: 'squint' }, { cut: true }], [WD('still', 'still') + 0.1, { pos: WK, yaw: 0, chest: [5, 0, 0], head: [9, -9, 0], ex: 'squint' }, { d: 0.3 }], [WD('still', 'beard') - 0.12, { pos: WK, yaw: 0, chest: [3, 0, 0], head: add3(gaze(WK, 0, EKK, 1.58), [4, 0, 0]), ex: 'puzz' }, { d: 0.3 }],
 ]);
 

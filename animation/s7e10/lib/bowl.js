@@ -73,10 +73,10 @@ export function buildFish(parent) {
   const seam = () => { const n = bg.attributes.normal; for (let i = 0; i <= NU; i++) { const a = i * (NV + 1), b = a + NV, x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), L = Math.hypot(x, y, z) || 1; n.setXYZ(a, x / L, y / L, z / L); n.setXYZ(b, x / L, y / L, z / L); } };
   const dx = (u, q) => q.wag * 0.078 * sm((u - 0.2) / 0.8) * Math.sin(2 * PI * (0.72 * u - q.ph)) + q.bend * 0.34 * Math.max(0, u - 0.22) ** 2;
   const cloth = (veil) => { const m = noOutline(toon('#ffffff', { map: canvasTexture(finC(veil)), side: THREE.DoubleSide, transparent: true, emissive: '#ff7a24', emissiveIntensity: 0.16 })); m.depthWrite = true; return m; }, VEIL = cloth(true), FIN = cloth(false);
-  const q0 = { ph: 0, wag: 1, bend: 0, fall: 1, d1: 0, sl: 0 };
+  const q0 = { ph: 0, wag: 1, bend: 0, fall: 1, d1: 0, sl: 0, veil: 1 };
   // the tail: two sails, each with a top and a bottom
   const tail = [-1, 1].map((s) => sheet(g, 12, 18, VEIL, (r, v, q) => {
-    const a = v * 2 - 1, L = (0.46 + 0.5 * Math.abs(a) ** 1.3) * (a > 0 ? 0.9 : 1.14) * (1 + 0.028 * Math.sin(a * 21 + s)), th = a * 1.0 - 0.04, rr = L * r, w = q.wag * 0.135 * r ** 1.35 * Math.sin(2 * PI * (0.72 + 0.62 * r - q.ph) + a * 0.9 + s * 0.35);
+    const a = v * 2 - 1, L = (0.46 + 0.5 * Math.abs(a) ** 1.3) * (a > 0 ? 0.9 : 1.14) * (1 + 0.028 * Math.sin(a * 21 + s)) * q.veil, th = a * 1.0 - 0.04, rr = L * r, w = q.wag * 0.135 * r ** 1.35 * Math.sin(2 * PI * (0.72 + 0.62 * r - q.ph) + a * 0.9 + s * 0.35);
     return [q.d1 + q.sl * rr * 0.5 + q.bend * 0.42 * rr * rr + s * (0.014 + 0.17 * r ** 1.15 * (1 - 0.35 * Math.abs(a))) + w, 0.02 + a * 0.072 * (1 - 0.3 * r) + rr * Math.sin(th) - 0.13 * r * r * q.fall, -0.485 - rr * Math.cos(th) * (1 - 0.16 * q.fall * r)];
   }, q0));
   const dorsal = sheet(g, 6, 14, FIN, (r, v, q) => { const u = 0.27 + 0.55 * v, h = 0.27 * Math.sin(PI * Math.min(1, 0.2 + 0.8 * v) ** 0.72) ** 0.7 * (1 - 0.45 * v) + 0.03, y = prof(u, 3) + prof(u, 1) * 0.97; return [dx(u, q) + 0.05 * r * r * q.wag * Math.sin(2 * PI * (0.7 * u - q.ph) - 0.8), y + h * r, 0.5 - u - 0.17 * r * (0.7 + v * 0.7)]; }, q0);
@@ -94,12 +94,12 @@ export function buildFish(parent) {
   }
   // the mouth
   const mo = group(g, [0, -0.008, 0.492]), lip = toon('#f59a44', { emissive: '#ff7a1c', emissiveIntensity: 0.12 }); lip.userData.outlineParameters = { visible: true, color: [0.25, 0.06, 0.02] }; const lips = add(mo, new THREE.TorusGeometry(0.031, 0.0145, 12, 28), lip, [0, 0, 0], { cast: false }), hole = add(mo, SPH, noOutline(toon('#3a0d08')), [0, 0, -0.004], { cast: false }), snout = add(mo, new THREE.CylinderGeometry(0.036, 0.062, 0.078, 24, 1, true), lip, [0, 0, -0.04], { rot: [PI / 2, 0, 0], cast: false });
-  const st = { ph: 0, wag: 1, bend: 0, fall: 1, d1: 0, sl: 0, sc: 0 };
+  const st = { ph: 0, wag: 1, bend: 0, fall: 1, d1: 0, sl: 0, sc: 0, veil: 1 };
   const fish = {
     g, body,
     // pos: in the bowl. yaw: which way. nose: degrees up. ph: how many beats of the tail so far. wag: how hard. bend: into a turn. open: the mouth. sc: beats of the side fins. fall: how much the veil hangs. veil: its size
-    set({ pos = [0, 0, 0], yaw = 0, nose = 0, roll = 0, size = 0.085, ph = 0, wag = 1, bend = 0, open = 0, sc = 0, fall = 1, spread = 1 } = {}) {
-      g.position.set(...pos); g.rotation.set(-nose * D, yaw * D, roll * D); g.scale.setScalar(size); Object.assign(st, { ph, wag, bend, sc, fall }); st.d1 = dx(1, st); st.sl = (st.d1 - dx(0.92, st)) / 0.08;
+    set({ pos = [0, 0, 0], yaw = 0, nose = 0, roll = 0, size = 0.085, ph = 0, wag = 1, bend = 0, open = 0, sc = 0, fall = 1, spread = 1, veil = 0.84 } = {}) {
+      g.position.set(...pos); g.rotation.set(-nose * D, yaw * D, roll * D); g.scale.setScalar(size); Object.assign(st, { ph, wag, bend, sc, fall, veil }); st.d1 = dx(1, st); st.sl = (st.d1 - dx(0.92, st)) / 0.08;
       const p = bg.attributes.position; for (let i = 0; i < U_.length; i++) p.setX(i, X0[i] + dx(U_[i], st)); p.needsUpdate = true; bg.computeVertexNormals(); seam(); tail.forEach((m) => m.draw(st)); dorsal.draw(st);
       for (const [s, h, m] of pec) { const b = Math.sin(2 * PI * sc + (s > 0 ? 0 : 0.5)); h.rotation.set((-20 + 16 * Math.cos(2 * PI * sc)) * D, -s * (46 + 24 * b) * spread * D, s * 16 * D); m.draw(st); } for (const [s, h, m] of pel) { h.rotation.set((-52 + 7 * Math.sin(2 * PI * sc * 0.6 + s)) * D, -s * 22 * D, 0); m.draw(st); }
       const o = clamp(open), k = clamp(open - 1); mo.position.z = 0.49 + 0.03 * o + 0.034 * k; mo.rotation.x = -(8 + 8 * o - 10 * k) * D; lips.scale.set(1 - 0.06 * o + 0.36 * k, 0.34 + 0.86 * o + 0.3 * k, 1 + 0.5 * o); hole.scale.set(0.026 + 0.013 * k, 0.004 + 0.03 * o + 0.01 * k, 0.012); snout.visible = k > 0.02; snout.scale.set(1 + 0.2 * k, 1, 1 + 0.12 * k);
