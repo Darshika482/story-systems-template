@@ -55,6 +55,9 @@ def main():
     if not os.path.isdir(FRAMES):
         sys.exit(f'no frames in {FRAMES}')
     count = int(sys.argv[2]) + 1 if len(sys.argv) > 2 else len([n for n in os.listdir(FRAMES) if n.startswith('f_')])
+    gone = [i for i in range(count) if not os.path.exists(os.path.join(FRAMES, f'f_{i:05d}.jpg'))]
+    if gone:
+        sys.exit(f'{FILM}: not finished, {len(gone)} frames are missing, the first is {gone[0]}')
     with Pool(3) as pool:
         found = [x for part in pool.map(piece, [(k, min(count, k + STEP), count) for k in range(0, count, STEP)]) for x in part]
     runs = []
