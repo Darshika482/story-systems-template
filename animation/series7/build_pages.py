@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Season 7 pages. Reads series7/packages.json and rewrites two pages from it:
-  captions.html          the caption cards of the cases that are ready to post
+  captions.html          the caption cards of the cases that are ready to post, newest season first
   series2/casebook.html  the answers to all seven cases
 Run it from the animation folder after changing packages.json."""
 import html, json, os, re
@@ -29,6 +29,20 @@ a = s.index('<section class="season" data-season="s7">'); z = s.index('</article
 s = s[:a] + '<section class="season" data-season="s7"><h2 class="season-title">Season 7: The Only Witness</h2>' + '\n'.join(card(c) for c in ready) + '</section>' + s[z:]
 a = s.index('<div class="toc-group" data-season="s7">'); z = s.index('</ul></div>', a) + len('</ul></div>')
 s = s[:a] + '<div class="toc-group" data-season="s7"><p class="toc-season">Season 7: The Only Witness</p><ul>' + ''.join(f'<li data-for="s7-e0{c["n"]}"><a href="#s7-e0{c["n"]}">Case {c["n"]}: {e(c["title"])}</a></li>' for c in ready) + '</ul></div>' + s[z:]
+def newest_first(s, start, end):
+    """Put the seasons in the order 7, 6 ... 1, wherever they are now."""
+    ids = re.findall(re.escape(start) + r'(s\d+)"', s); seg = {}; lo, hi = len(s), 0
+    for i in ids:
+        a = s.index(f'{start}{i}"'); z = s.index(end, a) + len(end); seg[i] = s[a:z]; lo, hi = min(lo, a), max(hi, z)
+    assert sum(map(len, seg.values())) == len(re.sub(r'(?<=>)\s+(?=' + re.escape(start) + ')', '', s[lo:hi])), 'something sits between two seasons'
+    return s[:lo] + ''.join(seg[i] for i in sorted(seg, key=lambda i: -int(i[1:]))) + s[hi:]
+s = newest_first(s, '<section class="season" data-season="', '</article></section>')
+s = newest_first(s, '<div class="toc-group" data-season="', '</ul></div>')
+links = ''.join(f'<li><a href="#s7-e0{c["n"]}">Case {c["n"]}: {e(c["title"])}</a></li>' for c in ready[-6:][::-1])
+a = s.index('<div class="intro">'); z = s.index('</div>', a) + len('</div>')
+s = s[:a] + ('<div class="intro">\n<p><strong>When to post:</strong> ' + e(TIMES[0].upper() + TIMES[1:]) + ' Older cards show the time they were first planned for.</p>\n'
+    '<p>Each block has a Copy button that copies exactly that text. Where a video was sent more than once, this page has the latest version. Anything labelled <span class="new">new</span> was written for this page and was not in an earlier package.</p>\n'
+    f'<p class="newest"><strong>Newest videos</strong></p>\n<ul class="newest">{links}</ul>\n</div>') + s[z:]
 total = len(re.findall(r'<article class="card"', s)); s, k = re.subn(r'\b\d+ videos\b', f'{total} videos', s); open(f, 'w').write(s)
 
 f = os.path.join(ROOT, 'series2/casebook.html'); s = open(f).read(); W = []
