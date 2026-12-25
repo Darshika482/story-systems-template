@@ -14,7 +14,7 @@ either of them.
 
 **Answer:** 5, the banker, on the ground floor.
 
-**The true part:** that is really how both countries count, and it catches people out in lifts every day.
+**The true part:** that is really how both countries count, and it still catches people out in lifts.
 
 **Loop:** "Once more, madam. Which floor?" "The first floor! He got out on the first floor!"
 

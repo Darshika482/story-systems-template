@@ -715,7 +715,7 @@
    "pins": [
     "She is certain. Holmes believes her. Every answer gets one word back: Sherlock or Watson.",
     "The Colonel would like it known that he is still in the bath, and that the door was not cheap.",
-    "Answer: 5, the banker, on the ground floor. She is telling the truth. She is also ringing from New York. In America the first floor is the one you walk in on. In London that is the ground floor, and the first floor is up a flight of stairs. Watson ran up the stairs. It catches people out in lifts every day."
+    "Answer: 5, the banker, on the ground floor. She is telling the truth. She is also ringing from New York. In America the first floor is the one you walk in on. In London that is the ground floor, and the first floor is up a flight of stairs. Watson ran up the stairs. It still catches people out in lifts."
    ],
    "meta": "A London hotel \u00b7 one guest on every floor \u00b7 a call from New York",
    "who": "Number 5",
@@ -839,7 +839,7 @@
      "In the first second, under the title. Everybody watches it once and nobody is listening."
     ]
    ],
-   "ready": false
+   "ready": true
   }
  ]
 }

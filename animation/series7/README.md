@@ -27,3 +27,9 @@ from the animation folder. It rewrites the Season 7 cards in `captions.html` and
 | 11 | a night guard who can count | a hall of wax figures, the workshop, a banquet with six wives | "Holmes. They are all staring at me." | 5, Shakespeare |
 | 12 | a mummy, who went to dinner instead | the Egyptian rooms, a banquet, a tomb | "Holmes. Why is he ticking?" | 2, the photographer |
 | 13 | a photograph | a table in the dark, a darkroom, a cellar | "From the beginning, Watson." | 5, the doctor |
+| 14 | a machine that agrees with everybody | a dark study, the clouds, a pool, a kitchen, a garage, a greenhouse, a staircase | "Turn it off and on again, Watson." | 4, the driver |
+| 15 | a blackboard in a language nobody will admit to reading | a lecture theatre, a wine cellar, a boxing ring, the opera, a kitchen, a bell tower | "Once more, then." | 2, the boxer |
+| 16 | a butler who gave the killer his word | a corridor with three doors, a staircase with goats on it, the dark behind one of the doors | "Last chance, Watson." | 2, the door Watson did not pick |
+| 17 | on the telephone from New York | a hotel lobby, somebody else's bathroom, a street in New York, five floors with the front wall off | "Once more, madam. Which floor?" | 5, the banker |
+| 18 | a librarian | a reading room, and the street outside it, where he is allowed to shout | "Go back to page one." | 4, the judge |
+| 19 | a piano | a music room, a pub, a railway arch, the inside of the piano, a concert, a bedroom at four in the morning | "Play it again, Watson." | 4, Bea |
