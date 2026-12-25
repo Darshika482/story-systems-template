@@ -1,0 +1,415 @@
+{
+ "duration": 33.167,
+ "chunks": [
+  {
+   "key": "wax",
+   "who": "holmes",
+   "text": "One of these is not wax.",
+   "start": 1.1,
+   "end": 2.446,
+   "words": [
+    {
+     "w": "One",
+     "t": 1.1
+    },
+    {
+     "w": "of",
+     "t": 1.32
+    },
+    {
+     "w": "these",
+     "t": 1.518
+    },
+    {
+     "w": "is",
+     "t": 1.784
+    },
+    {
+     "w": "not",
+     "t": 1.982
+    },
+    {
+     "w": "wax.",
+     "t": 2.202
+    }
+   ]
+  },
+  {
+   "key": "five",
+   "who": "holmes",
+   "text": "Every night, the guard counted five.",
+   "start": 3.046,
+   "end": 4.65,
+   "words": [
+    {
+     "w": "Every",
+     "t": 3.046
+    },
+    {
+     "w": "night,",
+     "t": 3.468
+    },
+    {
+     "w": "the",
+     "t": 3.749
+    },
+    {
+     "w": "guard",
+     "t": 3.913
+    },
+    {
+     "w": "counted",
+     "t": 4.11
+    },
+    {
+     "w": "five.",
+     "t": 4.453
+    }
+   ]
+  },
+  {
+   "key": "six",
+   "who": "holmes",
+   "text": "Last night, he counted six.",
+   "start": 5.15,
+   "end": 6.57,
+   "words": [
+    {
+     "w": "Last",
+     "t": 5.15
+    },
+    {
+     "w": "night,",
+     "t": 5.376
+    },
+    {
+     "w": "he",
+     "t": 5.729
+    },
+    {
+     "w": "counted",
+     "t": 5.913
+    },
+    {
+     "w": "six.",
+     "t": 6.344
+    }
+   ]
+  },
+  {
+   "key": "refuses",
+   "who": "watson",
+   "text": "This one refuses to talk!",
+   "start": 7.57,
+   "end": 9.564,
+   "words": [
+    {
+     "w": "This",
+     "t": 7.57
+    },
+    {
+     "w": "one",
+     "t": 7.884
+    },
+    {
+     "w": "refuses",
+     "t": 8.169
+    },
+    {
+     "w": "to",
+     "t": 8.965
+    },
+    {
+     "w": "talk!",
+     "t": 9.22
+    }
+   ]
+  },
+  {
+   "key": "thatone",
+   "who": "holmes",
+   "text": "That one is wax.",
+   "start": 9.914,
+   "end": 10.838,
+   "words": [
+    {
+     "w": "That",
+     "t": 9.914
+    },
+    {
+     "w": "one",
+     "t": 10.162
+    },
+    {
+     "w": "is",
+     "t": 10.387
+    },
+    {
+     "w": "wax.",
+     "t": 10.589
+    }
+   ]
+  },
+  {
+   "key": "sweating",
+   "who": "watson",
+   "text": "Number two is sweating!",
+   "start": 11.388,
+   "end": 13.274,
+   "words": [
+    {
+     "w": "Number",
+     "t": 11.388
+    },
+    {
+     "w": "two",
+     "t": 11.995
+    },
+    {
+     "w": "is",
+     "t": 12.299
+    },
+    {
+     "w": "sweating!",
+     "t": 12.572
+    }
+   ]
+  },
+  {
+   "key": "wives",
+   "who": "holmes",
+   "text": "He had six wives.",
+   "start": 13.574,
+   "end": 14.603,
+   "words": [
+    {
+     "w": "He",
+     "t": 13.574
+    },
+    {
+     "w": "had",
+     "t": 13.763
+    },
+    {
+     "w": "six",
+     "t": 13.973
+    },
+    {
+     "w": "wives.",
+     "t": 14.183
+    }
+   ]
+  },
+  {
+   "key": "butler",
+   "who": "watson",
+   "text": "Why is there a butler?",
+   "start": 15.753,
+   "end": 17.494,
+   "words": [
+    {
+     "w": "Why",
+     "t": 15.753
+    },
+    {
+     "w": "is",
+     "t": 16.043
+    },
+    {
+     "w": "there",
+     "t": 16.303
+    },
+    {
+     "w": "a",
+     "t": 16.654
+    },
+    {
+     "w": "butler?",
+     "t": 16.884
+    }
+   ]
+  },
+  {
+   "key": "always",
+   "who": "holmes",
+   "text": "There is always a butler.",
+   "start": 17.794,
+   "end": 18.975,
+   "words": [
+    {
+     "w": "There",
+     "t": 17.794
+    },
+    {
+     "w": "is",
+     "t": 17.997
+    },
+    {
+     "w": "always",
+     "t": 18.149
+    },
+    {
+     "w": "a",
+     "t": 18.486
+    },
+    {
+     "w": "butler.",
+     "t": 18.62
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Which one is alive?",
+   "start": 19.575,
+   "end": 20.66,
+   "words": [
+    {
+     "w": "So.",
+     "t": 19.575
+    },
+    {
+     "w": "Which",
+     "t": 19.753
+    },
+    {
+     "w": "one",
+     "t": 19.968
+    },
+    {
+     "w": "is",
+     "t": 20.145
+    },
+    {
+     "w": "alive?",
+     "t": 20.304
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 26.26,
+   "end": 27.117,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 26.26
+    },
+    {
+     "w": "the",
+     "t": 26.606
+    },
+    {
+     "w": "number.",
+     "t": 26.771
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 27.517,
+   "end": 28.681,
+   "words": [
+    {
+     "w": "Get",
+     "t": 27.517
+    },
+    {
+     "w": "it",
+     "t": 27.662
+    },
+    {
+     "w": "right,",
+     "t": 27.792
+    },
+    {
+     "w": "you're",
+     "t": 28.042
+    },
+    {
+     "w": "a",
+     "t": 28.232
+    },
+    {
+     "w": "Sherlock.",
+     "t": 28.347
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 28.931,
+   "end": 30.111,
+   "words": [
+    {
+     "w": "Get",
+     "t": 28.931
+    },
+    {
+     "w": "it",
+     "t": 29.082
+    },
+    {
+     "w": "wrong,",
+     "t": 29.217
+    },
+    {
+     "w": "you're",
+     "t": 29.477
+    },
+    {
+     "w": "a",
+     "t": 29.675
+    },
+    {
+     "w": "Watson.",
+     "t": 29.794
+    }
+   ]
+  },
+  {
+   "key": "staring",
+   "who": "watson",
+   "text": "Holmes. They are all staring at me.",
+   "start": 30.461,
+   "end": 32.703,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 30.461
+    },
+    {
+     "w": "They",
+     "t": 30.973
+    },
+    {
+     "w": "are",
+     "t": 31.242
+    },
+    {
+     "w": "all",
+     "t": 31.486
+    },
+    {
+     "w": "staring",
+     "t": 31.729
+    },
+    {
+     "w": "at",
+     "t": 32.241
+    },
+    {
+     "w": "me.",
+     "t": 32.46
+    }
+   ]
+  }
+ ]
+}

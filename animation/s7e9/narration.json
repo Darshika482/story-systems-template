@@ -1,0 +1,170 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "guard": {
+   "voice": "bm_lewis",
+   "speed": 0.98,
+   "gain": 1.08
+  },
+  "climber": {
+   "voice": "bm_daniel",
+   "speed": 1.0,
+   "gain": 1.05
+  }
+ },
+ "chunks": [
+  [
+   "watch",
+   "Watch this door.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "nobody",
+   "Nobody went in. Nobody came out.",
+   0.75,
+   null,
+   "guard"
+  ],
+  [
+   "andyet",
+   "And yet.",
+   0.9,
+   null,
+   "holmes"
+  ],
+  [
+   "window",
+   "The window!",
+   0.6,
+   null,
+   "watson"
+  ],
+  [
+   "sixty",
+   "Sixty feet up. In the rain.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "chimney",
+   "The chimney!",
+   0.6,
+   null,
+   "watson"
+  ],
+  [
+   "lit",
+   "It is lit.",
+   0.7,
+   null,
+   "holmes"
+  ],
+  [
+   "himself",
+   "Then he did it himself!",
+   0.6,
+   null,
+   "watson"
+  ],
+  [
+   "back",
+   "In the back?",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "flexible",
+   "He was very flexible.",
+   0.75,
+   null,
+   "watson"
+  ],
+  [
+   "think",
+   "Think. Who walked past you?",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "soul",
+   "Not a soul.",
+   0.9,
+   null,
+   "guard"
+  ],
+  [
+   "climber",
+   "The climber! Number two!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "heights",
+   "I am afraid of heights.",
+   0.55,
+   null,
+   "climber"
+  ],
+  [
+   "sowho",
+   "So. Who got in?",
+   5.6,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "saw",
+   "But I saw nobody!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "again",
+   "Then look again.",
+   0.55,
+   null,
+   "holmes"
+  ]
+ ]
+}

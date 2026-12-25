@@ -1,0 +1,471 @@
+{
+ "duration": 37.3,
+ "chunks": [
+  {
+   "key": "fish",
+   "who": "holmes",
+   "text": "The only witness is a goldfish.",
+   "start": 1.1,
+   "end": 2.912,
+   "words": [
+    {
+     "w": "The",
+     "t": 1.1
+    },
+    {
+     "w": "only",
+     "t": 1.304
+    },
+    {
+     "w": "witness",
+     "t": 1.669
+    },
+    {
+     "w": "is",
+     "t": 2.098
+    },
+    {
+     "w": "a",
+     "t": 2.28
+    },
+    {
+     "w": "goldfish.",
+     "t": 2.442
+    }
+   ]
+  },
+  {
+   "key": "speakup",
+   "who": "judge",
+   "text": "The witness will speak up.",
+   "start": 3.262,
+   "end": 4.81,
+   "words": [
+    {
+     "w": "The",
+     "t": 3.262
+    },
+    {
+     "w": "witness",
+     "t": 3.504
+    },
+    {
+     "w": "will",
+     "t": 4.011
+    },
+    {
+     "w": "speak",
+     "t": 4.278
+    },
+    {
+     "w": "up.",
+     "t": 4.569
+    }
+   ]
+  },
+  {
+   "key": "write",
+   "who": "judge",
+   "text": "Write that down.",
+   "start": 6.06,
+   "end": 7.241,
+   "words": [
+    {
+     "w": "Write",
+     "t": 6.06
+    },
+    {
+     "w": "that",
+     "t": 6.466
+    },
+    {
+     "w": "down.",
+     "t": 6.836
+    }
+   ]
+  },
+  {
+   "key": "memory",
+   "who": "watson",
+   "text": "My lord, it has a three second memory!",
+   "start": 7.591,
+   "end": 10.235,
+   "words": [
+    {
+     "w": "My",
+     "t": 7.591
+    },
+    {
+     "w": "lord,",
+     "t": 7.803
+    },
+    {
+     "w": "it",
+     "t": 8.185
+    },
+    {
+     "w": "has",
+     "t": 8.397
+    },
+    {
+     "w": "a",
+     "t": 8.633
+    },
+    {
+     "w": "three",
+     "t": 8.82
+    },
+    {
+     "w": "second",
+     "t": 9.104
+    },
+    {
+     "w": "memory!",
+     "t": 9.576
+    }
+   ]
+  },
+  {
+   "key": "quick",
+   "who": "holmes",
+   "text": "Then we had better be quick.",
+   "start": 10.535,
+   "end": 11.794,
+   "words": [
+    {
+     "w": "Then",
+     "t": 10.535
+    },
+    {
+     "w": "we",
+     "t": 10.728
+    },
+    {
+     "w": "had",
+     "t": 10.885
+    },
+    {
+     "w": "better",
+     "t": 11.059
+    },
+    {
+     "w": "be",
+     "t": 11.408
+    },
+    {
+     "w": "quick.",
+     "t": 11.565
+    }
+   ]
+  },
+  {
+   "key": "ever",
+   "who": "holmes",
+   "text": "Have you ever been in this room?",
+   "start": 12.294,
+   "end": 13.742,
+   "words": [
+    {
+     "w": "Have",
+     "t": 12.294
+    },
+    {
+     "w": "you",
+     "t": 12.489
+    },
+    {
+     "w": "ever",
+     "t": 12.665
+    },
+    {
+     "w": "been",
+     "t": 12.982
+    },
+    {
+     "w": "in",
+     "t": 13.176
+    },
+    {
+     "w": "this",
+     "t": 13.335
+    },
+    {
+     "w": "room?",
+     "t": 13.529
+    }
+   ]
+  },
+  {
+   "key": "never1",
+   "who": "butler",
+   "text": "Never.",
+   "start": 14.042,
+   "end": 14.556,
+   "words": [
+    {
+     "w": "Never.",
+     "t": 14.042
+    }
+   ]
+  },
+  {
+   "key": "never2",
+   "who": "cook",
+   "text": "Never!",
+   "start": 15.056,
+   "end": 15.627,
+   "words": [
+    {
+     "w": "Never!",
+     "t": 15.056
+    }
+   ]
+  },
+  {
+   "key": "never3",
+   "who": "niece",
+   "text": "Never.",
+   "start": 16.127,
+   "end": 16.903,
+   "words": [
+    {
+     "w": "Never.",
+     "t": 16.127
+    }
+   ]
+  },
+  {
+   "key": "never4",
+   "who": "lawyer",
+   "text": "Never.",
+   "start": 17.403,
+   "end": 18.058,
+   "words": [
+    {
+     "w": "Never.",
+     "t": 17.403
+    }
+   ]
+  },
+  {
+   "key": "never5",
+   "who": "gardener",
+   "text": "Never.",
+   "start": 18.558,
+   "end": 19.048,
+   "words": [
+    {
+     "w": "Never.",
+     "t": 18.558
+    }
+   ]
+  },
+  {
+   "key": "terrified",
+   "who": "watson",
+   "text": "Look! It is terrified of number two!",
+   "start": 19.598,
+   "end": 22.052,
+   "words": [
+    {
+     "w": "Look!",
+     "t": 19.598
+    },
+    {
+     "w": "It",
+     "t": 19.894
+    },
+    {
+     "w": "is",
+     "t": 20.114
+    },
+    {
+     "w": "terrified",
+     "t": 20.334
+    },
+    {
+     "w": "of",
+     "t": 21.07
+    },
+    {
+     "w": "number",
+     "t": 21.29
+    },
+    {
+     "w": "two!",
+     "t": 21.781
+    }
+   ]
+  },
+  {
+   "key": "puddings",
+   "who": "cook",
+   "text": "I only do puddings.",
+   "start": 22.352,
+   "end": 23.594,
+   "words": [
+    {
+     "w": "I",
+     "t": 22.352
+    },
+    {
+     "w": "only",
+     "t": 22.522
+    },
+    {
+     "w": "do",
+     "t": 22.906
+    },
+    {
+     "w": "puddings.",
+     "t": 23.099
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Which one is lying?",
+   "start": 24.144,
+   "end": 25.184,
+   "words": [
+    {
+     "w": "So.",
+     "t": 24.144
+    },
+    {
+     "w": "Which",
+     "t": 24.336
+    },
+    {
+     "w": "one",
+     "t": 24.568
+    },
+    {
+     "w": "is",
+     "t": 24.76
+    },
+    {
+     "w": "lying?",
+     "t": 24.932
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 30.784,
+   "end": 31.642,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 30.784
+    },
+    {
+     "w": "the",
+     "t": 31.13
+    },
+    {
+     "w": "number.",
+     "t": 31.295
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 32.042,
+   "end": 33.206,
+   "words": [
+    {
+     "w": "Get",
+     "t": 32.042
+    },
+    {
+     "w": "it",
+     "t": 32.186
+    },
+    {
+     "w": "right,",
+     "t": 32.316
+    },
+    {
+     "w": "you're",
+     "t": 32.566
+    },
+    {
+     "w": "a",
+     "t": 32.756
+    },
+    {
+     "w": "Sherlock.",
+     "t": 32.871
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 33.456,
+   "end": 34.635,
+   "words": [
+    {
+     "w": "Get",
+     "t": 33.456
+    },
+    {
+     "w": "it",
+     "t": 33.606
+    },
+    {
+     "w": "wrong,",
+     "t": 33.741
+    },
+    {
+     "w": "you're",
+     "t": 34.001
+    },
+    {
+     "w": "a",
+     "t": 34.199
+    },
+    {
+     "w": "Watson.",
+     "t": 34.318
+    }
+   ]
+  },
+  {
+   "key": "sorry",
+   "who": "watson",
+   "text": "Sorry. Who was the witness?",
+   "start": 34.985,
+   "end": 37.019,
+   "words": [
+    {
+     "w": "Sorry.",
+     "t": 34.985
+    },
+    {
+     "w": "Who",
+     "t": 35.55
+    },
+    {
+     "w": "was",
+     "t": 35.832
+    },
+    {
+     "w": "the",
+     "t": 36.114
+    },
+    {
+     "w": "witness?",
+     "t": 36.396
+    }
+   ]
+  }
+ ]
+}

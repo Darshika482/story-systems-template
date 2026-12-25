@@ -1,0 +1,461 @@
+{
+ "duration": 40.267,
+ "chunks": [
+  {
+   "key": "nobody",
+   "who": "watson",
+   "text": "Nobody could have done it. We were all holding hands.",
+   "start": 1.1,
+   "end": 4.168,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 1.1
+    },
+    {
+     "w": "could",
+     "t": 1.71
+    },
+    {
+     "w": "have",
+     "t": 1.984
+    },
+    {
+     "w": "done",
+     "t": 2.235
+    },
+    {
+     "w": "it.",
+     "t": 2.485
+    },
+    {
+     "w": "We",
+     "t": 2.712
+    },
+    {
+     "w": "were",
+     "t": 2.916
+    },
+    {
+     "w": "all",
+     "t": 3.166
+    },
+    {
+     "w": "holding",
+     "t": 3.393
+    },
+    {
+     "w": "hands.",
+     "t": 3.871
+    }
+   ]
+  },
+  {
+   "key": "dark",
+   "who": "holmes",
+   "text": "In the dark.",
+   "start": 4.518,
+   "end": 5.095,
+   "words": [
+    {
+     "w": "In",
+     "t": 4.518
+    },
+    {
+     "w": "the",
+     "t": 4.685
+    },
+    {
+     "w": "dark.",
+     "t": 4.871
+    }
+   ]
+  },
+  {
+   "key": "photo",
+   "who": "watson",
+   "text": "There is a photograph!",
+   "start": 5.545,
+   "end": 6.899,
+   "words": [
+    {
+     "w": "There",
+     "t": 5.545
+    },
+    {
+     "w": "is",
+     "t": 5.813
+    },
+    {
+     "w": "a",
+     "t": 6.012
+    },
+    {
+     "w": "photograph!",
+     "t": 6.188
+    }
+   ]
+  },
+  {
+   "key": "letgo",
+   "who": "watson",
+   "text": "Look! Nobody let go!",
+   "start": 8.399,
+   "end": 10.129,
+   "words": [
+    {
+     "w": "Look!",
+     "t": 8.399
+    },
+    {
+     "w": "Nobody",
+     "t": 8.754
+    },
+    {
+     "w": "let",
+     "t": 9.543
+    },
+    {
+     "w": "go!",
+     "t": 9.836
+    }
+   ]
+  },
+  {
+   "key": "spirits",
+   "who": "zora",
+   "text": "The spirits saw everything. One knock for yes. Two for no.",
+   "start": 11.429,
+   "end": 14.773,
+   "words": [
+    {
+     "w": "The",
+     "t": 11.429
+    },
+    {
+     "w": "spirits",
+     "t": 11.648
+    },
+    {
+     "w": "saw",
+     "t": 12.107
+    },
+    {
+     "w": "everything.",
+     "t": 12.326
+    },
+    {
+     "w": "One",
+     "t": 13.176
+    },
+    {
+     "w": "knock",
+     "t": 13.395
+    },
+    {
+     "w": "for",
+     "t": 13.658
+    },
+    {
+     "w": "yes.",
+     "t": 13.877
+    },
+    {
+     "w": "Two",
+     "t": 14.118
+    },
+    {
+     "w": "for",
+     "t": 14.336
+    },
+    {
+     "w": "no.",
+     "t": 14.555
+    }
+   ]
+  },
+  {
+   "key": "murder",
+   "who": "holmes",
+   "text": "Was it murder?",
+   "start": 15.123,
+   "end": 15.887,
+   "words": [
+    {
+     "w": "Was",
+     "t": 15.123
+    },
+    {
+     "w": "it",
+     "t": 15.314
+    },
+    {
+     "w": "murder?",
+     "t": 15.485
+    }
+   ]
+  },
+  {
+   "key": "wasit",
+   "who": "watson",
+   "text": "Was it me?",
+   "start": 16.987,
+   "end": 17.955,
+   "words": [
+    {
+     "w": "Was",
+     "t": 16.987
+    },
+    {
+     "w": "it",
+     "t": 17.321
+    },
+    {
+     "w": "me?",
+     "t": 17.62
+    }
+   ]
+  },
+  {
+   "key": "good",
+   "who": "watson",
+   "text": "Oh, good.",
+   "start": 19.705,
+   "end": 20.791,
+   "words": [
+    {
+     "w": "Oh,",
+     "t": 19.705
+    },
+    {
+     "w": "good.",
+     "t": 20.291
+    }
+   ]
+  },
+  {
+   "key": "plumber",
+   "who": "plumber",
+   "text": "Nearly done, sir!",
+   "start": 21.391,
+   "end": 22.528,
+   "words": [
+    {
+     "w": "Nearly",
+     "t": 21.391
+    },
+    {
+     "w": "done,",
+     "t": 21.872
+    },
+    {
+     "w": "sir!",
+     "t": 22.262
+    }
+   ]
+  },
+  {
+   "key": "couldbe",
+   "who": "watson",
+   "text": "Then it could have been me!",
+   "start": 23.278,
+   "end": 25.016,
+   "words": [
+    {
+     "w": "Then",
+     "t": 23.278
+    },
+    {
+     "w": "it",
+     "t": 23.577
+    },
+    {
+     "w": "could",
+     "t": 23.82
+    },
+    {
+     "w": "have",
+     "t": 24.147
+    },
+    {
+     "w": "been",
+     "t": 24.446
+    },
+    {
+     "w": "me!",
+     "t": 24.745
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Which one did it?",
+   "start": 25.516,
+   "end": 26.515,
+   "words": [
+    {
+     "w": "So.",
+     "t": 25.516
+    },
+    {
+     "w": "Which",
+     "t": 25.708
+    },
+    {
+     "w": "one",
+     "t": 25.939
+    },
+    {
+     "w": "did",
+     "t": 26.131
+    },
+    {
+     "w": "it?",
+     "t": 26.323
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 32.115,
+   "end": 32.972,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 32.115
+    },
+    {
+     "w": "the",
+     "t": 32.461
+    },
+    {
+     "w": "number.",
+     "t": 32.626
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 33.372,
+   "end": 34.536,
+   "words": [
+    {
+     "w": "Get",
+     "t": 33.372
+    },
+    {
+     "w": "it",
+     "t": 33.517
+    },
+    {
+     "w": "right,",
+     "t": 33.647
+    },
+    {
+     "w": "you're",
+     "t": 33.897
+    },
+    {
+     "w": "a",
+     "t": 34.087
+    },
+    {
+     "w": "Sherlock.",
+     "t": 34.202
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 34.786,
+   "end": 35.966,
+   "words": [
+    {
+     "w": "Get",
+     "t": 34.786
+    },
+    {
+     "w": "it",
+     "t": 34.937
+    },
+    {
+     "w": "wrong,",
+     "t": 35.072
+    },
+    {
+     "w": "you're",
+     "t": 35.332
+    },
+    {
+     "w": "a",
+     "t": 35.53
+    },
+    {
+     "w": "Watson.",
+     "t": 35.649
+    }
+   ]
+  },
+  {
+   "key": "remember",
+   "who": "watson",
+   "text": "I would remember. Wouldn't I?",
+   "start": 36.316,
+   "end": 38.353,
+   "words": [
+    {
+     "w": "I",
+     "t": 36.316
+    },
+    {
+     "w": "would",
+     "t": 36.534
+    },
+    {
+     "w": "remember.",
+     "t": 36.866
+    },
+    {
+     "w": "Wouldn't",
+     "t": 37.69
+    },
+    {
+     "w": "I?",
+     "t": 38.107
+    }
+   ]
+  },
+  {
+   "key": "beginning",
+   "who": "holmes",
+   "text": "From the beginning, Watson.",
+   "start": 38.753,
+   "end": 39.906,
+   "words": [
+    {
+     "w": "From",
+     "t": 38.753
+    },
+    {
+     "w": "the",
+     "t": 38.918
+    },
+    {
+     "w": "beginning,",
+     "t": 39.067
+    },
+    {
+     "w": "Watson.",
+     "t": 39.592
+    }
+   ]
+  }
+ ]
+}

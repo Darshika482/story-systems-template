@@ -1,0 +1,185 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "judge": {
+   "voice": "bm_george",
+   "speed": 1.06,
+   "drop": 0.93,
+   "gain": 1.06
+  },
+  "butler": {
+   "voice": "bm_lewis",
+   "speed": 1.0,
+   "fx": "water",
+   "gain": 1.0
+  },
+  "cook": {
+   "voice": "am_onyx",
+   "speed": 1.05,
+   "gain": 1.05
+  },
+  "niece": {
+   "voice": "bf_lily",
+   "speed": 1.0,
+   "fx": "water",
+   "gain": 1.0
+  },
+  "lawyer": {
+   "voice": "bm_daniel",
+   "speed": 1.0,
+   "fx": "water",
+   "gain": 1.0
+  },
+  "gardener": {
+   "voice": "am_fenrir",
+   "speed": 0.95,
+   "fx": "water",
+   "gain": 1.0
+  }
+ },
+ "chunks": [
+  [
+   "fish",
+   "The only witness is a goldfish.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "speakup",
+   "The witness will speak up.",
+   1.25,
+   null,
+   "judge"
+  ],
+  [
+   "write",
+   "Write that down.",
+   0.35,
+   null,
+   "judge"
+  ],
+  [
+   "memory",
+   "My lord, it has a three second memory!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "quick",
+   "Then we had better be quick.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "ever",
+   "Have you ever been in this room?",
+   0.3,
+   null,
+   "holmes"
+  ],
+  [
+   "never1",
+   "Never.",
+   0.5,
+   null,
+   "butler"
+  ],
+  [
+   "never2",
+   "Never!",
+   0.5,
+   null,
+   "cook",
+   {
+    "fx": "water",
+    "gain": 1.0
+   }
+  ],
+  [
+   "never3",
+   "Never.",
+   0.5,
+   null,
+   "niece"
+  ],
+  [
+   "never4",
+   "Never.",
+   0.5,
+   null,
+   "lawyer"
+  ],
+  [
+   "never5",
+   "Never.",
+   0.55,
+   null,
+   "gardener"
+  ],
+  [
+   "terrified",
+   "Look! It is terrified of number two!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "puddings",
+   "I only do puddings.",
+   0.55,
+   null,
+   "cook"
+  ],
+  [
+   "sowho",
+   "So. Which one is lying?",
+   5.6,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "sorry",
+   "Sorry. Who was the witness?",
+   0.25,
+   null,
+   "watson"
+  ]
+ ]
+}

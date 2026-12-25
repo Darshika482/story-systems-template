@@ -1,0 +1,118 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  }
+ },
+ "chunks": [
+  [
+   "wax",
+   "One of these is not wax.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "five",
+   "Every night, the guard counted five.",
+   0.5,
+   null,
+   "holmes"
+  ],
+  [
+   "six",
+   "Last night, he counted six.",
+   1.0,
+   null,
+   "holmes"
+  ],
+  [
+   "refuses",
+   "This one refuses to talk!",
+   0.35,
+   null,
+   "watson"
+  ],
+  [
+   "thatone",
+   "That one is wax.",
+   0.55,
+   null,
+   "holmes"
+  ],
+  [
+   "sweating",
+   "Number two is sweating!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "wives",
+   "He had six wives.",
+   1.15,
+   null,
+   "holmes"
+  ],
+  [
+   "butler",
+   "Why is there a butler?",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "always",
+   "There is always a butler.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "sowho",
+   "So. Which one is alive?",
+   5.6,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "staring",
+   "Holmes. They are all staring at me.",
+   0.45,
+   null,
+   "watson"
+  ]
+ ]
+}

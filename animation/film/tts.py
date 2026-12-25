@@ -12,6 +12,7 @@ Usage: python tts.py <kokoro-v1.0.onnx> <voices-v1.0.bin> [episode dir, default:
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -35,6 +36,17 @@ except ImportError:
 
 HERE = Path(__file__).resolve().parent
 SR = 24000
+FOREIGN = {}
+
+
+def phonemes(say, lang):
+    # English through misaki; any other language ("es", "fr-fr", ...) through espeak, whoever is speaking
+    if lang in (None, "en"):
+        return G2P(say)[0]
+    if lang not in FOREIGN:
+        FOREIGN[lang] = espeak.EspeakG2P(language=lang)
+    out = FOREIGN[lang](say)
+    return out[0] if isinstance(out, tuple) else out
 
 
 def trim(x, thr=0.012, pad=0.02):
@@ -48,7 +60,8 @@ def trim(x, thr=0.012, pad=0.02):
 
 
 def syllables(word):
-    w = re.sub(r"[^a-z]", "", word.lower())
+    w = "".join(ch for ch in unicodedata.normalize("NFD", word.lower()) if not unicodedata.combining(ch))
+    w = re.sub(r"[^a-z]", "", w)
     n = len(re.findall(r"[aeiouy]+", w))
     if w.endswith("e") and n > 1 and not w.endswith("le"):
         n -= 1
@@ -80,9 +93,11 @@ def main(model, voices, base=HERE):
         show = row[3] if len(row) > 3 and row[3] else say
         who = row[4] if len(row) > 4 else "narrator"
         sp = cast.get(who, {})
+        # a row's 6th element is anything this one line does differently, e.g. {"lang": "es"} or {"speed": 0.9, "fx": "water"}
+        sp = {**sp, **(row[5] if len(row) > 5 and row[5] else {})}
         vc, spd = sp.get("voice", cfg["voice"]), sp.get("speed", cfg["speed"])
         if G2P:
-            audio, sr = tts.create(G2P(say)[0], voice=vc, speed=spd, lang="en-us", is_phonemes=True)
+            audio, sr = tts.create(phonemes(say, sp.get("lang")), voice=vc, speed=spd, lang="en-us", is_phonemes=True)
         else:
             audio, sr = tts.create(say, voice=vc, speed=spd, lang="en-us")
         assert sr == SR, sr
@@ -129,6 +144,14 @@ def main(model, voices, base=HERE):
             shape_ = (1 + 1.1 * np.exp(-((fr - 1250) / 330) ** 2) - 0.5 * np.exp(-((fr - 620) / 170) ** 2)) / (1 + (230 / np.maximum(fr, 1)) ** 4)
             pk = np.abs(audio).max()
             audio = np.fft.irfft(F * shape_, len(audio)); audio = (audio * pk / max(np.abs(audio).max(), 1e-6)).astype(np.float32)
+        if sp.get("fx") == "water":
+            # heard from inside a goldfish bowl: the top closed off, a round boxy hum, and everything a little unsteady
+            n = len(audio); tt_ = np.arange(n) / SR
+            audio = np.interp(np.arange(n) + 26 * np.sin(2 * np.pi * 5.2 * tt_), np.arange(n), audio)
+            F = np.fft.rfft(audio); fr = np.fft.rfftfreq(n, 1 / SR)
+            shape_ = 1 / (1 + (fr / 1500) ** 3) * (1 + 0.9 * np.exp(-((fr - 480) / 170) ** 2))
+            pk = np.abs(audio).max()
+            audio = np.fft.irfft(F * shape_, n); audio = (audio * pk / max(np.abs(audio).max(), 1e-6)).astype(np.float32)
         audio = audio * sp.get("gain", 1.0)
         dur = len(audio) / SR
         words = show.split()

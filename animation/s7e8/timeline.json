@@ -1,0 +1,707 @@
+{
+ "duration": 51.3,
+ "chunks": [
+  {
+   "key": "ella",
+   "who": "dona",
+   "text": "\u00a1Fue ella!",
+   "start": 1.1,
+   "end": 1.744,
+   "words": [
+    {
+     "w": "\u00a1Fue",
+     "t": 1.1
+    },
+    {
+     "w": "ella!",
+     "t": 1.337
+    }
+   ]
+  },
+  {
+   "key": "latres",
+   "who": "dona",
+   "text": "\u00a1La n\u00famero tres!",
+   "start": 1.884,
+   "end": 2.803,
+   "words": [
+    {
+     "w": "\u00a1La",
+     "t": 1.884
+    },
+    {
+     "w": "n\u00famero",
+     "t": 2.071
+    },
+    {
+     "w": "tres!",
+     "t": 2.576
+    }
+   ]
+  },
+  {
+   "key": "mujer",
+   "who": "dona",
+   "text": "\u00a1Su mujer!",
+   "start": 2.943,
+   "end": 3.603,
+   "words": [
+    {
+     "w": "\u00a1Su",
+     "t": 2.943
+    },
+    {
+     "w": "mujer!",
+     "t": 3.163
+    }
+   ]
+  },
+  {
+   "key": "english",
+   "who": "holmes",
+   "text": "Our only witness speaks no English.",
+   "start": 3.962,
+   "end": 5.81,
+   "words": [
+    {
+     "w": "Our",
+     "t": 3.962
+    },
+    {
+     "w": "only",
+     "t": 4.161
+    },
+    {
+     "w": "witness",
+     "t": 4.517
+    },
+    {
+     "w": "speaks",
+     "t": 4.934
+    },
+    {
+     "w": "no",
+     "t": 5.194
+    },
+    {
+     "w": "English.",
+     "t": 5.372
+    }
+   ]
+  },
+  {
+   "key": "speak",
+   "who": "holmes",
+   "text": "Do you speak Spanish?",
+   "start": 5.97,
+   "end": 7.031,
+   "words": [
+    {
+     "w": "Do",
+     "t": 5.97
+    },
+    {
+     "w": "you",
+     "t": 6.149
+    },
+    {
+     "w": "speak",
+     "t": 6.349
+    },
+    {
+     "w": "Spanish?",
+     "t": 6.59
+    }
+   ]
+  },
+  {
+   "key": "happily",
+   "who": "reed",
+   "text": "Happily, I do.",
+   "start": 7.381,
+   "end": 8.63,
+   "words": [
+    {
+     "w": "Happily,",
+     "t": 7.381
+    },
+    {
+     "w": "I",
+     "t": 8.191
+    },
+    {
+     "w": "do.",
+     "t": 8.385
+    }
+   ]
+  },
+  {
+   "key": "green",
+   "who": "reed",
+   "text": "She says it was a woman in green.",
+   "start": 8.93,
+   "end": 11.205,
+   "words": [
+    {
+     "w": "She",
+     "t": 8.93
+    },
+    {
+     "w": "says",
+     "t": 9.186
+    },
+    {
+     "w": "it",
+     "t": 9.468
+    },
+    {
+     "w": "was",
+     "t": 9.697
+    },
+    {
+     "w": "a",
+     "t": 9.953
+    },
+    {
+     "w": "woman",
+     "t": 10.156
+    },
+    {
+     "w": "in",
+     "t": 10.641
+    },
+    {
+     "w": "green.",
+     "t": 10.87
+    }
+   ]
+  },
+  {
+   "key": "verde",
+   "who": "dona",
+   "text": "\u00bfDe verde?",
+   "start": 11.955,
+   "end": 12.619,
+   "words": [
+    {
+     "w": "\u00bfDe",
+     "t": 11.955
+    },
+    {
+     "w": "verde?",
+     "t": 12.242
+    }
+   ]
+  },
+  {
+   "key": "nono",
+   "who": "dona",
+   "text": "\u00a1No, no, no!",
+   "start": 12.739,
+   "end": 13.378,
+   "words": [
+    {
+     "w": "\u00a1No,",
+     "t": 12.739
+    },
+    {
+     "w": "no,",
+     "t": 12.985
+    },
+    {
+     "w": "no!",
+     "t": 13.215
+    }
+   ]
+  },
+  {
+   "key": "tres",
+   "who": "dona",
+   "text": "\u00a1Tres! \u00a1La tres!",
+   "start": 13.478,
+   "end": 14.31,
+   "words": [
+    {
+     "w": "\u00a1Tres!",
+     "t": 13.478
+    },
+    {
+     "w": "\u00a1La",
+     "t": 13.788
+    },
+    {
+     "w": "tres!",
+     "t": 14.025
+    }
+   ]
+  },
+  {
+   "key": "horses",
+   "who": "reed",
+   "text": "With three horses.",
+   "start": 14.611,
+   "end": 15.837,
+   "words": [
+    {
+     "w": "With",
+     "t": 14.611
+    },
+    {
+     "w": "three",
+     "t": 14.917
+    },
+    {
+     "w": "horses.",
+     "t": 15.253
+    }
+   ]
+  },
+  {
+   "key": "three",
+   "who": "watson",
+   "text": "Three horses.",
+   "start": 16.937,
+   "end": 18.215,
+   "words": [
+    {
+     "w": "Three",
+     "t": 16.937
+    },
+    {
+     "w": "horses.",
+     "t": 17.403
+    }
+   ]
+  },
+  {
+   "key": "floor",
+   "who": "holmes",
+   "text": "We are on the fifth floor.",
+   "start": 18.465,
+   "end": 19.636,
+   "words": [
+    {
+     "w": "We",
+     "t": 18.465
+    },
+    {
+     "w": "are",
+     "t": 18.631
+    },
+    {
+     "w": "on",
+     "t": 18.817
+    },
+    {
+     "w": "the",
+     "t": 18.983
+    },
+    {
+     "w": "fifth",
+     "t": 19.169
+    },
+    {
+     "w": "floor.",
+     "t": 19.393
+    }
+   ]
+  },
+  {
+   "key": "esposa",
+   "who": "reed",
+   "text": "Se\u00f1ora, por favor. Es mi esposa.",
+   "start": 20.036,
+   "end": 22.621,
+   "words": [
+    {
+     "w": "Se\u00f1ora,",
+     "t": 20.036
+    },
+    {
+     "w": "por",
+     "t": 20.804
+    },
+    {
+     "w": "favor.",
+     "t": 21.044
+    },
+    {
+     "w": "Es",
+     "t": 21.523
+    },
+    {
+     "w": "mi",
+     "t": 21.738
+    },
+    {
+     "w": "esposa.",
+     "t": 21.952
+    }
+   ]
+  },
+  {
+   "key": "mato",
+   "who": "dona",
+   "text": "\u00a1Pues su esposa ha matado a un hombre!",
+   "start": 22.871,
+   "end": 24.774,
+   "words": [
+    {
+     "w": "\u00a1Pues",
+     "t": 22.871
+    },
+    {
+     "w": "su",
+     "t": 23.071
+    },
+    {
+     "w": "esposa",
+     "t": 23.22
+    },
+    {
+     "w": "ha",
+     "t": 23.666
+    },
+    {
+     "w": "matado",
+     "t": 23.814
+    },
+    {
+     "w": "a",
+     "t": 24.26
+    },
+    {
+     "w": "un",
+     "t": 24.392
+    },
+    {
+     "w": "hombre!",
+     "t": 24.54
+    }
+   ]
+  },
+  {
+   "key": "candel",
+   "who": "dona",
+   "text": "\u00a1Con un candelabro!",
+   "start": 24.854,
+   "end": 25.88,
+   "words": [
+    {
+     "w": "\u00a1Con",
+     "t": 24.854
+    },
+    {
+     "w": "un",
+     "t": 25.046
+    },
+    {
+     "w": "candelabro!",
+     "t": 25.202
+    }
+   ]
+  },
+  {
+   "key": "armario",
+   "who": "dona",
+   "text": "\u00a1Lo he visto todo desde el armario!",
+   "start": 25.96,
+   "end": 27.888,
+   "words": [
+    {
+     "w": "\u00a1Lo",
+     "t": 25.96
+    },
+    {
+     "w": "he",
+     "t": 26.142
+    },
+    {
+     "w": "visto",
+     "t": 26.305
+    },
+    {
+     "w": "todo",
+     "t": 26.651
+    },
+    {
+     "w": "desde",
+     "t": 26.977
+    },
+    {
+     "w": "el",
+     "t": 27.197
+    },
+    {
+     "w": "armario!",
+     "t": 27.361
+    }
+   ]
+  },
+  {
+   "key": "lift",
+   "who": "reed",
+   "text": "They took the lift.",
+   "start": 28.438,
+   "end": 29.645,
+   "words": [
+    {
+     "w": "They",
+     "t": 28.438
+    },
+    {
+     "w": "took",
+     "t": 28.74
+    },
+    {
+     "w": "the",
+     "t": 29.042
+    },
+    {
+     "w": "lift.",
+     "t": 29.315
+    }
+   ]
+  },
+  {
+   "key": "two",
+   "who": "watson",
+   "text": "The woman in green! Number two!",
+   "start": 31.345,
+   "end": 33.552,
+   "words": [
+    {
+     "w": "The",
+     "t": 31.345
+    },
+    {
+     "w": "woman",
+     "t": 31.614
+    },
+    {
+     "w": "in",
+     "t": 32.124
+    },
+    {
+     "w": "green!",
+     "t": 32.365
+    },
+    {
+     "w": "Number",
+     "t": 32.718
+    },
+    {
+     "w": "two!",
+     "t": 33.255
+    }
+   ]
+  },
+  {
+   "key": "allergic",
+   "who": "fern",
+   "text": "I am allergic to horses.",
+   "start": 33.852,
+   "end": 35.448,
+   "words": [
+    {
+     "w": "I",
+     "t": 33.852
+    },
+    {
+     "w": "am",
+     "t": 34.019
+    },
+    {
+     "w": "allergic",
+     "t": 34.208
+    },
+    {
+     "w": "to",
+     "t": 34.817
+    },
+    {
+     "w": "horses.",
+     "t": 35.005
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Which one did it?",
+   "start": 35.998,
+   "end": 36.996,
+   "words": [
+    {
+     "w": "So.",
+     "t": 35.998
+    },
+    {
+     "w": "Which",
+     "t": 36.189
+    },
+    {
+     "w": "one",
+     "t": 36.421
+    },
+    {
+     "w": "did",
+     "t": 36.613
+    },
+    {
+     "w": "it?",
+     "t": 36.805
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 42.596,
+   "end": 43.454,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 42.596
+    },
+    {
+     "w": "the",
+     "t": 42.943
+    },
+    {
+     "w": "number.",
+     "t": 43.108
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 43.854,
+   "end": 45.018,
+   "words": [
+    {
+     "w": "Get",
+     "t": 43.854
+    },
+    {
+     "w": "it",
+     "t": 43.999
+    },
+    {
+     "w": "right,",
+     "t": 44.129
+    },
+    {
+     "w": "you're",
+     "t": 44.379
+    },
+    {
+     "w": "a",
+     "t": 44.568
+    },
+    {
+     "w": "Sherlock.",
+     "t": 44.683
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 45.268,
+   "end": 46.448,
+   "words": [
+    {
+     "w": "Get",
+     "t": 45.268
+    },
+    {
+     "w": "it",
+     "t": 45.419
+    },
+    {
+     "w": "wrong,",
+     "t": 45.554
+    },
+    {
+     "w": "you're",
+     "t": 45.814
+    },
+    {
+     "w": "a",
+     "t": 46.011
+    },
+    {
+     "w": "Watson.",
+     "t": 46.131
+    }
+   ]
+  },
+  {
+   "key": "thank",
+   "who": "watson",
+   "text": "Thank heavens for the interpreter.",
+   "start": 46.798,
+   "end": 49.074,
+   "words": [
+    {
+     "w": "Thank",
+     "t": 46.798
+    },
+    {
+     "w": "heavens",
+     "t": 47.093
+    },
+    {
+     "w": "for",
+     "t": 47.607
+    },
+    {
+     "w": "the",
+     "t": 47.852
+    },
+    {
+     "w": "interpreter.",
+     "t": 48.096
+    }
+   ]
+  },
+  {
+   "key": "problem",
+   "who": "holmes",
+   "text": "There is just one problem, Watson.",
+   "start": 49.474,
+   "end": 51.082,
+   "words": [
+    {
+     "w": "There",
+     "t": 49.474
+    },
+    {
+     "w": "is",
+     "t": 49.692
+    },
+    {
+     "w": "just",
+     "t": 49.853
+    },
+    {
+     "w": "one",
+     "t": 50.052
+    },
+    {
+     "w": "problem,",
+     "t": 50.232
+    },
+    {
+     "w": "Watson.",
+     "t": 50.704
+    }
+   ]
+  }
+ ]
+}

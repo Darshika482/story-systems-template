@@ -1,0 +1,221 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "reed": {
+   "voice": "bm_george",
+   "speed": 1.04,
+   "gain": 1.05
+  },
+  "dona": {
+   "voice": "ef_dora",
+   "speed": 1.04,
+   "gain": 1.08,
+   "lang": "es"
+  },
+  "fern": {
+   "voice": "bf_isabella",
+   "speed": 1.0,
+   "gain": 1.06
+  }
+ },
+ "chunks": [
+  [
+   "ella",
+   "¡Fue ella!",
+   0.14,
+   null,
+   "dona"
+  ],
+  [
+   "latres",
+   "¡La número tres!",
+   0.14,
+   null,
+   "dona"
+  ],
+  [
+   "mujer",
+   "¡Su mujer!",
+   0.36,
+   null,
+   "dona"
+  ],
+  [
+   "english",
+   "Our only witness speaks no English.",
+   0.16,
+   null,
+   "holmes"
+  ],
+  [
+   "speak",
+   "Do you speak Spanish?",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "happily",
+   "Happily, I do.",
+   0.3,
+   null,
+   "reed"
+  ],
+  [
+   "green",
+   "She says it was a woman in green.",
+   0.75,
+   null,
+   "reed"
+  ],
+  [
+   "verde",
+   "¿De verde?",
+   0.12,
+   null,
+   "dona"
+  ],
+  [
+   "nono",
+   "¡No, no, no!",
+   0.1,
+   null,
+   "dona"
+  ],
+  [
+   "tres",
+   "¡Tres! ¡La tres!",
+   0.3,
+   null,
+   "dona"
+  ],
+  [
+   "horses",
+   "With three horses.",
+   1.1,
+   null,
+   "reed"
+  ],
+  [
+   "three",
+   "Three horses.",
+   0.25,
+   null,
+   "watson"
+  ],
+  [
+   "floor",
+   "We are on the fifth floor.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "esposa",
+   "Señora, por favor. Es mi esposa.",
+   0.25,
+   null,
+   "reed",
+   {
+    "lang": "es"
+   }
+  ],
+  [
+   "mato",
+   "¡Pues su esposa ha matado a un hombre!",
+   0.08,
+   null,
+   "dona"
+  ],
+  [
+   "candel",
+   "¡Con un candelabro!",
+   0.08,
+   null,
+   "dona"
+  ],
+  [
+   "armario",
+   "¡Lo he visto todo desde el armario!",
+   0.55,
+   null,
+   "dona"
+  ],
+  [
+   "lift",
+   "They took the lift.",
+   1.7,
+   null,
+   "reed"
+  ],
+  [
+   "two",
+   "The woman in green! Number two!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "allergic",
+   "I am allergic to horses.",
+   0.55,
+   null,
+   "fern"
+  ],
+  [
+   "sowho",
+   "So. Which one did it?",
+   5.6,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "thank",
+   "Thank heavens for the interpreter.",
+   0.4,
+   null,
+   "watson"
+  ],
+  [
+   "problem",
+   "There is just one problem, Watson.",
+   0.2,
+   null,
+   "holmes"
+  ]
+ ]
+}

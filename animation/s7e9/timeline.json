@@ -1,0 +1,501 @@
+{
+ "duration": 40.4,
+ "chunks": [
+  {
+   "key": "watch",
+   "who": "holmes",
+   "text": "Watch this door.",
+   "start": 1.1,
+   "end": 1.966,
+   "words": [
+    {
+     "w": "Watch",
+     "t": 1.1
+    },
+    {
+     "w": "this",
+     "t": 1.397
+    },
+    {
+     "w": "door.",
+     "t": 1.669
+    }
+   ]
+  },
+  {
+   "key": "nobody",
+   "who": "guard",
+   "text": "Nobody went in. Nobody came out.",
+   "start": 2.466,
+   "end": 4.753,
+   "words": [
+    {
+     "w": "Nobody",
+     "t": 2.466
+    },
+    {
+     "w": "went",
+     "t": 3.101
+    },
+    {
+     "w": "in.",
+     "t": 3.361
+    },
+    {
+     "w": "Nobody",
+     "t": 3.597
+    },
+    {
+     "w": "came",
+     "t": 4.232
+    },
+    {
+     "w": "out.",
+     "t": 4.492
+    }
+   ]
+  },
+  {
+   "key": "andyet",
+   "who": "holmes",
+   "text": "And yet.",
+   "start": 5.503,
+   "end": 6.071,
+   "words": [
+    {
+     "w": "And",
+     "t": 5.503
+    },
+    {
+     "w": "yet.",
+     "t": 5.773
+    }
+   ]
+  },
+  {
+   "key": "window",
+   "who": "watson",
+   "text": "The window!",
+   "start": 6.971,
+   "end": 7.886,
+   "words": [
+    {
+     "w": "The",
+     "t": 6.971
+    },
+    {
+     "w": "window!",
+     "t": 7.266
+    }
+   ]
+  },
+  {
+   "key": "sixty",
+   "who": "holmes",
+   "text": "Sixty feet up. In the rain.",
+   "start": 8.486,
+   "end": 10.059,
+   "words": [
+    {
+     "w": "Sixty",
+     "t": 8.486
+    },
+    {
+     "w": "feet",
+     "t": 8.906
+    },
+    {
+     "w": "up.",
+     "t": 9.15
+    },
+    {
+     "w": "In",
+     "t": 9.372
+    },
+    {
+     "w": "the",
+     "t": 9.57
+    },
+    {
+     "w": "rain.",
+     "t": 9.792
+    }
+   ]
+  },
+  {
+   "key": "chimney",
+   "who": "watson",
+   "text": "The chimney!",
+   "start": 10.409,
+   "end": 11.388,
+   "words": [
+    {
+     "w": "The",
+     "t": 10.409
+    },
+    {
+     "w": "chimney!",
+     "t": 10.714
+    }
+   ]
+  },
+  {
+   "key": "lit",
+   "who": "holmes",
+   "text": "It is lit.",
+   "start": 11.988,
+   "end": 12.538,
+   "words": [
+    {
+     "w": "It",
+     "t": 11.988
+    },
+    {
+     "w": "is",
+     "t": 12.158
+    },
+    {
+     "w": "lit.",
+     "t": 12.329
+    }
+   ]
+  },
+  {
+   "key": "himself",
+   "who": "watson",
+   "text": "Then he did it himself!",
+   "start": 13.238,
+   "end": 15.122,
+   "words": [
+    {
+     "w": "Then",
+     "t": 13.238
+    },
+    {
+     "w": "he",
+     "t": 13.579
+    },
+    {
+     "w": "did",
+     "t": 13.856
+    },
+    {
+     "w": "it",
+     "t": 14.164
+    },
+    {
+     "w": "himself!",
+     "t": 14.441
+    }
+   ]
+  },
+  {
+   "key": "back",
+   "who": "holmes",
+   "text": "In the back?",
+   "start": 15.722,
+   "end": 16.224,
+   "words": [
+    {
+     "w": "In",
+     "t": 15.722
+    },
+    {
+     "w": "the",
+     "t": 15.867
+    },
+    {
+     "w": "back?",
+     "t": 16.029
+    }
+   ]
+  },
+  {
+   "key": "flexible",
+   "who": "watson",
+   "text": "He was very flexible.",
+   "start": 16.524,
+   "end": 18.289,
+   "words": [
+    {
+     "w": "He",
+     "t": 16.524
+    },
+    {
+     "w": "was",
+     "t": 16.761
+    },
+    {
+     "w": "very",
+     "t": 17.025
+    },
+    {
+     "w": "flexible.",
+     "t": 17.498
+    }
+   ]
+  },
+  {
+   "key": "think",
+   "who": "holmes",
+   "text": "Think. Who walked past you?",
+   "start": 19.039,
+   "end": 20.244,
+   "words": [
+    {
+     "w": "Think.",
+     "t": 19.039
+    },
+    {
+     "w": "Who",
+     "t": 19.281
+    },
+    {
+     "w": "walked",
+     "t": 19.466
+    },
+    {
+     "w": "past",
+     "t": 19.836
+    },
+    {
+     "w": "you?",
+     "t": 20.04
+    }
+   ]
+  },
+  {
+   "key": "soul",
+   "who": "guard",
+   "text": "Not a soul.",
+   "start": 20.844,
+   "end": 21.661,
+   "words": [
+    {
+     "w": "Not",
+     "t": 20.844
+    },
+    {
+     "w": "a",
+     "t": 21.116
+    },
+    {
+     "w": "soul.",
+     "t": 21.332
+    }
+   ]
+  },
+  {
+   "key": "climber",
+   "who": "watson",
+   "text": "The climber! Number two!",
+   "start": 22.561,
+   "end": 24.27,
+   "words": [
+    {
+     "w": "The",
+     "t": 22.561
+    },
+    {
+     "w": "climber!",
+     "t": 22.832
+    },
+    {
+     "w": "Number",
+     "t": 23.429
+    },
+    {
+     "w": "two!",
+     "t": 23.971
+    }
+   ]
+  },
+  {
+   "key": "heights",
+   "who": "climber",
+   "text": "I am afraid of heights.",
+   "start": 24.57,
+   "end": 25.98,
+   "words": [
+    {
+     "w": "I",
+     "t": 24.57
+    },
+    {
+     "w": "am",
+     "t": 24.753
+    },
+    {
+     "w": "afraid",
+     "t": 24.96
+    },
+    {
+     "w": "of",
+     "t": 25.423
+    },
+    {
+     "w": "heights.",
+     "t": 25.63
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Who got in?",
+   "start": 26.53,
+   "end": 27.356,
+   "words": [
+    {
+     "w": "So.",
+     "t": 26.53
+    },
+    {
+     "w": "Who",
+     "t": 26.737
+    },
+    {
+     "w": "got",
+     "t": 26.943
+    },
+    {
+     "w": "in?",
+     "t": 27.149
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 32.956,
+   "end": 33.813,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 32.956
+    },
+    {
+     "w": "the",
+     "t": 33.302
+    },
+    {
+     "w": "number.",
+     "t": 33.467
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 34.213,
+   "end": 35.377,
+   "words": [
+    {
+     "w": "Get",
+     "t": 34.213
+    },
+    {
+     "w": "it",
+     "t": 34.358
+    },
+    {
+     "w": "right,",
+     "t": 34.488
+    },
+    {
+     "w": "you're",
+     "t": 34.738
+    },
+    {
+     "w": "a",
+     "t": 34.928
+    },
+    {
+     "w": "Sherlock.",
+     "t": 35.043
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 35.627,
+   "end": 36.807,
+   "words": [
+    {
+     "w": "Get",
+     "t": 35.627
+    },
+    {
+     "w": "it",
+     "t": 35.778
+    },
+    {
+     "w": "wrong,",
+     "t": 35.913
+    },
+    {
+     "w": "you're",
+     "t": 36.173
+    },
+    {
+     "w": "a",
+     "t": 36.371
+    },
+    {
+     "w": "Watson.",
+     "t": 36.49
+    }
+   ]
+  },
+  {
+   "key": "saw",
+   "who": "watson",
+   "text": "But I saw nobody!",
+   "start": 37.157,
+   "end": 38.717,
+   "words": [
+    {
+     "w": "But",
+     "t": 37.157
+    },
+    {
+     "w": "I",
+     "t": 37.436
+    },
+    {
+     "w": "saw",
+     "t": 37.658
+    },
+    {
+     "w": "nobody!",
+     "t": 37.937
+    }
+   ]
+  },
+  {
+   "key": "again",
+   "who": "holmes",
+   "text": "Then look again.",
+   "start": 39.017,
+   "end": 39.836,
+   "words": [
+    {
+     "w": "Then",
+     "t": 39.017
+    },
+    {
+     "w": "look",
+     "t": 39.232
+    },
+    {
+     "w": "again.",
+     "t": 39.447
+    }
+   ]
+  }
+ ]
+}

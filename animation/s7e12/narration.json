@@ -1,0 +1,123 @@
+{
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead_in": 1.1,
+ "tail": 0.0,
+ "align_fps": 30,
+ "speakers": {
+  "holmes": {
+   "voice": "am_michael",
+   "speed": 1.15
+  },
+  "watson": {
+   "voice": "bm_fable",
+   "speed": 1.0,
+   "gain": 1.1
+  },
+  "nurse": {
+   "voice": "bf_emma",
+   "speed": 1.0,
+   "gain": 1.06
+  }
+ },
+ "chunks": [
+  [
+   "mummy",
+   "This mummy died last night.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "thousand",
+   "He is three thousand years old!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "watch",
+   "He is wearing a watch.",
+   1.0,
+   null,
+   "holmes"
+  ],
+  [
+   "dinner",
+   "Then who did I have dinner with?",
+   0.9,
+   null,
+   "watson"
+  ],
+  [
+   "listener",
+   "He was a wonderful listener.",
+   0.6,
+   null,
+   "watson"
+  ],
+  [
+   "curse",
+   "It is the curse! Whoever opens the tomb must die!",
+   0.45,
+   null,
+   "watson"
+  ],
+  [
+   "everybody",
+   "Everybody dies, Watson. He had help.",
+   0.6,
+   null,
+   "holmes"
+  ],
+  [
+   "nurse",
+   "The nurse! Number four! Look at those bandages!",
+   0.3,
+   null,
+   "watson"
+  ],
+  [
+   "neater",
+   "Mine are neater.",
+   0.55,
+   null,
+   "nurse"
+  ],
+  [
+   "sowho",
+   "So. Who wrapped him?",
+   5.6,
+   null,
+   "holmes"
+  ],
+  [
+   "comment",
+   "Comment the number.",
+   0.4,
+   null,
+   "holmes"
+  ],
+  [
+   "right",
+   "Get it right, you're a Sherlock.",
+   0.25,
+   null,
+   "holmes"
+  ],
+  [
+   "wrong",
+   "Get it wrong, you're a Watson.",
+   0.35,
+   null,
+   "holmes"
+  ],
+  [
+   "ticking",
+   "Holmes. Why is he ticking?",
+   0.35,
+   null,
+   "watson"
+  ]
+ ]
+}

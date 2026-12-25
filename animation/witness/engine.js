@@ -273,7 +273,7 @@ async function finish(K, cfg) {
     ws.forEach((w) => { cur.push(w); if (/[.:?!]$/.test(w.raw) || (/,$/.test(w.raw) && cur.length > 1) || cur.length >= 4 || cur.map((x) => x.raw).join(' ').length > 17) flush(); }); flush();
   }
   lines.forEach((l) => { l.t0 = l.words[0].t; }); lines.forEach((l, i) => { const nx = lines[i + 1]; l.t1 = nx ? Math.min(nx.t0, l.chunkEnd + 0.4) : l.chunkEnd + 0.5; const c = CUTS.find((x) => x > l.chunkEnd - 0.02 && x < l.t1); if (c) l.t1 = c; });
-  const disp = (raw) => { const m = raw.match(/^(\.*)(.*?)([.,:?!]*)$/), b = m[2].toLowerCase(), b2 = b.replace(/'s$/, ''); return m[1] + (PROPER[b] ?? (PROPER[b2] && b !== b2 ? PROPER[b2] + "'s" : b)) + m[3]; }, bareW = (raw) => raw.toLowerCase().replace(/[^a-z'0-9%]/g, '').replace(/'s$/, ''), capF = (s_) => s_.replace(/^(\.*)(.)/, (m, d, c) => d + c.toUpperCase());
+  const disp = (raw) => { const m = raw.match(/^(\.*)(.*?)([.,:?!]*)$/), b = m[2].toLowerCase(), b2 = b.replace(/'s$/, ''); return m[1] + (PROPER[b] ?? (PROPER[b2] && b !== b2 ? PROPER[b2] + "'s" : b)) + m[3]; }, bareW = (raw) => raw.toLowerCase().replace(/[^a-z'0-9%]/g, '').replace(/'s$/, ''), capF = (s_) => s_.replace(/^([.¡¿]*)(.)/, (m, d, c) => d + c.toUpperCase());
   const CAP_Y = H * 0.79, capAt = (t) => lines.find((x) => t >= x.t0 - 0.02 && x.t1 > t);
   const capText = (L) => { const o = L.words.map((w) => disp(w.raw)); if (L.sent) o[0] = capF(o[0]); o.forEach((s_, k) => { if (k && /[.?!:]$/.test(o[k - 1])) o[k] = capF(s_); }); return o; };
   const said_ = (t, a, d = 0.3) => ease.cubicOut(clamp((t - a) / d));                                                          // everything written arrives like this: quietly

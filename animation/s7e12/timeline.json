@@ -1,0 +1,447 @@
+{
+ "duration": 36.8,
+ "chunks": [
+  {
+   "key": "mummy",
+   "who": "holmes",
+   "text": "This mummy died last night.",
+   "start": 1.1,
+   "end": 2.496,
+   "words": [
+    {
+     "w": "This",
+     "t": 1.1
+    },
+    {
+     "w": "mummy",
+     "t": 1.336
+    },
+    {
+     "w": "died",
+     "t": 1.743
+    },
+    {
+     "w": "last",
+     "t": 1.979
+    },
+    {
+     "w": "night.",
+     "t": 2.215
+    }
+   ]
+  },
+  {
+   "key": "thousand",
+   "who": "watson",
+   "text": "He is three thousand years old!",
+   "start": 2.896,
+   "end": 5.035,
+   "words": [
+    {
+     "w": "He",
+     "t": 2.896
+    },
+    {
+     "w": "is",
+     "t": 3.151
+    },
+    {
+     "w": "three",
+     "t": 3.406
+    },
+    {
+     "w": "thousand",
+     "t": 3.75
+    },
+    {
+     "w": "years",
+     "t": 4.378
+    },
+    {
+     "w": "old!",
+     "t": 4.721
+    }
+   ]
+  },
+  {
+   "key": "watch",
+   "who": "holmes",
+   "text": "He is wearing a watch.",
+   "start": 5.335,
+   "end": 6.499,
+   "words": [
+    {
+     "w": "He",
+     "t": 5.335
+    },
+    {
+     "w": "is",
+     "t": 5.509
+    },
+    {
+     "w": "wearing",
+     "t": 5.683
+    },
+    {
+     "w": "a",
+     "t": 6.091
+    },
+    {
+     "w": "watch.",
+     "t": 6.245
+    }
+   ]
+  },
+  {
+   "key": "dinner",
+   "who": "watson",
+   "text": "Then who did I have dinner with?",
+   "start": 7.499,
+   "end": 9.551,
+   "words": [
+    {
+     "w": "Then",
+     "t": 7.499
+    },
+    {
+     "w": "who",
+     "t": 7.775
+    },
+    {
+     "w": "did",
+     "t": 8.025
+    },
+    {
+     "w": "I",
+     "t": 8.275
+    },
+    {
+     "w": "have",
+     "t": 8.473
+    },
+    {
+     "w": "dinner",
+     "t": 8.749
+    },
+    {
+     "w": "with?",
+     "t": 9.249
+    }
+   ]
+  },
+  {
+   "key": "listener",
+   "who": "watson",
+   "text": "He was a wonderful listener.",
+   "start": 10.451,
+   "end": 12.536,
+   "words": [
+    {
+     "w": "He",
+     "t": 10.451
+    },
+    {
+     "w": "was",
+     "t": 10.666
+    },
+    {
+     "w": "a",
+     "t": 10.906
+    },
+    {
+     "w": "wonderful",
+     "t": 11.096
+    },
+    {
+     "w": "listener.",
+     "t": 11.816
+    }
+   ]
+  },
+  {
+   "key": "curse",
+   "who": "watson",
+   "text": "It is the curse! Whoever opens the tomb must die!",
+   "start": 13.136,
+   "end": 16.304,
+   "words": [
+    {
+     "w": "It",
+     "t": 13.136
+    },
+    {
+     "w": "is",
+     "t": 13.364
+    },
+    {
+     "w": "the",
+     "t": 13.593
+    },
+    {
+     "w": "curse!",
+     "t": 13.848
+    },
+    {
+     "w": "Whoever",
+     "t": 14.183
+    },
+    {
+     "w": "opens",
+     "t": 14.72
+    },
+    {
+     "w": "the",
+     "t": 15.204
+    },
+    {
+     "w": "tomb",
+     "t": 15.459
+    },
+    {
+     "w": "must",
+     "t": 15.741
+    },
+    {
+     "w": "die!",
+     "t": 16.022
+    }
+   ]
+  },
+  {
+   "key": "everybody",
+   "who": "holmes",
+   "text": "Everybody dies, Watson. He had help.",
+   "start": 16.754,
+   "end": 18.659,
+   "words": [
+    {
+     "w": "Everybody",
+     "t": 16.754
+    },
+    {
+     "w": "dies,",
+     "t": 17.498
+    },
+    {
+     "w": "Watson.",
+     "t": 17.774
+    },
+    {
+     "w": "He",
+     "t": 18.131
+    },
+    {
+     "w": "had",
+     "t": 18.284
+    },
+    {
+     "w": "help.",
+     "t": 18.454
+    }
+   ]
+  },
+  {
+   "key": "nurse",
+   "who": "watson",
+   "text": "The nurse! Number four! Look at those bandages!",
+   "start": 19.259,
+   "end": 21.758,
+   "words": [
+    {
+     "w": "The",
+     "t": 19.259
+    },
+    {
+     "w": "nurse!",
+     "t": 19.472
+    },
+    {
+     "w": "Number",
+     "t": 19.751
+    },
+    {
+     "w": "four!",
+     "t": 20.178
+    },
+    {
+     "w": "Look",
+     "t": 20.435
+    },
+    {
+     "w": "at",
+     "t": 20.67
+    },
+    {
+     "w": "those",
+     "t": 20.862
+    },
+    {
+     "w": "bandages!",
+     "t": 21.119
+    }
+   ]
+  },
+  {
+   "key": "neater",
+   "who": "nurse",
+   "text": "Mine are neater.",
+   "start": 22.058,
+   "end": 23.119,
+   "words": [
+    {
+     "w": "Mine",
+     "t": 22.058
+    },
+    {
+     "w": "are",
+     "t": 22.337
+    },
+    {
+     "w": "neater.",
+     "t": 22.589
+    }
+   ]
+  },
+  {
+   "key": "sowho",
+   "who": "holmes",
+   "text": "So. Who wrapped him?",
+   "start": 23.669,
+   "end": 24.562,
+   "words": [
+    {
+     "w": "So.",
+     "t": 23.669
+    },
+    {
+     "w": "Who",
+     "t": 23.84
+    },
+    {
+     "w": "wrapped",
+     "t": 24.012
+    },
+    {
+     "w": "him?",
+     "t": 24.373
+    }
+   ]
+  },
+  {
+   "key": "comment",
+   "who": "holmes",
+   "text": "Comment the number.",
+   "start": 30.162,
+   "end": 31.02,
+   "words": [
+    {
+     "w": "Comment",
+     "t": 30.162
+    },
+    {
+     "w": "the",
+     "t": 30.509
+    },
+    {
+     "w": "number.",
+     "t": 30.674
+    }
+   ]
+  },
+  {
+   "key": "right",
+   "who": "holmes",
+   "text": "Get it right, you're a Sherlock.",
+   "start": 31.42,
+   "end": 32.584,
+   "words": [
+    {
+     "w": "Get",
+     "t": 31.42
+    },
+    {
+     "w": "it",
+     "t": 31.565
+    },
+    {
+     "w": "right,",
+     "t": 31.695
+    },
+    {
+     "w": "you're",
+     "t": 31.945
+    },
+    {
+     "w": "a",
+     "t": 32.134
+    },
+    {
+     "w": "Sherlock.",
+     "t": 32.249
+    }
+   ]
+  },
+  {
+   "key": "wrong",
+   "who": "holmes",
+   "text": "Get it wrong, you're a Watson.",
+   "start": 32.834,
+   "end": 34.014,
+   "words": [
+    {
+     "w": "Get",
+     "t": 32.834
+    },
+    {
+     "w": "it",
+     "t": 32.985
+    },
+    {
+     "w": "wrong,",
+     "t": 33.12
+    },
+    {
+     "w": "you're",
+     "t": 33.38
+    },
+    {
+     "w": "a",
+     "t": 33.577
+    },
+    {
+     "w": "Watson.",
+     "t": 33.697
+    }
+   ]
+  },
+  {
+   "key": "ticking",
+   "who": "watson",
+   "text": "Holmes. Why is he ticking?",
+   "start": 34.364,
+   "end": 36.446,
+   "words": [
+    {
+     "w": "Holmes.",
+     "t": 34.364
+    },
+    {
+     "w": "Why",
+     "t": 34.98
+    },
+    {
+     "w": "is",
+     "t": 35.274
+    },
+    {
+     "w": "he",
+     "t": 35.536
+    },
+    {
+     "w": "ticking?",
+     "t": 35.799
+    }
+   ]
+  }
+ ]
+}
