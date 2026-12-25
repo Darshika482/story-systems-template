@@ -12,6 +12,6 @@ MIX="[1:a]aresample=48000:resampler=soxr,highpass=f=70,acompressor=threshold=0.0
 [v][b]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:attack=2:release=60:level=disabled[a]"
 ffmpeg -hide_banner -y -framerate 30 -i frames/f_%05d.jpg -i audio/narration.wav -i audio/bed.wav \
   -filter_complex "$MIX" \
-  -map 0:v -map "[a]" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -movflags +faststart \
+  -map 0:v -map "[a]" -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -movflags +faststart \
   -c:a aac -b:a 256k -shortest "$OUT"
 echo "wrote $OUT"
