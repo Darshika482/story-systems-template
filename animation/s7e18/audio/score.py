@@ -45,14 +45,14 @@ dun(TE('small') - 0.12, 0.4, 12, TE('small') + 0.16)
 fire(CS, C6, 0.04, 0.45); bass(CW + 0.06, 38, 0.085, 0.8); bass(WD('want', 'kill') + 0.02, 41, 0.075, 0.7)
 bass(T('ends') - 0.03, 36, 0.08, 0.7); note(WD('ends', 'the') - 0.24, 64, 0.045, 1.2, 0.2); note(TE('ends') - 0.2, 68, 0.05, 1.0, 0.2); note(TE('ends') - 0.19, 69, 0.04, 1.0, -0.2)
 # five people look up, at once. Then somebody turns over
-fire(C6, SOLO[0], 0.05, 0.3); notes(UP[0] + 0.02, (57, 62, 65, 69, 76), 0.026, 0.5, 0.006); put(sfx, UP[1] + 0.0, page(0.36), 0.085, -0.25)
+fire(C6, SOLO[0], 0.05, 0.3); notes(UP[0] + 0.02, (57, 62, 65, 69, 76), 0.026, 0.5, 0.006); put(sfx, UP[1] - 0.12, page(0.34), 0.08, -0.25)
 # five excuses. The same three notes for each of them
 def excuse(i, root, own):
     a, b = SOLO[i], SOLO[i + 1]; n = max(2, int(round((b - 0.3 - a) / 1.3))); [bass(a + 0.03 + k * (b - 0.33 - a) / n, root + (0, 7, 5, 7, 5)[k] if k < n else root + 3, 0.09 if k == 0 else 0.065, 0.8 if k == 0 else 0.6) for k in range(n + 1)]; note(a + 0.06, root + 24, 0.026, 1.4, -0.2); note(b - 0.29, root + 31, 0.024, 1.0, 0.2); own()
-excuse(0, 38, lambda: put(sfx, SOLO[0] - 0.02, brush(0.3), 0.075, 0.3))
+excuse(0, 38, lambda: put(sfx, SOLO[0] - 0.02, brush(0.3), 0.058, 0.3))
 excuse(1, 36, lambda: put(sfx, SOLO[1] - 0.02, page(0.3), 0.075, 0.15))
 excuse(2, 34, lambda: [put(sfx, SOLO[2] + d, tap(f), 0.05, -0.4) for d, f in ((0.0, 420), (0.05, 520), (0.16, 380))] and fire(SOLO[2] + 0.2, SOLO[3], 0.06, -0.4))
-excuse(3, 38, lambda: put(sfx, SOLO[3] - 0.02, creak(0.3), 0.034, 0.15))
+excuse(3, 38, lambda: put(sfx, SOLO[3] - 0.02, creak(0.3), 0.075, 0.15))
 excuse(4, 36, lambda: [put(sfx, SOLO[4] + d, tap(300), 0.06, -0.15) for d in (0.0, 0.13)])
 for i in (0, 1, 3, 4): fire(SOLO[i] + 0.05, SOLO[i + 1], 0.034, 0.45)
 # he gets up. Nobody hears him do it. The bass counts his toes
