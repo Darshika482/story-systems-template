@@ -37,3 +37,20 @@ It gives people something to be, it is funny whichever way it goes, and it gives
 - Holmes never says who did it.
 - The butler is in every line-up. He has never done it.
 - No made-up numbers ("only 2% can solve this") and no mention of the next video.
+
+## Before a film is rendered
+
+Every one of these was caught late at least once, so look for them early.
+
+- **The comment box.** It types "It was number …" and rolls through the numbers. It must not stop on the real answer. Look at the last
+  number that can still be read while the box fades, not at the last one that is drawn. `step` in the film's `comment` moves it.
+- **Fair colours.** If somebody says "yellow", the thing on the screen is yellow, not amber. The viewer is checking.
+- **Wrists.** Hold a card or a book by its sides. When the forearms point straight at the camera, the round ends of the sleeves show.
+- **Captions and film agree.** If somebody shouts in the film, the caption cannot say that nobody screamed.
+- **The first and the last frame.** Same light, same hands, same face. The loop is only a loop if nobody can see the join.
+- **The cover on the profile grid.** Look at it next to the others, at the size of a thumbnail.
+
+## The pages
+
+`series7/packages.json` holds the captions, titles, descriptions, tags and pinned comments. `series7/build_pages.py` writes them into
+`captions.html` (newest season first, with links to the six newest cases) and `series2/casebook.html` (the answers).

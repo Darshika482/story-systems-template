@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Season 7 pages. Reads series7/packages.json and rewrites two pages from it:
   captions.html          the caption cards of the cases that are ready to post, newest season first
-  series2/casebook.html  the answers to all seven cases
+  series2/casebook.html  the answers to every case
 Run it from the animation folder after changing packages.json."""
 import html, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
