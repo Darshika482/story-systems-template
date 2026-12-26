@@ -42,6 +42,7 @@ links = ''.join(f'<li><a href="#s7-e0{c["n"]}">Case {c["n"]}: {e(c["title"])}</a
 a = s.index('<div class="intro">'); z = s.index('</div>', a) + len('</div>')
 s = s[:a] + ('<div class="intro">\n<p><strong>When to post:</strong> ' + e(TIMES[0].upper() + TIMES[1:]) + ' Older cards show the time they were first planned for.</p>\n'
     '<p>Each block has a Copy button that copies exactly that text. Where a video was sent more than once, this page has the latest version. Anything labelled <span class="new">new</span> was written for this page and was not in an earlier package.</p>\n'
+    '<p><strong>Hashtags:</strong> Instagram allows five per post. Season 7 captions have exactly five. Older cards list more, so use only the first five from those.</p>\n'
     f'<p class="newest"><strong>Newest videos</strong></p>\n<ul class="newest">{links}</ul>\n</div>') + s[z:]
 total = len(re.findall(r'<article class="card"', s)); s, k = re.subn(r'\b\d+ videos\b', f'{total} videos', s); open(f, 'w').write(s)
 
