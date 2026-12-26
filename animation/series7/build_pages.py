@@ -20,7 +20,7 @@ def card(c):
         f'<p class="posting"><strong>Posting:</strong> {e(TIMES)}</p></header>',
         '<section><h3>Instagram</h3>', block(b, 'Caption and hashtags', c['ig'] + '\n\n' + TAGS + (' ' + c['moretags'] if c.get('moretags') else '')),
         '</section><section><h3>YouTube Shorts</h3>', block(b + 1, 'Title', c['ytTitle']), block(b + 2, 'Description', c['ytDesc']), block(b + 3, 'Tags', c['ytTags']),
-        '</section><section>', '<h3>Pinned comments</h3>', '<p class="note">Pin option 1 on day one and answer every comment with one word, Sherlock or Watson. Swap in the answer a day later.</p>',
+        '</section><section>', '<h3>Pinned comments</h3>', '<p class="note">Pin option 1 on day one. The next evening, like every right answer and pin option 3. Reply only to questions and the funny ones, and never post the same reply twice: Instagram does not allow repeated comments.</p>',
         block(b + 4, 'Option 1: day one', pins[0]), block(b + 5, 'Option 2: the hint', pins[1]), block(b + 6, 'Option 3: the answer (a day later)', pins[2]), '</section></article>'])
 
 ready = [c for c in P['cases'] if c.get('ready')]

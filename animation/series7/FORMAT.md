@@ -24,8 +24,7 @@ loop is for. The cover does not give it away either. The answer goes in a pinned
 
 ## Why "a Sherlock or a Watson"
 
-It gives people something to be, it is funny whichever way it goes, and it gives the channel an easy job: answer every comment with one word.
-"Sherlock." or "Watson."
+It gives people something to be, it is funny whichever way it goes, and it gives the channel an easy job: like the right answers the next evening. Never answer everybody with the same word: Instagram does not allow the same comment to be posted again and again.
 
 ## Always
 
